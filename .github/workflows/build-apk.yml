@@ -38,7 +38,7 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
-      - name: توليد أيقونات أندرويد من درع دم وذهب
+      - name: توليد أيقونات وشاشات بداية دم وذهب
         run: |
           pip install --quiet pillow
           python3 scripts/generate-icons.py

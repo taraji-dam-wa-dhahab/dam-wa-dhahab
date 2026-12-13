@@ -89,6 +89,13 @@ header::after{
 .search input::placeholder{color:#b8b0a0}
 .search input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,196,0,.28)}
 .search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--gold)}
+.header-account{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 11px;border:1.5px solid rgba(255,196,0,.65);border-radius:16px;background:rgba(20,9,11,.88);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.header-account[hidden]{display:none!important}
+.header-account-avatar{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:1.05rem;border:2px solid var(--red)}
+.header-account-text{flex:1;min-width:0;line-height:1.35}
+.header-account-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-account-text span{display:block;color:var(--on-dark-muted);font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.header-account button{flex:0 0 auto;min-height:40px;padding:7px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;cursor:pointer}
 
 /* ---------- chips & filters ---------- */
 .filters{display:flex;gap:9px;flex-wrap:wrap;padding:18px 2px 5px;scrollbar-width:none}
@@ -1106,6 +1113,14 @@ body.lite #dw-intro{display:none!important}
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="search" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث في الأخبار">
+  </div>
+  <div class="header-account" id="headerAccount" hidden aria-live="polite">
+    <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
+    <div class="header-account-text">
+      <b id="headerAccountName"></b>
+      <span id="headerAccountHandle"></span>
+    </div>
+    <button id="headerLogoutBtn" type="button">تسجيل الخروج</button>
   </div>
 </header>
 
@@ -2569,14 +2584,16 @@ function sbArabicError(err,fallback){
     return "تعذّر الاتصال بقاعدة البيانات — تحقق من الإنترنت وحاول مجددًا. يمكنك متابعة التصفح كزائر.";
   return fallback||"حدث خطأ غير متوقع — حاول مجددًا بعد لحظات.";
 }
-function sbProfileToAccount(profile,user){
+function sbProfileToAccount(profile,user,fallback){
   var meta=(user&&user.user_metadata)||{};
+  fallback=fallback||{};
+  var email=(user&&user.email)||fallback.contact||fallback.email||"";
   return {
     id:profile?profile.id:(user&&user.id),
-    name:(profile&&profile.display_name)||meta.display_name||"مكشّخ",
-    username:(profile&&profile.username)||meta.username||((user&&user.email)||"").split("@")[0],
-    city:(profile&&profile.city)||"",
-    contact:(user&&user.email)||""
+    name:(profile&&profile.display_name)||fallback.name||meta.display_name||email.split("@")[0]||"مكشّخ",
+    username:(profile&&profile.username)||fallback.username||meta.username||email.split("@")[0]||"mkashkh",
+    city:(profile&&profile.city)||fallback.city||"",
+    contact:email
   };
 }
 function sbFetchProfile(uid){
@@ -2604,8 +2621,13 @@ function sbEnsureProfile(user,fallback){
 function sbAfterLogin(fallback){
   var user=sbSession&&sbSession.user;
   if(!user)return Promise.reject(new Error("no user"));
-  return sbEnsureProfile(user,fallback).then(function(profile){
-    account=sbProfileToAccount(profile,user);
+  /* Show the signed-in account immediately from the session/registration
+     data; fetching or creating the profile must never hide it. */
+  account=sbProfileToAccount(null,user,fallback);
+  updateAuthUI();
+  return sbEnsureProfile(user,fallback).catch(function(){return null})
+   .then(function(profile){
+    if(profile)account=sbProfileToAccount(profile,user,fallback);
     if(account.city&&$("#fanCity")&&!$("#fanCity").value)$("#fanCity").value=account.city;
     updateAuthUI();
     return sbLoadUserData().then(function(){return account});
@@ -2912,16 +2934,24 @@ function syncOwnerStats(){
 }
 function sbInit(){
   sbSession=sbLoadStoredSession();
+  if(sbSession&&sbSession.user){
+    /* Restore the visible account at once, before any network request. */
+    account=sbProfileToAccount(null,sbSession.user);
+    updateAuthUI();
+  }
   sbEnsureFresh().then(function(sess){
     if(sess&&sess.user){
       return sbAfterLogin(null).catch(function(){
-        /* keep the session; profile/data retry on next action */
         account=sbProfileToAccount(null,sess.user);updateAuthUI();
         return sbLoadPublicData();
       });
     }
+    account=null;updateAuthUI();
     return sbLoadPublicData();
-  }).catch(function(){return sbLoadPublicData()});
+  }).catch(function(){
+    if(!sbSession){account=null;updateAuthUI()}
+    return sbLoadPublicData();
+  });
 }
 
 /* stream reminder */
@@ -3153,11 +3183,21 @@ function requireAccount(actionLabel,btn){
 function updateAuthUI(){
   $("#accountGuest").hidden=!!account;
   $("#accountUser").hidden=!account;
+  var headerAccount=$("#headerAccount");
+  if(headerAccount)headerAccount.hidden=!account;
   if(account){
-    $("#accountAvatar").textContent=account.name.trim().charAt(0)||"م";
-    $("#accountName").textContent="مرحبًا، "+account.name;
-    $("#accountHandle").textContent="@"+account.username+" · يظهر اسمك في بطاقة المكشّخ ولوحات الصدارة والتصويت";
-    $("#fanName").value=account.name;
+    var displayName=String(account.name||account.username||account.contact||"مكشّخ").trim()||"مكشّخ";
+    var username=String(account.username||String(account.contact||"").split("@")[0]||"mkashkh").trim();
+    account.name=displayName;account.username=username;
+    $("#accountAvatar").textContent=displayName.charAt(0)||"م";
+    $("#accountName").textContent="مرحبًا، "+displayName;
+    $("#accountHandle").textContent="@"+username+" · يظهر اسمك في بطاقة المكشّخ ولوحات الصدارة والتصويت";
+    if(headerAccount){
+      $("#headerAccountAvatar").textContent=displayName.charAt(0)||"م";
+      $("#headerAccountName").textContent="مرحبًا، "+displayName;
+      $("#headerAccountHandle").textContent="@"+username;
+    }
+    $("#fanName").value=displayName;
     updateFan();
   }
   $("#voteIdentity").textContent=account?
@@ -3187,6 +3227,7 @@ authOverlay.addEventListener("click",function(e){if(e.target===authOverlay)close
 document.addEventListener("keydown",function(e){
   if(!authOverlay.hidden&&e.key==="Escape")closeAuth();
 });
+$("#headerLogoutBtn").addEventListener("click",function(){$("#logoutBtn").click()});
 $("#logoutBtn").addEventListener("click",function(){
   var done=function(){
     sbSaveSession(null);account=null;voted={};

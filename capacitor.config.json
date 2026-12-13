@@ -1,9 +1,1 @@
-{
-  "appId": "tn.damwadhahab.app",
-  "appName": "دم وذهب",
-  "webDir": "www",
-  "backgroundColor": "#14090B",
-  "android": {
-    "allowMixedContent": false
-  }
-}
+{"android":{"allowMixedContent":false},"appId":"tn.damwadhahab.app","appName":"دم وذهب","backgroundColor":"#14090B","plugins":{"SplashScreen":{"androidScaleType":"CENTER_CROP","androidSplashResourceName":"splash","backgroundColor":"#14090B","launchAutoHide":true,"launchShowDuration":0,"showSpinner":false,"splashFullScreen":true,"splashImmersive":true}},"webDir":"www"}

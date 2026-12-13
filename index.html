@@ -996,6 +996,67 @@ html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] 
 html[data-theme="historic"] .rating-star.on{color:var(--star)}
 .rating-msg{min-height:1.7em}
 @media(max-width:380px){.rating-star{width:50px;height:52px;font-size:2.2rem}}
+
+/* ---------- طريق النجمة الخامسة: الحلم الإفريقي ---------- */
+.fifth-road{color:var(--on-dark);border:2px solid var(--gold);position:relative;overflow:hidden;margin-bottom:15px;
+  background:
+    radial-gradient(circle at 88% 8%,rgba(255,196,0,.28),transparent 34%),
+    radial-gradient(circle at 8% 96%,rgba(200,16,29,.42),transparent 42%),
+    linear-gradient(150deg,var(--coal) 42%,var(--red-dark));
+  box-shadow:var(--shadow-lift)}
+.fifth-road::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.fifth-road::after{content:"★";position:absolute;inset-inline-end:-18px;bottom:-58px;font-size:11rem;line-height:1;
+  color:var(--star-on-dark);opacity:.09;pointer-events:none;transform:rotate(-14deg)}
+.fifth-road>*{position:relative;z-index:1}
+.fifth-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 13px;border-radius:999px;
+  border:1px solid var(--gold);color:var(--star-on-dark);font-family:Cairo;font-weight:900;font-size:.84rem;
+  background:rgba(0,0,0,.28)}
+.fifth-road h2{font-size:1.72rem;font-weight:900;color:#fff;margin-top:9px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.fifth-stars-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.5vw,16px);direction:ltr;
+  margin:12px 0 4px;font-size:clamp(2.15rem,10vw,3.15rem);line-height:1}
+.fifth-stars-row .won{color:var(--star-on-dark);text-shadow:0 0 16px rgba(255,196,0,.55),0 3px 8px rgba(0,0,0,.5)}
+.fifth-stars-row .dream{color:transparent;-webkit-text-stroke:2.5px var(--star-on-dark);
+  text-shadow:0 0 22px rgba(255,196,0,.75);animation:fifthPulse 2.2s ease-in-out infinite;transform-origin:center}
+@keyframes fifthPulse{0%,100%{transform:scale(1);opacity:.72}50%{transform:scale(1.16);opacity:1}}
+.fifth-phrase{text-align:center;font-family:Cairo;font-weight:900;font-size:1.18rem;color:var(--star-on-dark);
+  text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.fifth-lead{text-align:center;color:var(--on-dark-muted);font-weight:700;line-height:1.85;margin:7px auto 15px;max-width:480px}
+.fifth-facts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.fifth-fact{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px 14px;text-align:center}
+.fifth-fact b{display:block;font-family:Cairo;font-weight:900;font-size:1.28rem;color:#fff;line-height:1.35}
+.fifth-fact span{color:var(--on-dark-muted);font-size:.86rem;font-weight:800;line-height:1.6}
+.fifth-next{text-align:center;font-weight:900;color:#fff;line-height:1.8}
+.fifth-next .when{color:var(--star-on-dark)}
+.fifth-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;direction:ltr;margin:12px 0 15px}
+.fifth-countdown .cd{min-width:0;background:rgba(0,0,0,.42);border-color:var(--gold)}
+.fifth-countdown .cd b{color:var(--star-on-dark)}
+.fifth-countdown .cd span{color:var(--on-dark-muted);font-weight:800}
+.fifth-road .btn{width:100%;min-height:56px;font-size:1.08rem}
+html[data-theme="historic"] .fifth-road{background:
+  radial-gradient(circle at 88% 8%,rgba(255,255,255,.30),transparent 34%),
+  radial-gradient(circle at 8% 96%,rgba(255,255,255,.16),transparent 42%),
+  linear-gradient(150deg,var(--coal) 42%,var(--red-dark))}
+html[data-theme="historic"] .fifth-stars-row .won{text-shadow:0 0 16px rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.45)}
+html[data-theme="historic"] .fifth-stars-row .dream{text-shadow:0 0 22px rgba(255,255,255,.8)}
+@media(max-width:420px){.fifth-road h2{font-size:1.5rem}.fifth-facts{grid-template-columns:1fr 1fr;gap:9px}
+  .fifth-fact{padding:10px 8px}.fifth-fact b{font-size:1.12rem}.fifth-countdown{gap:7px}}
+
+/* ---------- مقدمة النجمة الخامسة: ثانية واحدة ثم الرئيسية ---------- */
+#dw-intro{position:fixed;inset:0;z-index:999;background:#14090B;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:opacity .25s ease}
+#dw-intro.dw-intro-hide{opacity:0;pointer-events:none}
+#dw-intro .dw-intro-stars{color:#ffc400;font-size:26px;letter-spacing:8px;line-height:1}
+#dw-intro .dw-intro-stars span{display:inline-block;opacity:.25;animation:dwStarGlow .7s ease forwards}
+#dw-intro .dw-intro-stars span:nth-child(2){animation-delay:.08s}
+#dw-intro .dw-intro-stars span:nth-child(3){animation-delay:.16s}
+#dw-intro .dw-intro-stars span:nth-child(4){animation-delay:.24s}
+#dw-intro .dw-intro-shield{width:150px;height:auto;filter:drop-shadow(0 0 26px rgba(255,196,0,.35));animation:dwShieldIn .6s ease both}
+#dw-intro .dw-intro-title{font-family:Cairo,sans-serif;font-weight:900;font-size:28px;color:#ffc400;margin:6px 0 0}
+#dw-intro .dw-intro-sub{font-size:14px;color:#ddd6c7;margin:0}
+@keyframes dwStarGlow{0%{opacity:.25;transform:scale(.8)}55%{opacity:1;transform:scale(1.35);text-shadow:0 0 18px rgba(255,196,0,.95)}100%{opacity:1;transform:scale(1);text-shadow:0 0 10px rgba(255,196,0,.6)}}
+@keyframes dwShieldIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#dw-intro{display:none!important}}
+body.lite #dw-intro{display:none!important}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1007,6 +1068,31 @@ html[data-theme="historic"] .rating-star.on{color:var(--star)}
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
+<div id="dw-intro" role="button" aria-label="مقدمة دم وذهب — المس للتخطي" tabindex="0">
+  <div class="dw-intro-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+  <img class="dw-intro-shield" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="درع دم وذهب">
+  <div class="dw-intro-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+  <p class="dw-intro-title">الترجي النجمة الخامسة</p>
+  <p class="dw-intro-sub">دم وذهب — دائمًا مع الترجي</p>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("dw-intro"); if(!el) return;
+  var done=false;
+  function hide(){ if(done) return; done=true;
+    try{sessionStorage.setItem("dw-intro-seen","1")}catch(e){}
+    el.classList.add("dw-intro-hide");
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },260);
+  }
+  var seen=false; try{seen=sessionStorage.getItem("dw-intro-seen")==="1"}catch(e){}
+  var reduce=false; try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var lite=false; try{lite=localStorage.getItem("dw-lite")==="1"}catch(e){}
+  if(seen||reduce||lite||document.body.classList.contains("lite")){ hide(); return; }
+  el.addEventListener("click",hide);
+  el.addEventListener("keydown",hide);
+  setTimeout(hide,1000);
+})();
+</script>
 <div class="app">
 <header>
   <div class="head-row">
@@ -1031,6 +1117,28 @@ html[data-theme="historic"] .rating-star.on{color:var(--star)}
     <span class="shield-stars hero-shield-wrap" aria-hidden="true"><span class="ss-top">★★★</span><img class="hero-shield" src="icons/icon-512.png" alt="" aria-hidden="true"><span class="ss-bottom">★★★★</span></span>
     <figcaption><span class="stars" aria-hidden="true">★★★★★</span><div class="hero-title">دم وذهب</div><div class="hero-sub">دائمًا مع الترجي</div><div class="hero-fifth"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الترجي النجمة الخامسة</div></figcaption>
   </figure>
+
+  <section class="card fifth-road" aria-labelledby="fifthRoadTitle">
+    <span class="fifth-eyebrow">★ دوري أبطال إفريقيا ★</span>
+    <h2 id="fifthRoadTitle">طريق النجمة الخامسة</h2>
+    <div class="fifth-stars-row" role="img" aria-label="أربع نجوم ذهبية ممتلئة لألقاب دوري الأبطال الأربعة، ونجمة خامسة مفرّغة تنبض كحلم قادم">
+      <span class="won" aria-hidden="true">★</span><span class="won" aria-hidden="true">★</span><span class="won" aria-hidden="true">★</span><span class="won" aria-hidden="true">★</span><span class="dream" aria-hidden="true">☆</span>
+    </div>
+    <p class="fifth-phrase">الترجي النجمة الخامسة — الحلم الإفريقي</p>
+    <p class="fifth-lead">أربعة ألقاب إفريقية تلمع في الخزينة، والخامسة ما تزال حلمًا لم يتحقق بعد — نمشي إليها خطوة خطوة، مباراة بعد مباراة.</p>
+    <div class="fifth-facts">
+      <div class="fifth-fact"><b>صدارة المجموعة الأولى</b><span>6 نقاط من مباراتين</span></div>
+      <div class="fifth-fact"><b>الخطوة القادمة</b><span>الجولة الثالثة من دوري الأبطال</span></div>
+    </div>
+    <p class="fifth-next">الترجي × بيترو أتلتيكو<br><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p>
+    <div class="fifth-countdown" id="fifthCountdown" aria-label="العدّ التنازلي لمباراة بيترو أتلتيكو">
+      <div class="cd"><b id="fifthDays">--</b><span>يوم</span></div>
+      <div class="cd"><b id="fifthHours">--</b><span>ساعة</span></div>
+      <div class="cd"><b id="fifthMinutes">--</b><span>دقيقة</span></div>
+      <div class="cd"><b id="fifthSeconds">--</b><span>ثانية</span></div>
+    </div>
+    <button class="btn yellow" id="fifthPredictBtn" type="button">★ تكهّن بمباراة بيترو أتلتيكو ★</button>
+  </section>
 
   <div class="card download-card dw-download-card">
     <h2>حمّل دم وذهب</h2>
@@ -3366,6 +3474,33 @@ $("#goPredict").addEventListener("click",function(){
   if(navBtn)navBtn.click();
 });
 
+/* طريق النجمة الخامسة: عدّ تنازلي حي لمباراة بيترو وزر التكهن */
+(function(){
+  var target=new Date("2026-12-18T20:00:00+01:00").getTime();
+  var d=$("#fifthDays"),h=$("#fifthHours"),m=$("#fifthMinutes"),sec=$("#fifthSeconds");
+  function pad(n){return (n<10?"0":"")+n}
+  function tick(){
+    if(!d||!h||!m||!sec)return;
+    var diff=target-Date.now();
+    if(diff<=0){d.textContent="0";h.textContent="00";m.textContent="00";sec.textContent="00";return}
+    var total=Math.floor(diff/1000);
+    d.textContent=String(Math.floor(total/86400));
+    h.textContent=pad(Math.floor(total%86400/3600));
+    m.textContent=pad(Math.floor(total%3600/60));
+    sec.textContent=pad(total%60);
+  }
+  tick();setInterval(tick,1000);
+  var btn=$("#fifthPredictBtn");
+  if(btn)btn.addEventListener("click",function(){
+    var navBtn=$('nav button[data-nav="vote"]');
+    if(navBtn)navBtn.click();
+    setTimeout(function(){
+      var card=$('[data-branch-card="football"]');
+      if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    },80);
+  });
+})();
+
 /* leaderboards: one per branch */
 var lbData={
   football:{week:[],month:[],season:[]},
@@ -3820,6 +3955,7 @@ function bindSwitch(id,fn){
 }
 bindSwitch("liteToggle",function(on){
   document.body.classList.toggle("lite",on);
+  try{localStorage.setItem("dw-lite",on?"1":"0")}catch(e){}
   toast(on?"الوضع الخفيف مفعّل — الأساسيات محفوظة للقراءة دون إنترنت":"الوضع الخفيف متوقف");
 });
 bindSwitch("fontToggle",function(on){
@@ -4816,6 +4952,10 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
     });
   });
 })();
+</script>
+<script>
+/* إخفاء شاشة البداية فور جاهزية الصفحة، دون أي انتظار إضافي */
+(function(){try{var sp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(sp&&sp.hide){sp.hide({fadeOutDuration:0});}}catch(e){}})();
 </script>
 </body>
 </html>

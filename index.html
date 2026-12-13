@@ -966,6 +966,21 @@ html[data-theme="historic"] .chip[data-filter="volleyball"][aria-pressed="true"]
 html[data-theme="historic"] .standings-panel[data-standings-panel="football"] table.standings tr.taraji{background:repeating-linear-gradient(90deg,rgba(11,110,47,.16) 0 26px,rgba(255,255,255,.65) 26px 52px)}
 html[data-theme="historic"] .standings-panel[data-standings-panel="handball"] table.standings tr.taraji{background:repeating-linear-gradient(115deg,rgba(6,77,32,.20) 0 24px,rgba(255,255,255,.55) 24px 40px)}
 html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] table.standings tr.taraji{background:repeating-linear-gradient(0deg,rgba(255,255,255,.75) 0 7px,rgba(11,110,47,.15) 7px 14px)}
+
+/* ---------- تقييم الجمهور للتطبيق ---------- */
+.rating-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.rating-avg{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;font-size:2.4rem;font-weight:900;line-height:1;color:var(--star-title)}
+.rating-avg small{font-size:1rem;color:var(--muted);font-weight:700}
+.rating-stars{display:flex;gap:4px;justify-content:center;margin:10px 0 4px}
+.rating-star{width:56px;height:56px;min-height:56px;border:0;background:transparent;padding:0;
+  font-size:2.5rem;line-height:1;color:var(--line);cursor:pointer;border-radius:14px;
+  transition:transform .12s ease,color .12s ease;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.rating-star:hover{transform:scale(1.12)}
+.rating-star.on{color:var(--star)}
+.rating-star:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-theme="historic"] .rating-star.on{color:var(--star)}
+.rating-msg{min-height:1.7em}
+@media(max-width:380px){.rating-star{width:50px;height:52px;font-size:2.2rem}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -2064,6 +2079,28 @@ html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] 
     <p class="notif-note">الإشعارات تعمل عند تفعيلها من هذا الجهاز، وتصلك بحسب اختياراتك أعلاه. على آيفون، ثبّت التطبيق على الشاشة الرئيسية أولًا ثم فعّلها من داخله.</p>
   </div>
 
+
+  <div class="section-title"><h2>قيّم دم وذهب</h2><span class="hint">رأيك يطوّر التطبيق</span></div>
+  <div class="card" id="appRating">
+    <div class="rating-summary">
+      <span class="rating-avg"><span id="ratingAvg">0</span><small> / 5</small></span>
+      <span class="small muted" id="ratingCount">عدد المقيّمين: 0 — كن أول من يقيّم التطبيق.</span>
+    </div>
+    <p class="small muted">المس النجوم من 1 إلى 5، واكتب تعليقًا قصيرًا إن أحببت. التقييم يتطلب تسجيل الدخول، ولكل حساب تقييم واحد يمكنك تعديله متى شئت.</p>
+    <div class="rating-stars" role="radiogroup" aria-label="تقييمك للتطبيق من خمس نجوم">
+      <button class="rating-star" type="button" role="radio" aria-checked="false" data-rating-star="1" aria-label="نجمة واحدة">★</button>
+      <button class="rating-star" type="button" role="radio" aria-checked="false" data-rating-star="2" aria-label="نجمتان">★</button>
+      <button class="rating-star" type="button" role="radio" aria-checked="false" data-rating-star="3" aria-label="ثلاث نجوم">★</button>
+      <button class="rating-star" type="button" role="radio" aria-checked="false" data-rating-star="4" aria-label="أربع نجوم">★</button>
+      <button class="rating-star" type="button" role="radio" aria-checked="false" data-rating-star="5" aria-label="خمس نجوم">★</button>
+    </div>
+    <p class="small muted" id="ratingMine" aria-live="polite" style="text-align:center"></p>
+    <div class="field" style="margin-top:10px"><label for="ratingComment">تعليقك (اختياري)</label>
+      <textarea id="ratingComment" maxlength="280" placeholder="شنوّة عجبك؟ وشنوّة نطوّرو؟"></textarea></div>
+    <p class="small rating-msg" id="ratingMsg" aria-live="polite"></p>
+    <button class="btn" id="ratingSubmit" type="button" style="width:100%">إرسال تقييمي</button>
+  </div>
+
   <div id="ownerStats" hidden>
   <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · العدّ يبدأ من الصفر</span></div>
   <div class="card stats-card" id="appStats">
@@ -2611,8 +2648,50 @@ function sbLoadSuggestions(){
     renderSuggestions();
   });
 }
+
+/* app rating: one rating per account, editable; aggregate is real */
+var ratingSelected=0,ratingMine=null,ratingBusy=false;
+function renderRating(){
+  $$("[data-rating-star]").forEach(function(btn){
+    var n=+btn.dataset.ratingStar;
+    btn.classList.toggle("on",n<=ratingSelected);
+    btn.setAttribute("aria-checked",String(n===ratingSelected));
+  });
+  var mine=$("#ratingMine");
+  if(mine)mine.textContent=ratingMine?
+    "تقييمك الحالي: "+ratingMine+" من 5 — عدّله وأرسل من جديد متى شئت.":"";
+  var submit=$("#ratingSubmit");
+  if(submit)submit.textContent=ratingMine?"تحديث تقييمي":"إرسال تقييمي";
+}
+function sbLoadRatings(){
+  return sbFetch("/rest/v1/ratings?select=user_id,stars,comment&limit=10000")
+   .then(function(rows){
+     rows=rows||[];
+     var sum=0;ratingMine=null;
+     rows.forEach(function(r){
+       var st=Math.max(0,Math.min(5,+r.stars||0));sum+=st;
+       if(account&&r.user_id===account.id){
+         ratingMine=st;ratingSelected=st;
+         var c=$("#ratingComment");if(c)c.value=r.comment||"";
+       }
+     });
+     if(!account){ratingSelected=0;var c2=$("#ratingComment");if(c2)c2.value=""}
+     var avg=rows.length?(sum/rows.length):0;
+     var avgEl=$("#ratingAvg"),cntEl=$("#ratingCount"),msg=$("#ratingMsg");
+     if(avgEl)avgEl.textContent=rows.length?avg.toFixed(1):"0";
+     if(cntEl)cntEl.textContent=rows.length?
+       "عدد المقيّمين: "+rows.length+" من جمهور دم وذهب.":
+       "عدد المقيّمين: 0 — كن أول من يقيّم التطبيق.";
+     if(msg&&msg.dataset.ratingError){msg.textContent="";delete msg.dataset.ratingError}
+     renderRating();
+   }).catch(function(err){
+     var msg=$("#ratingMsg");
+     if(msg){msg.textContent="تعذّر تحميل التقييمات الآن — حاول بعد لحظات، وبقية التطبيق تعمل عاديًا.";
+       msg.dataset.ratingError="1"}
+   });
+}
 function sbLoadPublicData(){
-  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions()])
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadRatings()])
    .then(function(results){
      var failed=results.some(function(r){return r.status==="rejected"});
      if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
@@ -2620,7 +2699,7 @@ function sbLoadPublicData(){
 }
 function sbLoadUserData(){
   return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
-    sbLoadLeaderboards(),sbLoadSuggestions()]);
+    sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadRatings()]);
 }
 
 /* ===== owner-only statistics =====
@@ -4078,6 +4157,46 @@ $("#submitSuggestion").addEventListener("click",function(){
   }).then(function(){btn.disabled=false});
 });
 renderSuggestions();
+
+/* app rating UI */
+$$("[data-rating-star]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    ratingSelected=+btn.dataset.ratingStar;
+    renderRating();
+    var msg=$("#ratingMsg");if(msg)msg.textContent="";
+  });
+});
+$("#ratingSubmit").addEventListener("click",function(){
+  if(ratingBusy)return;
+  if(!requireAccount("تقييم التطبيق",this))return;
+  var msg=$("#ratingMsg");
+  if(!ratingSelected){
+    if(msg)msg.textContent="اختر عدد النجوم أولًا، من 1 إلى 5.";
+    toast("اختر عدد النجوم أولًا");
+    return;
+  }
+  var btn=this;ratingBusy=true;btn.disabled=true;
+  if(msg)msg.textContent="جارٍ حفظ تقييمك…";
+  sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/ratings?on_conflict=user_id",{
+      method:"POST",
+      body:{user_id:account.id,stars:ratingSelected,
+            comment:$("#ratingComment").value.trim()},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  }).then(function(){
+    ratingMine=ratingSelected;
+    if(msg)msg.textContent="شكرًا يا "+account.name+" — وصل تقييمك ("+ratingSelected+" من 5) ★";
+    toast("شكرًا! سُجّل تقييمك لدم وذهب ★");
+    return sbLoadRatings().catch(function(){});
+  }).catch(function(err){
+    var friendly=(err&&(err.status===404||err.code==="PGRST205"||err.code==="42P01"))?
+      "خدمة التقييم تُجهَّز الآن — جرّب بعد قليل، وشكرًا على صبرك.":
+      sbArabicError(err,"تعذّر حفظ تقييمك — حاول مجددًا.");
+    if(msg)msg.textContent=friendly;
+    toast(friendly);
+  }).then(function(){ratingBusy=false;btn.disabled=false;renderRating()});
+});
+renderRating();
 
 updateFanLevel();
 renderChallenge();

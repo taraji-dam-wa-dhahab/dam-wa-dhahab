@@ -2467,15 +2467,15 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="stats-grid">
       <div class="stat-tile hero"><div class="stat-num" id="statVisitsToday">0</div><div class="stat-lbl">زوار اليوم</div><div class="stat-sub">زيارات مسجّلة اليوم</div></div>
       <div class="stat-tile"><div class="stat-num" id="statVisits">0</div><div class="stat-lbl">مجموع الزوار</div><div class="stat-sub">منذ الإطلاق</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statDownloads">0</div><div class="stat-lbl">التحميلات والتثبيت</div><div class="stat-sub">لمسات زر APK والتثبيت</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statDownloads">0</div><div class="stat-lbl">تحميلات وتثبيتات</div><div class="stat-sub">تحميل APK وتثبيت من الرابط</div></div>
       <div class="stat-tile"><div class="stat-num" id="statRegistered">0</div><div class="stat-lbl">المسجلون</div><div class="stat-sub">حسابات حقيقية</div></div>
       <div class="stat-tile"><div class="stat-num" id="statVotes">0</div><div class="stat-lbl">الأصوات</div><div class="stat-sub">تصويت الجمهور</div></div>
       <div class="stat-tile"><div class="stat-num" id="statPredictions">0</div><div class="stat-lbl">التكهنات</div><div class="stat-sub">كل الفروع</div></div>
       <div class="stat-tile"><div class="stat-num" id="statSuggestions">0</div><div class="stat-lbl">الاقتراحات</div><div class="stat-sub">صندوق الاقتراحات</div></div>
     </div>
     <div class="daily-wrap">
-      <p class="daily-title">الزوار والتحميلات — آخر 7 أيام بالأرقام</p>
-      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>التحميلات</span></div>
+      <p class="daily-title">الزوار والتحميلات والتثبيتات — آخر 7 أيام بالأرقام</p>
+      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span></div>
       <div id="statDaily"></div>
     </div>
     <p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. كل العدادات تبدأ من <b>الصفر</b>، والأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
@@ -3347,9 +3347,26 @@ function sbDayKey(d){
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
     String(d.getDate()).padStart(2,"0");
 }
-var sbStatsAuthReady=false,sbStatsEventQueue=[],sbVisitAttempted=false;
-function sbRecordEvent(type){
+var sbStatsAuthReady=false,sbStatsEventQueue=[],sbVisitAttempted=false,
+    sbInstallAttempted=false;
+function sbClaimInstallOnce(){
+  /* One install count per browser session: accepting the install
+     prompt, seeing the manual install instructions, and the later
+     appinstalled event are the same installation, not three. */
+  if(sbInstallAttempted)return false;
+  try{
+    if(sessionStorage.getItem("dw-install-counted")){
+      sbInstallAttempted=true;
+      return false;
+    }
+    sessionStorage.setItem("dw-install-counted","1");
+  }catch(e){}
+  sbInstallAttempted=true;
+  return true;
+}
+function sbRecordEvent(type,installClaimed){
   if(sbStatsExcluded())return false;
+  if(type==="install"&&!installClaimed&&!sbClaimInstallOnce())return false;
   if(!sbStatsAuthReady){
     /* Do not guess before the saved account/profile is known: an owner
        whose username only arrives with the profile must not be counted
@@ -3369,7 +3386,10 @@ function sbMarkStatsAuthReady(){
   sbStatsAuthReady=true;
   var queued=sbStatsEventQueue;
   sbStatsEventQueue=[];
-  queued.forEach(function(type){sbRecordEvent(type)});
+  /* Queued installs were already claimed once above; pass that claim
+     through so flushing the queue does not dedupe them away. The
+     owner exclusion is still rechecked inside sbRecordEvent. */
+  queued.forEach(function(type){sbRecordEvent(type,true)});
 }
 function sbRecordVisitOnce(){
   if(sbVisitAttempted)return;
@@ -3381,11 +3401,14 @@ function sbRecordVisitOnce(){
     }
   }catch(e){sbRecordEvent("visit")}
 }
-/* The separate install script reports a completed PWA installation
-   through this hook; it passes the same owner-exclusion gate. */
+/* The separate install script reports a PWA installation from the
+   direct link through this hook (accepted prompt, manual install
+   instructions, or appinstalled); it passes the same owner-exclusion
+   gate and is counted once per session. Only APK links are downloads:
+   tapping the install button alone is not a download. */
 window.dwRecordStatsEvent=sbRecordEvent;
 (function(){
-  document.querySelectorAll('a[href$=".apk"],[data-dw-install]').forEach(function(el){
+  document.querySelectorAll('a[href$=".apk"]').forEach(function(el){
     el.addEventListener("click",function(){sbRecordEvent("download")});
   });
 })();
@@ -3408,7 +3431,7 @@ function syncOwnerStats(){
     set("#statPredictions",r[2].status==="fulfilled"?r[2].value:0);
     set("#statSuggestions",r[3].status==="fulfilled"?r[3].value:0);
     var events=r[4].status==="fulfilled"?(r[4].value||[]):null;
-    var visits=0,downloads=0,today=sbDayKey(),visitsToday=0;
+    var visits=0,downloadsAndInstalls=0,today=sbDayKey(),visitsToday=0;
     var days=[],labels=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
     var months=["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     for(var i=6;i>=0;i--){
@@ -3418,14 +3441,19 @@ function syncOwnerStats(){
     }
     (events||[]).forEach(function(e){
       if(e.kind==="visit"){visits++;if(e.day===today)visitsToday++}
-      if(e.kind==="download")downloads++;
+      /* Direct-link PWA installs must show here too, not only APK
+         downloads: both kinds feed the same counter. */
+      if(e.kind==="download"||e.kind==="install")downloadsAndInstalls++;
       days.forEach(function(x){
-        if(x.key===e.day){if(e.kind==="visit")x.v++;if(e.kind==="download")x.dl++}
+        if(x.key===e.day){
+          if(e.kind==="visit")x.v++;
+          if(e.kind==="download"||e.kind==="install")x.dl++;
+        }
       });
     });
     set("#statVisitsToday",visitsToday);
     set("#statVisits",visits);
-    set("#statDownloads",downloads);
+    set("#statDownloads",downloadsAndInstalls);
     var tv=0,td=0,html="";
     days.slice().reverse().forEach(function(x){
       tv+=x.v;td+=x.dl;
@@ -3439,7 +3467,7 @@ function syncOwnerStats(){
     var daily=$("#statDaily");if(daily)daily.innerHTML=html;
     if(!events){
       var note=$("#statNote");
-      if(note)note.innerHTML="هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّ الزيارات والتحميلات يبدأ من <b>الصفر</b> عند تفعيل جدول الأحداث، وبقية الأرقام حقيقية من قاعدة البيانات.";
+      if(note)note.innerHTML="هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّ الزيارات والتحميلات والتثبيتات يبدأ من <b>الصفر</b> عند تفعيل جدول الأحداث، وبقية الأرقام حقيقية من قاعدة البيانات.";
     }
   });
 }
@@ -5715,11 +5743,16 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
     e.preventDefault();
     deferredPrompt=e;
   });
+  function recordInstall(){
+    /* Counted once per session by dwRecordStatsEvent, and never for
+       the app owner's own device/account. */
+    if(typeof window.dwRecordStatsEvent==="function")
+      window.dwRecordStatsEvent("install");
+  }
   window.addEventListener("appinstalled",function(){
     deferredPrompt=null;
     markInstalled();
-    if(typeof window.dwRecordStatsEvent==="function")
-      window.dwRecordStatsEvent("install");
+    recordInstall();
     notify("تم تثبيت دم وذهب على هاتفك.");
   });
 
@@ -5745,16 +5778,25 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
 
   document.querySelectorAll("[data-dw-install]").forEach(function(btn){
     btn.addEventListener("click",function(){
+      /* Already installed: not a new installation, do not count it. */
       if(isStandalone){showHelp();return}
-      if(!deferredPrompt){showHelp();return}
+      /* No native prompt (most direct-link visits): the manual
+         instructions are the install path, so showing them counts
+         one install for this session. */
+      if(!deferredPrompt){showHelp();recordInstall();return}
       var promptEvent=deferredPrompt;
       deferredPrompt=null;
       promptEvent.prompt();
       if(promptEvent.userChoice&&promptEvent.userChoice.then){
         promptEvent.userChoice.then(function(choice){
-          if(choice&&choice.outcome==="accepted")notify("جارٍ تثبيت دم وذهب على هاتفك.");
-          else showHelp();
-        }).catch(showHelp);
+          if(choice&&choice.outcome==="accepted"){
+            recordInstall();
+            notify("جارٍ تثبيت دم وذهب على هاتفك.");
+          }else{
+            showHelp();
+            recordInstall();
+          }
+        }).catch(function(){showHelp();recordInstall()});
       }
     });
   });

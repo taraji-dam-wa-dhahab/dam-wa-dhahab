@@ -1,5 +1,5 @@
-// دم وذهب — تخزين دون إنترنت بسيط
-const CACHE = "dam-wa-dhahab-v1";
+// دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
+const CACHE = "dam-wa-dhahab-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,11 +16,35 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function isPageRequest(req, url) {
+  return req.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html");
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // البث والروابط الخارجية من الشبكة مباشرة
+
+  if (isPageRequest(req, url)) {
+    // network-first للصفحة: أحدث نسخة دائمًا، والتخزين احتياطي دون إنترنت فقط
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html", { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  // بقية الملفات: المخزن أولًا مع تحديث في الخلفية
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const network = fetch(req)

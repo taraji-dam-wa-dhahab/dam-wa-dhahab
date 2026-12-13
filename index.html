@@ -230,6 +230,20 @@ header::after{
 }
 .field textarea{min-height:86px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px rgba(255,196,0,.38)}
+.password-wrap{position:relative}
+.field .password-wrap input{padding-inline-end:58px}
+.password-toggle{
+  position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:12px;
+  background:transparent;color:var(--ink);display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.password-toggle:hover{background:var(--surface2)}
+.password-toggle:focus-visible{background:var(--surface2)}
+.password-toggle[aria-pressed="true"]{background:var(--gold-soft);color:var(--red)}
+.password-toggle svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.password-toggle .eye-slash{display:none}
+.password-toggle[aria-pressed="true"] .eye-slash{display:block}
 
 /* ---------- player follow ---------- */
 .avatar{
@@ -379,6 +393,9 @@ body.big-match .big-banner{display:block}
 .account-strip{margin-top:15px;border-top:5px solid var(--gold)}
 .account-strip [hidden]{display:none!important}
 #authOverlay [hidden]{display:none!important}
+.auth-error{display:none;background:rgba(200,16,29,.12);border:1.5px solid var(--red);color:var(--red-dark);border-radius:14px;padding:12px 14px;font-weight:800;margin:14px 0;line-height:1.6}
+.auth-error.show{display:block}
+@media(prefers-color-scheme:dark){.auth-error{color:#ffb3ba}}
 .predict input[type="search"]::placeholder{color:#b8b0a0}
 .scorer-list{max-height:264px;overflow-y:auto;margin-top:10px;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:var(--red) rgba(255,255,255,.12)}
 .scorer-list::-webkit-scrollbar{width:8px}
@@ -2261,20 +2278,32 @@ html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] 
         <div class="field"><label for="regName">الاسم الظاهر (كما سيظهر في لوحات الصدارة)</label>
           <input id="regName" type="text" maxlength="40" autocomplete="name" placeholder="مثال: أحمد من باب سويقة"></div>
         <div class="field"><label for="regUsername">اسم مستخدم فريد</label>
-          <input id="regUsername" type="text" maxlength="20" autocomplete="username" dir="ltr" style="text-align:left" placeholder="ahmed_taraji">
-          <p class="small muted" style="margin-top:4px">3–20 حرفًا لاتينيًا أو رقمًا أو _ أو. — يُتحقق من تفرّده حتى لا يتكرر اسم فائز.</p></div>
+          <input id="regUsername" type="text" maxlength="30" autocomplete="username" dir="ltr" style="text-align:left" placeholder="dam-wa-dhahab">
+          <p class="small muted" style="margin-top:4px">3–30 حرفًا لاتينيًا أو رقمًا أو _ أو - أو . دون مسافات — الشرطة مقبولة، مثال: dam-wa-dhahab. يُتحقق من تفرّده حتى لا يتكرر اسم فائز.</p></div>
         <div class="field"><label for="regContact">البريد الإلكتروني</label>
           <input id="regContact" type="email" autocomplete="email" placeholder="name@example.com"></div>
         <div class="field"><label for="regPassword">كلمة السر</label>
-          <input id="regPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"></div>
-        <button class="btn" type="submit" style="width:100%">إنشاء الحساب</button>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+            <button class="password-toggle" type="button" data-password-toggle="regPassword" aria-controls="regPassword" aria-label="إظهار كلمة السر" aria-pressed="false" title="إظهار كلمة السر">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+            </button>
+          </div></div>
+        <p class="auth-error" id="regMsg" role="alert" aria-live="assertive"></p>
+        <button class="btn" id="regSubmit" type="submit" style="width:100%">إنشاء الحساب</button>
       </form>
 
       <form id="loginForm" novalidate hidden>
         <div class="field"><label for="loginId">البريد الإلكتروني</label>
           <input id="loginId" type="email" autocomplete="email" placeholder="name@example.com"></div>
         <div class="field"><label for="loginPassword">كلمة السر</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة سرك"></div>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة سرك">
+            <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-controls="loginPassword" aria-label="إظهار كلمة السر" aria-pressed="false" title="إظهار كلمة السر">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+            </button>
+          </div></div>
+        <p class="auth-error" id="loginMsg" role="alert" aria-live="assertive"></p>
         <button class="btn" type="submit" style="width:100%">دخول</button>
       </form>
 
@@ -2891,9 +2920,17 @@ function setAuthMode(mode){
   $("#authTabLogin").setAttribute("aria-pressed",String(!reg));
   $("#authTitle").textContent=reg?"تسجيل حساب":"دخول";
 }
+function showAuthError(boxId,msg,fieldId){
+  var box=$(boxId);
+  if(box){box.textContent=msg||"";box.classList.toggle("show",!!msg)}
+  $("#authMsg").textContent=msg||"";
+  if(msg&&box&&box.scrollIntoView)box.scrollIntoView({block:"nearest"});
+  if(msg&&fieldId&&$(fieldId))$(fieldId).focus();
+}
 function openAuth(mode,msg,btn){
   authLastFocus=btn||document.activeElement;
   setAuthMode(mode||"register");
+  showAuthError("#regMsg","");showAuthError("#loginMsg","");
   $("#authMsg").textContent=msg||"";
   authOverlay.hidden=false;
   document.body.classList.add("player-open");
@@ -2932,6 +2969,17 @@ $("#openLogin").addEventListener("click",function(){openAuth("login","",this)});
 $("#authTabRegister").addEventListener("click",function(){setAuthMode("register")});
 $("#authTabLogin").addEventListener("click",function(){setAuthMode("login")});
 $("#authClose").addEventListener("click",closeAuth);
+document.querySelectorAll("[data-password-toggle]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var input=document.getElementById(btn.getAttribute("data-password-toggle"));
+    if(!input)return;
+    var show=input.type==="password";
+    input.type=show?"text":"password";
+    btn.setAttribute("aria-pressed",String(show));
+    btn.setAttribute("aria-label",show?"إخفاء كلمة السر":"إظهار كلمة السر");
+    btn.title=show?"إخفاء كلمة السر":"إظهار كلمة السر";
+  });
+});
 authOverlay.addEventListener("click",function(e){if(e.target===authOverlay)closeAuth()});
 document.addEventListener("keydown",function(e){
   if(!authOverlay.hidden&&e.key==="Escape")closeAuth();
@@ -2952,20 +3000,24 @@ $("#logoutBtn").addEventListener("click",function(){
 });
 $("#registerForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(sbBusy)return;
+  function fail(msg,fieldId){showAuthError("#regMsg",msg,fieldId)}
+  if(sbBusy)return fail("جارٍ إنشاء الحساب… انتظر لحظة.");
   var name=$("#regName").value.trim(),
       username=$("#regUsername").value.trim(),
       email=$("#regContact").value.trim(),
       password=$("#regPassword").value;
-  function fail(msg){$("#authMsg").textContent=msg}
-  if(name.length<2)return fail("اكتب اسمك الظاهر كما تريده في لوحات الصدارة.");
+  if(!name)return fail("حقل ناقص: اكتب اسمك الظاهر كما تريده في لوحات الصدارة.","#regName");
+  if(name.length<2)return fail("الاسم الظاهر قصير — حرفان على الأقل.","#regName");
+  if(!username)return fail("حقل ناقص: اكتب اسم مستخدم فريدًا، مثال: dam-wa-dhahab.","#regUsername");
   if(!/^[A-Za-z0-9_.-]{3,30}$/.test(username))
-    return fail("اسم المستخدم: 3–30 حرفًا لاتينيًا أو رقمًا أو _ أو - أو. دون مسافات.");
+    return fail("اسم المستخدم غير مقبول: 3–30 حرفًا لاتينيًا أو رقمًا أو _ أو - أو . دون مسافات. الشرطة مقبولة، مثال: dam-wa-dhahab.","#regUsername");
   if(takenUsernames.indexOf(username.toLowerCase())>-1)
-    return fail("اسم المستخدم «"+username+"» محجوز — جرّب اسمًا آخر.");
+    return fail("اسم المستخدم «"+username+"» محجوز — جرّب اسمًا آخر.","#regUsername");
+  if(!email)return fail("حقل ناقص: اكتب بريدك الإلكتروني.","#regContact");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
-    return fail("اكتب بريدًا إلكترونيًا صحيحًا.");
-  if(password.length<6)return fail("كلمة السر قصيرة — 6 أحرف على الأقل.");
+    return fail("البريد الإلكتروني غير صحيح — تأكد منه، مثال: name@example.com.","#regContact");
+  if(!password)return fail("حقل ناقص: اكتب كلمة السر.","#regPassword");
+  if(password.length<6)return fail("كلمة السر قصيرة — 6 أحرف على الأقل.","#regPassword");
   var btn=this.querySelector('button[type="submit"]'),oldText=btn.textContent;
   sbBusy=true;btn.disabled=true;btn.textContent="جارٍ إنشاء الحساب…";fail("");
   var city=($("#fanCity")&&$("#fanCity").value.trim())||null;
@@ -3000,12 +3052,13 @@ $("#registerForm").addEventListener("submit",function(e){
 });
 $("#loginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(sbBusy)return;
+  function fail(msg,fieldId){showAuthError("#loginMsg",msg,fieldId)}
+  if(sbBusy)return fail("جارٍ الدخول… انتظر لحظة.");
   var email=$("#loginId").value.trim(),password=$("#loginPassword").value;
-  function fail(msg){$("#authMsg").textContent=msg}
+  if(!email)return fail("حقل ناقص: اكتب بريدك الإلكتروني الذي سجّلت به.","#loginId");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
-    return fail("اكتب بريدك الإلكتروني الذي سجّلت به.");
-  if(!password)return fail("اكتب كلمة السر.");
+    return fail("البريد الإلكتروني غير صحيح — تأكد منه.","#loginId");
+  if(!password)return fail("حقل ناقص: اكتب كلمة السر.","#loginPassword");
   var btn=this.querySelector('button[type="submit"]'),oldText=btn.textContent;
   sbBusy=true;btn.disabled=true;btn.textContent="جارٍ الدخول…";fail("");
   sbFetch("/auth/v1/token?grant_type=password",{method:"POST",
@@ -4422,7 +4475,9 @@ sbInit();
 <script>
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      if (reg && reg.update) reg.update();
+    }).catch(function () {});
   });
 }
 

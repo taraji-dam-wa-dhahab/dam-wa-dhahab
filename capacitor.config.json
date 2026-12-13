@@ -1,0 +1,9 @@
+{
+  "appId": "tn.damwadhahab.app",
+  "appName": "دم وذهب",
+  "webDir": "www",
+  "backgroundColor": "#14090B",
+  "android": {
+    "allowMixedContent": false
+  }
+}

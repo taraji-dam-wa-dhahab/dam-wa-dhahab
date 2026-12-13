@@ -96,6 +96,26 @@ header::after{
 .header-account-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-account-text span{display:block;color:var(--on-dark-muted);font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
 .header-account button{flex:0 0 auto;min-height:40px;padding:7px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:11px;margin-top:12px;flex-wrap:wrap}
+.refresh-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 17px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
+.refresh-btn:hover{filter:brightness(1.08)}
+.refresh-btn:active{transform:scale(.98)}
+.refresh-btn[disabled]{opacity:.78;cursor:wait}
+.refresh-btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:var(--gold-light);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.refresh-btn.is-refreshing svg,.pull-refresh.is-refreshing svg{animation:dw-refresh-spin .8s linear infinite}
+@keyframes dw-refresh-spin{to{transform:rotate(360deg)}}
+.refresh-status{color:var(--on-dark-muted);font-size:.86rem;font-weight:700;min-height:1.5em}
+.refresh-status.done{color:var(--gold-light)}
+.refresh-status.error{color:#ffb3b8}
+.pull-refresh{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;z-index:90;display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(11,11,13,.94);color:#fff;font-family:Cairo;font-weight:900;font-size:.86rem;box-shadow:0 10px 26px rgba(0,0,0,.38);opacity:0;pointer-events:none;transform:translate(-50%,-180%);transition:transform .22s ease,opacity .22s ease}
+.pull-refresh.visible{opacity:1;transform:translate(-50%,0)}
+.pull-refresh svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.pull-refresh.ready svg{transform:rotate(180deg)}
+html[data-theme="historic"] .refresh-btn{border-color:#fff;background:linear-gradient(165deg,#128a3e,#063d1c);box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 #fff}
+html[data-theme="historic"] .refresh-btn svg{stroke:#fff}
+html[data-theme="historic"] .refresh-status.done{color:#bfe6cc}
+html[data-theme="historic"] .pull-refresh{border-color:#fff;background:rgba(6,61,28,.96)}
+html[data-theme="historic"] .pull-refresh svg{stroke:#fff}
 
 /* ---------- chips & filters ---------- */
 .filters{display:flex;gap:9px;flex-wrap:wrap;padding:18px 2px 5px;scrollbar-width:none}
@@ -1100,6 +1120,10 @@ body.lite #dw-intro{display:none!important}
   setTimeout(hide,1000);
 })();
 </script>
+<div class="pull-refresh" id="pullRefresh" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
+  <span id="pullRefreshLabel">اسحب للتحديث</span>
+</div>
 <div class="app">
 <header>
   <div class="head-row">
@@ -1109,6 +1133,13 @@ body.lite #dw-intro{display:none!important}
       <p class="sub"><span>أخبار الترجي — قدم · يد · طائرة</span><span class="year-pill">1919</span><span class="fifth-star"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الترجي النجمة الخامسة</span></p>
     </div>
     <span class="badge-demo">أخبار محدّثة في 13 ديسمبر 2026 مساءً</span>
+  </div>
+  <div class="refresh-row">
+    <button class="refresh-btn" id="refreshAppBtn" type="button" aria-label="تحديث التطبيق وجلب أحدث نسخة وبيانات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
+      <span id="refreshAppLabel">تحديث</span>
+    </button>
+    <span class="refresh-status" id="refreshAppStatus" role="status" aria-live="polite">اسحب للأسفل من أعلى الصفحة أو المس تحديث</span>
   </div>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -3081,6 +3112,7 @@ function sbLoadRatings(){
      var msg=$("#ratingMsg");
      if(msg){msg.textContent="تعذّر تحميل التقييمات الآن — حاول بعد لحظات، وبقية التطبيق تعمل عاديًا.";
        msg.dataset.ratingError="1"}
+     throw err;
    });
 }
 function sbLoadPublicData(){
@@ -3160,7 +3192,7 @@ function syncOwnerStats(){
   if(!isOwnerAccount()){box.hidden=true;return}
   box.hidden=false;
   function set(id,v){var el=$(id);if(el)el.textContent=v}
-  Promise.allSettled([
+  return Promise.allSettled([
     sbCountRows("profiles"),sbCountRows("votes"),
     sbCountRows("predictions"),sbCountRows("suggestions"),
     sbFetch("/rest/v1/events?select=kind,day&limit=10000")
@@ -5103,6 +5135,224 @@ $("#memoryToggle").addEventListener("click",function(){
 renderMemories();
 
 
+
+
+/* ===== manual refresh: header button + pull-to-refresh =====
+   Web/PWA: fetch the page from the network bypassing cache, update the
+   service worker, then reload with a cache-busting URL. The reload is
+   in the same tab session, so sbRecordVisitOnce does not count it as a
+   new visit. APK: keep the bundled visible news/screen and re-read the
+   live data (votes, predictions, rating, suggestions/leaderboards and,
+   for the owner, statistics). */
+var dwRefreshing=false;
+function dwIsNativeApp(){
+  try{
+    var cap=window.Capacitor;
+    if(cap&&typeof cap.isNativePlatform==="function")return !!cap.isNativePlatform();
+    if(cap&&cap.Plugins&&cap.Plugins.SplashScreen)return true;
+  }catch(e){}
+  return /^(capacitor|file):$/.test(location.protocol);
+}
+function dwRefreshTime(d){
+  d=d||new Date();
+  return String(d.getHours()).padStart(2,"0")+":"+
+    String(d.getMinutes()).padStart(2,"0");
+}
+function dwSetRefreshState(state,message){
+  var btn=$("#refreshAppBtn"),label=$("#refreshAppLabel"),
+      status=$("#refreshAppStatus"),pull=$("#pullRefresh"),
+      pullLabel=$("#pullRefreshLabel");
+  var busy=state==="refreshing";
+  if(btn){
+    btn.disabled=busy;
+    btn.classList.toggle("is-refreshing",busy);
+    btn.setAttribute("aria-busy",busy?"true":"false");
+  }
+  if(label)label.textContent=busy?"جارٍ التحديث…":"تحديث";
+  if(status){
+    status.textContent=message||"";
+    status.className="refresh-status"+
+      (state==="done"?" done":state==="error"?" error":"");
+  }
+  if(pull){
+    pull.classList.toggle("is-refreshing",busy);
+    if(busy){pull.classList.add("visible");pull.classList.remove("ready")}
+    else if(state!=="pulling")pull.classList.remove("visible","ready");
+  }
+  if(pullLabel&&busy)pullLabel.textContent="جارٍ التحديث…";
+}
+function dwRefreshLiveData(){
+  var tasks=[sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),
+    sbLoadRatings()];
+  if(account)tasks.push(sbLoadMyPredictions());
+  if(isOwnerAccount()){
+    var stats=syncOwnerStats();
+    if(stats&&typeof stats.then==="function")tasks.push(stats);
+  }
+  return Promise.allSettled(tasks).then(function(results){
+    var failed=results.filter(function(r){return r.status==="rejected"}).length;
+    return {total:results.length,failed:failed};
+  });
+}
+function dwUpdateServiceWorker(){
+  if(!("serviceWorker" in navigator))return Promise.resolve();
+  return navigator.serviceWorker.getRegistration().then(function(reg){
+    if(!reg||!reg.update)return null;
+    return reg.update().then(function(){return reg});
+  }).then(function(reg){
+    if(!reg||(!reg.installing&&!reg.waiting))return null;
+    /* The worker calls skipWaiting + clients.claim; wait briefly for it
+       to take control so the reload below uses the newest worker. */
+    return new Promise(function(resolve){
+      var done=false;
+      function finish(){if(!done){done=true;resolve()}}
+      navigator.serviceWorker.addEventListener("controllerchange",finish);
+      setTimeout(finish,1500);
+    });
+  }).catch(function(){return null});
+}
+function dwFetchLatestPage(){
+  var url=new URL(location.href);
+  url.searchParams.set("dw_refresh",String(Date.now()));
+  return fetch(url.toString(),{
+    method:"GET",cache:"no-store",credentials:"same-origin",
+    headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}
+  }).then(function(res){
+    if(!res||!res.ok)throw new Error("refresh fetch failed");
+    return res.text();
+  }).then(function(){return url.toString()});
+}
+function dwRememberRefreshState(){
+  var active=$(".screen.active");
+  var state={
+    at:Date.now(),
+    screen:active?active.id.replace("screen-",""):"home",
+    scrollY:window.scrollY||window.pageYOffset||0
+  };
+  try{sessionStorage.setItem("dw-refresh-state",JSON.stringify(state))}catch(e){}
+  return state;
+}
+function dwRestoreRefreshState(){
+  var raw=null,state=null;
+  try{
+    raw=sessionStorage.getItem("dw-refresh-state");
+    if(raw)sessionStorage.removeItem("dw-refresh-state");
+  }catch(e){}
+  if(!raw)return;
+  try{state=JSON.parse(raw)}catch(e){return}
+  if(!state||Date.now()-(+state.at||0)>120000)return;
+  if(state.screen&&$("#screen-"+state.screen)){
+    $$("nav button").forEach(function(b){
+      if(b.dataset.nav===state.screen)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    $$(".screen").forEach(function(s){
+      s.classList.toggle("active",s.id==="screen-"+state.screen);
+    });
+    if(state.screen==="treasury"&&!countersDone){
+      countersDone=true;animateCounters();
+    }
+  }
+  if(typeof state.scrollY==="number"&&state.scrollY>0){
+    setTimeout(function(){window.scrollTo(0,state.scrollY)},60);
+  }
+  /* Remove the cache-busting query without another reload. */
+  try{
+    var url=new URL(location.href);
+    if(url.searchParams.has("dw_refresh")){
+      url.searchParams.delete("dw_refresh");
+      history.replaceState(null,"",url.toString());
+    }
+  }catch(e){}
+  dwSetRefreshState("done","تم التحديث · "+dwRefreshTime());
+}
+function dwRefreshApp(){
+  if(dwRefreshing)return Promise.resolve(false);
+  dwRefreshing=true;
+  dwSetRefreshState("refreshing","جارٍ التحديث…");
+  var native=dwIsNativeApp();
+  var work=native?dwRefreshLiveData():
+    Promise.all([dwFetchLatestPage(),dwUpdateServiceWorker()])
+      .then(function(res){return res[0]});
+  return work.then(function(result){
+    if(native){
+      dwRefreshing=false;
+      if(result&&result.failed&&result.failed===result.total){
+        dwSetRefreshState("error",
+          "تعذّر التحديث — تحقق من الاتصال وحاول من جديد.");
+        toast("تعذّر تحديث البيانات — تحقق من الاتصال.");
+        return false;
+      }
+      dwSetRefreshState("done","تم التحديث · "+dwRefreshTime());
+      toast("تم تحديث دم وذهب");
+      return true;
+    }
+    dwRememberRefreshState();
+    /* Same tab/session: the visit counter's session flag remains set,
+       so this reload is not counted as a new visit. */
+    location.replace(result);
+    return true;
+  }).catch(function(){
+    dwRefreshing=false;
+    dwSetRefreshState("error",
+      "تعذّر التحديث — تحقق من الاتصال وحاول من جديد.");
+    toast("تعذّر التحديث — تحقق من الاتصال وحاول من جديد.");
+    return false;
+  });
+}
+window.dwRefreshApp=dwRefreshApp;
+(function(){
+  var btn=$("#refreshAppBtn");
+  if(btn)btn.addEventListener("click",function(){dwRefreshApp()});
+  dwRestoreRefreshState();
+
+  /* Pull-to-refresh only from the very top. Normal scrolling is left
+     alone: we preventDefault only after a clear downward pull at
+     scrollY=0, and overlays/inputs never start a pull. */
+  var pull=$("#pullRefresh"),pullLabel=$("#pullRefreshLabel");
+  var startX=0,startY=0,pulling=false,ready=false;
+  var THRESHOLD=72;
+  function overlayOpen(){
+    var auth=$("#authOverlay"),player=$("#playerOverlay");
+    return !!((auth&&!auth.hidden)||(player&&!player.hidden));
+  }
+  function resetPull(){
+    pulling=false;ready=false;
+    if(pull&&!dwRefreshing)pull.classList.remove("visible","ready");
+    if(pullLabel&&!dwRefreshing)pullLabel.textContent="اسحب للتحديث";
+  }
+  document.addEventListener("touchstart",function(e){
+    if(dwRefreshing||overlayOpen()||!e.touches||e.touches.length!==1)return;
+    if((window.scrollY||window.pageYOffset||0)>0)return;
+    var target=e.target;
+    if(target&&target.closest&&
+       target.closest("input,textarea,select,[contenteditable='true']"))return;
+    startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+    pulling=false;ready=false;
+  },{passive:true});
+  document.addEventListener("touchmove",function(e){
+    if(dwRefreshing||overlayOpen()||!e.touches||e.touches.length!==1)return;
+    if((window.scrollY||window.pageYOffset||0)>0){resetPull();return}
+    var dx=e.touches[0].clientX-startX;
+    var dy=e.touches[0].clientY-startY;
+    if(dy<=8||dy<=Math.abs(dx)){if(pulling)resetPull();return}
+    pulling=true;
+    if(e.cancelable)e.preventDefault();
+    ready=dy>=THRESHOLD;
+    if(pull){
+      pull.classList.add("visible");
+      pull.classList.toggle("ready",ready);
+    }
+    if(pullLabel)
+      pullLabel.textContent=ready?"اترك للتحديث":"اسحب للتحديث";
+  },{passive:false});
+  document.addEventListener("touchend",function(){
+    var shouldRefresh=pulling&&ready&&!dwRefreshing;
+    resetPull();
+    if(shouldRefresh)dwRefreshApp();
+  },{passive:true});
+  document.addEventListener("touchcancel",resetPull,{passive:true});
+})();
 
 sbInit();
 })();

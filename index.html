@@ -1957,16 +1957,16 @@ nav button[aria-current="page"]{background:linear-gradient(180deg,rgba(255,196,0
         <div class="field"><label for="regUsername">اسم مستخدم فريد</label>
           <input id="regUsername" type="text" maxlength="20" autocomplete="username" dir="ltr" style="text-align:left" placeholder="ahmed_taraji">
           <p class="small muted" style="margin-top:4px">3–20 حرفًا لاتينيًا أو رقمًا أو _ أو. — يُتحقق من تفرّده حتى لا يتكرر اسم فائز.</p></div>
-        <div class="field"><label for="regContact">البريد الإلكتروني أو رقم الهاتف</label>
-          <input id="regContact" type="text" autocomplete="email" placeholder="name@example.com أو 98 000 000"></div>
+        <div class="field"><label for="regContact">البريد الإلكتروني</label>
+          <input id="regContact" type="email" autocomplete="email" placeholder="name@example.com"></div>
         <div class="field"><label for="regPassword">كلمة السر</label>
           <input id="regPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"></div>
         <button class="btn" type="submit" style="width:100%">إنشاء الحساب</button>
       </form>
 
       <form id="loginForm" novalidate hidden>
-        <div class="field"><label for="loginId">اسم المستخدم أو البريد أو الهاتف</label>
-          <input id="loginId" type="text" autocomplete="username" placeholder="كما سجّلت به"></div>
+        <div class="field"><label for="loginId">البريد الإلكتروني</label>
+          <input id="loginId" type="email" autocomplete="email" placeholder="name@example.com"></div>
         <div class="field"><label for="loginPassword">كلمة السر</label>
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة سرك"></div>
         <button class="btn" type="submit" style="width:100%">دخول</button>
@@ -1997,6 +1997,308 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
 function copyText(text,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast(text)})}
   else{toast(text)}
+}
+
+
+/* ===== Supabase: real accounts, votes, predictions, suggestions =====
+   Publishable key only (safe in the browser); row-level security on the
+   server decides what each visitor / signed-in fan may read or write.
+   Browsing as a guest always works; if the database is unreachable the
+   app keeps working locally and shows a friendly Arabic notice. */
+var SB_URL="https://taoxmkpdijsscbzyzgtw.supabase.co";
+var SB_KEY="sb_publishable_Bd2S7S_D8hTTUd7LzZD5Zw_pRRFglqo";
+var SB_SESSION_KEY="dam-wa-dhahab-session";
+var sbSession=null,sbProfiles={},sbBusy=false;
+function sbSaveSession(sess){
+  sbSession=sess;
+  try{
+    if(sess)localStorage.setItem(SB_SESSION_KEY,JSON.stringify(sess));
+    else localStorage.removeItem(SB_SESSION_KEY);
+  }catch(e){}
+}
+function sbLoadStoredSession(){
+  try{var raw=localStorage.getItem(SB_SESSION_KEY);return raw?JSON.parse(raw):null}
+  catch(e){return null}
+}
+function sbError(status,data){
+  var msg=(data&&(data.msg||data.message||data.error_description||data.error||data.hint))||"";
+  var err=new Error(msg||("HTTP "+status));
+  err.status=status;err.data=data||{};err.code=(data&&data.code)||"";
+  return err;
+}
+function sbFetch(path,opts){
+  opts=opts||{};
+  var headers={"apikey":SB_KEY,"Content-Type":"application/json"};
+  headers["Authorization"]="Bearer "+((sbSession&&sbSession.access_token)||SB_KEY);
+  if(opts.prefer)headers["Prefer"]=opts.prefer;
+  return fetch(SB_URL+path,{
+    method:opts.method||"GET",headers:headers,
+    body:opts.body!==undefined?JSON.stringify(opts.body):undefined
+  }).then(function(res){
+    return res.text().then(function(text){
+      var data=null;
+      if(text){try{data=JSON.parse(text)}catch(e){data={message:text}}}
+      if(!res.ok)throw sbError(res.status,data);
+      return data;
+    });
+  });
+}
+function sbRefreshSession(){
+  if(!sbSession||!sbSession.refresh_token)return Promise.reject(new Error("no session"));
+  return sbFetch("/auth/v1/token?grant_type=refresh_token",{
+    method:"POST",body:{refresh_token:sbSession.refresh_token}
+  }).then(function(data){sbSaveSession(data);return data});
+}
+function sbEnsureFresh(){
+  if(!sbSession)return Promise.resolve(null);
+  var exp=sbSession.expires_at?sbSession.expires_at*1000:0;
+  if(exp&&exp-Date.now()>60000)return Promise.resolve(sbSession);
+  return sbRefreshSession().catch(function(){sbSaveSession(null);return null});
+}
+function sbArabicError(err,fallback){
+  var m=String((err&&err.message)||"").toLowerCase();
+  if(err&&err.code==="23505"||m.indexOf("duplicate key")>-1||m.indexOf("already exists")>-1)
+    return "هذا الاسم أو البريد مسجّل من قبل — جرّب اسمًا آخر أو سجّل الدخول.";
+  if(m.indexOf("already registered")>-1||m.indexOf("already been registered")>-1)
+    return "هذا البريد مسجّل من قبل — سجّل الدخول بدل إنشاء حساب جديد.";
+  if(m.indexOf("invalid login")>-1||m.indexOf("invalid credentials")>-1)
+    return "البريد أو كلمة السر غير صحيحة — تحقق وحاول مجددًا.";
+  if(m.indexOf("password")>-1&&(m.indexOf("weak")>-1||m.indexOf("least")>-1||m.indexOf("characters")>-1))
+    return "كلمة السر قصيرة أو ضعيفة — 6 أحرف على الأقل.";
+  if(m.indexOf("invalid email")>-1||m.indexOf("unable to validate email")>-1)
+    return "اكتب بريدًا إلكترونيًا صحيحًا.";
+  if(err&&(err.status===401||err.status===403))
+    return "انتهت جلستك — سجّل الدخول من جديد.";
+  if(!err||!err.status)
+    return "تعذّر الاتصال بقاعدة البيانات — تحقق من الإنترنت وحاول مجددًا. يمكنك متابعة التصفح كزائر.";
+  return fallback||"حدث خطأ غير متوقع — حاول مجددًا بعد لحظات.";
+}
+function sbProfileToAccount(profile,user){
+  var meta=(user&&user.user_metadata)||{};
+  return {
+    id:profile?profile.id:(user&&user.id),
+    name:(profile&&profile.display_name)||meta.display_name||"مكشّخ",
+    username:(profile&&profile.username)||meta.username||((user&&user.email)||"").split("@")[0],
+    city:(profile&&profile.city)||"",
+    contact:(user&&user.email)||""
+  };
+}
+function sbFetchProfile(uid){
+  return sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(uid)+
+    "&select=id,display_name,username,city").then(function(rows){
+    return rows&&rows.length?rows[0]:null;
+  });
+}
+function sbEnsureProfile(user,fallback){
+  return sbFetchProfile(user.id).then(function(profile){
+    if(profile)return profile;
+    var meta=user.user_metadata||{};
+    var row={
+      id:user.id,
+      display_name:(fallback&&fallback.name)||meta.display_name||"مكشّخ",
+      username:(fallback&&fallback.username)||meta.username||(user.email||"").split("@")[0],
+      city:(fallback&&fallback.city)||null
+    };
+    return sbFetch("/rest/v1/profiles",{method:"POST",body:row,
+      prefer:"return=representation"}).then(function(rows){
+      return rows&&rows.length?rows[0]:row;
+    });
+  });
+}
+function sbAfterLogin(fallback){
+  var user=sbSession&&sbSession.user;
+  if(!user)return Promise.reject(new Error("no user"));
+  return sbEnsureProfile(user,fallback).then(function(profile){
+    account=sbProfileToAccount(profile,user);
+    if(account.city&&$("#fanCity")&&!$("#fanCity").value)$("#fanCity").value=account.city;
+    updateAuthUI();
+    return sbLoadUserData().then(function(){return account});
+  });
+}
+function sbVotePeriod(key){
+  var now=new Date();
+  if(key==="fMonth"||key==="fLineMonth")
+    return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  var d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+  var day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);
+  var yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  var week=Math.ceil((((d-yearStart)/86400000)+1)/7);
+  return d.getUTCFullYear()+"-W"+String(week).padStart(2,"0");
+}
+function sbLoadProfiles(){
+  return sbFetch("/rest/v1/profiles?select=id,display_name,username,city&limit=10000")
+   .then(function(rows){
+     sbProfiles={};
+     (rows||[]).forEach(function(r){sbProfiles[r.id]=r});
+     return sbProfiles;
+   });
+}
+function sbLoadVotes(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period&limit=10000")
+   .then(function(rows){
+     Object.keys(voteData).forEach(function(key){
+       voteData[key].opts.forEach(function(o){o[1]=0});
+       delete voted[key];
+     });
+     (rows||[]).forEach(function(r){
+       var d=voteData[r.category];
+       if(!d||r.period!==sbVotePeriod(r.category))return;
+       d.opts.forEach(function(o,i){
+         if(o[0]===r.choice){
+           o[1]=(o[1]||0)+1;
+           if(account&&r.user_id===account.id)voted[r.category]=i;
+         }
+       });
+     });
+     renderVote();
+   });
+}
+function sbCastVote(key,choice){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:key,choice:choice,period:sbVotePeriod(key)},
+      prefer:"resolution=merge-duplicates,return=representation"
+    });
+  });
+}
+var SB_MATCH_IDS={
+  football:"football-2026-12-petro",
+  handball:"handball-2026-12-next",
+  volleyball:"volleyball-2026-12-next"
+};
+function sbSavePrediction(branch){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/predictions?on_conflict=user_id,match_id",{
+      method:"POST",
+      body:{user_id:account.id,match_id:SB_MATCH_IDS[branch],branch:branch,
+            payload:branches[branch].prediction},
+      prefer:"resolution=merge-duplicates,return=representation"
+    });
+  });
+}
+function sbApplyPrediction(branch,row){
+  var b=branches[branch],p=row.payload||{};
+  b.prediction=p;
+  if(branch==="football"){
+    b.home=(typeof p.home==="number")?p.home:b.home;
+    b.away=(typeof p.away==="number")?p.away:b.away;
+    if(p.scorer){selectedScorer=p.scorer;$("#scorerChosen").textContent=p.scorer;renderScorerList()}
+    $("#predHomeF").textContent=b.home;$("#predAwayF").textContent=b.away;
+  }else if(branch==="handball"&&p.choice){
+    b.choice=p.choice;
+    $$("[data-handball-choice]").forEach(function(x){
+      x.setAttribute("aria-pressed",String(x.dataset.handballChoice===p.choice))});
+  }else if(branch==="volleyball"&&p.choice){
+    b.choice=p.choice;
+    $$("[data-volley-choice]").forEach(function(x){
+      x.setAttribute("aria-pressed",String(x.dataset.volleyChoice===p.choice))});
+  }
+  lockControls(branch,true);
+  showActions(branch,"confirmed");
+  setSummary(branch,'<span class="big">تكهنك في '+b.label+' محفوظ ✓</span><br>'+
+    predictionText(branch)+
+    '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق.</span>');
+}
+function sbLoadMyPredictions(){
+  if(!account)return Promise.resolve();
+  return sbFetch("/rest/v1/predictions?user_id=eq."+encodeURIComponent(account.id)+
+    "&select=match_id,branch,payload,points&limit=1000").then(function(rows){
+    Object.keys(branches).forEach(function(branch){
+      branches[branch].points=0;branches[branch].awarded=0;
+    });
+    (rows||[]).forEach(function(r){
+      if(branches[r.branch])branches[r.branch].points+=(r.points||0);
+    });
+    (rows||[]).forEach(function(r){
+      if(branches[r.branch]&&r.match_id===SB_MATCH_IDS[r.branch])
+        sbApplyPrediction(r.branch,r);
+    });
+    syncPoints();
+  });
+}
+function sbLoadLeaderboards(){
+  return Promise.all([
+    sbLoadProfiles(),
+    sbFetch("/rest/v1/predictions?select=user_id,branch,points,created_at&limit=10000")
+  ]).then(function(res){
+    var rows=res[1]||[],now=new Date();
+    var weekAgo=new Date(now-7*86400000),monthAgo=new Date(now-30*86400000);
+    Object.keys(branches).forEach(function(branch){
+      ["week","month","season"].forEach(function(period){
+        var totals={};
+        rows.forEach(function(r){
+          if(r.branch!==branch)return;
+          var t=r.created_at?new Date(r.created_at):now;
+          if(period==="week"&&t<weekAgo)return;
+          if(period==="month"&&t<monthAgo)return;
+          if(account&&r.user_id===account.id)return;
+          totals[r.user_id]=(totals[r.user_id]||0)+(r.points||0);
+        });
+        lbData[branch][period]=Object.keys(totals).map(function(uid){
+          var pr=sbProfiles[uid];
+          var name=pr?(pr.display_name+" (@"+pr.username+")"):"مكشّخ";
+          return [esc(name),totals[uid]];
+        }).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+      });
+      renderLeaderboard(branch);
+    });
+  });
+}
+function sbParseSuggestion(row){
+  var title=row.text,cat="اقتراح",text="";
+  try{
+    var parsed=JSON.parse(row.text);
+    if(parsed&&parsed.title){title=parsed.title;cat=parsed.cat||cat;text=parsed.text||""}
+  }catch(e){}
+  var pr=sbProfiles[row.user_id];
+  return {id:row.id,title:title,cat:cat,text:text,votes:0,
+          by:pr?pr.display_name:"مكشّخ",voted:false,user_id:row.user_id};
+}
+function sbLoadSuggestions(){
+  return Promise.all([
+    sbLoadProfiles(),
+    sbFetch("/rest/v1/suggestions?select=id,user_id,text,created_at&order=created_at.desc&limit=200"),
+    sbFetch("/rest/v1/votes?select=user_id,category&category=like.suggestion:*&limit=10000")
+      .catch(function(){return []})
+  ]).then(function(res){
+    var counts={},mine={};
+    (res[2]||[]).forEach(function(v){
+      counts[v.category]=(counts[v.category]||0)+1;
+      if(account&&v.user_id===account.id)mine[v.category]=true;
+    });
+    suggestions=(res[1]||[]).map(function(row){
+      var sug=sbParseSuggestion(row);
+      sug.votes=counts["suggestion:"+row.id]||0;
+      sug.voted=!!mine["suggestion:"+row.id];
+      return sug;
+    });
+    renderSuggestions();
+  });
+}
+function sbLoadPublicData(){
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions()])
+   .then(function(results){
+     var failed=results.some(function(r){return r.status==="rejected"});
+     if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
+   });
+}
+function sbLoadUserData(){
+  return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
+    sbLoadLeaderboards(),sbLoadSuggestions()]);
+}
+function sbInit(){
+  sbSession=sbLoadStoredSession();
+  sbEnsureFresh().then(function(sess){
+    if(sess&&sess.user){
+      return sbAfterLogin(null).catch(function(){
+        /* keep the session; profile/data retry on next action */
+        account=sbProfileToAccount(null,sess.user);updateAuthUI();
+        return sbLoadPublicData();
+      });
+    }
+    return sbLoadPublicData();
+  }).catch(function(){return sbLoadPublicData()});
 }
 
 /* stream reminder */
@@ -2182,9 +2484,9 @@ big.addEventListener("click",function(){
 
 /* account: browsing as guest is fine; prediction and voting need
    registration so the winner's name is correct on the leaderboards.
-   Demo only — nothing is sent anywhere, the password is never stored,
-   and the name lives in this session only. */
-var account=null,sessionCred=null;
+   Real Supabase Auth account; only the session tokens are kept in
+   localStorage, never the password. */
+var account=null;
 var takenUsernames=["taraji","admin","damwadhahab","esperance","mkashkh","est"];
 function accountLabel(){
   return account?account.name+" (@"+account.username+")":"أنت (زائر — سجّل ليظهر اسمك)";
@@ -2243,15 +2545,25 @@ document.addEventListener("keydown",function(e){
   if(!authOverlay.hidden&&e.key==="Escape")closeAuth();
 });
 $("#logoutBtn").addEventListener("click",function(){
-  account=null;
-  updateAuthUI();
-  toast("سجّلت الخروج — تتصفح الآن كزائر");
+  var done=function(){
+    sbSaveSession(null);account=null;voted={};
+    Object.keys(branches).forEach(function(branch){
+      if(branches[branch].prediction)resetBranch(branch);
+      branches[branch].points=0;branches[branch].awarded=0;
+    });
+    updateAuthUI();syncPoints();sbLoadPublicData();
+    toast("سجّلت الخروج — تتصفح الآن كزائر");
+  };
+  if(sbSession){
+    sbFetch("/auth/v1/logout",{method:"POST"}).then(done,done);
+  }else done();
 });
 $("#registerForm").addEventListener("submit",function(e){
   e.preventDefault();
+  if(sbBusy)return;
   var name=$("#regName").value.trim(),
       username=$("#regUsername").value.trim(),
-      contact=$("#regContact").value.trim(),
+      email=$("#regContact").value.trim(),
       password=$("#regPassword").value;
   function fail(msg){$("#authMsg").textContent=msg}
   if(name.length<2)return fail("اكتب اسمك الظاهر كما تريده في لوحات الصدارة.");
@@ -2259,30 +2571,61 @@ $("#registerForm").addEventListener("submit",function(e){
     return fail("اسم المستخدم: 3–20 حرفًا لاتينيًا أو رقمًا أو _ أو. دون مسافات.");
   if(takenUsernames.indexOf(username.toLowerCase())>-1)
     return fail("اسم المستخدم «"+username+"» محجوز — جرّب اسمًا آخر.");
-  var isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-  var isPhone=/^[+0-9][0-9\s-]{7,}$/.test(contact);
-  if(!isEmail&&!isPhone)return fail("اكتب بريدًا إلكترونيًا صحيحًا أو رقم هاتف صحيحًا.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+    return fail("اكتب بريدًا إلكترونيًا صحيحًا.");
   if(password.length<6)return fail("كلمة السر قصيرة — 6 أحرف على الأقل.");
-  account={name:name,username:username,contact:contact};
-  sessionCred={profile:account,password:password};
-  $("#regPassword").value="";
-  closeAuth();
-  updateAuthUI();
-  toast("مرحبًا "+name+" — سيظهر اسمك في لوحات الصدارة");
+  var btn=this.querySelector('button[type="submit"]'),oldText=btn.textContent;
+  sbBusy=true;btn.disabled=true;btn.textContent="جارٍ إنشاء الحساب…";fail("");
+  var city=($("#fanCity")&&$("#fanCity").value.trim())||null;
+  sbFetch("/rest/v1/profiles?select=username&username=ilike."+
+      encodeURIComponent(username.replace(/([_%\\])/g,"\\$1"))+"&limit=1")
+   .then(function(rows){
+     if(rows&&rows.length)
+       throw sbError(409,{code:"23505",message:"duplicate key username"});
+     return sbFetch("/auth/v1/signup",{method:"POST",body:{
+       email:email,password:password,
+       data:{display_name:name,username:username}
+     }});
+   })
+   .then(function(data){
+     if(data&&data.user&&data.user.identities&&!data.user.identities.length)
+       throw sbError(422,{msg:"User already registered"});
+     if(data&&data.access_token){sbSaveSession(data);return data}
+     /* email confirmation is off, so a session is expected; fall back to login */
+     return sbFetch("/auth/v1/token?grant_type=password",{method:"POST",
+       body:{email:email,password:password}}).then(function(sess){
+         sbSaveSession(sess);return sess;
+       });
+   })
+   .then(function(){return sbAfterLogin({name:name,username:username,city:city})})
+   .then(function(){
+     $("#regPassword").value="";
+     closeAuth();
+     toast("مرحبًا "+name+" — حسابك جاهز وسيظهر اسمك في لوحات الصدارة");
+   })
+   .catch(function(err){fail(sbArabicError(err))})
+   .then(function(){sbBusy=false;btn.disabled=false;btn.textContent=oldText});
 });
 $("#loginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var id=$("#loginId").value.trim(),password=$("#loginPassword").value;
-  var p=sessionCred&&sessionCred.profile;
-  if(p&&(id===p.username||id===p.contact)&&password===sessionCred.password){
-    account=p;
-    $("#loginPassword").value="";
-    closeAuth();
-    updateAuthUI();
-    toast("مرحبًا بعودتك، "+account.name);
-  }else{
-    $("#authMsg").textContent="لا يطابق هذا حسابًا مسجلًا — سجّل حسابًا أولًا، أو تحقق من اسم المستخدم وكلمة السر.";
-  }
+  if(sbBusy)return;
+  var email=$("#loginId").value.trim(),password=$("#loginPassword").value;
+  function fail(msg){$("#authMsg").textContent=msg}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+    return fail("اكتب بريدك الإلكتروني الذي سجّلت به.");
+  if(!password)return fail("اكتب كلمة السر.");
+  var btn=this.querySelector('button[type="submit"]'),oldText=btn.textContent;
+  sbBusy=true;btn.disabled=true;btn.textContent="جارٍ الدخول…";fail("");
+  sbFetch("/auth/v1/token?grant_type=password",{method:"POST",
+    body:{email:email,password:password}})
+   .then(function(sess){sbSaveSession(sess);return sbAfterLogin(null)})
+   .then(function(){
+     $("#loginPassword").value="";
+     closeAuth();
+     toast("مرحبًا بعودتك، "+account.name);
+   })
+   .catch(function(err){fail(sbArabicError(err))})
+   .then(function(){sbBusy=false;btn.disabled=false;btn.textContent=oldText});
 });
 
 /* football scorer: full first-team squad grouped by line, quick search.
@@ -2393,6 +2736,11 @@ function confirmBranch(branch,btn){
     predictionText(branch)+
     '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق. تُحتسب نقاط '+b.label+'.</span>');
   toast("حُفظ تكهنك في "+b.label+" — بالتوفيق يا مكشّخ");
+  sbSavePrediction(branch).then(function(){
+    sbLoadLeaderboards().catch(function(){});
+  }).catch(function(err){
+    toast(sbArabicError(err,"تعذّر حفظ التكهن في قاعدة البيانات — حاول تأكيده مجددًا."));
+  });
 }
 function simulateBranch(branch){
   var b=branches[branch];
@@ -2543,9 +2891,18 @@ function renderVote(){
       '<span class="pct">'+pct+'% · '+(o[1]||0)+' صوت</span>'+"</span>";
     btn.addEventListener("click",function(){
       if(!requireAccount("التصويت",btn))return;
-      voted[currentVote]=i;d.opts[i][1]=(d.opts[i][1]||0)+1;markChallenge("vote");renderVote();
-      $("#voteMsg").textContent="سُجّل صوتك في هذه الفئة — لا يمكن إعادة التصويت فيها.";
-      toast("شكرًا! سُجّل صوتك");
+      if(voted[currentVote]!==undefined)return;
+      var key=currentVote,choice=d.opts[i][0];
+      btn.disabled=true;
+      sbCastVote(key,choice).then(function(){
+        voted[key]=i;d.opts[i][1]=(d.opts[i][1]||0)+1;markChallenge("vote");renderVote();
+        $("#voteMsg").textContent="سُجّل صوتك في هذه الفئة — لا يمكن إعادة التصويت فيها.";
+        toast("شكرًا! سُجّل صوتك");
+        sbLoadVotes().catch(function(){});
+      }).catch(function(err){
+        btn.disabled=false;
+        toast(sbArabicError(err,"تعذّر تسجيل صوتك — حاول مجددًا."));
+      });
     });
     box.appendChild(btn);
   });
@@ -2850,6 +3207,13 @@ $("#addCity").addEventListener("click",function(){
   var city=$("#fanCity").value.trim();
   if(!city){toast("اكتب مدينتك أو بلدك أولًا");return}
   toast("أُضيفت «"+city+"» — مدينة/بلد فقط، دون موقع دقيق");
+  if(account){
+    account.city=city;
+    sbEnsureFresh().then(function(){
+      return sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(account.id),
+        {method:"PATCH",body:{city:city},prefer:"return=minimal"});
+    }).catch(function(){});
+  }
   $("#fanCity").value="";
 });
 
@@ -3210,6 +3574,10 @@ var suggestions=[
 ];
 function renderSuggestions(){
   var rows=suggestions.slice().sort(function(a,b){return b.votes-a.votes});
+  if(!rows.length){
+    $("#suggestionList").innerHTML='<p class="small muted">لا اقتراحات بعد — كن أول من يقترح فكرة لدم وذهب.</p>';
+    return;
+  }
   $("#suggestionList").innerHTML=rows.map(function(sug){
     var idx=suggestions.indexOf(sug);
     return '<article class="suggestion"><div class="row"><span class="tag sport">'+esc(sug.cat)+'</span>'+
@@ -3225,9 +3593,24 @@ function renderSuggestions(){
       if(!requireAccount("التصويت للاقتراحات",btn))return;
       var sug=suggestions[+btn.dataset.suggestVote];
       if(sug.voted)return;
-      sug.voted=true;sug.votes++;
-      renderSuggestions();
-      toast("سُجّل صوتك لاقتراح «"+sug.title+"»");
+      if(!sug.id){
+        sug.voted=true;sug.votes++;renderSuggestions();
+        toast("سُجّل صوتك لاقتراح «"+sug.title+"»");return;
+      }
+      btn.disabled=true;
+      sbEnsureFresh().then(function(){
+        return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+          method:"POST",
+          body:{user_id:account.id,category:"suggestion:"+sug.id,
+                choice:"yes",period:"all"},
+          prefer:"resolution=merge-duplicates,return=representation"});
+      }).then(function(){
+        sug.voted=true;sug.votes++;renderSuggestions();
+        toast("سُجّل صوتك لاقتراح «"+sug.title+"»");
+      }).catch(function(err){
+        btn.disabled=false;
+        toast(sbArabicError(err,"تعذّر تسجيل صوتك — حاول مجددًا."));
+      });
     });
   });
 }
@@ -3236,11 +3619,18 @@ $("#submitSuggestion").addEventListener("click",function(){
   var title=$("#suggestTitle").value.trim(),text=$("#suggestText").value.trim();
   if(title.length<5){toast("اكتب عنوانًا واضحًا لاقتراحك");$("#suggestTitle").focus();return}
   if(text.length<10){toast("اشرح اقتراحك بجملة على الأقل");$("#suggestText").focus();return}
-  suggestions.push({title:title,cat:$("#suggestCategory").value,text:text,votes:1,
-    by:account.name,voted:true});
-  $("#suggestTitle").value="";$("#suggestText").value="";
-  renderSuggestions();
-  toast("وصل اقتراحك يا "+account.name+" — يظهر الآن في القائمة بصوتك الأول");
+  var payload=JSON.stringify({title:title,cat:$("#suggestCategory").value,text:text});
+  var btn=this;btn.disabled=true;
+  sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/suggestions",{method:"POST",
+      body:{user_id:account.id,text:payload},prefer:"return=representation"});
+  }).then(function(){
+    $("#suggestTitle").value="";$("#suggestText").value="";
+    toast("وصل اقتراحك يا "+account.name+" — يظهر الآن في القائمة");
+    return sbLoadSuggestions();
+  }).catch(function(err){
+    toast(sbArabicError(err,"تعذّر إرسال اقتراحك — حاول مجددًا."));
+  }).then(function(){btn.disabled=false});
 });
 renderSuggestions();
 
@@ -3634,6 +4024,7 @@ renderMemories();
 
 
 
+sbInit();
 })();
 </script>
 <script>

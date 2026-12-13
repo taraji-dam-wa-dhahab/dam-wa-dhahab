@@ -100,6 +100,25 @@ header::after{
 .header-account button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme="historic"] .header-account{border-color:rgba(255,255,255,.7);background:rgba(6,61,28,.9)}
 html[data-theme="historic"] .header-account-avatar{background:#fff;color:#063d1c;border-color:#128a3e}
+/* first-100 contest */
+.first100-card{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(150deg,var(--coal) 40%,var(--red-dark));color:var(--on-dark);box-shadow:var(--shadow-lift)}
+.first100-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.first100-card h2{font-family:Cairo;font-weight:900;font-size:1.45rem;margin:4px 0 6px;color:#fff;padding-inline-end:82px}
+.first100-card::after{content:"\2605\2605\2605";position:absolute;top:17px;inset-inline-end:18px;color:var(--star-on-dark);letter-spacing:.2em;font-size:1.02rem;text-shadow:0 1px 7px rgba(0,0,0,.45);pointer-events:none}
+.first100-lead{color:var(--on-dark-muted);font-weight:700;line-height:1.75;margin-bottom:12px}
+.first100-count{font-family:Cairo;font-weight:900;font-size:1.25rem;color:var(--gold-light)}
+.first100-progress{height:14px;border-radius:99px;border:1px solid rgba(255,196,0,.65);background:rgba(0,0,0,.45);overflow:hidden;margin:10px 0}
+.first100-progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--red-bright) 0 16px,var(--gold) 16px 32px);transition:width .5s ease}
+.first100-status{color:var(--on-dark-muted);font-weight:700;line-height:1.7}
+.first100-badge{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-inline-start:7px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.72rem;line-height:1.5;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.first100-badge[hidden]{display:none!important}
+.header-account .first100-badge{margin-inline-start:0;padding:1px 6px;font-size:.6rem;flex:0 0 auto}
+.fan-preview .first100-badge{position:relative;z-index:1;margin:8px 0 0;align-self:flex-start;font-size:.8rem}
+.lb-row .first100-badge{font-size:.64rem;padding:1px 7px}
+html[data-theme="historic"] .first100-card{background:linear-gradient(150deg,#063d1c 40%,#0a5c2c);border-color:#fff}
+html[data-theme="historic"] .first100-card::before{background:repeating-linear-gradient(90deg,#128a3e 0 44px,#fff 44px 88px,#063d1c 88px 96px)}
+html[data-theme="historic"] .first100-count{color:#fff}
+html[data-theme="historic"] .first100-badge{background:#fff;border-color:#128a3e;color:#063d1c}
 .refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .refresh-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:36px;height:36px;padding:5px 13px;font-size:.9rem;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
 .refresh-btn:hover{filter:brightness(1.08)}
@@ -1190,6 +1209,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="header-account-text">
         <b id="headerAccountName"></b>
         <span id="headerAccountHandle"></span>
+        <span class="first100-badge" id="headerFirst100Badge" hidden></span>
       </div>
       <button id="headerLogoutBtn" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
     </div>
@@ -1273,6 +1293,15 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <p class="download-status" data-dw-download-status aria-live="polite"></p>
   </div>
 
+  <section class="card first100-card" id="first100Card" aria-labelledby="first100Title">
+    <h2 id="first100Title">مسابقة أول 100 مكشّخ ★</h2>
+    <p class="first100-lead">أول 100 حساب مسجّل في دم وذهب يحصلون شارة ذهبية خاصة «من أول 100 مكشّخ» تظهر في حسابهم وبطاقة المكشّخ ولوحات الصدارة، مع رقمهم التسلسلي.</p>
+    <div class="first100-count" id="first100Count" aria-live="polite">جارٍ حساب المسجلين…</div>
+    <div class="first100-progress" role="progressbar" aria-label="تقدم مسابقة أول 100 مكشخ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="first100Progress"><i id="first100ProgressFill"></i></div>
+    <p class="first100-status" id="first100Status" aria-live="polite">نحسب العدد الحقيقي من الحسابات المسجلة الآن.</p>
+    <button class="btn yellow wide" id="first100Register" type="button" style="margin-top:12px">سجّل حسابك وكن من أول 100 ★</button>
+  </section>
+
   <div class="card account-strip" id="accountStrip">
     <div id="accountGuest" class="row" style="width:100%">
       <div style="flex:1;min-width:200px">
@@ -1285,7 +1314,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div id="accountUser" class="row" style="width:100%" hidden>
       <div class="avatar" id="accountAvatar" aria-hidden="true">م</div>
       <div style="flex:1;min-width:160px">
-        <b class="display" id="accountName"></b>
+        <b class="display" id="accountName"></b><span class="first100-badge" id="accountFirst100Badge" hidden></span>
         <p class="small muted" id="accountHandle"></p>
       </div>
       <button class="btn ghost" id="logoutBtn" type="button">تسجيل الخروج</button>
@@ -1553,6 +1582,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span class="stars" aria-hidden="true">★★★</span>
       <span class="branch" id="fanBranchOut">مكشّخ · كرة القدم</span>
       <span class="who" id="fanNameOut">اسمك هنا</span>
+      <span class="first100-badge" id="fanFirst100Badge" hidden></span>
       <span class="small" style="position:relative;opacity:.85">دم وذهب</span>
     </div>
     <button class="btn yellow" id="copyFan" style="margin-top:14px;width:100%">نسخ نص البطاقة للمشاركة</button>
@@ -3127,12 +3157,86 @@ function sbVotePeriod(key){
   var week=Math.ceil((((d-yearStart)/86400000)+1)/7);
   return d.getUTCFullYear()+"-W"+String(week).padStart(2,"0");
 }
+/* first-100 contest: rank is the real registration order in profiles
+   (created_at ascending). No seeded numbers: the counter, the serial
+   numbers and the badges all come from this query only. */
+var sbFirst100={loaded:false,error:false,total:null,ranks:{}};
+function sbFirst100Rank(uid){
+  var rank=uid?sbFirst100.ranks[uid]:null;
+  return (rank&&rank<=100)?rank:null;
+}
+function sbFirst100BadgeText(uid){
+  var rank=sbFirst100Rank(uid);
+  return rank?"★ من أول 100 مكشّخ · #"+rank:"";
+}
+function sbFirst100BadgeHtml(uid){
+  var text=sbFirst100BadgeText(uid);
+  return text?' <span class="first100-badge">'+text+"</span>":"";
+}
+function renderFirst100Badges(){
+  var text=(typeof account!=="undefined"&&account)?
+    sbFirst100BadgeText(account.id):"";
+  ["#headerFirst100Badge","#accountFirst100Badge","#fanFirst100Badge"]
+   .forEach(function(sel){
+     var el=$(sel);
+     if(el){el.textContent=text;el.hidden=!text}
+   });
+}
+function renderFirst100(){
+  var count=$("#first100Count"),status=$("#first100Status"),
+      fill=$("#first100ProgressFill"),bar=$("#first100Progress"),
+      btn=$("#first100Register");
+  renderFirst100Badges();
+  if(!count||!status)return;
+  if(sbFirst100.error){
+    count.textContent="تعذّر حساب المسجلين الآن";
+    status.textContent="تعذّر جلب عدد المسجلين من قاعدة البيانات — لا نعرض رقمًا غير مؤكد، حاول التحديث بعد لحظات.";
+    if(fill)fill.style.width="0%";
+    if(bar)bar.setAttribute("aria-valuenow","0");
+    if(btn)btn.hidden=!!(typeof account!=="undefined"&&account);
+    return;
+  }
+  if(!sbFirst100.loaded){
+    count.textContent="جارٍ حساب المسجلين…";
+    status.textContent="نحسب العدد الحقيقي من الحسابات المسجلة الآن.";
+    if(btn)btn.hidden=!!(typeof account!=="undefined"&&account);
+    return;
+  }
+  var total=sbFirst100.total,shown=Math.min(total,100),
+      left=Math.max(0,100-total);
+  count.textContent=shown+" / 100 مكشّخ مسجّل";
+  if(fill)fill.style.width=shown+"%";
+  if(bar)bar.setAttribute("aria-valuenow",String(shown));
+  var myRank=(typeof account!=="undefined"&&account)?
+    sbFirst100Rank(account.id):null;
+  if(total>=100){
+    status.textContent="اكتملت مسابقة أول 100 مكشّخ ★ الشارة الذهبية أصبحت لأول 100 حساب مسجّل، وتبقى ظاهرة في حساباتهم وبطاقاتهم ولوحات الصدارة."+
+      (myRank?" وأنت منهم برقم #"+myRank+" — مبروك يا مكشّخ!":"");
+  }else if(myRank){
+    status.textContent="مبروك يا مكشّخ! أنت من أول 100 مكشّخ برقم #"+myRank+"، وشارتك الذهبية ظاهرة في حسابك وبطاقتك. تبقّى "+left+" مكانًا في المسابقة.";
+  }else if(typeof account!=="undefined"&&account){
+    status.textContent="تبقّى "+left+" مكانًا من أول 100 — برتاجي التطبيق مع المكشّخين ليكملوا العدد.";
+  }else{
+    status.textContent="تبقّى "+left+" مكانًا فقط — سجّل حسابك الآن لتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.";
+  }
+  if(btn)btn.hidden=!!(typeof account!=="undefined"&&account);
+}
 function sbLoadProfiles(){
-  return sbFetch("/rest/v1/profiles?select=id,display_name,username,city&limit=10000")
+  return sbFetch("/rest/v1/profiles?select=id,display_name,username,city,created_at&order=created_at.asc&limit=10000")
    .then(function(rows){
+     rows=rows||[];
      sbProfiles={};
-     (rows||[]).forEach(function(r){sbProfiles[r.id]=r});
+     sbFirst100={loaded:true,error:false,total:rows.length,ranks:{}};
+     rows.forEach(function(r,i){
+       sbProfiles[r.id]=r;
+       sbFirst100.ranks[r.id]=i+1;
+     });
+     renderFirst100();
      return sbProfiles;
+   }).catch(function(err){
+     sbFirst100={loaded:false,error:true,total:null,ranks:{}};
+     renderFirst100();
+     throw err;
    });
 }
 function sbLoadVotes(){
@@ -3240,7 +3344,7 @@ function sbLoadLeaderboards(){
         lbData[branch][period]=Object.keys(totals).map(function(uid){
           var pr=sbProfiles[uid];
           var name=pr?(pr.display_name+" (@"+pr.username+")"):"مكشّخ";
-          return [esc(name),totals[uid]];
+          return [esc(name)+sbFirst100BadgeHtml(uid),totals[uid]];
         }).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
       });
       renderLeaderboard(branch);
@@ -3653,7 +3757,9 @@ function updateFan(){
 $("#fanName").addEventListener("input",updateFan);
 $("#fanBranch").addEventListener("change",updateFan);
 $("#copyFan").addEventListener("click",function(){
-  copyText("بطاقة المكشّخ — "+$("#fanNameOut").textContent+" · "+$("#fanBranchOut").textContent+" · دم وذهب","نُسخ نص البطاقة — الصقه أين تشارك");
+  var badge=$("#fanFirst100Badge");
+  copyText("بطاقة المكشّخ — "+$("#fanNameOut").textContent+" · "+$("#fanBranchOut").textContent+
+    (badge&&!badge.hidden?" · "+badge.textContent:"")+" · دم وذهب","نُسخ نص البطاقة — الصقه أين تشارك");
 });
 
 /* favorite player */
@@ -3761,11 +3867,16 @@ function updateAuthUI(){
   $("#voteIdentity").textContent=account?
     "تصوّت باسم: "+accountLabel():
     "أنت تتصفح كزائر — سجّل حسابك ليظهر اسمك عند التصويت.";
+  if(typeof renderFirst100==="function")renderFirst100();
   if(typeof syncPoints==="function")syncPoints();
   if(typeof lineupAuthSync==="function")lineupAuthSync();
   if(typeof syncOwnerStats==="function")syncOwnerStats();
 }
 $("#openRegister").addEventListener("click",function(){openAuth("register","",this)});
+var first100Btn=$("#first100Register");
+if(first100Btn)first100Btn.addEventListener("click",function(){
+  openAuth("register","سجّل حسابك لتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.",this);
+});
 $("#openLogin").addEventListener("click",function(){openAuth("login","",this)});
 $("#authTabRegister").addEventListener("click",function(){setAuthMode("register")});
 $("#authTabLogin").addEventListener("click",function(){setAuthMode("login")});
@@ -4118,7 +4229,7 @@ function renderLeaderboard(branch){
     html+='<div class="lb-row'+(i===0?" first":"")+'"><span class="lb-rank">'+(i+1)+'</span><b>'+row[0]+'</b><span class="lb-pts">'+row[1]+' نقطة</span></div>';
   });
   if(!lbData[branch][lbPeriod[branch]].length)html+='<p class="small muted" style="margin-top:10px">لا ترتيب بعد — الكل يبدأ من الصفر، وصفّك أول الصفوف.</p>';
-  html+='<div class="lb-row you"><span class="lb-rank">أنت</span><b>'+esc(accountLabel())+' · نقاطك في '+branches[branch].label+'</b><span class="lb-pts">'+branches[branch].points+' نقطة</span></div>';
+  html+='<div class="lb-row you"><span class="lb-rank">أنت</span><b>'+esc(accountLabel())+(account?sbFirst100BadgeHtml(account.id):"")+' · نقاطك في '+branches[branch].label+'</b><span class="lb-pts">'+branches[branch].points+' نقطة</span></div>';
   $("[data-lb-list]",card).innerHTML=html;
 }
 Object.keys(branches).forEach(function(branch){
@@ -5426,7 +5537,7 @@ function dwSetRefreshState(state,message){
 }
 function dwRefreshLiveData(){
   var tasks=[sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),
-    sbLoadRatings()];
+    sbLoadRatings(),sbLoadProfiles()];
   if(account)tasks.push(sbLoadMyPredictions());
   if(isOwnerAccount()){
     var stats=syncOwnerStats();

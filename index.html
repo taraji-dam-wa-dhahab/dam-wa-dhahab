@@ -89,22 +89,26 @@ header::after{
 .search input::placeholder{color:#b8b0a0}
 .search input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,196,0,.28)}
 .search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--gold)}
-.header-account{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 11px;border:1.5px solid rgba(255,196,0,.65);border-radius:16px;background:rgba(20,9,11,.88);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+/* compact account pill: one short line inside the refresh row, never a block over the news */
+.header-account{position:relative;z-index:1;display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(62%,340px);height:36px;margin-inline-start:auto;padding:3px 4px 3px 8px;border:1px solid rgba(255,196,0,.65);border-radius:999px;background:rgba(20,9,11,.88)}
 .header-account[hidden]{display:none!important}
-.header-account-avatar{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:1.05rem;border:2px solid var(--red)}
-.header-account-text{flex:1;min-width:0;line-height:1.35}
-.header-account-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-account-text span{display:block;color:var(--on-dark-muted);font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
-.header-account button{flex:0 0 auto;min-height:40px;padding:7px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;cursor:pointer}
-.refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:11px;margin-top:12px;flex-wrap:wrap}
-.refresh-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 17px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
+.header-account-avatar{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.78rem;line-height:1;border:1.5px solid var(--red)}
+.header-account-text{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;line-height:1.2;white-space:nowrap}
+.header-account-text b{flex:0 1 auto;min-width:0;max-width:110px;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-account-text span{flex:0 1 auto;min-width:0;max-width:130px;color:var(--on-dark-muted);font-size:.68rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.header-account button{flex:0 0 auto;width:28px;height:28px;min-height:28px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.header-account button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="historic"] .header-account{border-color:rgba(255,255,255,.7);background:rgba(6,61,28,.9)}
+html[data-theme="historic"] .header-account-avatar{background:#fff;color:#063d1c;border-color:#128a3e}
+.refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.refresh-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:36px;height:36px;padding:5px 13px;font-size:.9rem;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
 .refresh-btn:hover{filter:brightness(1.08)}
 .refresh-btn:active{transform:scale(.98)}
 .refresh-btn[disabled]{opacity:.78;cursor:wait}
-.refresh-btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:var(--gold-light);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.refresh-btn svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:var(--gold-light);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .refresh-btn.is-refreshing svg,.pull-refresh.is-refreshing svg{animation:dw-refresh-spin .8s linear infinite}
 @keyframes dw-refresh-spin{to{transform:rotate(360deg)}}
-.refresh-status{color:var(--on-dark-muted);font-size:.86rem;font-weight:700;min-height:1.5em}
+.refresh-status{flex:1 1 100%;color:var(--on-dark-muted);font-size:.74rem;font-weight:700;line-height:1.35}
 .refresh-status.done{color:var(--gold-light)}
 .refresh-status.error{color:#ffb3b8}
 .pull-refresh{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;z-index:90;display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(11,11,13,.94);color:#fff;font-family:Cairo;font-weight:900;font-size:.86rem;box-shadow:0 10px 26px rgba(0,0,0,.38);opacity:0;pointer-events:none;transform:translate(-50%,-180%);transition:transform .22s ease,opacity .22s ease}
@@ -591,8 +595,28 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8
  .section-title .hint{flex:1 1 130px;min-width:0}
  .section-title::after{order:3;flex-basis:100%}
   nav button{font-size:.76rem;line-height:1.25}
- .head-row{gap:10px}.crest{width:50px;height:58px}.head-row h1{font-size:1.72rem}
- .badge-demo{max-width:158px;font-size:.68rem;padding:6px 8px}
+ .head-row{gap:8px;flex-wrap:wrap}
+ .head-row>div{min-width:0;flex:1 1 auto}
+ .crest{width:34px;height:40px}.head-row h1{font-size:1.28rem;line-height:1.1}
+ header .shield-stars .ss-top,header .shield-stars .ss-bottom{font-size:.5rem;letter-spacing:.1em}
+ .head-row .sub{font-size:.68rem;gap:4px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+ .year-pill{font-size:.62rem;padding:2px 6px}
+ header .fifth-star{font-size:.62rem;gap:4px;padding:2px 7px}
+ header .fifth-star .fifth-stars{font-size:.58rem;letter-spacing:.06em}
+ .badge-demo{order:3;flex:1 1 100%;max-width:none;margin:2px 0 0;padding:3px 8px;border-radius:999px;font-size:.64rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header{padding:9px 12px 11px}
+ .search{margin-top:7px}.search input{min-height:36px;padding:6px 38px 6px 12px;font-size:.9rem}
+ .search svg{width:17px;height:17px;inset-inline-start:12px}
+ .refresh-row{margin-top:7px;gap:7px}
+ .refresh-btn{min-height:32px;height:32px;padding:4px 10px;font-size:.82rem}
+ .refresh-btn svg{width:15px;height:15px}
+ .refresh-status{display:none}
+ .refresh-status.done,.refresh-status.error{display:block;flex:1 1 100%}
+ .header-account{height:32px;max-width:calc(100% - 104px);padding:2px 3px 2px 7px}
+ .header-account-avatar{width:22px;height:22px;font-size:.7rem}
+ .header-account button{width:25px;height:25px;min-height:25px}
+ .header-account-text b{max-width:76px;font-size:.76rem}
+ .header-account-text span{max-width:96px;font-size:.62rem}
  .card{padding:17px}.fan-shield{width:64px;height:75px;inset-inline-end:14px}
  .fan-preview .who{font-size:1.72rem;padding-inline-end:70px}
 }
@@ -1139,19 +1163,19 @@ body.lite #dw-intro{display:none!important}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
       <span id="refreshAppLabel">تحديث</span>
     </button>
+    <div class="header-account" id="headerAccount" hidden aria-live="polite">
+      <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
+      <div class="header-account-text">
+        <b id="headerAccountName"></b>
+        <span id="headerAccountHandle"></span>
+      </div>
+      <button id="headerLogoutBtn" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    </div>
     <span class="refresh-status" id="refreshAppStatus" role="status" aria-live="polite">اسحب للأسفل من أعلى الصفحة أو المس تحديث</span>
   </div>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="search" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث في الأخبار">
-  </div>
-  <div class="header-account" id="headerAccount" hidden aria-live="polite">
-    <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
-    <div class="header-account-text">
-      <b id="headerAccountName"></b>
-      <span id="headerAccountHandle"></span>
-    </div>
-    <button id="headerLogoutBtn" type="button">تسجيل الخروج</button>
   </div>
 </header>
 

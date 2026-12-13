@@ -1,0 +1,61 @@
+name: بناء APK — دم وذهب
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: جلب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: تجهيز Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: تثبيت الحزم
+        run: npm install
+
+      - name: نسخ ملفات الويب
+        run: npm run copy-web
+
+      - name: إضافة منصة أندرويد
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: بناء APK
+        run: |
+          cd android
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../dam-wa-dhahab.apk
+
+      - name: رفع APK كأثر بناء
+        uses: actions/upload-artifact@v4
+        with:
+          name: dam-wa-dhahab-apk
+          path: dam-wa-dhahab.apk
+
+      - name: نشر APK في Release عند الوسم
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dam-wa-dhahab.apk
+          name: دم وذهب ${{ github.ref_name }}
+          body: |
+            ملف APK لتطبيق «دم وذهب» — حمّله وثبّته على أندرويد.
+            قد يطلب الهاتف السماح بالتثبيت من مصادر غير معروفة لأن التطبيق خارج المتجر.

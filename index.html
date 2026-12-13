@@ -2529,6 +2529,8 @@ var SB_URL="https://taoxmkpdijsscbzyzgtw.supabase.co";
 var SB_KEY="sb_publishable_Bd2S7S_D8hTTUd7LzZD5Zw_pRRFglqo";
 var SB_SESSION_KEY="dam-wa-dhahab-session";
 var SB_ACCOUNT_KEY="dam-wa-dhahab-account";
+var SB_OWNER_DEVICE_KEY="dw-owner-device";
+var OWNER_USERNAMES=["dam-wa-dhahab"];
 var SB_REFRESH_LEAD_MS=120000;
 var sbSession=null,sbProfiles={},sbBusy=false;
 var sbRefreshPromise=null,sbRefreshPromiseToken=null;
@@ -2549,7 +2551,17 @@ function sbClearRefreshTimers(){
   if(sbRefreshTimer){clearTimeout(sbRefreshTimer);sbRefreshTimer=null}
   if(sbRefreshRetryTimer){clearTimeout(sbRefreshRetryTimer);sbRefreshRetryTimer=null}
 }
+function sbIsOwnerUsername(username){
+  return !!username&&
+    OWNER_USERNAMES.indexOf(String(username).trim().toLowerCase())>-1;
+}
+function sbMarkOwnerDeviceIfNeeded(username){
+  if(!sbIsOwnerUsername(username))return false;
+  try{localStorage.setItem(SB_OWNER_DEVICE_KEY,"1")}catch(e){}
+  return true;
+}
 function sbSaveAccountSnapshot(acc){
+  if(acc)sbMarkOwnerDeviceIfNeeded(acc.username);
   try{
     if(acc&&acc.id)localStorage.setItem(SB_ACCOUNT_KEY,JSON.stringify({
       id:acc.id,name:acc.name||"",username:acc.username||"",
@@ -2584,6 +2596,23 @@ function sbSaveSession(sess,skipStorage){
 function sbLoadStoredSession(){
   try{var raw=localStorage.getItem(SB_SESSION_KEY);return raw?JSON.parse(raw):null}
   catch(e){return null}
+}
+function sbStatsExcluded(){
+  /* The owner's own visits/downloads/installs never enter the counters.
+     Once the owner has signed in on a device, a permanent local marker
+     keeps excluding that device even after logout / guest browsing.
+     Logout deliberately does not remove this marker. */
+  try{
+    if(localStorage.getItem(SB_OWNER_DEVICE_KEY)==="1")return true;
+  }catch(e){}
+  if(typeof account!=="undefined"&&account&&
+     sbMarkOwnerDeviceIfNeeded(account.username))return true;
+  var snapshot=sbLoadAccountSnapshot(null);
+  if(snapshot&&sbMarkOwnerDeviceIfNeeded(snapshot.username))return true;
+  var user=(sbSession&&sbSession.user)||
+    ((sbLoadStoredSession()||{}).user);
+  var meta=(user&&user.user_metadata)||{};
+  return sbMarkOwnerDeviceIfNeeded(meta.username);
 }
 function sbSessionExpiresMs(sess){
   sess=sess||sbSession;
@@ -3067,31 +3096,57 @@ function sbLoadUserData(){
 }
 
 /* ===== owner-only statistics =====
-   Visible only to the app owner's account. Visit/download events are
-   anonymous aggregates (event type + day only, no personal data). */
-var OWNER_USERNAMES=["dam-wa-dhahab"];
+   Visible only to the app owner's account. Visit/download/install
+   events are anonymous aggregates (event type + day only, no personal
+   data), and the owner's own events are never sent: neither while
+   signed in as dam-wa-dhahab nor later as a guest on a device where
+   that account has signed in (see sbStatsExcluded). */
 function isOwnerAccount(){
-  return !!(account&&account.username&&
-    OWNER_USERNAMES.indexOf(String(account.username).toLowerCase())>-1);
+  return !!(account&&sbIsOwnerUsername(account.username));
 }
 function sbDayKey(d){
   d=d||new Date();
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
     String(d.getDate()).padStart(2,"0");
 }
+var sbStatsAuthReady=false,sbStatsEventQueue=[],sbVisitAttempted=false;
 function sbRecordEvent(type){
+  if(sbStatsExcluded())return false;
+  if(!sbStatsAuthReady){
+    /* Do not guess before the saved account/profile is known: an owner
+       whose username only arrives with the profile must not be counted
+       by an early visit/download/install. Queued events are rechecked
+       against the exclusion when auth initialization settles. */
+    sbStatsEventQueue.push(type);
+    return false;
+  }
   try{
     sbFetch("/rest/v1/events",{method:"POST",prefer:"return=minimal",
       body:{kind:type,day:sbDayKey()}}).catch(function(){});
-  }catch(e){}
+    return true;
+  }catch(e){return false}
 }
-(function(){
+function sbMarkStatsAuthReady(){
+  if(sbStatsAuthReady)return;
+  sbStatsAuthReady=true;
+  var queued=sbStatsEventQueue;
+  sbStatsEventQueue=[];
+  queued.forEach(function(type){sbRecordEvent(type)});
+}
+function sbRecordVisitOnce(){
+  if(sbVisitAttempted)return;
+  sbVisitAttempted=true;
   try{
     if(!sessionStorage.getItem("dw-visit-counted")){
       sessionStorage.setItem("dw-visit-counted","1");
       sbRecordEvent("visit");
     }
   }catch(e){sbRecordEvent("visit")}
+}
+/* The separate install script reports a completed PWA installation
+   through this hook; it passes the same owner-exclusion gate. */
+window.dwRecordStatsEvent=sbRecordEvent;
+(function(){
   document.querySelectorAll('a[href$=".apk"],[data-dw-install]').forEach(function(el){
     el.addEventListener("click",function(){sbRecordEvent("download")});
   });
@@ -3166,19 +3221,26 @@ function sbInit(){
      sbEnsureFresh returns the saved session instead of signing out. */
   sbEnsureFresh(true).then(function(sess){
     if(sess&&sess.user){
-      return sbAfterLogin(null).catch(function(){
+      return sbAfterLogin(null).then(function(){
+        /* Count this opening only now that the account is known, so the
+           owner's own visit is excluded instead of racing ahead. */
+        sbMarkStatsAuthReady();sbRecordVisitOnce();
+      },function(){
         if(sbSession&&sbSession.user){
           account=sbProfileToAccount(null,sbSession.user,
             sbLoadAccountSnapshot(sbSession.user.id));
           updateAuthUI();
         }
+        sbMarkStatsAuthReady();sbRecordVisitOnce();
         return sbLoadPublicData();
       });
     }
     account=null;updateAuthUI();
+    sbMarkStatsAuthReady();sbRecordVisitOnce();
     return sbLoadPublicData();
   }).catch(function(){
     if(!sbSession){account=null;updateAuthUI()}
+    sbMarkStatsAuthReady();sbRecordVisitOnce();
     return sbLoadPublicData();
   });
 }
@@ -3410,6 +3472,7 @@ function requireAccount(actionLabel,btn){
   return false;
 }
 function updateAuthUI(){
+  if(account)sbMarkOwnerDeviceIfNeeded(account.username);
   $("#accountGuest").hidden=!!account;
   $("#accountUser").hidden=!account;
   var headerAccount=$("#headerAccount");
@@ -5190,6 +5253,8 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   window.addEventListener("appinstalled",function(){
     deferredPrompt=null;
     markInstalled();
+    if(typeof window.dwRecordStatsEvent==="function")
+      window.dwRecordStatsEvent("install");
     notify("تم تثبيت دم وذهب على هاتفك.");
   });
 

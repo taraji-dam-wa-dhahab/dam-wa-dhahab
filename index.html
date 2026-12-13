@@ -1108,6 +1108,28 @@ html[data-theme="historic"] .fifth-stars-row .dream{text-shadow:0 0 22px rgba(25
 @keyframes dwShieldIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#dw-intro{display:none!important}}
 body.lite #dw-intro{display:none!important}
+
+/* ===== branch pages: each branch its own section ===== */
+.branch-entry-grid{display:grid;gap:12px;margin:6px 0 4px}
+.branch-entry{position:relative;display:block;width:100%;text-align:right;border:2px solid var(--gold);border-radius:20px;overflow:hidden;padding:0;cursor:pointer;color:#fff;min-height:118px;background:var(--black);box-shadow:var(--shadow);font:inherit}
+.branch-entry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.branch-entry .be-body{position:relative;z-index:1;padding:18px;background:linear-gradient(90deg,rgba(11,11,13,.88),rgba(125,7,16,.45))}
+.branch-entry h3{font-size:1.45rem;font-weight:900;margin:2px 0}
+.branch-entry p{font-weight:700;opacity:.95}
+.branch-entry .be-stars{color:var(--gold);letter-spacing:.25em}
+.branch-entry[data-branch-open="handball"]{border-color:var(--red)}
+.branch-entry[data-branch-open="volleyball"] .be-body{background:linear-gradient(90deg,rgba(11,11,13,.9),rgba(92,67,0,.5))}
+.branch-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.branch-tabs .chip{flex:1 1 70px}
+.branch-hero{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--gold);min-height:150px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
+.branch-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.branch-hero .bh-body{position:relative;z-index:1;width:100%;padding:18px;background:linear-gradient(0deg,rgba(11,11,13,.92),rgba(11,11,13,.15))}
+.branch-hero h2{font-size:1.7rem;font-weight:900}
+.branch-screen .fixture-row{margin-bottom:10px}
+.branch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.branch-actions .btn{flex:1 1 130px}
+html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-hero{border-color:var(--red)}
+@media(max-width:480px){.branch-entry{min-height:104px}.branch-hero{min-height:132px}.branch-hero h2{font-size:1.4rem}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1209,6 +1231,33 @@ body.lite #dw-intro{display:none!important}
     </div>
     <button class="btn yellow" id="fifthPredictBtn" type="button">★ تكهّن بمباراة بيترو أتلتيكو ★</button>
   </section>
+
+  <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">13 ديسمبر 2026</span></div>
+  <div class="card feature-card gold-top" id="homeNashra">
+    <div class="audio">
+      <button class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
+        <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div style="flex:1">
+        <b class="display">نشرة الأحد 13 ديسمبر 2026</b>
+        <div class="progress" id="audioSeek" style="margin:8px 0" title="اضغط للتنقل في النشرة"><i id="audioProgress"></i></div>
+        <span class="small muted" id="audioTime">0:00 / 1:23 — أهم أخبار الفروع الثلاثة، اضغط زر التشغيل للاستماع</span>
+      </div>
+    </div>
+    <audio id="nashraAudio" src="audio/nashra-2026-12-13-v2.mp3" type="audio/mpeg" preload="metadata"></audio>
+    <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
+    <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
+    <details class="nashra-text">
+      <summary>نص النشرة</summary>
+      <div class="body">
+        <p>نشرة دم وذهب اليومية، الأحد الثالث عشر من ديسمبر ألفين وستة وعشرين. أهلًا بكم يا مكشّخين.</p>
+        <p>كرة القدم: تعادل الترجي اليوم مع الملعب التونسي بهدف لمثله في ملعب الهادي النيفر، ضمن مباراة مؤجلة من الجولة العاشرة. تقدّم الملعب التونسي بهدف يوسف أومارو في الدقيقة التاسعة والعشرين، وعادل لوكاس ريبيرو للترجي في الدقيقة الثانية والثمانين. وبقي الترجي ثانيًا في البطولة بواحد وعشرين نقطة، خلف اتحاد بن قردان بفارق الأهداف. كما أُعلن رسميًا تأجيل كأس السوبر بين النادي الإفريقي والترجي إلى موعد يُحدد لاحقًا.</p>
+        <p>كرة اليد: يواصل الترجي صدارته لبطولة النخبة بالعلامة الكاملة، بأربعة عشر فوزًا من أربع عشرة مباراة واثنتين وأربعين نقطة، وآخر انتصاراته كان على مكارم المهدية بتسعة وعشرين هدفًا مقابل اثنين وعشرين.</p>
+        <p>الكرة الطائرة: فاز أكابر الترجي أمس في صفاقس على النادي الصفاقسي بثلاثة أشواط مقابل شوط واحد، وتصدّروا مجموعتهم بثماني عشرة نقطة بعد سبع جولات. أما الكبريات فخسرن أمام النادي الصفاقسي بشوطين مقابل ثلاثة أشواط في مباراة متقاربة.</p>
+        <p>هذه كانت نشرة اليوم. دم وذهب، دائمًا مع الترجي.</p>
+      </div>
+    </details>
+  </div>
 
   <div class="card download-card dw-download-card">
     <h2>حمّل دم وذهب</h2>
@@ -1317,6 +1366,19 @@ body.lite #dw-intro{display:none!important}
       <div><b class="display" style="color:var(--gold)">شارة تحدي الأسبوع</b>
       <p class="small" style="color:var(--on-dark-muted)">أكملت مهمة الأسبوع — مبروك يا مكشّخ.</p></div>
     </div>
+  </div>
+
+
+  <div class="section-title"><h2>فروع الترجي</h2><span class="hint">كل فرع في قسمه الخاص</span></div>
+  <div class="branch-entry-grid">
+    <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>الأخبار والمباريات والترتيب والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
+  </div>
+
+  <div class="section-title"><h2>جمهور الترجي</h2><span class="hint">من كل الولايات والمدن</span></div>
+  <div class="branch-entry-grid">
+    <button class="branch-entry" type="button" data-open-screen="fans"><img src="images/hero-fans.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>خريطة الجمهور ومنافسة الولايات</h3><p>اختر مدينتك أو ولايتك، وانضم لفريقها، وتابع ترتيب الولايات بالنقاط من الصفر</p></span></button>
   </div>
 
   <div class="section-title"><h2>آخر الأخبار</h2><span class="hint">محدّثة في 13 ديسمبر 2026 مساءً · بوسم التحقق ووقت التحديث</span></div>
@@ -1516,7 +1578,100 @@ body.lite #dw-intro{display:none!important}
   </div>
 </section>
 
+<!-- ============ خريطة الجمهور ومنافسة الولايات ============ -->
+<section class="screen" id="screen-fans" aria-label="خريطة الجمهور ومنافسة الولايات">
+  <div class="section-title" style="margin-top:4px"><h2>خريطة الجمهور ومنافسة الولايات</h2><span class="hint">★ قسم الجمهور ★</span></div>
+  <p class="small muted" style="margin:0 0 14px">هنا يجتمع جمهور الترجي من كل الولايات والمدن والجالية بالخارج: شارك مدينتك أو بلدك فقط دون أي موقع دقيق، وانضم لفريق ولايتك، فنقاط كل فريق هي مجموع نقاط مكشّخيه وكلها تبدأ من الصفر.</p>
+  <div class="section-title"><h2>خريطة جمهور الترجي</h2><span class="hint">اختيارية، مدينة/بلد فقط</span></div>
+  <div class="card">
+    <p class="small muted" style="margin-bottom:12px">يشارك المشجع مدينته أو بلده فقط، دون أي موقع دقيق. كل الأعداد تبدأ من الصفر.</p>
+    <div class="bar-row"><span class="city">تونس العاصمة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">صفاقس</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">سوسة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">الجالية بالخارج</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="field" style="margin-top:14px"><label for="fanCity">مدينتك أو بلدك (اختياري)</label>
+      <input id="fanCity" type="text" maxlength="40" placeholder="مثال: بنزرت"></div>
+    <button class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
+    <div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:16px" id="cityCompetition">
+      <div class="row"><b class="display" style="font-size:1.12rem">منافسة الولايات والمدن</b><span class="spacer"></span><span class="tag demo-tag">تبدأ من الصفر</span></div>
+      <p class="small muted" style="margin:6px 0 10px">نقاط كل مدينة أو ولاية هي مجموع نقاط مكشّخيها في التكهن والتشكيلة، وكلها تبدأ من الصفر. اختر فريقك وانضم إليه، وستُبرز مدينتك في الترتيب.</p>
+      <div id="cityList"></div>
+      <div class="field" style="margin-top:14px"><label for="cityTeam">فريق مدينتك أو ولايتك</label>
+        <select id="cityTeam">
+          <option>تونس العاصمة</option><option>الجالية بالخارج</option><option>صفاقس</option>
+          <option>سوسة</option><option>نابل</option><option>بنزرت</option><option>القيروان</option>
+        </select></div>
+      <button class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
+      <p class="small muted" id="cityTeamMsg" aria-live="polite" style="margin-top:9px">لم تنضم بعد إلى فريق مدينة.</p>
+    </div>
+
+  </div>
+
+  <button class="btn ghost" type="button" data-open-screen="home" style="width:100%;margin-top:6px">عودة للرئيسية</button>
+</section>
+
 <!-- ============ المباريات ============ -->
+
+<section class="screen branch-screen" id="screen-branch-football" aria-label="قسم كرة القدم">
+  <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="true">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
+  <div class="branch-hero"><img src="images/football.jpg" alt="كرة القدم في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة القدم</h2><p>خطوط القميص والمدرجات · أخبار ومباريات وترتيب وتكهن وتصويت</p></div></div>
+  <div class="branch-actions">
+    <button class="btn yellow" type="button" data-branch-predict="football">تكهّن كرة القدم</button>
+    <button class="btn" type="button" data-branch-vote="fRound">صوّت في كرة القدم</button>
+    <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
+  </div>
+  <div class="section-title"><h2>أخبار كرة القدم</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div data-branch-news="football"></div>
+  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة القدم فقط</span></div>
+  <div data-branch-fixtures="football"></div>
+  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">كرة القدم فقط</span></div>
+  <div data-branch-results="football"></div>
+  <div class="section-title"><h2>ترتيب كرة القدم</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div data-branch-standings="football"></div>
+  <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
+  <div data-branch-stream="football"></div>
+</section>
+
+<section class="screen branch-screen" id="screen-branch-handball" aria-label="قسم كرة اليد">
+  <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="true">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
+  <div class="branch-hero"><img src="images/handball.jpg" alt="كرة اليد في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة اليد</h2><p>سرعة القاعة وخطوطها المائلة · أخبار ومباريات وترتيب وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-actions">
+    <button class="btn yellow" type="button" data-branch-predict="handball">تكهّن كرة اليد</button>
+    <button class="btn" type="button" data-branch-vote="hRound">صوّت في كرة اليد</button>
+    <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
+  </div>
+  <div class="section-title"><h2>أخبار كرة اليد</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div data-branch-news="handball"></div>
+  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة اليد فقط</span></div>
+  <div data-branch-fixtures="handball"></div>
+  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">كرة اليد فقط</span></div>
+  <div data-branch-results="handball"></div>
+  <div class="section-title"><h2>ترتيب كرة اليد</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div data-branch-standings="handball"></div>
+  <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
+  <div data-branch-stream="handball"></div>
+</section>
+
+<section class="screen branch-screen" id="screen-branch-volleyball" aria-label="قسم الكرة الطائرة">
+  <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="true">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
+  <div class="branch-hero"><img src="images/volleyball.jpg" alt="الكرة الطائرة في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>الكرة الطائرة</h2><p>خطوط الشبكة الأفقية · أخبار ومباريات وترتيب وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-actions">
+    <button class="btn yellow" type="button" data-branch-predict="volleyball">تكهّن الكرة الطائرة</button>
+    <button class="btn" type="button" data-branch-vote="vRound">صوّت في الكرة الطائرة</button>
+    <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
+  </div>
+  <div class="section-title"><h2>أخبار الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div data-branch-news="volleyball"></div>
+  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
+  <div data-branch-fixtures="volleyball"></div>
+  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">الكرة الطائرة فقط</span></div>
+  <div data-branch-results="volleyball"></div>
+  <div class="section-title"><h2>ترتيب الكرة الطائرة</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div data-branch-standings="volleyball"></div>
+  <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
+  <div data-branch-stream="volleyball"></div>
+</section>
+
 <section class="screen" id="screen-matches" aria-label="المباريات">
   <div class="section-title" style="margin-top:4px"><h2>آخر النتائج</h2><span class="hint">نتائج حقيقية محدّثة في 13 ديسمبر 2026</span></div>
   <div class="switch-row">
@@ -2337,56 +2492,16 @@ body.lite #dw-intro{display:none!important}
     <div class="body"><p class="muted">ستة لاعبين لكل فريق، والمباراة من خمسة أشواط كحد أقصى: الشوط إلى 25 نقطة بفارق نقطتين، والشوط الفاصل إلى 15. لكل فريق ثلاث لمسات كحد أقصى قبل عبور الكرة الشبكة.</p></div>
   </details>
 
-  <div class="section-title"><h2>خريطة جمهور الترجي</h2><span class="hint">اختيارية، مدينة/بلد فقط</span></div>
-  <div class="card">
-    <p class="small muted" style="margin-bottom:12px">يشارك المشجع مدينته أو بلده فقط، دون أي موقع دقيق. كل الأعداد تبدأ من الصفر.</p>
-    <div class="bar-row"><span class="city">تونس العاصمة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">صفاقس</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">سوسة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">الجالية بالخارج</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="field" style="margin-top:14px"><label for="fanCity">مدينتك أو بلدك (اختياري)</label>
-      <input id="fanCity" type="text" maxlength="40" placeholder="مثال: بنزرت"></div>
-    <button class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
-    <div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:16px" id="cityCompetition">
-      <div class="row"><b class="display" style="font-size:1.12rem">منافسة الولايات والمدن</b><span class="spacer"></span><span class="tag demo-tag">تبدأ من الصفر</span></div>
-      <p class="small muted" style="margin:6px 0 10px">نقاط كل مدينة أو ولاية هي مجموع نقاط مكشّخيها في التكهن والتشكيلة، وكلها تبدأ من الصفر. اختر فريقك وانضم إليه، وستُبرز مدينتك في الترتيب.</p>
-      <div id="cityList"></div>
-      <div class="field" style="margin-top:14px"><label for="cityTeam">فريق مدينتك أو ولايتك</label>
-        <select id="cityTeam">
-          <option>تونس العاصمة</option><option>الجالية بالخارج</option><option>صفاقس</option>
-          <option>سوسة</option><option>نابل</option><option>بنزرت</option><option>القيروان</option>
-        </select></div>
-      <button class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
-      <p class="small muted" id="cityTeamMsg" aria-live="polite" style="margin-top:9px">لم تنضم بعد إلى فريق مدينة.</p>
-    </div>
-
+  <div class="section-title"><h2>خريطة الجمهور ومنافسة الولايات</h2><span class="hint">قسم مستقل</span></div>
+  <div class="card feature-card gold-top">
+    <p class="small muted" style="margin:0 0 12px">خريطة جمهور الترجي ومنافسة الولايات والمدن في قسمهما الخاص: اختر مدينتك أو ولايتك، وانضم لفريقها، وتابع ترتيب الولايات بالنقاط من الصفر.</p>
+    <button class="btn yellow" type="button" data-open-screen="fans" style="width:100%">افتح خريطة الجمهور ومنافسة الولايات</button>
   </div>
 
   <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">13 ديسمبر 2026</span></div>
   <div class="card">
-    <div class="audio">
-      <button class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
-        <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div style="flex:1">
-        <b class="display">نشرة الأحد 13 ديسمبر 2026</b>
-        <div class="progress" id="audioSeek" style="margin:8px 0" title="اضغط للتنقل في النشرة"><i id="audioProgress"></i></div>
-        <span class="small muted" id="audioTime">0:00 / 1:23 — أهم أخبار الفروع الثلاثة، اضغط زر التشغيل للاستماع</span>
-      </div>
-    </div>
-    <audio id="nashraAudio" src="audio/nashra-2026-12-13-v2.mp3" type="audio/mpeg" preload="metadata"></audio>
-    <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
-    <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
-    <details class="nashra-text">
-      <summary>نص النشرة</summary>
-      <div class="body">
-        <p>نشرة دم وذهب اليومية، الأحد الثالث عشر من ديسمبر ألفين وستة وعشرين. أهلًا بكم يا مكشّخين.</p>
-        <p>كرة القدم: تعادل الترجي اليوم مع الملعب التونسي بهدف لمثله في ملعب الهادي النيفر، ضمن مباراة مؤجلة من الجولة العاشرة. تقدّم الملعب التونسي بهدف يوسف أومارو في الدقيقة التاسعة والعشرين، وعادل لوكاس ريبيرو للترجي في الدقيقة الثانية والثمانين. وبقي الترجي ثانيًا في البطولة بواحد وعشرين نقطة، خلف اتحاد بن قردان بفارق الأهداف. كما أُعلن رسميًا تأجيل كأس السوبر بين النادي الإفريقي والترجي إلى موعد يُحدد لاحقًا.</p>
-        <p>كرة اليد: يواصل الترجي صدارته لبطولة النخبة بالعلامة الكاملة، بأربعة عشر فوزًا من أربع عشرة مباراة واثنتين وأربعين نقطة، وآخر انتصاراته كان على مكارم المهدية بتسعة وعشرين هدفًا مقابل اثنين وعشرين.</p>
-        <p>الكرة الطائرة: فاز أكابر الترجي أمس في صفاقس على النادي الصفاقسي بثلاثة أشواط مقابل شوط واحد، وتصدّروا مجموعتهم بثماني عشرة نقطة بعد سبع جولات. أما الكبريات فخسرن أمام النادي الصفاقسي بشوطين مقابل ثلاثة أشواط في مباراة متقاربة.</p>
-        <p>هذه كانت نشرة اليوم. دم وذهب، دائمًا مع الترجي.</p>
-      </div>
-    </details>
+    <p class="small muted" style="margin:0 0 12px">النشرة اليومية أصبحت في الصفحة الرئيسية، بعد بطاقة طريق النجمة الخامسة.</p>
+    <button class="btn yellow" id="goHomeNashra" type="button" style="width:100%">استمع إلى النشرة في الرئيسية</button>
   </div>
 
   <div class="section-title"><h2>بطاقات مشاركة جاهزة</h2><span class="hint">معاينة</span></div>
@@ -2429,17 +2544,41 @@ body.lite #dw-intro{display:none!important}
     <button class="switch" id="fontToggle" role="switch" aria-checked="false" aria-label="الخط الكبير"></button>
   </div>
 
-  <div class="section-title"><h2>أرشيف المواسم</h2></div>
+  <div class="section-title"><h2>أرشيف المواسم</h2><span class="hint">تقارير موثقة بالفرع</span></div>
   <div class="card">
     <div class="field"><label for="seasonSelect">اختر موسمًا</label>
       <select id="seasonSelect">
-        <option value="s1">الموسم الأحدث</option>
-        <option value="s2">الموسم السابق</option>
-        <option value="s3">موسم تاريخي</option>
+        <option value="s1">موسم 2026-2027 — الجاري حتى 13 ديسمبر 2026</option>
+        <option value="s2">أحدث الألقاب الموثقة</option>
+        <option value="s3">الخزينة الكاملة والذاكرة التاريخية</option>
       </select></div>
-    <p class="muted" id="seasonOut">صفحة الموسم تجمع النتائج والألقاب والتشكيلات وأهم الأخبار.</p>
+    <p class="muted" id="seasonOut">موسم 2026-2027 حتى 13 ديسمبر 2026: كرة القدم ثاني البطولة بـ21 نقطة ومتصدر مجموعته إفريقيًا بـ6 نقاط، كرة اليد بالعلامة الكاملة 42 نقطة، والكرة الطائرة بطل السوبر ومتصدر مجموعته بـ18 نقطة. افتح بطاقة الموسم أسفله للتقرير الكامل.</p>
   </div>
-
+  <details open>
+    <summary>موسم 2026-2027 — تقرير حتى 13 ديسمبر 2026</summary>
+    <div class="body">
+      <p><b>كرة القدم:</b> ثاني الرابطة المحترفة الأولى بـ21 نقطة من 10 مباريات (6 فوز و3 تعادل وهزيمة)، آخرها التعادل 1–1 مع الملعب التونسي في مباراة مؤجلة من الجولة العاشرة (أومارو د29، لوكاس ريبيرو د82). إفريقيًا يتصدر المجموعة الأولى لدوري الأبطال بـ6 نقاط من مباراتين، منها الفوز 3–1 على نواذيبو في نواكشوط بهدف الترجي رقم 500 في المسابقة. أُعلن رسميًا تأجيل كأس السوبر أمام النادي الإفريقي، الذي كان مقررًا في 31 جانفي 2027، إلى موعد يُحدد لاحقًا، وأصدر النادي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي. المواعيد المؤكدة القادمة: بيترو أتلتيكو 18 ديسمبر 2026 برادس، ثم الجرجيسي وبن قردان والبنزرتي في البطولة.</p>
+      <p><b>كرة اليد:</b> صدارة بطولة النخبة بالعلامة الكاملة بعد الجولة 14: 14 فوزًا من 14 مباراة و42 نقطة، آخرها الفوز 29–22 على مكارم المهدية، وقبلها 31–27 على جمعية الحمامات.</p>
+      <p><b>الكرة الطائرة:</b> تتويج أكابر الرجال بكأس السوبر في 27 نوفمبر 2026 بالفوز 3–1 على النجم الساحلي بقصر الرياضة بالمنزه، وصدارة المجموعة الأولى في القسم الوطني أ بـ18 نقطة بعد 7 جولات، آخرها الفوز 3–1 في صفاقس على النادي الصفاقسي. كبريات الترجي خسرن نهائي السوبر 2–3 أمام النادي النسائي بقرطاج، ثم 2–3 أمام النادي الصفاقسي.</p>
+    </div>
+  </details>
+  <details>
+    <summary>أحدث الألقاب الموثقة بالسنة</summary>
+    <div class="body">
+      <p><b>كرة القدم:</b> بطولة تونس الأخيرة موسم 2024-2025 وهي اللقب 34، كأس تونس الأخيرة موسم 2025-2026 وهي اللقب 17، وكأس السوبر التونسية الأخيرة سنة 2025 وهي اللقب 8.</p>
+      <p><b>الكرة الطائرة:</b> كأس السوبر في 27 نوفمبر 2026 بالفوز 3–1 على النجم الساحلي، دون ذكر رقم اللقب لأنه قيد التحقق وخارج العدّاد.</p>
+      <p class="muted">لا نعرض هنا نتائج مواسم سابقة غير موثقة لدينا؛ يُضاف كل موسم بتقريره عند توثيقه.</p>
+    </div>
+  </details>
+  <details>
+    <summary>الخزينة الكاملة والذاكرة التاريخية</summary>
+    <div class="body">
+      <p><b>كرة القدم:</b> 34 بطولة تونس، 17 كأس تونس، 8 كؤوس سوبر تونسية، 4 دوري أبطال إفريقيا — والنجمة الخامسة هي الحلم القادم — إضافة إلى كأس الكؤوس الإفريقية وكأس الاتحاد الإفريقي والسوبر الإفريقي والكأس الأفروآسيوية مرة لكل منها، و3 كؤوس عربية للأندية البطلة.</p>
+      <p><b>كرة اليد:</b> 38 بطولة، 32 كأسًا، دوري أبطال إفريقيا مرتين، و7 بطولات عربية للأندية البطلة.</p>
+      <p><b>الكرة الطائرة رجال:</b> 26 بطولة، 24 كأسًا، 5 بطولات إفريقيا للأندية البطلة، وبطولتان عربيتان. عدد كؤوس السوبر قيد التحقق ولا يُعرض كرقم نهائي.</p>
+      <p><b>من الذاكرة:</b> عند تأسيس الترجي سنة 1919 كانت ألوانه الأبيض والأخضر، قبل اعتماد الأحمر والأصفر سنة 1920 بفضل الشاذلي زويتن، فصارت ألوان الدم والذهب.</p>
+    </div>
+  </details>
 
   <div class="section-title"><h2>صندوق الاقتراحات</h2><span class="hint">اقترح وصوّت</span></div>
   <div class="card feature-card" id="suggestionBox">
@@ -2562,6 +2701,49 @@ body.lite #dw-intro{display:none!important}
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
+<script>
+/* Branch pages: clone the single existing data into each branch section,
+   so home/matches/vote stay the one source and nothing contradicts. */
+(function(){
+"use strict";
+var names={football:"كرة القدم",handball:"كرة اليد",volleyball:"الكرة الطائرة"};
+function clean(node){var c=node.cloneNode(true);c.removeAttribute("id");Array.prototype.forEach.call(c.querySelectorAll("[id]"),function(el){el.removeAttribute("id")});c.removeAttribute("hidden");c.style.display="";return c}
+function fill(sel,nodes,empty){
+  var box=document.querySelector(sel);if(!box)return;
+  if(!nodes.length){box.innerHTML='<div class="card"><p class="muted">'+empty+'</p></div>';return}
+  nodes.forEach(function(n){box.appendChild(clean(n))});
+}
+Object.keys(names).forEach(function(key){
+  fill('[data-branch-news="'+key+'"]',document.querySelectorAll('#newsList .news[data-sport="'+key+'"]'),"لا أخبار بعد لهذا الفرع.");
+  var fixtures=Array.prototype.slice.call(document.querySelectorAll('#screen-matches .fixture-row[data-sport="'+key+'"]'));
+  if(key==="handball")fixtures=fixtures.concat(Array.prototype.slice.call(document.querySelectorAll('#screen-matches .fixture-row.handball')));
+  fill('[data-branch-fixtures="'+key+'"]',fixtures,"لا مباراة قادمة مؤكدة بعد لهذا الفرع، وتظهر هنا عند إعلانها رسميًا.");
+  fill('[data-branch-results="'+key+'"]',document.querySelectorAll('#screen-matches .card.match[data-sport="'+key+'"]'),"لا نتائج بعد لهذا الفرع.");
+  var panel=document.querySelector('[data-standings-panel="'+key+'"]');
+  fill('[data-branch-standings="'+key+'"]',panel?[panel]:[],"الترتيب يُحدّث عند تأكيده.");
+  var streams=Array.prototype.filter.call(document.querySelectorAll('.stream-item'),function(el){return el.textContent.indexOf(names[key])>-1});
+  fill('[data-branch-stream="'+key+'"]',streams,"لا رابط بث داخل التطبيق لهذا الفرع حاليًا، ويظهر هنا عند تأكيد بث رسمي أو مأذون.");
+});
+function show(name){
+  Array.prototype.forEach.call(document.querySelectorAll(".screen"),function(sc){sc.classList.toggle("active",sc.id==="screen-"+name)});
+  Array.prototype.forEach.call(document.querySelectorAll("nav button"),function(b){
+    if(b.dataset.nav===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",function(e){
+  var scr=e.target.closest?e.target.closest("[data-open-screen]"):null;
+  if(scr){show(scr.getAttribute("data-open-screen"));return}
+  var open=e.target.closest?e.target.closest("[data-branch-open]"):null;
+  if(open){var k=open.getAttribute("data-branch-open");show(k==="home"?"home":"branch-"+k);return}
+  var pred=e.target.closest?e.target.closest("[data-branch-predict]"):null;
+  if(pred){show("vote");var card=document.querySelector('[data-branch-card="'+pred.getAttribute("data-branch-predict")+'"]');if(card)setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"})},60);return}
+  var vote=e.target.closest?e.target.closest("[data-branch-vote]"):null;
+  if(vote){show("vote");var chip=document.querySelector('#voteTabs .chip[data-key="'+vote.getAttribute("data-branch-vote")+'"]');if(chip)chip.click();var tabs=document.querySelector("#voteTabs");if(tabs)setTimeout(function(){tabs.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+});
+})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -4336,6 +4518,15 @@ $("#audioSeek").addEventListener("click",function(e){
   nashra.currentTime=Math.max(0,Math.min(ratio,1))*nashra.duration;
   nashraLabel();
 });
+var goHomeNashraBtn=$("#goHomeNashra");
+if(goHomeNashraBtn)goHomeNashraBtn.addEventListener("click",function(){
+  var navBtn=$('nav button[data-nav="home"]');
+  if(navBtn)navBtn.click();
+  setTimeout(function(){
+    var card=$("#homeNashra");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  },80);
+});
 
 /* share cards */
 var shareData={
@@ -4375,9 +4566,9 @@ bindSwitch("fontToggle",function(on){
 
 /* seasons archive */
 var seasons={
-  s1:"الموسم الأحدث: النتائج والألقاب والتشكيلات وأهم أخبار الفروع الثلاثة في صفحة واحدة.",
-  s2:"الموسم السابق: أرشيف كامل قابل للبحث بالفرع والمسابقة.",
-  s3:"موسم تاريخي: ذاكرة موثقة، مرتبطة بقسم ذاكرة باب سويقة."
+  s1:"موسم 2026-2027 حتى 13 ديسمبر 2026: كرة القدم ثاني البطولة بـ21 نقطة ومتصدر مجموعته إفريقيًا بـ6 نقاط، كرة اليد بالعلامة الكاملة 42 نقطة، والكرة الطائرة بطل السوبر ومتصدر مجموعته بـ18 نقطة. افتح بطاقة الموسم أسفله للتقرير الكامل.",
+  s2:"أحدث الألقاب الموثقة: بطولة تونس 2024-2025 (34)، كأس تونس 2025-2026 (17)، السوبر التونسية 2025 (8)، وسوبر الكرة الطائرة في 27 نوفمبر 2026 دون رقم لقب قيد التحقق.",
+  s3:"الخزينة: قدم 34/17/8/4، يد 38/32/2/7، طائرة 26/24/5/2، ومن الذاكرة ألوان 1919 البيضاء والخضراء قبل الدم والذهب سنة 1920."
 };
 $("#seasonSelect").addEventListener("change",function(){$("#seasonOut").textContent=seasons[this.value]});
 

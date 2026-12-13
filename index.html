@@ -2313,6 +2313,8 @@ body.lite #dw-intro{display:none!important}
       </div>
     </div>
     <audio id="nashraAudio" src="audio/nashra-2026-12-13-v2.mp3" type="audio/mpeg" preload="metadata"></audio>
+    <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
+    <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
     <details class="nashra-text">
       <summary>نص النشرة</summary>
       <div class="body">
@@ -2519,17 +2521,104 @@ function copyText(text,msg){
 var SB_URL="https://taoxmkpdijsscbzyzgtw.supabase.co";
 var SB_KEY="sb_publishable_Bd2S7S_D8hTTUd7LzZD5Zw_pRRFglqo";
 var SB_SESSION_KEY="dam-wa-dhahab-session";
+var SB_ACCOUNT_KEY="dam-wa-dhahab-account";
+var SB_REFRESH_LEAD_MS=120000;
 var sbSession=null,sbProfiles={},sbBusy=false;
-function sbSaveSession(sess){
-  sbSession=sess;
+var sbRefreshPromise=null,sbRefreshPromiseToken=null;
+var sbRefreshTimer=null,sbRefreshRetryTimer=null,sbRefreshRetryDelay=15000;
+var sbSessionListenersReady=false;
+function sbNormalizeSession(sess){
+  if(!sess||typeof sess!=="object")return null;
+  var out={};
+  Object.keys(sess).forEach(function(k){out[k]=sess[k]});
+  if(!out.user&&sbSession&&sbSession.user)out.user=sbSession.user;
+  var exp=Number(out.expires_at);
+  if(!exp&&out.expires_in)
+    exp=Math.floor(Date.now()/1000)+Number(out.expires_in);
+  if(exp)out.expires_at=exp;
+  return out;
+}
+function sbClearRefreshTimers(){
+  if(sbRefreshTimer){clearTimeout(sbRefreshTimer);sbRefreshTimer=null}
+  if(sbRefreshRetryTimer){clearTimeout(sbRefreshRetryTimer);sbRefreshRetryTimer=null}
+}
+function sbSaveAccountSnapshot(acc){
   try{
-    if(sess)localStorage.setItem(SB_SESSION_KEY,JSON.stringify(sess));
-    else localStorage.removeItem(SB_SESSION_KEY);
+    if(acc&&acc.id)localStorage.setItem(SB_ACCOUNT_KEY,JSON.stringify({
+      id:acc.id,name:acc.name||"",username:acc.username||"",
+      city:acc.city||"",contact:acc.contact||""
+    }));
+    else localStorage.removeItem(SB_ACCOUNT_KEY);
   }catch(e){}
+}
+function sbLoadAccountSnapshot(userId){
+  try{
+    var raw=localStorage.getItem(SB_ACCOUNT_KEY);
+    var acc=raw?JSON.parse(raw):null;
+    return acc&&acc.id&&(!userId||acc.id===userId)?acc:null;
+  }catch(e){return null}
+}
+function sbSaveSession(sess,skipStorage){
+  sbSession=sbNormalizeSession(sess);
+  try{
+    if(!skipStorage){
+      if(sbSession)localStorage.setItem(SB_SESSION_KEY,JSON.stringify(sbSession));
+      else localStorage.removeItem(SB_SESSION_KEY);
+    }
+  }catch(e){}
+  if(sbSession)sbScheduleSessionRefresh();
+  else{
+    sbClearRefreshTimers();
+    sbRefreshRetryDelay=15000;
+    sbSaveAccountSnapshot(null);
+  }
+  return sbSession;
 }
 function sbLoadStoredSession(){
   try{var raw=localStorage.getItem(SB_SESSION_KEY);return raw?JSON.parse(raw):null}
   catch(e){return null}
+}
+function sbSessionExpiresMs(sess){
+  sess=sess||sbSession;
+  return sess&&sess.expires_at?Number(sess.expires_at)*1000:0;
+}
+function sbSessionNeedsRefresh(sess,leadMs){
+  sess=sess||sbSession;
+  if(!sess||!sess.refresh_token)return false;
+  var exp=sbSessionExpiresMs(sess);
+  return !exp||exp-Date.now()<=(leadMs==null?SB_REFRESH_LEAD_MS:leadMs);
+}
+function sbScheduleSessionRefresh(){
+  if(sbRefreshTimer){clearTimeout(sbRefreshTimer);sbRefreshTimer=null}
+  if(!sbSession||!sbSession.refresh_token)return;
+  var exp=sbSessionExpiresMs(sbSession);
+  var delay=exp?exp-Date.now()-SB_REFRESH_LEAD_MS:1000;
+  /* Access tokens normally live an hour. The cap also keeps very long
+     expiries inside setTimeout's range; the timer recalculates then. */
+  delay=Math.max(1000,Math.min(delay,2147000000));
+  sbRefreshTimer=setTimeout(function(){
+    sbRefreshTimer=null;
+    sbRefreshSession().catch(function(){});
+  },delay);
+}
+function sbScheduleRefreshRetry(token){
+  if(sbRefreshRetryTimer)clearTimeout(sbRefreshRetryTimer);
+  var delay=sbRefreshRetryDelay;
+  sbRefreshRetryDelay=Math.min(sbRefreshRetryDelay*2,300000);
+  sbRefreshRetryTimer=setTimeout(function(){
+    sbRefreshRetryTimer=null;
+    if(sbSession&&sbSession.refresh_token===token)
+      sbRefreshSession().catch(function(){});
+  },delay);
+}
+function sbAdoptStoredSessionIfNewer(){
+  var stored=sbNormalizeSession(sbLoadStoredSession());
+  if(stored&&stored.refresh_token&&
+     (!sbSession||stored.refresh_token!==sbSession.refresh_token)){
+    sbSaveSession(stored,true);
+    return stored;
+  }
+  return null;
 }
 function sbError(status,data){
   var msg=(data&&(data.msg||data.message||data.error_description||data.error||data.hint))||"";
@@ -2537,10 +2626,11 @@ function sbError(status,data){
   err.status=status;err.data=data||{};err.code=(data&&data.code)||"";
   return err;
 }
-function sbFetch(path,opts){
+function sbFetchOnce(path,opts){
   opts=opts||{};
   var headers={"apikey":SB_KEY,"Content-Type":"application/json"};
-  headers["Authorization"]="Bearer "+((sbSession&&sbSession.access_token)||SB_KEY);
+  headers["Authorization"]="Bearer "+(opts.useAnonKey?SB_KEY:
+    ((sbSession&&sbSession.access_token)||SB_KEY));
   if(opts.prefer)headers["Prefer"]=opts.prefer;
   return fetch(SB_URL+path,{
     method:opts.method||"GET",headers:headers,
@@ -2554,17 +2644,134 @@ function sbFetch(path,opts){
     });
   });
 }
-function sbRefreshSession(){
-  if(!sbSession||!sbSession.refresh_token)return Promise.reject(new Error("no session"));
-  return sbFetch("/auth/v1/token?grant_type=refresh_token",{
-    method:"POST",body:{refresh_token:sbSession.refresh_token}
-  }).then(function(data){sbSaveSession(data);return data});
+function sbFetch(path,opts){
+  opts=opts||{};
+  var isAuth=path.indexOf("/auth/v1/")===0;
+  var prepare=(!isAuth&&sbSessionNeedsRefresh())?
+    sbRefreshSession().catch(function(){return null}):Promise.resolve(null);
+  return prepare.then(function(){return sbFetchOnce(path,opts)})
+   .catch(function(err){
+     /* A 401 can simply mean the access token expired while the app was
+        open. Renew once and replay the request; a network failure during
+        renewal keeps the saved session and visible account intact. */
+     if(!isAuth&&sbSession&&sbSession.refresh_token&&err&&err.status===401&&
+        !opts._retriedAfterRefresh){
+       return sbRefreshSession().then(function(){
+         var retry={};Object.keys(opts).forEach(function(k){retry[k]=opts[k]});
+         retry._retriedAfterRefresh=true;
+         return sbFetch(path,retry);
+       },function(){throw err});
+     }
+     throw err;
+   });
 }
-function sbEnsureFresh(){
+function sbIsInvalidRefreshError(err){
+  if(!err||!err.status)return false;
+  var data=err.data||{};
+  var text=String((data.error_code||"")+" "+(data.code||"")+" "+
+    (err.message||"")).toLowerCase();
+  return text.indexOf("invalid_grant")>-1||
+    text.indexOf("invalid refresh token")>-1||
+    text.indexOf("refresh token not found")>-1||
+    text.indexOf("refresh token already used")>-1||
+    text.indexOf("refresh_token_not_found")>-1||
+    text.indexOf("refresh_token_already_used")>-1||
+    text.indexOf("session_not_found")>-1||
+    text.indexOf("session not found")>-1;
+}
+function sbRefreshSession(){
+  /* Another tab may already have rotated the refresh token. */
+  var adopted=sbAdoptStoredSessionIfNewer();
+  if(adopted&&!sbSessionNeedsRefresh(adopted,0))
+    return Promise.resolve(adopted);
+  if(!sbSession||!sbSession.refresh_token)
+    return Promise.reject(new Error("no session"));
+  var token=sbSession.refresh_token;
+  if(sbRefreshPromise&&sbRefreshPromiseToken===token)
+    return sbRefreshPromise;
+  if(sbRefreshRetryTimer){clearTimeout(sbRefreshRetryTimer);sbRefreshRetryTimer=null}
+  sbRefreshPromiseToken=token;
+  sbRefreshPromise=sbFetchOnce("/auth/v1/token?grant_type=refresh_token",{
+    method:"POST",useAnonKey:true,body:{refresh_token:token}
+  }).then(function(data){
+    /* Do not resurrect a session after logout, or overwrite a newer login. */
+    if(!sbSession||sbSession.refresh_token!==token)
+      return sbSession;
+    sbRefreshRetryDelay=15000;
+    return sbSaveSession(data);
+  }).catch(function(err){
+    if(!sbSession||sbSession.refresh_token!==token)
+      return sbSession;
+    /* If another tab won the rotation race, adopt its fresh session. */
+    var newer=sbAdoptStoredSessionIfNewer();
+    if(newer&&newer.refresh_token!==token)return newer;
+    if(sbIsInvalidRefreshError(err)){
+      /* Only a definitive server rejection ends the saved session.
+         Offline, DNS, timeout, 429 and 5xx failures never sign the
+         fan out: keep the account visible and retry automatically. */
+      sbSaveSession(null);
+      account=null;
+      if(typeof updateAuthUI==="function")updateAuthUI();
+    }else{
+      sbScheduleRefreshRetry(token);
+    }
+    throw err;
+  }).then(function(result){
+    if(sbRefreshPromiseToken===token){
+      sbRefreshPromise=null;sbRefreshPromiseToken=null;
+    }
+    return result;
+  },function(err){
+    if(sbRefreshPromiseToken===token){
+      sbRefreshPromise=null;sbRefreshPromiseToken=null;
+    }
+    throw err;
+  });
+  return sbRefreshPromise;
+}
+function sbEnsureFresh(force){
+  sbAdoptStoredSessionIfNewer();
   if(!sbSession)return Promise.resolve(null);
-  var exp=sbSession.expires_at?sbSession.expires_at*1000:0;
-  if(exp&&exp-Date.now()>60000)return Promise.resolve(sbSession);
-  return sbRefreshSession().catch(function(){sbSaveSession(null);return null});
+  sbScheduleSessionRefresh();
+  if(!force&&!sbSessionNeedsRefresh())
+    return Promise.resolve(sbSession);
+  return sbRefreshSession().catch(function(){
+    /* Transient renewal failure: the saved session/account stay put. */
+    return sbSession;
+  });
+}
+function sbInstallSessionListeners(){
+  if(sbSessionListenersReady)return;
+  sbSessionListenersReady=true;
+  window.addEventListener("online",function(){
+    if(sbSession&&sbSessionNeedsRefresh())
+      sbRefreshSession().catch(function(){});
+    else sbScheduleSessionRefresh();
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState!=="visible"||!sbSession)return;
+    if(sbSessionNeedsRefresh())sbRefreshSession().catch(function(){});
+    else sbScheduleSessionRefresh();
+  });
+  window.addEventListener("storage",function(e){
+    if(e.key!==SB_SESSION_KEY)return;
+    var stored=sbNormalizeSession(sbLoadStoredSession());
+    if(stored&&stored.refresh_token){
+      if(!sbSession||stored.refresh_token!==sbSession.refresh_token){
+        sbSaveSession(stored,true);
+        if(stored.user){
+          account=sbProfileToAccount(null,stored.user,
+            sbLoadAccountSnapshot(stored.user.id));
+          updateAuthUI();
+        }
+      }
+    }else if(sbSession){
+      /* Logout in another tab is still the fan's own choice. */
+      sbSaveSession(null,true);
+      sbSaveAccountSnapshot(null);
+      account=null;updateAuthUI();
+    }
+  });
 }
 function sbArabicError(err,fallback){
   var m=String((err&&err.message)||"").toLowerCase();
@@ -2579,7 +2786,7 @@ function sbArabicError(err,fallback){
   if(m.indexOf("invalid email")>-1||m.indexOf("unable to validate email")>-1)
     return "اكتب بريدًا إلكترونيًا صحيحًا.";
   if(err&&(err.status===401||err.status===403))
-    return "انتهت جلستك — سجّل الدخول من جديد.";
+    return "تعذّر تأكيد جلستك الآن — حسابك ما زال محفوظًا، تحقق من الاتصال وحاول مجددًا.";
   if(!err||!err.status)
     return "تعذّر الاتصال بقاعدة البيانات — تحقق من الإنترنت وحاول مجددًا. يمكنك متابعة التصفح كزائر.";
   return fallback||"حدث خطأ غير متوقع — حاول مجددًا بعد لحظات.";
@@ -2623,11 +2830,15 @@ function sbAfterLogin(fallback){
   if(!user)return Promise.reject(new Error("no user"));
   /* Show the signed-in account immediately from the session/registration
      data; fetching or creating the profile must never hide it. */
-  account=sbProfileToAccount(null,user,fallback);
+  account=sbProfileToAccount(null,user,fallback||sbLoadAccountSnapshot(user.id));
+  sbSaveAccountSnapshot(account);
   updateAuthUI();
   return sbEnsureProfile(user,fallback).catch(function(){return null})
    .then(function(profile){
-    if(profile)account=sbProfileToAccount(profile,user,fallback);
+    if(profile){
+      account=sbProfileToAccount(profile,user,fallback);
+      sbSaveAccountSnapshot(account);
+    }
     if(account.city&&$("#fanCity")&&!$("#fanCity").value)$("#fanCity").value=account.city;
     updateAuthUI();
     return sbLoadUserData().then(function(){return account});
@@ -2933,16 +3144,27 @@ function syncOwnerStats(){
   });
 }
 function sbInit(){
-  sbSession=sbLoadStoredSession();
+  sbInstallSessionListeners();
+  var stored=sbLoadStoredSession();
+  if(stored)sbSaveSession(stored,true);
   if(sbSession&&sbSession.user){
-    /* Restore the visible account at once, before any network request. */
-    account=sbProfileToAccount(null,sbSession.user);
+    /* Restore the visible account at once, before any network request.
+       Signing in once is enough: this saved session is renewed below
+       and then proactively before every access-token expiry. */
+    account=sbProfileToAccount(null,sbSession.user,
+      sbLoadAccountSnapshot(sbSession.user.id));
     updateAuthUI();
   }
-  sbEnsureFresh().then(function(sess){
+  /* Renew on opening the app too. If renewal cannot reach the server,
+     sbEnsureFresh returns the saved session instead of signing out. */
+  sbEnsureFresh(true).then(function(sess){
     if(sess&&sess.user){
       return sbAfterLogin(null).catch(function(){
-        account=sbProfileToAccount(null,sess.user);updateAuthUI();
+        if(sbSession&&sbSession.user){
+          account=sbProfileToAccount(null,sbSession.user,
+            sbLoadAccountSnapshot(sbSession.user.id));
+          updateAuthUI();
+        }
         return sbLoadPublicData();
       });
     }
@@ -3948,18 +4170,39 @@ function nashraIcon(){
   $("#audioIcon").innerHTML=playing?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
   $("#audioBtn").setAttribute("aria-label",playing?"إيقاف النشرة اليومية مؤقتًا":"تشغيل النشرة اليومية");
 }
+var nashraSrcs=["audio/nashra-2026-12-13-v2.mp3","audio/nashra-2026-12-13.mp3"],nashraSrcIdx=0,nashraWantPlay=false;
+function nashraMsg(t){$("#audioMsg").textContent=t||"";$("#audioRetry").hidden=!t}
+function nashraFail(){
+  if(nashraSrcIdx<nashraSrcs.length-1){
+    nashraSrcIdx++;nashra.src=nashraSrcs[nashraSrcIdx];nashra.load();
+    if(nashraWantPlay)nashraTryPlay();
+    return;
+  }
+  nashraWantPlay=false;nashraIcon();
+  nashraMsg("تعذّر تشغيل النشرة اليومية. تحقق من الاتصال ثم اضغط إعادة المحاولة.");
+}
+function nashraTryPlay(){
+  nashraWantPlay=true;nashraMsg("");
+  $("#audioTime").textContent="جارٍ تحميل النشرة…";
+  var p;
+  try{p=nashra.play()}catch(e){nashraFail();return}
+  if(p&&p.catch)p.catch(function(){nashraFail()});
+}
 $("#audioBtn").addEventListener("click",function(){
-  if(nashra.paused){
-    var p=nashra.play();
-    if(p&&p.catch)p.catch(function(){toast("تعذّر تشغيل النشرة، تحقق من الاتصال وحاول مجددًا")});
-  }else nashra.pause();
+  if(nashra.paused)nashraTryPlay();
+  else{nashraWantPlay=false;nashra.pause()}
 });
-nashra.addEventListener("play",function(){nashraIcon();nashraLabel()});
+$("#audioRetry").addEventListener("click",function(){
+  nashraSrcIdx=0;nashra.src=nashraSrcs[0];nashra.load();nashraTryPlay();
+});
+nashra.addEventListener("play",function(){nashraMsg("");nashraIcon();nashraLabel()});
+nashra.addEventListener("playing",function(){nashraMsg("");nashraIcon();nashraLabel()});
+nashra.addEventListener("waiting",function(){$("#audioTime").textContent="جارٍ تحميل النشرة…"});
 nashra.addEventListener("pause",function(){nashraIcon();nashraLabel()});
-nashra.addEventListener("ended",function(){nashra.currentTime=0;nashraIcon();nashraLabel();toast("انتهت نشرة اليوم — دم وذهب، دائمًا مع الترجي")});
+nashra.addEventListener("ended",function(){nashraWantPlay=false;nashra.currentTime=0;nashraIcon();nashraLabel();toast("انتهت نشرة اليوم — دم وذهب، دائمًا مع الترجي")});
 nashra.addEventListener("timeupdate",nashraLabel);
 nashra.addEventListener("loadedmetadata",nashraLabel);
-nashra.addEventListener("error",function(){nashraIcon();toast("تعذّر تحميل النشرة اليومية، تحقق من الاتصال وحاول مجددًا")});
+nashra.addEventListener("error",function(){if(nashraWantPlay||nashraSrcIdx>0)nashraFail()},true);
 $("#audioSeek").addEventListener("click",function(e){
   if(!nashra.duration)return;
   var r=this.getBoundingClientRect();

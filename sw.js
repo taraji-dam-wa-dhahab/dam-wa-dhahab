@@ -1,5 +1,5 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
-const CACHE = "dam-wa-dhahab-v2";
+const CACHE = "dam-wa-dhahab-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -27,6 +27,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // البث والروابط الخارجية من الشبكة مباشرة
+  // الصوت والفيديو وطلبات النطاق (Range) من الشبكة مباشرة: اعتراضها وتخزينها يكسر التشغيل في بعض المتصفحات
+  if (req.headers.has("range") || req.destination === "audio" || req.destination === "video" ||
+      /\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname)) return;
 
   if (isPageRequest(req, url)) {
     // network-first للصفحة: أحدث نسخة دائمًا، والتخزين احتياطي دون إنترنت فقط

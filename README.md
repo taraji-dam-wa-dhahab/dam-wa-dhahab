@@ -3,13 +3,13 @@
 تطبيق أخبار **الترجي الرياضي التونسي** — كرة القدم وكرة اليد والكرة الطائرة.
 نسخة مجانية بالكامل: موقع PWA يُثبّت على الهاتف + ملف APK لأندرويد، دون أي متجر مدفوع.
 
-- **الرابط العام (بعد التفعيل):** https://zmcreative.github.io/dam-wa-dhahab/
+- **الرابط العام (بعد التفعيل):** https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/
 - **تحميل APK:** من قسم **Releases** في هذا المستودع.
 
-## خطوات صاحب الحساب (Zmcreative)
+## خطوات صاحب الحساب (taraji-dam-wa-dhahab)
 
 ### 1) إنشاء المستودع ورفع الملفات
-1. ادخل إلى GitHub بحسابك **Zmcreative** واضغط **New repository**.
+1. ادخل إلى GitHub بحسابك **taraji-dam-wa-dhahab** واضغط **New repository**.
 2. اسم المستودع: `dam-wa-dhahab` — واجعله **Public** (عامًا)، دون إضافة README أو .gitignore.
 3. اضغط **Create repository**، ثم **uploading an existing file**.
 4. اسحب كل ملفات هذه الحزمة (بما فيها مجلد `.github` ومجلد `icons`) إلى صفحة الرفع، ثم **Commit changes**.
@@ -19,7 +19,7 @@
 1. في المستودع: **Settings ← Pages**.
 2. عند **Build and deployment ← Source** اختر **Deploy from a branch**.
 3. الفرع: **main** والمجلد: **/ (root)** ثم **Save**.
-4. بعد دقائق يصبح التطبيق على: https://zmcreative.github.io/dam-wa-dhahab/
+4. بعد دقائق يصبح التطبيق على: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/
 5. على الهاتف: افتح الرابط في المتصفح ثم «إضافة إلى الشاشة الرئيسية» لتثبيته كتطبيق.
 
 ### 3) بناء APK وتنزيله

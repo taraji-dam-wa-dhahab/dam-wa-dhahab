@@ -1,1 +1,25 @@
-{"android":{"allowMixedContent":false},"appId":"tn.damwadhahab.app","appName":"دم وذهب","backgroundColor":"#14090B","plugins":{"SplashScreen":{"androidScaleType":"CENTER_CROP","androidSplashResourceName":"splash","backgroundColor":"#14090B","launchAutoHide":true,"launchShowDuration":0,"showSpinner":false,"splashFullScreen":true,"splashImmersive":true}},"webDir":"www"}
+{
+  "android": {
+    "allowMixedContent": false
+  },
+  "appId": "tn.damwadhahab.app",
+  "appName": "دم وذهب",
+  "backgroundColor": "#14090B",
+  "plugins": {
+    "SplashScreen": {
+      "androidScaleType": "CENTER_CROP",
+      "androidSplashResourceName": "splash",
+      "backgroundColor": "#14090B",
+      "launchAutoHide": true,
+      "launchShowDuration": 0,
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  },
+  "webDir": "www",
+  "server": {
+    "url": "https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/",
+    "cleartext": false
+  }
+}

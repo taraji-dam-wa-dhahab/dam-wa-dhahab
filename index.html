@@ -733,6 +733,23 @@ nav button[aria-current="page"]{background:linear-gradient(180deg,rgba(255,196,0
 .predict.branch-handball{background:linear-gradient(145deg,#050506 48%,#2a2a31 74%,var(--red-dark))}
 .slot-dot{border-color:rgba(255,226,122,.9);box-shadow:0 5px 14px rgba(0,0,0,.4),inset 0 -4px 0 var(--red)}
 .pitch{border-color:var(--gold);box-shadow:var(--shadow-lift),inset 0 0 0 2px var(--black),inset 0 -8px 0 -3px var(--red)}
+
+/* standings */
+.standings-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.standings-tabs .chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;border-color:var(--gold);box-shadow:inset 0 -4px 0 var(--gold)}
+.standings-panel[hidden]{display:none}
+.standings-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.standings{width:100%;border-collapse:collapse;font-size:.92rem;min-width:0}
+table.standings th,table.standings td{padding:8px 5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+table.standings th{font-family:Cairo;font-weight:900;color:var(--muted);font-size:.8rem}
+table.standings td.team,table.standings th.team{text-align:right;white-space:normal;min-width:110px;font-weight:700}
+table.standings td.pts{font-family:Cairo;font-weight:900;color:var(--red);font-size:1.05rem}
+table.standings tr.taraji{background:linear-gradient(90deg,rgba(179,0,27,.16),rgba(242,183,5,.22));box-shadow:inset 4px 0 0 var(--red)}
+table.standings tr.taraji td{border-bottom-color:rgba(179,0,27,.45);font-weight:900}
+table.standings tr.taraji td.pts{color:var(--red)}
+.standings-sub{font-family:Cairo;font-weight:900;margin:16px 0 8px;color:var(--red)}
+.standings-note{margin-top:10px}
+@media(max-width:480px){table.standings{font-size:.84rem}table.standings th,table.standings td{padding:7px 3px}table.standings td.team,table.standings th.team{min-width:96px}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1202,6 +1219,34 @@ nav button[aria-current="page"]{background:linear-gradient(180deg,rgba(255,196,0
       </div>
     </div>
   </article>
+
+
+  <div class="section-title" id="standings"><h2>الترتيب</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div class="card">
+    <div class="standings-tabs" role="tablist" aria-label="ترتيب الفروع">
+      <button class="chip" type="button" role="tab" data-standings-tab="football" aria-selected="true" aria-pressed="true">كرة القدم</button>
+      <button class="chip" type="button" role="tab" data-standings-tab="handball" aria-selected="false" aria-pressed="false">كرة اليد</button>
+      <button class="chip" type="button" role="tab" data-standings-tab="volleyball" aria-selected="false" aria-pressed="false">الكرة الطائرة</button>
+    </div>
+    <div class="standings-panel" data-standings-panel="football">
+      <p class="standings-sub">الرابطة المحترفة الأولى — بعد الجولة 10</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>هزيمة</th><th>له</th><th>عليه</th></tr></thead><tbody><tr><td>1</td><td class="team">اتحاد بن قردان</td><td class="pts">21</td><td>10</td><td>6</td><td>3</td><td>1</td><td>16</td><td>8</td></tr><tr class="taraji"><td>2</td><td class="team">الترجي الرياضي</td><td class="pts">21</td><td>10</td><td>6</td><td>3</td><td>1</td><td>13</td><td>8</td></tr><tr><td>3</td><td class="team">الملعب التونسي</td><td class="pts">20</td><td>10</td><td>6</td><td>2</td><td>2</td><td>13</td><td>8</td></tr><tr><td>4</td><td class="team">الاتحاد المنستيري</td><td class="pts">19</td><td>10</td><td>5</td><td>4</td><td>1</td><td>14</td><td>8</td></tr><tr><td>5</td><td class="team">النادي الصفاقسي</td><td class="pts">19</td><td>10</td><td>5</td><td>4</td><td>1</td><td>11</td><td>6</td></tr><tr><td>6</td><td class="team">النادي الإفريقي</td><td class="pts">18</td><td>10</td><td>5</td><td>3</td><td>2</td><td>11</td><td>7</td></tr><tr><td>7</td><td class="team">النادي البنزرتي</td><td class="pts">15</td><td>10</td><td>4</td><td>3</td><td>3</td><td>11</td><td>10</td></tr><tr><td>8</td><td class="team">تقدم ساقية الداير</td><td class="pts">14</td><td>10</td><td>3</td><td>5</td><td>2</td><td>6</td><td>4</td></tr><tr><td>9</td><td class="team">النجم الساحلي</td><td class="pts">12</td><td>9</td><td>3</td><td>3</td><td>3</td><td>10</td><td>11</td></tr><tr><td>10</td><td class="team">شبيبة العمران</td><td class="pts">10</td><td>10</td><td>2</td><td>4</td><td>4</td><td>7</td><td>11</td></tr><tr><td>11</td><td class="team">الترجي الجرجيسي</td><td class="pts">10</td><td>10</td><td>3</td><td>1</td><td>6</td><td>9</td><td>11</td></tr><tr><td>12</td><td class="team">نجم المتلوي</td><td class="pts">10</td><td>10</td><td>3</td><td>1</td><td>6</td><td>9</td><td>14</td></tr><tr><td>13</td><td class="team">مستقبل المرسى</td><td class="pts">8</td><td>9</td><td>1</td><td>5</td><td>3</td><td>8</td><td>8</td></tr><tr><td>14</td><td class="team">نادي حمام الأنف</td><td class="pts">8</td><td>10</td><td>2</td><td>2</td><td>6</td><td>5</td><td>11</td></tr><tr><td>15</td><td class="team">الأولمبي الباجي</td><td class="pts">5</td><td>10</td><td>0</td><td>5</td><td>5</td><td>8</td><td>14</td></tr><tr><td>16</td><td class="team">أمل حمام سوسة</td><td class="pts">2</td><td>10</td><td>0</td><td>2</td><td>8</td><td>2</td><td>14</td></tr></tbody></table></div>
+      <p class="standings-sub">دوري أبطال إفريقيا — المجموعة الأولى</p>
+      <p class="small"><b>الترجي الرياضي</b> يتصدّر المجموعة الأولى بـ<b>6 نقاط</b> من مباراتين.</p>
+    </div>
+    <div class="standings-panel" data-standings-panel="handball" hidden>
+      <p class="standings-sub">بطولة النخبة — بعد الجولة 14</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">42</td><td>14</td></tr><tr><td>2</td><td class="team">بعث بني خيار</td><td class="pts">35</td><td>14</td></tr><tr><td>3</td><td class="team">النجم الساحلي</td><td class="pts">34</td><td>14</td></tr><tr><td>4</td><td class="team">النادي الإفريقي</td><td class="pts">34</td><td>14</td></tr><tr><td>5</td><td class="team">نادي ساقية الزيت</td><td class="pts">33</td><td>14</td></tr><tr><td>6</td><td class="team">جمعية الحمامات</td><td class="pts">30</td><td>14</td></tr><tr><td>7</td><td class="team">سبورتينغ المكنين</td><td class="pts">26</td><td>14</td></tr><tr><td>8</td><td class="team">نادي كرة اليد بجمال</td><td class="pts">26</td><td>14</td></tr><tr><td>9</td><td class="team">مكارم المهدية</td><td class="pts">24</td><td>14</td></tr><tr><td>10</td><td class="team">المنزه الرياضي</td><td class="pts">20</td><td>14</td></tr><tr><td>11</td><td class="team">نسر طبلبة</td><td class="pts">18</td><td>14</td></tr><tr><td>12</td><td class="team">الاتحاد التميمي</td><td class="pts">14</td><td>14</td></tr></tbody></table></div>
+    </div>
+    <div class="standings-panel" data-standings-panel="volleyball" hidden>
+      <p class="standings-sub">القسم الوطني أ — المجموعة الأولى، بعد الجولة 7 (الثلاثة الأوائل)</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">18</td><td>7</td></tr><tr><td>2</td><td class="team">النادي الصفاقسي</td><td class="pts">17</td><td>7</td></tr><tr><td>3</td><td class="team">سعيدية سيدي بوسعيد</td><td class="pts">15</td><td>7</td></tr></tbody></table></div>
+      <p class="small muted standings-note">ترتيب بقية فرق المجموعة يُحدّث عند تأكيده.</p>
+      <p class="standings-sub">القسم الوطني أ — المجموعة الثانية، بعد الجولة 7</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr><td>1</td><td class="team">النجم الساحلي</td><td class="pts">21</td><td>7</td></tr><tr><td>2</td><td class="team">مولودية بوسالم</td><td class="pts">17</td><td>7</td></tr><tr><td>3</td><td class="team">الأولمبي القليبي</td><td class="pts">12</td><td>7</td></tr><tr><td>4</td><td class="team">اتحاد النقل الصفاقسي</td><td class="pts">8</td><td>7</td></tr><tr><td>5</td><td class="team">نادي حمام الأنف</td><td class="pts">5</td><td>7</td></tr><tr><td>6</td><td class="team">اتصالات صفاقس</td><td class="pts">0</td><td>7</td></tr></tbody></table></div>
+    </div>
+    <p class="small muted standings-note"><span class="tag">مؤكد</span> آخر تحديث: 13 ديسمبر 2026</p>
+  </div>
 
   <div class="section-title"><h2>شاهد اليد والطائرة</h2><span class="hint">البث داخل التطبيق · رسمي أو مأذون فقط</span></div>
   <div class="card">
@@ -4033,6 +4078,21 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
+
+/* standings tabs */
+document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-standings-tab");
+    document.querySelectorAll("[data-standings-tab]").forEach(function(b){
+      var on=b===btn;
+      b.setAttribute("aria-selected",on?"true":"false");
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    document.querySelectorAll("[data-standings-panel]").forEach(function(p){
+      p.hidden=p.getAttribute("data-standings-panel")!==key;
+    });
+  });
+});
 </script>
 </body>
 </html>

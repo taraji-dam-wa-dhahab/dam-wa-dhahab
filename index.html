@@ -3101,7 +3101,7 @@ img{max-width:100%}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v84</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4216,9 +4216,10 @@ function sbLoadUserData(){
 
 /* ===== owner-only statistics =====
    Visible only to the app owner's account. Visit/download/install
-   events are anonymous aggregates (event type + day only, no personal
-   data), and the owner's own events are never sent: neither while
-   signed in as dam-wa-dhahab nor later as a guest on a device where
+   events are anonymous aggregates (event type, stored day and server
+   created_at only, no personal data), and the owner's own events are
+   never sent: neither while signed in as dam-wa-dhahab nor later as
+   a guest on a device where
    that account has signed in (see sbStatsExcluded). */
 function isOwnerAccount(){
   return !!(account&&sbIsOwnerUsername(account.username));
@@ -4324,6 +4325,25 @@ function sbCountRows(table,opts){
   return sbFetch("/rest/v1/"+table+"?select=id&limit=10000",opts)
     .then(function(rows){return (rows||[]).length});
 }
+function sbEventDayKey(event){
+  /* The server created_at is authoritative for the Tunis calendar day.
+     Some older rows carry a future stored day from the visitor device,
+     so trusting that field alone kept Monday's counts on Tuesday.
+     Fall back to the stored day only when created_at is unavailable. */
+  if(event&&event.created_at){
+    var created=new Date(event.created_at);
+    if(!isNaN(created.getTime()))return sbDayKey(created);
+  }
+  var stored=event?String(event.day||""):"";
+  return /^\d{4}-\d{2}-\d{2}$/.test(stored)?stored:"";
+}
+function sbFetchOwnerEvents(){
+  return sbFetch("/rest/v1/events?select=kind,day,created_at&limit=10000",
+    {cache:"no-store"}).catch(function(){
+      return sbFetch("/rest/v1/events?select=kind,day&limit=10000",
+        {cache:"no-store"});
+    });
+}
 function sbAddCreatedCounts(rows,days,field){
   if(!Array.isArray(rows))return;
   var byKey={};
@@ -4356,7 +4376,7 @@ function syncOwnerStats(){
     sbCountRows("votes",{cache:"no-store"}),
     sbCountRows("predictions",{cache:"no-store"}),
     sbCountRows("suggestions",{cache:"no-store"}),
-    sbFetch("/rest/v1/events?select=kind,day&limit=10000",{cache:"no-store"}),
+    sbFetchOwnerEvents(),
     sbFetch("/rest/v1/profiles?select=created_at&limit=10000",{cache:"no-store"}),
     sbFetch("/rest/v1/predictions?select=created_at&limit=10000",{cache:"no-store"})
   ]).then(function(r){
@@ -4377,15 +4397,16 @@ function syncOwnerStats(){
         v:0,dl:0,reg:0,pred:0});
     }
     (events||[]).forEach(function(e){
-      if(e.kind==="visit"){visits++;if(e.day===today)visitsToday++}
+      var eventDay=sbEventDayKey(e);
+      if(e.kind==="visit"){visits++;if(eventDay===today)visitsToday++}
       /* Direct-link PWA installs must show here too, not only APK
          downloads: both kinds feed the same counter. */
       if(e.kind==="download"||e.kind==="install"){
         downloadsAndInstalls++;
-        if(e.day===today)downloadsAndInstallsToday++;
+        if(eventDay===today)downloadsAndInstallsToday++;
       }
       days.forEach(function(x){
-        if(x.key===e.day){
+        if(x.key===eventDay){
           if(e.kind==="visit")x.v++;
           if(e.kind==="download"||e.kind==="install")x.dl++;
         }

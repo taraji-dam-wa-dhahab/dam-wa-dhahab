@@ -3455,7 +3455,7 @@ function sbFetchOnce(path,opts){
     ((sbSession&&sbSession.access_token)||SB_KEY));
   if(opts.prefer)headers["Prefer"]=opts.prefer;
   return fetch(SB_URL+path,{
-    method:opts.method||"GET",headers:headers,
+    method:opts.method||"GET",headers:headers,cache:opts.cache||"default",
     body:opts.body!==undefined?JSON.stringify(opts.body):undefined
   }).then(function(res){
     return res.text().then(function(text){
@@ -4223,25 +4223,12 @@ function sbLoadUserData(){
 function isOwnerAccount(){
   return !!(account&&sbIsOwnerUsername(account.username));
 }
-var sbTunisDayFormatter=null;
-try{
-  sbTunisDayFormatter=new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Africa/Tunis",year:"numeric",month:"2-digit",day:"2-digit"
-  });
-}catch(e){}
 function sbTunisDateParts(d){
   d=d||new Date();
-  if(sbTunisDayFormatter){
-    var found={};
-    sbTunisDayFormatter.formatToParts(d).forEach(function(part){
-      if(part.type==="year"||part.type==="month"||part.type==="day"){
-        found[part.type]=Number(part.value);
-      }
-    });
-    if(found.year&&found.month&&found.day)return found;
-  }
-  /* Africa/Tunis is UTC+1; this only covers browsers without the
-     time-zone formatter above. */
+  /* Africa/Tunis is UTC+1 with no daylight-saving time at present.
+     Compute the calendar day directly from UTC+1 instead of relying
+     on Intl time-zone support, which can behave differently in
+     Android WebView: Tunis midnight is 23:00 UTC. */
   var shifted=new Date(d.getTime()+60*60*1000);
   return {year:shifted.getUTCFullYear(),month:shifted.getUTCMonth()+1,
     day:shifted.getUTCDate()};
@@ -4333,8 +4320,8 @@ window.dwRecordStatsEvent=sbRecordEvent;
     el.addEventListener("click",function(){sbRecordEvent("download")});
   });
 })();
-function sbCountRows(table){
-  return sbFetch("/rest/v1/"+table+"?select=id&limit=10000")
+function sbCountRows(table,opts){
+  return sbFetch("/rest/v1/"+table+"?select=id&limit=10000",opts)
     .then(function(rows){return (rows||[]).length});
 }
 function sbAddCreatedCounts(rows,days,field){
@@ -4349,25 +4336,38 @@ function sbAddCreatedCounts(rows,days,field){
     if(day)day[field]++;
   });
 }
+var sbStatsShownDay=sbDayKey(),sbStatsSyncPromise=null,
+    sbStatsLastSyncAt=0;
+function sbZeroDailyStats(){
+  ["#statVisitsToday","#statDownloadsToday"].forEach(function(id){
+    var el=$(id);if(el)el.textContent="0";
+  });
+}
 function syncOwnerStats(){
   var box=$("#ownerStats");if(!box)return;
   if(!isOwnerAccount()){box.hidden=true;return}
   box.hidden=false;
+  if(sbStatsSyncPromise)return sbStatsSyncPromise;
+  sbStatsLastSyncAt=Date.now();
+  sbStatsShownDay=sbDayKey();
   function set(id,v){var el=$(id);if(el)el.textContent=v}
-  return Promise.allSettled([
-    sbCountRows("profiles"),sbCountRows("votes"),
-    sbCountRows("predictions"),sbCountRows("suggestions"),
-    sbFetch("/rest/v1/events?select=kind,day&limit=10000"),
-    sbFetch("/rest/v1/profiles?select=created_at&limit=10000"),
-    sbFetch("/rest/v1/predictions?select=created_at&limit=10000")
+  var syncPromise=Promise.allSettled([
+    sbCountRows("profiles",{cache:"no-store"}),
+    sbCountRows("votes",{cache:"no-store"}),
+    sbCountRows("predictions",{cache:"no-store"}),
+    sbCountRows("suggestions",{cache:"no-store"}),
+    sbFetch("/rest/v1/events?select=kind,day&limit=10000",{cache:"no-store"}),
+    sbFetch("/rest/v1/profiles?select=created_at&limit=10000",{cache:"no-store"}),
+    sbFetch("/rest/v1/predictions?select=created_at&limit=10000",{cache:"no-store"})
   ]).then(function(r){
-    set("#statRegistered",r[0].status==="fulfilled"?r[0].value:0);
-    set("#statVotes",r[1].status==="fulfilled"?r[1].value:0);
-    set("#statPredictions",r[2].status==="fulfilled"?r[2].value:0);
-    set("#statSuggestions",r[3].status==="fulfilled"?r[3].value:0);
+    if(r[0].status==="fulfilled")set("#statRegistered",r[0].value);
+    if(r[1].status==="fulfilled")set("#statVotes",r[1].value);
+    if(r[2].status==="fulfilled")set("#statPredictions",r[2].value);
+    if(r[3].status==="fulfilled")set("#statSuggestions",r[3].value);
     var events=r[4].status==="fulfilled"?(r[4].value||[]):null;
     var visits=0,downloadsAndInstalls=0,today=sbDayKey(),
       visitsToday=0,downloadsAndInstallsToday=0;
+    sbStatsShownDay=today;
     var days=[],labels=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
     var months=["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     for(var i=6;i>=0;i--){
@@ -4396,10 +4396,12 @@ function syncOwnerStats(){
        so a failed date fetch cannot break those totals. */
     if(r[5].status==="fulfilled")sbAddCreatedCounts(r[5].value,days,"reg");
     if(r[6].status==="fulfilled")sbAddCreatedCounts(r[6].value,days,"pred");
-    set("#statVisitsToday",visitsToday);
-    set("#statVisitsTotal",visits);
-    set("#statDownloadsToday",downloadsAndInstallsToday);
-    set("#statDownloadsTotal",downloadsAndInstalls);
+    if(events){
+      set("#statVisitsToday",visitsToday);
+      set("#statVisitsTotal",visits);
+      set("#statDownloadsToday",downloadsAndInstallsToday);
+      set("#statDownloadsTotal",downloadsAndInstalls);
+    }
     var tv=0,td=0,tr=0,tp=0,html="";
     days.slice().reverse().forEach(function(x){
       tv+=x.v;td+=x.dl;tr+=x.reg;tp+=x.pred;
@@ -4420,17 +4422,42 @@ function syncOwnerStats(){
       if(note)note.innerHTML="هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّادا اليوم يبدآن من <b>الصفر</b> عند منتصف الليل بتوقيت تونس، والمجاميع منذ الإطلاق محفوظة ولا تُمسح. بقية الأرقام حقيقية من قاعدة البيانات.";
     }
   });
+  sbStatsSyncPromise=syncPromise.then(function(value){
+    sbStatsSyncPromise=null;
+    /* If midnight passed while this fetch was in flight, zero the
+       daily cards at once and fetch the new day instead of leaving
+       yesterday's numbers on screen. */
+    if(sbDayKey()!==sbStatsShownDay)sbCheckStatsDay(true);
+    return value;
+  },function(err){
+    sbStatsSyncPromise=null;
+    if(sbDayKey()!==sbStatsShownDay)sbCheckStatsDay(true);
+    throw err;
+  });
+  return sbStatsSyncPromise;
 }
-/* If the owner leaves the app open across Tunis midnight, refresh the
-   private counters so both daily cards visibly return to zero. */
-var sbStatsShownDay=sbDayKey();
-setInterval(function(){
+/* Tunis midnight while the app is open, backgrounded, or restored:
+   zero both daily cards immediately, then refresh from the database.
+   Returning to the app also refreshes owner stats, throttled so
+   focus/visibility/pageshow together cannot flood requests. */
+function sbCheckStatsDay(force,refreshIfStale){
   var day=sbDayKey();
-  if(day!==sbStatsShownDay){
+  var dayChanged=day!==sbStatsShownDay;
+  if(dayChanged){
     sbStatsShownDay=day;
-    if(isOwnerAccount())syncOwnerStats();
+    sbZeroDailyStats();
   }
-},60000);
+  if(!isOwnerAccount())return;
+  if(dayChanged||force||
+     (refreshIfStale&&Date.now()-sbStatsLastSyncAt>=15000))
+    syncOwnerStats();
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")sbCheckStatsDay(false,true);
+});
+window.addEventListener("pageshow",function(){sbCheckStatsDay(false,true)});
+window.addEventListener("focus",function(){sbCheckStatsDay(false,true)});
+setInterval(function(){sbCheckStatsDay(false,false)},15000);
 function sbInit(){
   sbInstallSessionListeners();
   var stored=sbLoadStoredSession();

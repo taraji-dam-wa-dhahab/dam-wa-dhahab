@@ -135,6 +135,41 @@ html[data-theme="historic"] .first100-badge{background:#fff;border-color:#128a3e
 html[data-theme="historic"] .guest-register-card{background:linear-gradient(150deg,#0a5c2c 0%,#063d1c 58%);border-color:#fff}
 html[data-theme="historic"] .guest-register-card::before{background:repeating-linear-gradient(90deg,#128a3e 0 44px,#fff 44px 88px,#063d1c 88px 96px)}
 html[data-theme="historic"] .guest-register-benefits li{border-color:rgba(255,255,255,.7);color:#fff}
+/* academy news: our own design, no club crest */
+.academy-card{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(155deg,var(--red-dark) 0%,var(--coal) 62%);color:var(--on-dark);box-shadow:var(--shadow-lift)}
+.academy-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.academy-stars{color:var(--star-on-dark);letter-spacing:.35em;font-size:1rem;text-align:center;margin-top:4px;text-shadow:0 1px 7px rgba(0,0,0,.45)}
+.academy-card h3{font-family:Cairo;font-weight:900;font-size:1.45rem;color:#fff;text-align:center;margin:6px 0 4px}
+.academy-lead{color:var(--on-dark-muted);font-weight:700;text-align:center;line-height:1.8;margin:0 auto 14px;max-width:560px}
+.academy-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:14px}
+.academy-summary div{border:1.5px solid rgba(255,196,0,.6);border-radius:14px;padding:10px;background:rgba(0,0,0,.35);text-align:center}
+.academy-summary b{display:block;font-family:Cairo;font-weight:900;color:var(--gold-light);font-size:1.05rem;line-height:1.4}
+.academy-summary span{color:var(--on-dark-muted);font-weight:700;font-size:.84rem;line-height:1.55}
+.academy-details{border:1.5px solid rgba(255,196,0,.55);border-radius:14px;background:rgba(0,0,0,.32);margin-bottom:10px;overflow:hidden}
+.academy-details summary{cursor:pointer;list-style:none;padding:13px 15px;font-family:Cairo;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
+.academy-details summary::-webkit-details-marker{display:none}
+.academy-details summary::after{content:"\25BC";margin-inline-start:auto;color:var(--gold);font-size:.8rem;transition:transform .2s}
+.academy-details[open] summary::after{transform:rotate(180deg)}
+.academy-details summary .tag{flex:0 0 auto}
+.academy-table-wrap{overflow-x:auto;padding:0 10px 12px}
+.academy-table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.86rem;min-width:430px}
+.academy-table th{background:var(--red);color:#fff;font-family:Cairo;font-weight:900;padding:8px 9px;text-align:center;line-height:1.45}
+.academy-table th:first-child{border-radius:0 10px 10px 0}
+.academy-table th:last-child{border-radius:10px 0 0 10px}
+.academy-table td{background:#fff8e6;color:#241a00;font-weight:700;padding:7px 9px;text-align:center;line-height:1.5;white-space:nowrap}
+.academy-table td:first-child{border-radius:0 9px 9px 0;font-family:Cairo;font-weight:900;color:var(--red-dark)}
+.academy-table td:last-child{border-radius:9px 0 0 9px}
+.academy-table .rest{color:#9a8f7a;font-weight:600}
+.academy-table .time{display:inline-block;background:var(--gold);color:#241a00;border-radius:7px;padding:1px 8px;font-family:Cairo;font-weight:900;direction:ltr}
+.academy-note{color:var(--on-dark-muted);font-weight:700;font-size:.86rem;line-height:1.75;padding:0 15px 13px}
+.academy-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--on-dark-muted);font-weight:700;font-size:.84rem;margin-top:4px}
+html[data-theme="historic"] .academy-card{background:linear-gradient(155deg,#0a5c2c 0%,#063d1c 62%);border-color:#fff}
+html[data-theme="historic"] .academy-card::before{background:repeating-linear-gradient(90deg,#128a3e 0 44px,#fff 44px 88px,#063d1c 88px 96px)}
+html[data-theme="historic"] .academy-summary div,html[data-theme="historic"] .academy-details{border-color:rgba(255,255,255,.65)}
+html[data-theme="historic"] .academy-summary b{color:#fff}
+html[data-theme="historic"] .academy-table th{background:#128a3e}
+html[data-theme="historic"] .academy-table td:first-child{color:#063d1c}
+html[data-theme="historic"] .academy-table .time{background:#fff;color:#063d1c}
 .refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .refresh-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:36px;height:36px;padding:5px 13px;font-size:.9rem;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
 .refresh-btn:hover{filter:brightness(1.08)}
@@ -1385,6 +1420,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card dynamic">
       <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
       <ul>
+        <li>أخبار أكاديمية الترجي: برنامج أسبوع 15–20 ديسمبر 2026 كاملًا في قسمه الجديد — تدريبات، 20 مباراة ودية، و4 مباريات بطولة تُحدد مواقيتها خلال الأسبوع.</li>
         <li>تحليل بالأرقام: الترجي جمع 15 نقطة أمام نفس المنافسين الثمانية هذا الموسم مقابل 17 الموسم الماضي، وحصيلة بابلو فرانكو 6 مباريات دون هزيمة وهدفان فقط في شباكه.</li>
         <li>حارس الترجي بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026، والنتائج في بداية جانفي المقبل (رصد أولي بانتظار التأكيد الرسمي).</li>
         <li>في مثل هذا اليوم 14 ديسمبر 2024: الترجي أطاح ببيراميدز 2–0 في رادس بهدفي البلايلي وموكوانا، وبيراميدز تُوّج بطلًا لتلك النسخة.</li>
@@ -1469,7 +1505,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 17:46</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 17:57</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 14 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -1618,6 +1654,104 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <p class="empty" id="newsEmpty">لا توجد أخبار مطابقة لبحثك أو للفرع المختار.</p>
   </div>
+
+  <div class="section-title" id="academySection"><h2>أخبار أكاديمية الترجي</h2><span class="hint">برنامج الأسبوع · 15–20 ديسمبر 2026</span></div>
+  <section class="card academy-card" aria-labelledby="academyTitle">
+    <div class="academy-stars" aria-hidden="true">★★★★★</div>
+    <h3 id="academyTitle">أسبوع الأكاديمية: تدريبات ووديات وبطولة</h3>
+    <p class="academy-lead">برنامج صغار الترجي من الثلاثاء 15 إلى الأحد 20 ديسمبر 2026: حصص تدريب، مباريات ودية، ومواعيد بطولة، بتصميم دم وذهب.</p>
+    <div class="academy-summary">
+      <div><b>15–20 ديسمبر</b><span>تدريبات الأسبوع</span></div>
+      <div><b>الخميس 17</b><span>10 مباريات ودية في رادس</span></div>
+      <div><b>19–20 ديسمبر</b><span>10 وديات في Lake Club</span></div>
+      <div><b>18 و20 ديسمبر</b><span>4 مباريات بطولة</span></div>
+    </div>
+
+    <details class="academy-details" open>
+      <summary><span class="tag official">رسمي</span> تدريبات الأسبوع · 15–20 ديسمبر</summary>
+      <div class="academy-table-wrap"><table class="academy-table">
+        <thead><tr><th>الصنف</th><th>الثلاثاء 15/12</th><th>الخميس 17/12</th><th>السبت 19/12</th></tr></thead>
+        <tbody>
+            <tr><td dir="ltr">2020-21</td><td><span class="time">13:00/T5</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2019 G1</td><td><span class="time">17:30/T4</span></td><td><span class="time">10:30/T5</span></td><td><span class="time">12:00/T6</span></td></tr>
+            <tr><td dir="ltr">2019 G2</td><td><span class="time">16:00/T4</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2018 G1</td><td><span class="time">16:00/T4</span></td><td><span class="time">09:00/T5</span></td><td><span class="time">10:30/T6</span></td></tr>
+            <tr><td dir="ltr">2018 G2</td><td><span class="time">16:00/T4</span></td><td><span class="time">09:00/T5</span></td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2018 G3</td><td><span class="time">16:00/T4</span></td><td class="rest">راحة</td><td><span class="time">09:30/T5</span></td></tr>
+            <tr><td dir="ltr">2018 G4</td><td><span class="time">14:30/T5</span></td><td class="rest">راحة</td><td><span class="time">09:30/T5</span></td></tr>
+            <tr><td dir="ltr">2017 G1</td><td><span class="time">17:30/T4</span></td><td><span class="time">11:00/T6</span></td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2017 G2</td><td><span class="time">17:30/T4</span></td><td><span class="time">08:00/T6</span></td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2017 G3</td><td><span class="time">17:30/T4</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2017 G4</td><td><span class="time">14:30/T5</span></td><td class="rest">راحة</td><td><span class="time">09:30/T5</span></td></tr>
+            <tr><td dir="ltr">2016 G1</td><td class="rest">راحة</td><td><span class="time">12:30/T6</span></td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2016 G2</td><td><span class="time">14:30/T4</span></td><td><span class="time">09:30/T6</span></td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2016 G3</td><td><span class="time">14:30/T4</span></td><td class="rest">راحة</td><td><span class="time">10:30/T5</span></td></tr>
+            <tr><td dir="ltr">2016 G4</td><td><span class="time">14:30/T4</span></td><td class="rest">راحة</td><td><span class="time">10:30/T5</span></td></tr>
+            <tr><td dir="ltr">2016 G5</td><td><span class="time">14:30/T4</span></td><td class="rest">راحة</td><td><span class="time">12:00/T5</span></td></tr>
+            <tr><td dir="ltr">2015 G1</td><td><span class="time">13:00/T6</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2015 G2</td><td><span class="time">14:30/T6</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2013/14</td><td><span class="time">16:00/T6</span></td><td class="rest">راحة</td><td class="rest">راحة</td></tr>
+            <tr><td dir="ltr">2011/12</td><td><span class="time">11:30/T6</span></td><td class="rest">راحة</td><td><span class="time">08:00/T6</span></td></tr>
+            <tr><td dir="ltr">2009/10</td><td><span class="time">17:30/T6</span></td><td class="rest">راحة</td><td><span class="time">09:30/T6</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="academy-note">T4 وT5 وT6 هي الملاعب، ومدة كل حصة ساعة وربع.</p>
+    </details>
+
+    <details class="academy-details">
+      <summary><span class="tag confirmed">ودي</span> الخميس 17 ديسمبر · أكاديمية رادس</summary>
+      <div class="academy-table-wrap"><table class="academy-table">
+        <thead><tr><th>اليوم</th><th>الصنف</th><th>التوقيت</th><th>المكان</th></tr></thead>
+        <tbody>
+            <tr><td>الخميس 17</td><td dir="ltr">2020-2021</td><td><span class="time">12:30–13:45</span></td><td dir="ltr">Parc B (T5)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2017 · G3/G4</td><td><span class="time">14:00–15:15</span></td><td dir="ltr">Parc B (T4)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2018 · G3/G4</td><td><span class="time">14:00–15:15</span></td><td dir="ltr">Parc B (T4)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2019 · G2</td><td><span class="time">14:00–15:15</span></td><td dir="ltr">Parc B (T6)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2016 · G3/G4/G5</td><td><span class="time">15:30–16:45</span></td><td dir="ltr">Parc B (T4)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2015 · G2</td><td><span class="time">15:30–16:45</span></td><td dir="ltr">Parc B (T6)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2013-2014</td><td><span class="time">17:00–18:15</span></td><td dir="ltr">Parc B (T4)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2015 · G1</td><td><span class="time">17:00–18:15</span></td><td dir="ltr">Parc B (T6)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2011-2012</td><td><span class="time">18:30–19:45</span></td><td dir="ltr">Parc B (T4)</td></tr>
+            <tr><td>الخميس 17</td><td dir="ltr">2009-2010</td><td><span class="time">18:30–19:45</span></td><td dir="ltr">Parc B (T6)</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="academy-details">
+      <summary><span class="tag confirmed">ودي</span> 19 و20 ديسمبر · أكاديمية Linden</summary>
+      <div class="academy-table-wrap"><table class="academy-table">
+        <thead><tr><th>اليوم</th><th>الصنف</th><th>التوقيت</th><th>المكان</th></tr></thead>
+        <tbody>
+            <tr><td>السبت 19</td><td dir="ltr">2018 · G2 (6+6)</td><td><span class="time">10:00–11:15</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>السبت 19</td><td dir="ltr">2020-2021 (5 ضد 5)</td><td><span class="time">11:15–12:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>السبت 19</td><td dir="ltr">2017 · G3 (6+6)</td><td><span class="time">13:30–15:00</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>السبت 19</td><td dir="ltr">2015 · G2 (6+6)</td><td><span class="time">15:00–16:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2019 · G2 (2) (5+6)</td><td><span class="time">09:00–10:15</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2018 · G2 (1) (5+6)</td><td><span class="time">10:15–11:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2016 · G3 (6+6)</td><td><span class="time">10:00–11:15</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2015 · G1 (6+6)</td><td><span class="time">11:15–12:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2013-2014 (2) (6+6)</td><td><span class="time">12:30–13:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2013-2014 (1) (6+6)</td><td><span class="time">13:30–14:30</span></td><td dir="ltr">Lake Club Lac 1</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="academy-details">
+      <summary><span class="tag official">بطولة</span> 18 و20 ديسمبر · مباريات البطولة</summary>
+      <div class="academy-table-wrap"><table class="academy-table">
+        <thead><tr><th>اليوم</th><th>الصنف</th><th>التوقيت</th><th>المكان</th></tr></thead>
+        <tbody>
+            <tr><td>الجمعة 18</td><td dir="ltr">2016 · G1</td><td><span class="time">تُحدد لاحقًا</span></td><td dir="ltr">Sassi Stadium</td></tr>
+            <tr><td>الجمعة 18</td><td dir="ltr">2017 · G1</td><td><span class="time">تُحدد لاحقًا</span></td><td dir="ltr">Sassi Stadium</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2016 · G2</td><td><span class="time">تُحدد لاحقًا</span></td><td dir="ltr">Zahra</td></tr>
+            <tr><td>الأحد 20</td><td dir="ltr">2017 · G2</td><td><span class="time">تُحدد لاحقًا</span></td><td dir="ltr">Zahra</td></tr>
+        </tbody>
+      </table></div>
+      <p class="academy-note">توقيت مباريات البطولة يُحدد خلال الأسبوع، ونحدّثه هنا عند إعلانه.</p>
+    </details>
+
+    <div class="academy-foot"><span>★★★★★ الطريق إلى النجمة الخامسة يبدأ من الأكاديمية</span><span>آخر تحديث: 14 ديسمبر 2026، 17:57</span></div>
+  </section>
 
   <div class="section-title"><h2>سؤال الترجي اليومي</h2><span class="hint">كرة القدم فقط</span></div>
   <div class="quiz">

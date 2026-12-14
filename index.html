@@ -1378,6 +1378,35 @@ body.lite #dw-intro{display:none!important}
 .branch-actions .btn{flex:1 1 130px}
 html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-hero{border-color:var(--red)}
 @media(max-width:480px){.branch-entry{min-height:104px}.branch-hero{min-height:132px}.branch-hero h2{font-size:1.4rem}}
+
+/* ===== تحسينات الهاتف والأداء وسهولة الوصول ===== */
+.skip-link{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:8px;z-index:200;transform:translateY(-180%);background:var(--gold);color:var(--black);font-family:Cairo;font-weight:900;padding:9px 14px;border:2px solid var(--red);border-radius:999px;text-decoration:none;transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+input,select,textarea{font-size:max(16px,1em)}
+.card,.branch-entry,.fixture-row{overflow-wrap:break-word}
+.news.card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+img{max-width:100%}
+@media(max-width:640px){
+  .head-row{gap:8px}
+  .crest{width:34px;height:40px}
+  .head-row h1{font-size:1.38rem}
+  .head-row .sub{font-size:.68rem;gap:5px}
+  .year-pill{font-size:.7rem;padding:3px 7px}
+  .badge-demo{display:none}
+  .refresh-row{gap:6px}
+  .refresh-btn{padding-inline:10px}
+  .song-float{padding-inline:10px;font-size:.78rem}
+  .header-account{flex:1 1 190px;max-width:none;margin-inline-start:0}
+  .header-account-avatar{width:28px;height:28px}
+  .header-account-text b,.header-account-text span{max-width:100%}
+  .header-account button{width:26px;height:26px;min-height:26px}
+}
+@media(max-width:380px){
+  .fifth-top{font-size:.78rem;gap:5px;padding-inline:7px}
+  .head-row h1{font-size:1.25rem}
+  .refresh-btn span{display:none}
+  .refresh-btn{width:40px;justify-content:center;padding-inline:0}
+}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1432,6 +1461,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
   <span id="pullRefreshLabel">اسحب للتحديث</span>
 </div>
+<a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>
 <div class="app">
 <header>
   <div class="fifth-top"><span class="fifth-stars" aria-hidden="true">★★★★★</span><span>الطريق إلى النجمة الخامسة</span><span class="fifth-stars" aria-hidden="true">★★★★★</span></div>
@@ -1464,23 +1494,23 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   </div>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="search" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث في الأخبار">
+    <input id="search" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث في الأخبار" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search">
   </div>
 </header>
 
 <!-- ============ الرئيسية ============ -->
-<main>
+<main id="mainContent" tabindex="-1">
 <section class="screen active" id="screen-home" aria-label="الرئيسية">
   <section class="home-main-title" aria-labelledby="homeMainTitle">
     <div class="home-main-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="homeMainTitle">من حلم الطفولة إلى نبض المدرجات</h2>
     <p>هكا نكبروا مع الترجي.</p>
   </section>
-  <div class="branches-head"><span class="branches-shield" aria-hidden="true"><span class="bs-stars">★★★</span><img src="icons/icon-512.png" alt=""><span class="bs-stars">★★★★</span></span><div><h2>فروع الترجي ★</h2><p>دم وذهب — دائمًا مع الترجي · كل فرع في قسمه الخاص</p></div></div>
+  <div class="branches-head"><span class="branches-shield" aria-hidden="true"><span class="bs-stars">★★★</span><img src="icons/icon-512.png" alt="" loading="lazy" decoding="async" width="512" height="512"><span class="bs-stars">★★★★</span></span><div><h2>فروع الترجي ★</h2><p>دم وذهب — دائمًا مع الترجي · كل فرع في قسمه الخاص</p></div></div>
   <div class="branch-entry-grid">
-    <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>أخبار الترجي ومبارياته وموقعه والتكهن والتصويت</p></span></button>
-    <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
-    <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy" decoding="async"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>أخبار الترجي ومبارياته وموقعه والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy" decoding="async"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy" decoding="async"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
   </div>
   <div class="next-match" id="heroCountdown" role="timer" aria-label="المباراة القادمة المهمة: الترجي وبيترو أتلتيكو، والعدّ التنازلي لها">
     <span class="nm-kicker"><span class="hc-dot" aria-hidden="true"></span>★ المباراة القادمة المهمة ★</span>
@@ -1511,7 +1541,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <b>شنوّة تبدّل اليوم؟</b>
       <p class="small muted">بطاقة ديناميكية تظهر عند وجود تحديث مرتبط بالأخبار، وتختفي تمامًا عند إطفائها.</p>
     </div>
-    <button class="switch" id="dynamicToggle" role="switch" aria-checked="true" aria-label="إظهار المحتوى الديناميكي"></button>
+    <button type="button" class="switch" id="dynamicToggle" role="switch" aria-checked="true" aria-label="إظهار المحتوى الديناميكي"></button>
   </div>
 
   <div id="dynamicZone">
@@ -1540,11 +1570,11 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
   </div>
   <div class="filters" role="group" aria-label="تصفية حسب الفرع">
-    <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
-    <button class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
-    <button class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
-    <button class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
-    <button class="chip" data-filter="youth" aria-pressed="false">شبان</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
+    <button type="button" class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
+    <button type="button" class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
+    <button type="button" class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
+    <button type="button" class="chip" data-filter="youth" aria-pressed="false">شبان</button>
   </div>
 
   <div class="section-title"><h2>آخر أخبار الترجي</h2><span class="hint">محدّثة في 14 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
@@ -1559,8 +1589,8 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 14 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
-      <button class="btn" id="simulateUpdate">تحديث الخبر الآن</button>
-      <button class="btn ghost" id="autoUpdateToggle" aria-pressed="false">التحديث التلقائي: متوقف</button>
+      <button type="button" class="btn" id="simulateUpdate">تحديث الخبر الآن</button>
+      <button type="button" class="btn ghost" id="autoUpdateToggle" aria-pressed="false">التحديث التلقائي: متوقف</button>
     </div>
     <p class="small" id="liveMsg" aria-live="polite" style="margin-top:10px;font-weight:700">لم تصل تحديثات بعد.</p>
     <div class="notif-preview" id="liveNotif" aria-live="polite"></div>
@@ -1569,28 +1599,28 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="football" data-youth="1">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag youth">🌱 شبان</span><span class="tag official">رسمي</span></div>
       <h3>شبان الترجي لكرة القدم: ستة دربيات يوم الأربعاء دون حضور جمهور</h3>
-      <a href="images/youth-derbies-assignments.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/youth-derbies-assignments.jpg" alt="تعيينات دربيات شبان الترجي بتصميم دم وذهب: ستة دربيات يوم الأربعاء 16 ديسمبر 2026" loading="lazy"></a>
+      <a href="images/youth-derbies-assignments.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/youth-derbies-assignments.jpg" alt="تعيينات دربيات شبان الترجي بتصميم دم وذهب: ستة دربيات يوم الأربعاء 16 ديسمبر 2026" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ تعيينات رسمية مصحّحة لشبان الترجي في كرة القدم: ستة دربيات يوم الأربعاء 16 ديسمبر 2026، ضمن بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال، وكلها دون حضور جمهور. أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30، بين مركب الحديقة أ ومركب الحديقة ب. وآخر نتائج شبان الترجي: 7 انتصارات وتعادل واحد دون أي هزيمة. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 20:21</span></div>
     </article>
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد · أكابر · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span></div>
       <h3>أكابر اليد في جمال يوم الجمعة: موعد الجولة 15 قبل بيترو بساعتين</h3>
-      <a href="images/news-handball-jemmal.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-jemmal.jpg" alt="لاعبو الترجي لكرة اليد قبل مباراة" loading="lazy"></a>
+      <a href="images/news-handball-jemmal.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-jemmal.jpg" alt="لاعبو الترجي لكرة اليد قبل مباراة" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ يحلّ أكابر الترجي لكرة اليد ضيوفًا على نادي كرة اليد بجمال يوم الجمعة 18 ديسمبر 2026 في 18:00 بقاعة جمال، ضمن الجولة 15 من بطولة النخبة (الجولة الرابعة إيابًا). يدخل الترجي المباراة متصدّرًا بالعلامة الكاملة: 14 فوزًا من 14 مباراة و42 نقطة، وآخر انتصاراته 29–22 على مكارم المهدية. وكان لقاء الذهاب قد انتهى بفوز عريض للترجي على جمال 39–18. تنبيه للمكشّخين: المباراة في اليوم نفسه مع مواجهة بيترو أتلتيكو في كرة القدم برادس في 20:00، أي قبلها بساعتين.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:56</span></div>
     </article>
     <article class="card news" data-sport="handball" data-youth="1">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag youth">🌱 شبان</span><span class="tag official">رسمي</span></div>
       <h3>شبان الترجي لكرة اليد: فوزان للأداني، والمدارس في دورة بني خيار الخميس</h3>
-      <a href="images/news-handball-youth.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-youth.jpg" alt="لاعبو الترجي لكرة اليد في تجمّع قبل المباراة" loading="lazy"></a>
+      <a href="images/news-handball-youth.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-youth.jpg" alt="لاعبو الترجي لكرة اليد في تجمّع قبل المباراة" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ في نتائج شبان الترجي لكرة اليد، فاز الأداني «ب» 30–18 والأداني «أ» 29–17، وخسر الأصاغر 21–24 في مباراة متأخرة من بطولة النخبة للأصاغر. وقادمًا، تشارك مدارس الترجي يوم الخميس 17 ديسمبر 2026 في دورة ودية خاصة بصنف المدارس بقاعة بني خيار. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:56</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · ذاكرة باب سويقة</span><span class="tag confirmed">في مثل هذا اليوم</span></div>
       <h3>كيما اليوم 2011: هدفا الترجي في أول مشاركة له في كأس العالم للأندية</h3>
-      <a href="images/news-monterrey-2011.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-monterrey-2011.jpg" alt="لقطة من مشاركة الترجي في كأس العالم للأندية 2011 باليابان" loading="lazy"></a>
+      <a href="images/news-monterrey-2011.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-monterrey-2011.jpg" alt="لقطة من مشاركة الترجي في كأس العالم للأندية 2011 باليابان" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ في مثل هذا اليوم، 14 ديسمبر 2011، خاض الترجي الرياضي التونسي مباراة تحديد المركز الخامس من كأس العالم للأندية على ملعب تويوتا باليابان. سجّل يانيك ندجينغ هدف الترجي الأول في الدقيقة 31، وأضاف خالد المولهي الهدف الثاني من ركلة جزاء في الدقيقة 76، في أول مشاركة للترجي في كأس العالم للأندية.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:43</span></div>
     </article>
@@ -1609,21 +1639,21 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · عودة من الإعارة</span><span class="tag">رصد أولي</span></div>
       <h3>قصي السميري يعود إلى الترجي ويلتحق بالمجموعة</h3>
-      <a href="images/news-qusay.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-qusay.jpg" alt="قصي السميري" loading="lazy"></a>
+      <a href="images/news-qusay.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-qusay.jpg" alt="قصي السميري" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ عاد قصي السميري من الإعارة والتحق بمجموعة الترجي خلال تدريبات اليوم. عودة تعزّز خيارات الإطار الفني في هذه المرحلة من الموسم، ويُرقّى وسم هذا الخبر عند تأكيده رسميًا.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 18:23</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا</span><span class="tag">رصد أولي</span></div>
       <h3>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو</h3>
-      <a href="images/news-petro-crowd.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-petro-crowd.jpg" alt="جماهير الترجي في المدرجات" loading="lazy"></a>
+      <a href="images/news-petro-crowd.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-petro-crowd.jpg" alt="جماهير الترجي في المدرجات" loading="lazy" decoding="async"></a>
       <p class="muted">أسفر الاجتماع الأمني الخاص بمباراة الترجي وبيترو أتلتيكو الأنغولي، المقررة الجمعة 18 ديسمبر 2026 في 20:00 بملعب حمادي العقربي برادس ضمن الجولة الثالثة من دوري أبطال إفريقيا، عن السماح بحضور 29 ألف مشجّع. ويُنتظر طرح نحو ألفي تذكرة لفئة «مدارج بيلوز» بعد احتساب أصحاب الاشتراكات، فيما تُخصّص بقية التذاكر لدعوات الاتحاد الإفريقي للمستشهرين. يُرقّى وسم هذا الخبر عند تأكيده رسميًا، وموعد طرح التذاكر وطريقته لم يُعلنا بعد.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 18:02</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · البطولة</span><span class="tag confirmed">تحليل بالأرقام</span></div>
       <h3>نفس المنافسين، حصيلة مختلفة: الترجي بين الموسمين وبصمة فرانكو</h3>
-      <a href="images/news-franco.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-franco.jpg" alt="بابلو فرانكو مدرب الترجي في التدريبات" loading="lazy"></a>
+      <a href="images/news-franco.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-franco.jpg" alt="بابلو فرانكو مدرب الترجي في التدريبات" loading="lazy" decoding="async"></a>
       <p class="muted">★★★★★ قارنّا حصيلة الترجي في البطولة أمام المنافسين الثمانية أنفسهم الذين واجههم في الموسمين، وفي الملعب نفسه كل مرة: جمع هذا الموسم 15 نقطة مقابل 17 في المباريات ذاتها الموسم الماضي، بأربعة انتصارات وثلاثة تعادلات وهزيمة. هجوميًا سجّل الترجي 11 هدفًا مقابل 8، وقبل 8 أهداف مقابل 3.</p>
       <p class="muted">أما بابلو فرانكو، الذي بدأ في الجولة الخامسة، فحصيلته في خمس من هذه المباريات الثماني 9 نقاط مقابل 8 الموسم الماضي ودون هزيمة، وفي البطولة ككل لعب الترجي معه 6 مباريات: 3 انتصارات و3 تعادلات وهدفان فقط في شباكه. وبعد 10 جولات يملك الترجي 21 نقطة كما في الموسم الماضي، وهو ثانٍ اليوم بعدما كان ثالثًا. كيف ترى حصيلة فرانكو حتى الآن يا مكشّخ؟</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 17:46</span></div>
@@ -1631,47 +1661,47 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · جوائز السنة</span><span class="tag">رصد أولي</span></div>
       <h3>بشير بن سعيد ضمن المرشحين لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026</h3>
-      <a href="images/news-ben-said.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-ben-said.jpg" alt="بشير بن سعيد حارس الترجي" loading="lazy"></a>
+      <a href="images/news-ben-said.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-ben-said.jpg" alt="بشير بن سعيد حارس الترجي" loading="lazy" decoding="async"></a>
       <p class="muted">ظهر اسم حارس الترجي بشير بن سعيد ضمن قائمة المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026 في الاستفتاء السنوي في نسخته الخامسة عشرة. تُعلن النتائج في بداية جانفي المقبل، ويُرقّى وسم هذا الخبر عند تأكيده رسميًا.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 15:00</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · ذاكرة باب سويقة</span><span class="tag confirmed">في مثل هذا اليوم</span></div>
       <h3>في مثل هذا اليوم: فوز الترجي 2–0 في رادس</h3>
-      <a href="images/news-pyramides.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-pyramides.jpg" alt="لقطات من فوز الترجي في رادس" loading="lazy"></a>
+      <a href="images/news-pyramides.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-pyramides.jpg" alt="لقطات من فوز الترجي في رادس" loading="lazy" decoding="async"></a>
       <p class="muted">في 14 ديسمبر 2024، فاز الترجي 2–0 على أرضية الملعب الأولمبي حمادي العقربي برادس، لحساب الجولة الثالثة من دور المجموعات لدوري أبطال إفريقيا، المجموعة الرابعة، بهدفي يوسف البلايلي وإلياس موكوانا.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 10:40</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
       <h3>الترجي يدافع عن البلايلي ويتضامن معه</h3>
-      <a href="images/news-belaili.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-belaili.jpg" alt="يوسف البلايلي بقميص الترجي" loading="lazy"></a>
+      <a href="images/news-belaili.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-belaili.jpg" alt="يوسف البلايلي بقميص الترجي" loading="lazy" decoding="async"></a>
       <p class="muted">أصدر الترجي بلاغًا رسميًا يدافع فيه عن لاعبه يوسف البلايلي بعد الشتائم التي تعرّض لها من جماهير منافسة، معبّرًا عن تضامنه الكامل معه ومشيدًا باحترافيته وضبط نفسه.</p>
       <div class="foot"><span>آخر تحديث</span><span>13 ديسمبر 2026 مساءً</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag confirmed">مؤكد</span></div>
       <h3>تعادل الترجي 1–1 ويبقى ثانيًا في البطولة</h3>
-      <a href="images/news-stade-tunisien.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-stade-tunisien.jpg" alt="لوكاس ريبيرو صاحب هدف الترجي" loading="lazy"></a>
+      <a href="images/news-stade-tunisien.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-stade-tunisien.jpg" alt="لوكاس ريبيرو صاحب هدف الترجي" loading="lazy" decoding="async"></a>
       <p class="muted">في ملعب الهادي النيفر، ضمن مباراة مؤجلة من الجولة العاشرة، عادل لوكاس ريبيرو للترجي في الدقيقة 82. أصبح رصيد الترجي 21 نقطة في المركز الثاني.</p>
       <div class="foot"><span>آخر تحديث</span><span>13 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
       <h3>تأجيل مباراة الترجي في كأس السوبر</h3>
-      <a href="images/news-super-postponed.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-super-postponed.jpg" alt="ملعب حمادي العقربي برادس في مباراة دربي" loading="lazy"></a>
+      <a href="images/news-super-postponed.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-super-postponed.jpg" alt="ملعب حمادي العقربي برادس في مباراة دربي" loading="lazy" decoding="async"></a>
       <p class="muted">أُعلن رسميًا تأجيل كأس السوبر، الذي كان مقررًا في 31 جانفي 2027، إلى موعد يُحدد لاحقًا.</p>
       <div class="foot"><span>آخر تحديث</span><span>12 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag confirmed">مؤكد</span></div>
       <h3>فوز أكابر الترجي للطائرة 3–1 في صفاقس وصدارة المجموعة بـ18 نقطة</h3>
-      <a href="images/news-volley-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-sfax.jpg" alt="لقطة من مباراة أكابر الترجي للكرة الطائرة" loading="lazy"></a>
+      <a href="images/news-volley-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-sfax.jpg" alt="لقطة من مباراة أكابر الترجي للكرة الطائرة" loading="lazy" decoding="async"></a>
       <p class="muted">في قاعة الرائد البجاوي بصفاقس، ضمن الجولة الثانية إيابًا، فاز أكابر الترجي بثلاثة أشواط مقابل شوط: 23–25، 25–7، 25–22، 25–16، فتصدّر مجموعته بـ18 نقطة بعد 7 جولات. بُثت المباراة على الوطنية 2.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <div class="stream-actions">
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
         <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
       </div>
@@ -1680,13 +1710,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة · كبريات</span><span class="tag confirmed">مؤكد</span></div>
       <h3>كبريات الترجي يخسرن 2–3 في صفاقس</h3>
-      <a href="images/news-volley-women-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-sfax.jpg" alt="كبريات الترجي في الكرة الطائرة" loading="lazy"></a>
+      <a href="images/news-volley-women-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-sfax.jpg" alt="كبريات الترجي في الكرة الطائرة" loading="lazy" decoding="async"></a>
       <p class="muted">خسرت كبريات الترجي بثلاثة أشواط مقابل شوطين: خسرن الشوط الأول 20–25، وفزن بالثاني 25–18 والثالث 25–22، ثم خسرن الرابع 11–25 والفاصل 13–15.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق</span></div>
         <div class="stream-actions">
           <button type="button" class="btn watch" data-watch="A7HNWdTMHmo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شاهد الإعادة داخل التطبيق</button>
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
         <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
       </div>
@@ -1695,13 +1725,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag official">رسمي</span><span class="tag confirmed">مؤكد</span></div>
       <h3>العلامة الكاملة: فوز الترجي الرابع عشر على التوالي في بطولة النخبة</h3>
-      <a href="images/news-handball-mahdia.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-mahdia.jpg" alt="فريق الترجي لكرة اليد" loading="lazy"></a>
+      <a href="images/news-handball-mahdia.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-mahdia.jpg" alt="فريق الترجي لكرة اليد" loading="lazy" decoding="async"></a>
       <p class="muted">فاز الترجي 29–22 في الجولة 14 من بطولة النخبة لكرة اليد، محققًا فوزه الرابع عشر على التوالي ومحافظًا على الصدارة بـ42 نقطة.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">عند إعلان البث الرسمي أو المأذون للمباراة القادمة، يظهر هنا زر «شاهد مباشرة» ويشتغل البث داخل التطبيق دون مغادرته.</p>
         <div class="stream-actions">
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
       </div>
       <div class="foot"><span>آخر تحديث</span><span>11 ديسمبر 2026</span></div>
@@ -1709,20 +1739,20 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag confirmed">مؤكد</span></div>
       <h3>فوز الترجي 3–1 وصدارة المجموعة الأولى في دوري الأبطال</h3>
-      <a href="images/news-nouadhibou.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-nouadhibou.jpg" alt="احتفال لاعبي الترجي بدوري أبطال إفريقيا" loading="lazy"></a>
+      <a href="images/news-nouadhibou.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-nouadhibou.jpg" alt="احتفال لاعبي الترجي بدوري أبطال إفريقيا" loading="lazy" decoding="async"></a>
       <p class="muted">في نواكشوط، ضمن الجولة الثانية من مجموعات دوري أبطال إفريقيا، سجّل كاستييو في الدقيقة 11، والبلايلي في الدقيقة 24 — هدف الترجي رقم 500 في دوري الأبطال — والجبالي في الدقيقة 90+1. يتصدّر الترجي المجموعة الأولى بـ6 نقاط.</p>
       <div class="foot"><span>آخر تحديث</span><span>7 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag confirmed">مؤكد</span></div>
       <h3>فوز الترجي 31–27 في الجولة 13 لكرة اليد</h3>
-      <a href="images/news-handball-hammamet.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-hammamet.jpg" alt="احتفال لاعبي الترجي لكرة اليد" loading="lazy"></a>
+      <a href="images/news-handball-hammamet.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-hammamet.jpg" alt="احتفال لاعبي الترجي لكرة اليد" loading="lazy" decoding="async"></a>
       <p class="muted">واصل الترجي نتائجه الإيجابية في بطولة النخبة لكرة اليد بفوزه بنتيجة 31–27 في الجولة الثالثة عشرة.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">بث المباراة القادمة يُعلن قبلها، وعند تأكيده يشتغل داخل التطبيق بزر «شاهد مباشرة». بث رسمي أو مأذون فقط.</p>
         <div class="stream-actions">
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
         <p class="stream-note">فعّل التذكير ليصلك تنبيه قبل انطلاق المباراة.</p>
       </div>
@@ -1731,13 +1761,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag official">رسمي</span><span class="tag confirmed">مؤكد</span></div>
       <h3>الترجي يتوج بكأس السوبر للكرة الطائرة</h3>
-      <a href="images/news-volley-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-super.jpg" alt="لقطة من مباراة الترجي في الكرة الطائرة" loading="lazy"></a>
+      <a href="images/news-volley-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-super.jpg" alt="لقطة من مباراة الترجي في الكرة الطائرة" loading="lazy" decoding="async"></a>
       <p class="muted">تُوّج الترجي بكأس السوبر بفوزه 3–1 في قصر الرياضة بالمنزه، بنتائج أشواط: 18–25، 25–22، 25–20، 25–23.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق</span></div>
         <div class="stream-actions">
           <button type="button" class="btn watch" data-watch="o4nlonsFbbU" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شاهد الإعادة داخل التطبيق</button>
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
         <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
       </div>
@@ -1746,13 +1776,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة · سيدات</span><span class="tag confirmed">مؤكد</span></div>
       <h3>سيدات الترجي يخسرن نهائي السوبر 2–3</h3>
-      <a href="images/news-volley-women-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-super.jpg" alt="سيدات الترجي للكرة الطائرة" loading="lazy"></a>
+      <a href="images/news-volley-women-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-super.jpg" alt="سيدات الترجي للكرة الطائرة" loading="lazy" decoding="async"></a>
       <p class="muted">خسرت سيدات الترجي نهائي كأس السوبر للسيدات بثلاثة أشواط مقابل شوطين.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">عند توفر إعادة رسمية أو مأذونة يظهر هنا زر «شاهد الإعادة» ويشتغل المشغّل داخل التطبيق، وبث المباراة القادمة يُعلن قبلها. بث رسمي أو مأذون فقط.</p>
         <div class="stream-actions">
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
         <p class="stream-note">فعّل التذكير ليصلك تنبيه قبل انطلاق المباراة.</p>
       </div>
@@ -1763,7 +1793,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">14 ديسمبر 2026</span></div>
   <div class="card feature-card gold-top" id="homeNashra">
     <div class="audio">
-      <button class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
+      <button type="button" class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
         <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <div style="flex:1">
@@ -1820,10 +1850,10 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
 
     <div class="academy-gallery" aria-label="صور برنامج الأكاديمية">
-      <figure><a href="images/academy-training.jpg" target="_blank" rel="noopener"><img src="images/academy-training.jpg" alt="برنامج تدريبات أكاديمية الترجي من 15 إلى 20 ديسمبر 2026" loading="lazy"></a><figcaption>تدريبات الأسبوع · 15–20 ديسمبر</figcaption></figure>
-      <figure><a href="images/academy-friendly-rades.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-rades.jpg" alt="المباريات الودية لأكاديمية الترجي يوم 17 ديسمبر 2026 في رادس" loading="lazy"></a><figcaption>وديات الخميس 17 · رادس</figcaption></figure>
-      <figure><a href="images/academy-friendly-linden.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-linden.jpg" alt="المباريات الودية لأكاديمية الترجي يومي 19 و20 ديسمبر 2026" loading="lazy"></a><figcaption>وديات 19 و20 ديسمبر · Linden</figcaption></figure>
-      <figure><a href="images/academy-championship.jpg" target="_blank" rel="noopener"><img src="images/academy-championship.jpg" alt="مباريات بطولة أكاديمية الترجي يومي 18 و20 ديسمبر 2026" loading="lazy"></a><figcaption>بطولة 18 و20 ديسمبر</figcaption></figure>
+      <figure><a href="images/academy-training.jpg" target="_blank" rel="noopener"><img src="images/academy-training.jpg" alt="برنامج تدريبات أكاديمية الترجي من 15 إلى 20 ديسمبر 2026" loading="lazy" decoding="async"></a><figcaption>تدريبات الأسبوع · 15–20 ديسمبر</figcaption></figure>
+      <figure><a href="images/academy-friendly-rades.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-rades.jpg" alt="المباريات الودية لأكاديمية الترجي يوم 17 ديسمبر 2026 في رادس" loading="lazy" decoding="async"></a><figcaption>وديات الخميس 17 · رادس</figcaption></figure>
+      <figure><a href="images/academy-friendly-linden.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-linden.jpg" alt="المباريات الودية لأكاديمية الترجي يومي 19 و20 ديسمبر 2026" loading="lazy" decoding="async"></a><figcaption>وديات 19 و20 ديسمبر · Linden</figcaption></figure>
+      <figure><a href="images/academy-championship.jpg" target="_blank" rel="noopener"><img src="images/academy-championship.jpg" alt="مباريات بطولة أكاديمية الترجي يومي 18 و20 ديسمبر 2026" loading="lazy" decoding="async"></a><figcaption>بطولة 18 و20 ديسمبر</figcaption></figure>
     </div>
 
     <details class="academy-details" open>
@@ -1921,11 +1951,11 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   </section>
   <div class="section-title"><h2>جمهور الترجي</h2><span class="hint">من كل الولايات والمدن</span></div>
   <div class="branch-entry-grid">
-    <button class="branch-entry" type="button" data-open-screen="fans"><img src="images/hero-fans.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>خريطة الجمهور ومنافسة الولايات</h3><p>اختر مدينتك أو ولايتك، وانضم لفريقها، وتابع ترتيب الولايات بالنقاط من الصفر</p></span></button>
+    <button class="branch-entry" type="button" data-open-screen="fans"><img src="images/hero-fans.jpg" alt="" loading="lazy" decoding="async"><span class="be-body"><span class="be-stars">★★★★★</span><h3>خريطة الجمهور ومنافسة الولايات</h3><p>اختر مدينتك أو ولايتك، وانضم لفريقها، وتابع ترتيب الولايات بالنقاط من الصفر</p></span></button>
   </div>
   <figure class="hero-fans">
     <img src="images/hero-fans.jpg" alt="جمهور الترجي يرفع أعلامًا حمراء وذهبية في المدرجات" width="1920" height="1280" loading="lazy" decoding="async">
-    <span class="shield-stars hero-shield-wrap" aria-hidden="true"><span class="ss-top">★★★</span><img class="hero-shield" src="icons/icon-512.png" alt="" aria-hidden="true"><span class="ss-bottom">★★★★</span></span>
+    <span class="shield-stars hero-shield-wrap" aria-hidden="true"><span class="ss-top">★★★</span><img class="hero-shield" src="icons/icon-512.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="512" height="512"><span class="ss-bottom">★★★★</span></span>
     <figcaption><span class="stars" aria-hidden="true">★★★★★</span><div class="hero-title">دم وذهب</div><div class="hero-sub">دائمًا مع الترجي</div><div class="hero-fifth"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الطريق إلى النجمة الخامسة</div></figcaption>
   </figure>
 </section>
@@ -1943,7 +1973,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="bar-row"><span class="city">الجالية بالخارج</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
     <div class="field" style="margin-top:14px"><label for="fanCity">مدينتك أو بلدك (اختياري)</label>
       <input id="fanCity" type="text" maxlength="40" placeholder="مثال: بنزرت"></div>
-    <button class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
+    <button type="button" class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
     <div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:16px" id="cityCompetition">
       <div class="row"><b class="display" style="font-size:1.12rem">منافسة الولايات والمدن</b><span class="spacer"></span><span class="tag demo-tag">تبدأ من الصفر</span></div>
       <p class="small muted" style="margin:6px 0 10px">نقاط كل مدينة أو ولاية هي مجموع نقاط مكشّخيها في التكهن والتشكيلة، وكلها تبدأ من الصفر. اختر فريقك وانضم إليه، وستُبرز مدينتك في الترتيب.</p>
@@ -1953,7 +1983,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
           <option>تونس العاصمة</option><option>الجالية بالخارج</option><option>صفاقس</option>
           <option>سوسة</option><option>نابل</option><option>بنزرت</option><option>القيروان</option>
         </select></div>
-      <button class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
+      <button type="button" class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
       <p class="small muted" id="cityTeamMsg" aria-live="polite" style="margin-top:9px">لم تنضم بعد إلى فريق مدينة.</p>
     </div>
 
@@ -1976,7 +2006,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span class="first100-badge" id="fanFirst100Badge" hidden></span>
       <span class="small" style="position:relative;opacity:.85">دم وذهب</span>
     </div>
-    <button class="btn yellow" id="copyFan" style="margin-top:14px;width:100%">نسخ نص البطاقة للمشاركة</button>
+    <button type="button" class="btn yellow" id="copyFan" style="margin-top:14px;width:100%">نسخ نص البطاقة للمشاركة</button>
   </div>
 
   <div class="section-title"><h2>لاعبك المفضل</h2><span class="hint">متابعة دون أي تقييم رقمي</span></div>
@@ -1995,7 +2025,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
         <option value="7|الجناح رقم 7|كرة اليد">الجناح رقم 7 — كرة اليد</option>
         <option value="4|الموزّع رقم 4|الكرة الطائرة">الموزّع رقم 4 — الكرة الطائرة</option>
       </select></div>
-    <button class="btn" id="followBtn" aria-pressed="false" style="width:100%">متابعة هذا اللاعب</button>
+    <button type="button" class="btn" id="followBtn" aria-pressed="false" style="width:100%">متابعة هذا اللاعب</button>
   </div>
   <div class="section-title"><h2>بطاقات مشاركة جاهزة</h2><span class="hint">معاينة</span></div>
   <div class="card">
@@ -2013,7 +2043,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span class="big" id="shareBig">الملعب التونسي 1 – 1 الترجي</span>
       <span id="shareSmall">13 ديسمبر 2026 · كرة القدم · مؤكد</span>
     </div>
-    <button class="btn yellow" id="copyShare" style="width:100%;margin-top:14px">نسخ نص البطاقة</button>
+    <button type="button" class="btn yellow" id="copyShare" style="width:100%;margin-top:14px">نسخ نص البطاقة</button>
   </div>
 </section>
 
@@ -2021,7 +2051,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-football" aria-label="قسم كرة القدم">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="true">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/football.jpg" alt="كرة القدم في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة القدم</h2><p>خطوط القميص والمدرجات · أخبار الترجي ومبارياته وموقعه وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/football.jpg" alt="كرة القدم في الترجي" loading="lazy" decoding="async"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة القدم</h2><p>خطوط القميص والمدرجات · أخبار الترجي ومبارياته وموقعه وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="football">تكهّن كرة القدم</button>
     <button class="btn" type="button" data-branch-vote="fRound">صوّت في كرة القدم</button>
@@ -2046,7 +2076,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-handball" aria-label="قسم كرة اليد">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="true">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/handball.jpg" alt="كرة اليد في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة اليد</h2><p>سرعة القاعة وخطوطها المائلة · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/handball.jpg" alt="كرة اليد في الترجي" loading="lazy" decoding="async"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة اليد</h2><p>سرعة القاعة وخطوطها المائلة · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="handball">تكهّن كرة اليد</button>
     <button class="btn" type="button" data-branch-vote="hRound">صوّت في كرة اليد</button>
@@ -2071,7 +2101,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-volleyball" aria-label="قسم الكرة الطائرة">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="true">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/volleyball.jpg" alt="الكرة الطائرة في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>الكرة الطائرة</h2><p>خطوط الشبكة الأفقية · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/volleyball.jpg" alt="الكرة الطائرة في الترجي" loading="lazy" decoding="async"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>الكرة الطائرة</h2><p>خطوط الشبكة الأفقية · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="volleyball">تكهّن الكرة الطائرة</button>
     <button class="btn" type="button" data-branch-vote="vRound">صوّت في الكرة الطائرة</button>
@@ -2099,13 +2129,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="switch-row">
     <div style="flex:1"><b>وضع المباريات الكبيرة</b>
       <p class="small muted">يبرز آخر مباراة في كرة القدم ويختصر الواجهة حولها.</p></div>
-    <button class="switch" id="bigToggle" role="switch" aria-checked="false" aria-label="وضع المباريات الكبيرة"></button>
+    <button type="button" class="switch" id="bigToggle" role="switch" aria-checked="false" aria-label="وضع المباريات الكبيرة"></button>
   </div>
   <div class="big-banner">آخر مباراة للترجي: تعادل 1 – 1 · 13 ديسمبر 2026</div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
   <div class="card feature-card">
     <p class="small muted" style="margin-bottom:12px"><b>تنبيه:</b> مواعيد مباريات البطولة الثلاث القادمة مؤكدة بوسم «رسمي». مباريات دوري أبطال إفريقيا في نوافذها المعلنة بوسم «قابل للتعديل»، ويُؤكَّد يوم كل مباراة وتوقيتها قبل انطلاقها.</p>
-    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
+    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
   </div>
 
 
@@ -2117,7 +2147,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="team home"><div class="dot">تر</div><b>الترجي</b></div>
     </div>
     <p class="small muted" style="text-align:center">الترجي ثانيًا بـ21 نقطة خلف اتحاد بن قردان بفارق الأهداف.</p>
-    <button class="btn ghost" data-prematch="pre1" aria-expanded="false" style="width:100%;margin-top:16px">تفاصيل المباراة</button>
+    <button type="button" class="btn ghost" data-prematch="pre1" aria-expanded="false" style="width:100%;margin-top:16px">تفاصيل المباراة</button>
     <div class="prematch" id="pre1">
       <b class="display">الأهداف</b>
       <ul>
@@ -2135,7 +2165,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="team home"><div class="dot">تر</div><b>الترجي</b></div>
     </div>
     <p class="small muted" style="text-align:center">صدارة المجموعة الأولى بـ6 نقاط بعد الجولة الثانية.</p>
-    <button class="btn ghost" data-prematch="pre2" aria-expanded="false" style="width:100%;margin-top:16px">تفاصيل المباراة</button>
+    <button type="button" class="btn ghost" data-prematch="pre2" aria-expanded="false" style="width:100%;margin-top:16px">تفاصيل المباراة</button>
     <div class="prematch" id="pre2">
       <b class="display">أهداف الترجي</b>
       <ul>
@@ -2158,7 +2188,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
       <p class="stream-note">لا إعادة مؤكدة لهذه المباراة المنتهية، فلا نعرض بثًا غير مؤكد؛ وعند إعلان بث المباراة القادمة رسميًا يظهر زر «شاهد مباشرة» ويشتغل داخل التطبيق.</p>
       <div class="stream-actions">
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
       <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
     </div>
@@ -2175,7 +2205,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
       <p class="stream-note">بث المباراة القادمة يُعلن قبلها، وعند تأكيده يشتغل داخل التطبيق بزر «شاهد مباشرة». بث رسمي أو مأذون فقط.</p>
       <div class="stream-actions">
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
     </div>
   </article>
@@ -2191,7 +2221,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="stream-box">
       <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
       <div class="stream-actions">
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
       <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
     </div>
@@ -2209,7 +2239,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق</span></div>
       <div class="stream-actions">
         <button type="button" class="btn watch" data-watch="A7HNWdTMHmo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شاهد الإعادة داخل التطبيق</button>
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
       <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
     </div>
@@ -2227,7 +2257,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق — نهائي السوبر، النجم الساحلي والترجي</span></div>
       <div class="stream-actions">
         <button type="button" class="btn watch" data-watch="o4nlonsFbbU" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شاهد الإعادة داخل التطبيق</button>
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
       <p class="stream-note">بث رسمي أو مأذون فقط، داخل التطبيق. فعّل التذكير ليصلك تنبيه قبل الانطلاق.</p>
     </div>
@@ -2244,7 +2274,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
       <p class="stream-note">عند توفر إعادة رسمية أو مأذونة يظهر هنا زر «شاهد الإعادة» ويشتغل المشغّل داخل التطبيق، وبث المباراة القادمة يُعلن قبلها. بث رسمي أو مأذون فقط.</p>
       <div class="stream-actions">
-        <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+        <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
       </div>
     </div>
   </article>
@@ -2302,7 +2332,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
         <p style="margin-top:8px"><b class="display">بث المباراة القادمة: يُعلن قبلها</b></p>
         <p class="small muted">عند تأكيد البث الرسمي أو المأذون، يشتغل داخل التطبيق بزر «شاهد مباشرة».</p>
         <div class="stream-actions">
-          <button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
+          <button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني قبل المباراة القادمة</button>
         </div>
       </div>
     </div>
@@ -2344,21 +2374,21 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="section-title" style="margin-top:4px"><h2>الروزنامة</h2><span class="hint">مباريات الفروع الثلاثة في تقويم واحد</span></div>
   <div class="card feature-card" id="roznameh">
     <div class="roz-head">
-      <button class="roz-nav" id="rozPrev" aria-label="الشهر السابق">›</button>
+      <button type="button" class="roz-nav" id="rozPrev" aria-label="الشهر السابق">›</button>
       <span class="display" id="rozTitle"></span>
-      <button class="roz-nav" id="rozNext" aria-label="الشهر التالي">‹</button>
+      <button type="button" class="roz-nav" id="rozNext" aria-label="الشهر التالي">‹</button>
       <span class="spacer"></span>
       <div class="branch-toggles" style="margin:0" role="group" aria-label="عرض الروزنامة">
-        <button class="chip" data-roz-view="month" aria-pressed="true">شهري</button>
-        <button class="chip" data-roz-view="week" aria-pressed="false">أسبوعي</button>
+        <button type="button" class="chip" data-roz-view="month" aria-pressed="true">شهري</button>
+        <button type="button" class="chip" data-roz-view="week" aria-pressed="false">أسبوعي</button>
       </div>
     </div>
 
     <div class="branch-toggles" role="group" aria-label="روزنامة كل فرع" style="margin:0 0 12px">
-      <button class="chip" data-roz-branch="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-roz-branch="football" aria-pressed="false">كرة القدم</button>
-      <button class="chip" data-roz-branch="handball" aria-pressed="false">كرة اليد</button>
-      <button class="chip" data-roz-branch="volleyball" aria-pressed="false">الكرة الطائرة</button>
+      <button type="button" class="chip" data-roz-branch="all" aria-pressed="true">الكل</button>
+      <button type="button" class="chip" data-roz-branch="football" aria-pressed="false">كرة القدم</button>
+      <button type="button" class="chip" data-roz-branch="handball" aria-pressed="false">كرة اليد</button>
+      <button type="button" class="chip" data-roz-branch="volleyball" aria-pressed="false">الكرة الطائرة</button>
     </div>
     <p class="small muted" id="rozBranchNote" style="margin-bottom:12px">روزنامة الفروع الثلاثة معًا، مع تنبيه عند تعارض مباريات في اليوم نفسه.</p>
     <div class="roz-legend" aria-label="ألوان الفروع">
@@ -2371,28 +2401,28 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div id="rozDayDetail" aria-live="polite" style="margin-top:15px"></div>
     <div class="alert" style="margin:6px 0 0"><b>مواعيد قابلة للتعديل:</b> كأس السوبر بين النادي الإفريقي والترجي أُجّل إلى موعد يُحدد لاحقًا. نوافذ دوري أبطال إفريقيا معلّمة في الروزنامة بأيام نافذتها بوسم «قابل للتعديل»، ومباريات البطولة الثلاث القادمة مؤكدة في الروزنامة وقائمة «المباريات القادمة» بوسم «رسمي».</div>
     <div class="feature-actions">
-      <button class="btn yellow" id="rozToPhone">إضافة مبارياتي لتقويم الهاتف</button>
+      <button type="button" class="btn yellow" id="rozToPhone">إضافة مبارياتي لتقويم الهاتف</button>
     </div>
   </div>
 
 <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
   <div class="card feature-card">
     <p class="small muted" style="margin-bottom:12px"><b>تنبيه:</b> مواعيد مباريات البطولة الثلاث القادمة مؤكدة بوسم «رسمي». مباريات دوري أبطال إفريقيا في نوافذها المعلنة بوسم «قابل للتعديل»، ويُؤكَّد يوم كل مباراة وتوقيتها قبل انطلاقها.</p>
-    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
+    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button type="button" class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
   </div>
 
   <div class="section-title"><h2>تقويم المباريات في هاتفك</h2><span class="hint">الفروع الثلاثة · تنبيه قبل المباراة</span></div>
   <div class="card feature-card gold-top" id="phoneCalendar">
     <p class="small muted">اختر الفروع التي تتابعها ووقت التنبيه، ثم نزّل ملف تقويم (.ics) تضيفه لتقويم هاتفك. تُبنى الأحداث من المواعيد المؤكدة فقط وتتحدث عند أي تأجيل.</p>
     <div class="branch-toggles" role="group" aria-label="فروع التقويم">
-      <button class="chip" data-cal-branch="كرة القدم" aria-pressed="true">كرة القدم</button>
-      <button class="chip" data-cal-branch="كرة اليد" aria-pressed="true">كرة اليد</button>
-      <button class="chip" data-cal-branch="الكرة الطائرة" aria-pressed="true">الكرة الطائرة</button>
+      <button type="button" class="chip" data-cal-branch="كرة القدم" aria-pressed="true">كرة القدم</button>
+      <button type="button" class="chip" data-cal-branch="كرة اليد" aria-pressed="true">كرة اليد</button>
+      <button type="button" class="chip" data-cal-branch="الكرة الطائرة" aria-pressed="true">الكرة الطائرة</button>
     </div>
     <div class="field"><label for="calReminder">التنبيه قبل المباراة</label>
       <select id="calReminder"><option value="60">قبل ساعة</option><option value="180" selected>قبل 3 ساعات</option><option value="1440">قبل يوم</option></select></div>
     <div class="feature-actions">
-      <button class="btn" id="downloadIcs">تنزيل ملف التقويم (.ics)</button>
+      <button type="button" class="btn" id="downloadIcs">تنزيل ملف التقويم (.ics)</button>
     </div>
     <p class="small muted" id="calMsg" aria-live="polite" style="margin-top:10px">لم تنزّل ملف التقويم بعد.</p>
   </div>
@@ -2443,7 +2473,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span>نقاط الكرة الطائرة <b data-points="volleyball">0</b></span>
     </div>
     <div class="predict-actions">
-      <button class="btn yellow" id="goPredict">ابدأ التكهن الآن</button>
+      <button type="button" class="btn yellow" id="goPredict">ابدأ التكهن الآن</button>
     </div>
   </article>
 
@@ -2454,9 +2484,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="section-title"><h2>نبض الجمهور</h2><span class="hint">نسب تكهنات الجمهور قبل المباراة</span></div>
   <div class="card feature-card gold-top" id="fanPulse">
     <div class="pulse-tabs" role="group" aria-label="اختيار فرع نبض الجمهور">
-      <button class="chip" data-pulse="football" aria-pressed="true">كرة القدم</button>
-      <button class="chip" data-pulse="handball" aria-pressed="false">كرة اليد</button>
-      <button class="chip" data-pulse="volleyball" aria-pressed="false">الكرة الطائرة</button>
+      <button type="button" class="chip" data-pulse="football" aria-pressed="true">كرة القدم</button>
+      <button type="button" class="chip" data-pulse="handball" aria-pressed="false">كرة اليد</button>
+      <button type="button" class="chip" data-pulse="volleyball" aria-pressed="false">الكرة الطائرة</button>
     </div>
     <p class="small muted" id="pulseIntro"></p>
     <div id="pulseBars"></div>
@@ -2504,9 +2534,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span>المجموع الأقصى: 15 نقطة</span>
     </div>
     <div class="predict-actions">
-      <button class="btn yellow" data-act="confirm">تأكيد تكهن كرة القدم</button>
-      <button class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
+      <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن كرة القدم</button>
+      <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
+      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
     <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
@@ -2514,9 +2544,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="card branch-lb" data-lb-card="football">
     <div class="row"><b class="display">لوحة صدارة كرة القدم</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
     <div class="lb-tabs" role="group" aria-label="فترة لوحة صدارة كرة القدم" style="margin-top:12px">
-      <button class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
-      <button class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
-      <button class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
+      <button type="button" class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
+      <button type="button" class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
+      <button type="button" class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
     </div>
     <div data-lb-list></div>
     <p class="small muted" style="margin-top:10px">صفّك يعرض نقاطك في كرة القدم فقط.</p>
@@ -2544,9 +2574,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span>المجموع الأقصى: 5 نقاط</span>
     </div>
     <div class="predict-actions">
-      <button class="btn yellow" data-act="confirm">تأكيد تكهن كرة اليد</button>
-      <button class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
+      <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن كرة اليد</button>
+      <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
+      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
     <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
@@ -2554,9 +2584,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="card branch-lb" data-lb-card="handball">
     <div class="row"><b class="display">لوحة صدارة كرة اليد</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
     <div class="lb-tabs" role="group" aria-label="فترة لوحة صدارة كرة اليد" style="margin-top:12px">
-      <button class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
-      <button class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
-      <button class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
+      <button type="button" class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
+      <button type="button" class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
+      <button type="button" class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
     </div>
     <div data-lb-list></div>
     <p class="small muted" style="margin-top:10px">صفّك يعرض نقاطك في كرة اليد فقط.</p>
@@ -2587,9 +2617,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span>المجموع الأقصى: 10 نقاط</span>
     </div>
     <div class="predict-actions">
-      <button class="btn yellow" data-act="confirm">تأكيد تكهن الكرة الطائرة</button>
-      <button class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
+      <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن الكرة الطائرة</button>
+      <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
+      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
     <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
@@ -2597,9 +2627,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="card branch-lb" data-lb-card="volleyball">
     <div class="row"><b class="display">لوحة صدارة الكرة الطائرة</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
     <div class="lb-tabs" role="group" aria-label="فترة لوحة صدارة الكرة الطائرة" style="margin-top:12px">
-      <button class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
-      <button class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
-      <button class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
+      <button type="button" class="chip" data-lb-period="week" aria-pressed="true">هذا الأسبوع</button>
+      <button type="button" class="chip" data-lb-period="month" aria-pressed="false">هذا الشهر</button>
+      <button type="button" class="chip" data-lb-period="season" aria-pressed="false">الموسم</button>
     </div>
     <div data-lb-list></div>
     <p class="small muted" style="margin-top:10px">صفّك يعرض نقاطك في الكرة الطائرة فقط.</p>
@@ -2627,8 +2657,8 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="fire-dots" id="fireDots" aria-label="تقدم سلسلة النار"></div>
     <p><b id="streakStatus">سلسلتك الحالية: 0 · أفضل سلسلة: 0 · نقاط مكافآت السلسلة: 0</b></p>
     <div class="feature-actions">
-      <button class="btn" id="streakCorrect">تسجيل تكهن صحيح</button>
-      <button class="btn ghost" id="streakWrong">تسجيل تكهن خاطئ</button>
+      <button type="button" class="btn" id="streakCorrect">تسجيل تكهن صحيح</button>
+      <button type="button" class="btn ghost" id="streakWrong">تسجيل تكهن خاطئ</button>
     </div>
   </div>
   <div class="card feature-card gold-top" id="multiplierCard">
@@ -2675,10 +2705,10 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
     <p class="small" style="font-weight:700">تُقفل الاختيارات عند إعلان التشكيلة الرسمية أو انطلاق المباراة، أيهما أسبق.</p>
     <div class="formation-chips" id="formationChips" role="group" aria-label="اختيار خطة اللعب" style="margin-top:14px">
-      <button class="chip" data-formation="4-3-3" aria-pressed="true">4-3-3</button>
-      <button class="chip" data-formation="4-2-3-1" aria-pressed="false">4-2-3-1</button>
-      <button class="chip" data-formation="3-5-2" aria-pressed="false">3-5-2</button>
-      <button class="chip" data-formation="4-4-2" aria-pressed="false">4-4-2</button>
+      <button type="button" class="chip" data-formation="4-3-3" aria-pressed="true">4-3-3</button>
+      <button type="button" class="chip" data-formation="4-2-3-1" aria-pressed="false">4-2-3-1</button>
+      <button type="button" class="chip" data-formation="3-5-2" aria-pressed="false">3-5-2</button>
+      <button type="button" class="chip" data-formation="4-4-2" aria-pressed="false">4-4-2</button>
     </div>
     <div class="pitch" id="pitch" aria-label="ملعب تشكيلتك المفضلة">
       <div class="pitch-box top"></div><div class="pitch-line"></div>
@@ -2692,21 +2722,21 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
         <input id="pickerSearch" type="search" placeholder="ابحث سريعًا عن لاعب…"></div>
       <div id="pickerList" style="margin-top:10px"></div>
       <div class="lineup-actions">
-        <button class="btn ghost" id="clearSlot">إفراغ هذا المركز</button>
-        <button class="btn ghost" id="closePicker">إغلاق القائمة</button>
+        <button type="button" class="btn ghost" id="clearSlot">إفراغ هذا المركز</button>
+        <button type="button" class="btn ghost" id="closePicker">إغلاق القائمة</button>
       </div>
     </div>
     <div class="field" style="margin-top:14px"><label for="captainSelect">قائد تشكيلتك</label>
       <select id="captainSelect" disabled><option value="">اختر لاعبيك أولًا ثم عيّن القائد</option></select></div>
     <div class="lineup-actions">
-      <button class="btn" id="saveLineup">حفظ تشكيلتي</button>
-      <button class="btn yellow" id="shareLineup">مشاركة بطاقة التشكيلة</button>
-      <button class="btn ghost" id="nominateRound">ترشيحها لتشكيلة الجولة</button>
-      <button class="btn ghost" id="nominateMonth">ترشيحها لتشكيلة الشهر</button>
+      <button type="button" class="btn" id="saveLineup">حفظ تشكيلتي</button>
+      <button type="button" class="btn yellow" id="shareLineup">مشاركة بطاقة التشكيلة</button>
+      <button type="button" class="btn ghost" id="nominateRound">ترشيحها لتشكيلة الجولة</button>
+      <button type="button" class="btn ghost" id="nominateMonth">ترشيحها لتشكيلة الشهر</button>
     </div>
     <div class="lineup-actions">
-      <button class="btn ghost" id="simulateLineup">إعلان التشكيلة الرسمية واحتساب النقاط</button>
-      <button class="btn ghost" id="resetLineup" hidden>إعادة فتح الاختيارات</button>
+      <button type="button" class="btn ghost" id="simulateLineup">إعلان التشكيلة الرسمية واحتساب النقاط</button>
+      <button type="button" class="btn ghost" id="resetLineup" hidden>إعادة فتح الاختيارات</button>
     </div>
     <p class="small muted" style="margin-top:8px">عند إعلان التشكيلة الرسمية تُقفل اختياراتك كما في القاعدة.</p>
     <div id="lineupSimResult" hidden style="margin-top:12px"></div>
@@ -2717,9 +2747,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="row"><b class="display">لوحة صدارة نقاط التشكيلة</b><span class="spacer"></span>
       <span class="small muted">نقاط تشكيلتك: <b id="lineupPoints" style="color:var(--red)">0</b></span></div>
     <div class="lb-tabs" role="group" aria-label="فترة لوحة صدارة نقاط التشكيلة" style="margin-top:12px">
-      <button class="chip" data-lineup-lb="week" aria-pressed="true">هذا الأسبوع</button>
-      <button class="chip" data-lineup-lb="month" aria-pressed="false">هذا الشهر</button>
-      <button class="chip" data-lineup-lb="season" aria-pressed="false">الموسم</button>
+      <button type="button" class="chip" data-lineup-lb="week" aria-pressed="true">هذا الأسبوع</button>
+      <button type="button" class="chip" data-lineup-lb="month" aria-pressed="false">هذا الشهر</button>
+      <button type="button" class="chip" data-lineup-lb="season" aria-pressed="false">الموسم</button>
     </div>
     <div id="lineupLbList"></div>
     <p class="small muted" style="margin-top:10px">صفّك يعرض نقاط تشكيلتك أنت.</p>
@@ -2748,8 +2778,8 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <span class="line" id="postPoints" style="font-family:Cairo;font-weight:900;color:var(--gold-light)"></span>
     </div>
     <div class="feature-actions">
-      <button class="btn yellow" id="copyPostCard">نسخ نص البطاقة للمشاركة</button>
-      <button class="btn ghost" id="sharePostCard">مشاركة…</button>
+      <button type="button" class="btn yellow" id="copyPostCard">نسخ نص البطاقة للمشاركة</button>
+      <button type="button" class="btn ghost" id="sharePostCard">مشاركة…</button>
     </div>
   </div>
 
@@ -2767,19 +2797,19 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="field" style="margin-top:14px"><label for="groupName">اسم مجموعتك</label>
       <input id="groupName" type="text" maxlength="32" placeholder="مثال: مكشّخو الحومة"></div>
     <div class="feature-actions" style="margin-top:0">
-      <button class="btn" id="createGroup">إنشاء المجموعة ورمز الدعوة</button>
+      <button type="button" class="btn" id="createGroup">إنشاء المجموعة ورمز الدعوة</button>
     </div>
     <div id="groupCreated" hidden style="margin-top:14px">
       <p class="small muted" style="margin-bottom:7px">رمز دعوة مجموعتك — شاركه مع أصدقائك:</p>
       <div class="friend-code" id="inviteCode">DW-1919-0000</div>
       <div class="feature-actions">
-        <button class="btn yellow" id="copyInvite">نسخ نص الدعوة</button>
+        <button type="button" class="btn yellow" id="copyInvite">نسخ نص الدعوة</button>
       </div>
     </div>
     <div class="field" style="margin-top:16px"><label for="joinCode">عندك رمز دعوة؟ انضم به</label>
       <input id="joinCode" type="text" maxlength="16" dir="ltr" style="text-align:left" placeholder="DW-1919-XXXX"></div>
     <div class="feature-actions" style="margin-top:0">
-      <button class="btn ghost" id="joinGroup">الانضمام للمجموعة</button>
+      <button type="button" class="btn ghost" id="joinGroup">الانضمام للمجموعة</button>
     </div>
     <div id="friendsRanking" hidden style="margin-top:16px">
       <div class="row"><b class="display" id="friendsTitle">ترتيب مجموعتك الخاص</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
@@ -2797,7 +2827,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <input id="suggestTitle" type="text" maxlength="70" placeholder="مثال: تنبيه قبل مباريات اليد بساعة"></div>
     <div class="field"><label for="suggestText">تفاصيل الاقتراح</label>
       <textarea id="suggestText" maxlength="280" placeholder="اشرح فكرتك باختصار…"></textarea></div>
-    <button class="btn" id="submitSuggestion" style="width:100%">إرسال الاقتراح</button>
+    <button type="button" class="btn" id="submitSuggestion" style="width:100%">إرسال الاقتراح</button>
     <div style="margin-top:18px">
       <div class="row"><b class="display">اقتراحات المكشّخين</b><span class="spacer"></span><span class="small muted">مرتبة بعدد الأصوات</span></div>
       <div id="suggestionList" style="margin-top:12px"></div>
@@ -2814,7 +2844,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="challenge-step" data-challenge-step="quiz"><span class="mark">3</span><span>أجب عن سؤال الترجي اليومي</span></div>
     </div>
     <div class="row"><b id="challengeProgress">تقدمك: 0 من 3</b><span class="spacer"></span>
-      <button class="btn yellow" id="claimChallenge" disabled>استلم الشارة والنقاط</button></div>
+      <button type="button" class="btn yellow" id="claimChallenge" disabled>استلم الشارة والنقاط</button></div>
     <div class="challenge-badge" id="challengeBadge">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true">
       <div><b class="display" style="color:var(--gold)">شارة تحدي الأسبوع</b>
@@ -2828,9 +2858,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="row"><span class="tag sport">كرة القدم</span><span class="spacer"></span><span class="streak" id="streak">سلسلة: 0 أيام</span></div>
     <p class="q">كم مرة فاز الترجي بدوري أبطال إفريقيا لكرة القدم؟</p>
     <div class="opts" id="quizOpts">
-      <button class="opt" data-ok="0">3 مرات</button>
-      <button class="opt" data-ok="1">4 مرات</button>
-      <button class="opt" data-ok="0">5 مرات</button>
+      <button type="button" class="opt" data-ok="0">3 مرات</button>
+      <button type="button" class="opt" data-ok="1">4 مرات</button>
+      <button type="button" class="opt" data-ok="0">5 مرات</button>
     </div>
     <p class="small muted" id="quizMsg" style="margin-top:12px" aria-live="polite">اختر إجابة لترى النتيجة فورًا.</p>
   </div>
@@ -2842,8 +2872,8 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <p class="small muted" style="margin-top:9px">خمّن اللاعب من التلميحات: كل تلميح إضافي ينقص نقاط الجولة (تبدأ من 10). اللاعبون من قائمة الفريق الأول.</p>
     <ol class="hint-list" id="guessHints" aria-live="polite"></ol>
     <div class="feature-actions" style="margin-top:4px">
-      <button class="btn ghost" id="guessHintBtn">تلميح إضافي (−2 نقاط)</button>
-      <button class="btn ghost" id="guessNext" hidden>اللاعب التالي</button>
+      <button type="button" class="btn ghost" id="guessHintBtn">تلميح إضافي (−2 نقاط)</button>
+      <button type="button" class="btn ghost" id="guessNext" hidden>اللاعب التالي</button>
     </div>
     <div class="guess-opts" id="guessOpts" role="group" aria-label="خيارات اللاعب"></div>
     <p class="small" id="guessMsg" aria-live="polite" style="margin-top:11px;font-weight:700">اختر اسمًا متى عرفته — كلما بكرت، زادت نقاطك.</p>
@@ -2912,7 +2942,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="switch-row" style="box-shadow:none;margin:14px 0 4px">
       <div style="flex:1"><b>تنبيه ذكريات الألقاب</b>
         <p class="small muted">إشعار واحد في ذكرى التتويج، دون إزعاج.</p></div>
-      <button class="switch" id="memoryToggle" role="switch" aria-checked="false" aria-label="تنبيه ذكريات الألقاب"></button>
+      <button type="button" class="switch" id="memoryToggle" role="switch" aria-checked="false" aria-label="تنبيه ذكريات الألقاب"></button>
     </div>
     <div id="memoryList"></div>
     <div class="notif-preview" id="memoryNotif" aria-live="polite"></div>
@@ -3014,12 +3044,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="switch-row">
     <div style="flex:1"><b>وضع خفيف / دون إنترنت</b>
       <p class="small muted">يقلل الحركة والظلال، ويحفظ الأساسيات للقراءة بإنترنت ضعيفة.</p></div>
-    <button class="switch" id="liteToggle" role="switch" aria-checked="false" aria-label="الوضع الخفيف"></button>
+    <button type="button" class="switch" id="liteToggle" role="switch" aria-checked="false" aria-label="الوضع الخفيف"></button>
   </div>
   <div class="switch-row">
     <div style="flex:1"><b>سهولة القراءة — خط كبير</b>
       <p class="small muted">يكبّر الخط والأزرار، مناسبًا لكبار السن.</p></div>
-    <button class="switch" id="fontToggle" role="switch" aria-checked="false" aria-label="الخط الكبير"></button>
+    <button type="button" class="switch" id="fontToggle" role="switch" aria-checked="false" aria-label="الخط الكبير"></button>
   </div>
 
   <div class="section-title"><h2>عن التطبيق</h2></div>
@@ -3034,7 +3064,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <select id="reportType"><option>تاريخ أو موعد</option><option>نتيجة</option><option>اسم أو معلومة</option><option>أخرى</option></select></div>
     <div class="field"><label for="reportText">وصف الخطأ</label>
       <textarea id="reportText" placeholder="اكتب ما لاحظته…"></textarea></div>
-    <button class="btn" id="reportBtn" style="width:100%">إرسال البلاغ</button>
+    <button type="button" class="btn" id="reportBtn" style="width:100%">إرسال البلاغ</button>
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
@@ -3177,12 +3207,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 </div>
 
 <nav aria-label="التنقل الرئيسي">
-  <button data-nav="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
-  <button data-nav="matches"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3 2.2-1.15 3.5h-3.7L9 9.4z"/><path d="M12 3v4.2M20.6 9.3 15 9.4M17.6 18.2l-3.75-3.3M6.4 18.2l3.75-3.3M3.4 9.3 9 9.4"/></svg>المباريات</button>
-  <button data-nav="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>الروزنامة</button>
-  <button data-nav="vote"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>تكهن وتصويت</button>
-  <button data-nav="treasury"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>الخزينة</button>
-  <button data-nav="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>الإعدادات</button>
+  <button type="button" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
+  <button type="button" data-nav="matches"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3 2.2-1.15 3.5h-3.7L9 9.4z"/><path d="M12 3v4.2M20.6 9.3 15 9.4M17.6 18.2l-3.75-3.3M6.4 18.2l3.75-3.3M3.4 9.3 9 9.4"/></svg>المباريات</button>
+  <button type="button" data-nav="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>الروزنامة</button>
+  <button type="button" data-nav="vote"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>تكهن وتصويت</button>
+  <button type="button" data-nav="treasury"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>الخزينة</button>
+  <button type="button" data-nav="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>الإعدادات</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -5969,7 +5999,7 @@ function renderSuggestions(){
       '<h4 style="margin-top:8px">'+esc(sug.title)+'</h4>'+
       '<p class="small muted">'+esc(sug.text)+'</p>'+
       '<div class="row" style="margin-top:10px"><span class="small muted">اقتراح: '+esc(sug.by)+'</span><span class="spacer"></span>'+
-      '<button class="btn '+(sug.voted?"yellow":"ghost")+'" data-suggest-vote="'+idx+'" '+(sug.voted?"disabled":"")+'>'+
+      '<button type="button" class="btn '+(sug.voted?"yellow":"ghost")+'" data-suggest-vote="'+idx+'" '+(sug.voted?"disabled":"")+'>'+
       (sug.voted?"صوّتَّ له ✓":"صوّت لهذا الاقتراح")+'</button></div></article>';
   }).join("");
   $$("[data-suggest-vote]").forEach(function(btn){
@@ -6403,7 +6433,7 @@ function renderMemories(){
   $("#memoryList").innerHTML=titleMemories.map(function(m,i){
     return '<div class="memory-row"><div style="flex:1;min-width:0"><b class="display">'+esc(m.title)+'</b>'+
       '<p class="small muted">'+esc(m.story)+'</p></div>'+
-      '<button class="btn ghost" data-memory-preview="'+i+'" style="flex:0 0 auto">معاينة التنبيه</button></div>';
+      '<button type="button" class="btn ghost" data-memory-preview="'+i+'" style="flex:0 0 auto">معاينة التنبيه</button></div>';
   }).join("");
   $$("[data-memory-preview]").forEach(function(btn){
     btn.addEventListener("click",function(){

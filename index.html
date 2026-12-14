@@ -2802,7 +2802,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="section-title" style="margin-top:4px"><h2>خزينة باب سويقة</h2><span class="hint">ألقاب موثقة باختصار</span></div>
 
 
-  <div class="section-title" id="songsSection"><h2>أغاني المكشّخين ★</h2><span class="hint">أحسن أهازيج المدرجات</span></div>
+  <div class="section-title" id="songsSection"><h2>أغاني المكشّخين ★</h2><span class="hint">الأكثر استماعًا جماهيريًا</span></div>
   <div class="card songs-card">
     <div class="songs-hero">
       <div class="songs-stars" aria-hidden="true">★★★★☆</div>
@@ -4403,15 +4403,18 @@ if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
 
 /* ---------- أغاني المكشّخين: تشغيل مضمّن داخل التطبيق ومفضلة محلية ---------- */
 var songs=[
- {id:"Z90h6qDL7ZY",title:"غرامي بيها من صغري",cat:"memory",label:"ذكريات · من أشهر أغاني المكشّخين"},
+ {id:"Z90h6qDL7ZY",title:"غرامي بيها من صغري",cat:"memory",label:"الأكثر استماعًا · نحو 3.8 مليون مشاهدة"},
+ {id:"pNx39Xl6hfU",title:"Unico Amore",cat:"stands",label:"مدرجات · نحو 2.1 مليون مشاهدة"},
+ {id:"f2dGIKK0FRo",title:"ملي نحبي",cat:"memory",label:"ذكريات · نحو 1.6 مليون مشاهدة"},
+ {id:"T7MO436VqnE",title:"Virage La Camorra",cat:"fire",label:"حماسية · نحو 580 ألف مشاهدة"},
+ {id:"cBjPGt3_Vl8",title:"يا فلسطين",cat:"palestine",label:"فلسطين · صوت الفيراج في كل مباراة"},
  {id:"ejDO4Bpt0Bw",title:"ترجي دولة قالها ناس بكري",cat:"stands",label:"مدرجات · هتاف الدولة"},
- {id:"cBjPGt3_Vl8",title:"يا فلسطين",cat:"palestine",label:"فلسطين · صوت الفيراج"},
+ {id:"YXHQDm_Gxzk",start:256,title:"Allez Hooligans Allez",cat:"fire",label:"حماسية · من أكثر الأهازيج انتشارًا"},
  {id:"0AYF-hxAHzE",title:"Grande Amore",cat:"stands",label:"مدرجات · حب كبير"},
  {id:"FoO9sHy3Cvc",title:"حكايتي معاك فاتت الحدود",cat:"memory",label:"ذكريات · حكاية العمر"},
  {id:"OG7c9CtPBxs",title:"نحكي عليك انت",cat:"fire",label:"حماسية · قوي النيفو"},
  {id:"WHIbwyUuuoQ",title:"ألتراس المكشخين وزاباتيستا إسبيرنزا",cat:"fire",label:"حماسية · أجواء الفيراج"},
- {id:"HQgG9Qla1jc",title:"من حلم الطفولة إلى نبض المدرجات",cat:"memory",label:"ذكريات · هكا نكبروا مع الترجي"},
- {id:"YXHQDm_Gxzk",start:256,title:"Allez Hooligans Allez",cat:"fire",label:"حماسية · من أشهر الهتافات"}
+ {id:"HQgG9Qla1jc",title:"من حلم الطفولة إلى نبض المدرجات",cat:"memory",label:"ذكريات · هكا نكبروا مع الترجي"}
 ];
 var songFilter="all";
 function songFavs(){try{return JSON.parse(localStorage.getItem("dw-song-favs")||"[]")}catch(e){return[]}}

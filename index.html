@@ -697,17 +697,34 @@ html[data-theme="historic"] .songs-ident-text small,html[data-theme="historic"] 
 .songs-ident-credit a{color:var(--gold);font-weight:900}
 html[data-theme="historic"] .songs-ident-credit{color:#eafff1}
 html[data-theme="historic"] .songs-ident-credit a{color:#fff}
-/* مقدمة دم وذهب: الفيديو الأصلي مضمّنًا، نفس الكلام ونفس الصوت */
+/* مقدمة دم وذهب: تنطلق مباشرة بعد الشعار، صوت فقط وشعارنا هو الظاهر */
 #dw-original-intro{position:fixed;inset:0;z-index:1000;background:rgba(10,4,6,.94);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #dw-original-intro[hidden]{display:none!important}
-.dw-original-box{position:relative;width:min(920px,100%);max-height:calc(100dvh - 32px);overflow:auto;border:2px solid var(--gold);border-radius:22px;background:linear-gradient(155deg,rgba(92,7,16,.98),rgba(11,11,13,.98));box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 -5px 0 var(--red);padding:20px;box-sizing:border-box;text-align:center}
+.dw-original-box{position:relative;width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto;border:2px solid var(--gold);border-radius:22px;background:linear-gradient(155deg,rgba(92,7,16,.98),rgba(11,11,13,.98));box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 -5px 0 var(--red);padding:20px;box-sizing:border-box;text-align:center}
 .dw-original-stars{color:var(--gold);letter-spacing:.35em;font-size:1.05rem}
 .dw-original-box h2{font-family:Cairo,sans-serif;font-size:clamp(1.35rem,5vw,2.15rem);line-height:1.35;margin:7px 0 4px}
 .dw-original-phrase{margin:0;color:#f4e7c3;font-weight:900;font-size:clamp(1rem,3.8vw,1.25rem)}
 .dw-original-credit{margin:7px 0 14px;color:#f4e7c3;font-weight:700;line-height:1.6}
 .dw-original-credit a{color:var(--gold);font-weight:900}
-.dw-original-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden}
-.dw-original-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dw-original-frame{position:relative;width:100%;height:clamp(330px,56dvh,520px);background:radial-gradient(circle at 50% 34%,rgba(230,0,35,.42),rgba(0,0,0,.92) 68%);border:1.5px solid var(--gold);border-radius:16px;overflow:hidden}
+.dw-original-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
+.dw-original-logo-stage{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px;box-sizing:border-box;cursor:pointer;text-align:center}
+.dw-original-logo-stage .dw-logo-stars{color:var(--gold);letter-spacing:.45em;font-size:1.05rem;line-height:1;text-shadow:0 0 14px rgba(255,196,0,.65)}
+.dw-original-logo{width:min(190px,46vw);height:auto;border-radius:28px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.62)) drop-shadow(0 0 24px rgba(255,196,0,.32));animation:dwShieldIn .6s ease both}
+.dw-original-logo-name{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.2;color:#fff}
+.dw-original-logo-name b{color:#ff2445}.dw-original-logo-name span{color:var(--gold)}
+.dw-original-eq{display:flex;align-items:flex-end;gap:5px;height:30px;margin-top:2px}
+.dw-original-eq i{display:block;width:6px;height:8px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--red-bright));opacity:.55}
+#dw-original-intro.is-playing .dw-original-eq i{opacity:1;animation:dwEq .72s ease-in-out infinite alternate}
+#dw-original-intro.is-playing .dw-original-eq i:nth-child(2){animation-delay:.12s}
+#dw-original-intro.is-playing .dw-original-eq i:nth-child(3){animation-delay:.24s}
+#dw-original-intro.is-playing .dw-original-eq i:nth-child(4){animation-delay:.06s}
+#dw-original-intro.is-playing .dw-original-eq i:nth-child(5){animation-delay:.3s}
+@keyframes dwEq{from{height:7px}to{height:29px}}
+.dw-original-play-toggle{margin-top:5px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(145deg,var(--red-bright),#7a0714);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:1rem;padding:11px 22px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#dw-original-intro.needs-tap .dw-original-play-toggle{animation:dwIntroPulse 1s ease-in-out infinite alternate}
+@keyframes dwIntroPulse{from{transform:scale(1)}to{transform:scale(1.06);box-shadow:0 0 0 7px rgba(255,196,0,.22),0 10px 24px rgba(0,0,0,.4)}}
+@media(prefers-reduced-motion:reduce){.dw-original-eq i,.dw-original-play-toggle{animation:none!important}}
 .dw-original-status{min-height:1.6em;margin:11px 0 0;color:#f4e7c3;font-weight:800;line-height:1.6}
 .dw-original-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:13px}
 .dw-original-actions button,.dw-original-actions a{border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(145deg,var(--red-bright),#7a0714);color:#fff;font-family:Cairo,sans-serif;font-weight:900;padding:11px 18px;cursor:pointer;text-decoration:none}
@@ -717,7 +734,10 @@ html[data-theme="historic"] .songs-ident-credit a{color:#fff}
 html[data-theme="historic"] #dw-original-intro{background:rgba(3,24,12,.94)}
 html[data-theme="historic"] .dw-original-box{border-color:#fff;background:linear-gradient(155deg,rgba(10,107,50,.98),rgba(6,61,28,.98));box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 -5px 0 #fff}
 html[data-theme="historic"] .dw-original-stars,html[data-theme="historic"] .dw-original-credit a{color:#fff}
-html[data-theme="historic"] .dw-original-frame,html[data-theme="historic"] .dw-original-actions button,html[data-theme="historic"] .dw-original-actions a,html[data-theme="historic"] .dw-original-close{border-color:#fff}
+html[data-theme="historic"] .dw-original-frame,html[data-theme="historic"] .dw-original-actions button,html[data-theme="historic"] .dw-original-actions a,html[data-theme="historic"] .dw-original-close,html[data-theme="historic"] .dw-original-play-toggle{border-color:#fff}
+html[data-theme="historic"] .dw-original-frame{background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.28),rgba(3,40,18,.96) 68%)}
+html[data-theme="historic"] .dw-original-logo-stage .dw-logo-stars{color:#fff}
+html[data-theme="historic"] .dw-original-play-toggle{background:linear-gradient(145deg,#0a6b32,#063d1c)}
 html[data-theme="historic"] .dw-original-actions button{background:linear-gradient(145deg,#0a6b32,#063d1c)}
 @media(max-width:520px){#dw-original-intro{padding:10px}.dw-original-box{padding:16px 12px;border-radius:18px}.dw-original-actions button,.dw-original-actions a{flex:1 1 150px}}
 .song-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
@@ -1418,10 +1438,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <p class="dw-intro-sub">دم وذهب — دائمًا مع الترجي</p>
   <p class="dw-intro-phrase">من حلم الطفولة إلى نبض المدرجات</p>
   <div class="dw-intro-actions">
-    <button id="dwIntroPlay" type="button">▶ اسمع المقدمة الأصلية</button>
-    <button id="dwIntroEnter" class="secondary" type="button">ادخل دم وذهب</button>
+    <button id="dwIntroEnter" class="secondary" type="button">ادخل مباشرة</button>
   </div>
-  <p class="dw-intro-note">نفس الكلام ونفس الصوت من الفيديو الأصلي</p>
+  <p class="dw-intro-note">المقدمة تنطلق مباشرة بعد الشعار — صوت فقط مع شعارنا</p>
 </div>
 <div id="dw-original-intro" hidden role="dialog" aria-modal="true" aria-labelledby="dwOriginalTitle">
   <div class="dw-original-box">
@@ -1429,14 +1448,24 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="dw-original-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="dwOriginalTitle">مقدمة دم وذهب</h2>
     <p class="dw-original-phrase">من حلم الطفولة إلى نبض المدرجات — هكا نكبروا مع الترجي</p>
-    <p class="dw-original-credit">الفيديو الأصلي من إعداد aminecapture و@hey.emyne، ويشتغل هنا مضمّنًا بنفس الكلام ونفس الصوت.</p>
-    <div class="dw-original-frame" id="dwOriginalFrameWrap"><div id="dwOriginalPlayer"></div></div>
-    <p class="dw-original-status" id="dwOriginalStatus" aria-live="polite">تتحضّر المقدمة الأصلية…</p>
+    <p class="dw-original-credit">صوت فقط مع شعار دم وذهب — نفس الكلام ونفس الصوت من المصدر الأصلي من إعداد aminecapture و@hey.emyne.</p>
+    <div class="dw-original-frame" id="dwOriginalFrameWrap">
+      <div id="dwOriginalPlayer" aria-hidden="true"></div>
+      <div class="dw-original-logo-stage" id="dwOriginalLogoStage" role="button" tabindex="0" aria-label="شعار دم وذهب — اضغط لتشغيل المقدمة صوتًا فقط أو إيقافها مؤقتًا">
+        <div class="dw-logo-stars" aria-hidden="true">★★★</div>
+        <img class="dw-original-logo" src="icons/icon-512.png" alt="شعار دم وذهب">
+        <div class="dw-logo-stars" aria-hidden="true">★★★★</div>
+        <div class="dw-original-logo-name"><b>دم</b> <span>وذهب</span></div>
+        <div class="dw-original-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="dw-original-play-toggle" id="dwOriginalPlayToggle" type="button">▶ شغّل الصوت</button>
+      </div>
+    </div>
+    <p class="dw-original-status" id="dwOriginalStatus" aria-live="polite">المقدمة تنطلق مباشرة — صوت فقط مع شعار دم وذهب…</p>
     <div class="dw-original-actions">
       <button id="dwOriginalContinue" type="button">ادخل دم وذهب ★</button>
       <a href="https://www.youtube.com/watch?v=HQgG9Qla1jc" target="_blank" rel="noopener noreferrer">الفيديو الأصلي</a>
     </div>
-    <small class="dw-original-note">لا ننسخ صوت الفيديو ولا نحوّله MP3؛ المشغّل الأصلي يشتغل داخل التطبيق، وتحتاج المقدمة إلى إنترنت. الطريق إلى النجمة الخامسة.</small>
+    <small class="dw-original-note">صوت فقط، دون فيديو ظاهر · نسخة المقدمة v54 · الطريق إلى النجمة الخامسة.</small>
   </div>
 </div>
 <script>
@@ -1445,17 +1474,55 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   var overlay=document.getElementById("dw-original-intro");
   var statusEl=document.getElementById("dwOriginalStatus");
   var continueBtn=document.getElementById("dwOriginalContinue");
+  var playToggleBtn=document.getElementById("dwOriginalPlayToggle");
+  var logoStage=document.getElementById("dwOriginalLogoStage");
   var closeBtn=document.getElementById("dwOriginalClose");
   var player=null,apiLoading=false,apiReady=false,playerReady=false;
   var isOpen=false,isPlaying=false,wantPlay=false,resumeAfterNashra=false;
-  var onFinish=null,lastFocus=null,previousOverflow="",apiTimer=null,playerError=false;
+  var onFinish=null,lastFocus=null,previousOverflow="",apiTimer=null,playerError=false,autoplayTimer=null;
+  function syncAudioUI(){
+    if(overlay)overlay.classList.toggle("is-playing",!!isPlaying);
+    if(playToggleBtn){
+      playToggleBtn.textContent=isPlaying?"⏸ إيقاف مؤقت":"▶ شغّل الصوت";
+      playToggleBtn.setAttribute("aria-label",isPlaying?"إيقاف مقدمة دم وذهب مؤقتًا":"تشغيل مقدمة دم وذهب صوتًا فقط");
+    }
+  }
   function emitState(){
+    syncAudioUI();
     try{document.dispatchEvent(new CustomEvent("dw-original-intro-state"));}catch(e){}
+  }
+  function clearAutoplayCheck(){if(autoplayTimer){clearTimeout(autoplayTimer);autoplayTimer=null;}}
+  function scheduleAutoplayCheck(){
+    clearAutoplayCheck();
+    autoplayTimer=setTimeout(function(){
+      autoplayTimer=null;
+      if(isOpen&&wantPlay&&!isPlaying&&!resumeAfterNashra&&!playerError){
+        if(overlay)overlay.classList.add("needs-tap");
+        setStatus("اضغط شعار دم وذهب لتشغيل الصوت مباشرة ★");
+        emitState();
+      }
+    },2800);
   }
   function setStatus(text){ if(statusEl)statusEl.textContent=text; }
   function playCommand(){
     if(!playerReady||!player||!wantPlay||resumeAfterNashra)return;
-    try{player.playVideo();}catch(e){}
+    try{if(player.unMute)player.unMute();if(player.setVolume)player.setVolume(100);player.playVideo();}catch(e){}
+    scheduleAutoplayCheck();
+  }
+  function toggleAudio(){
+    if(!isOpen)return;
+    if(isPlaying){
+      wantPlay=false;isPlaying=false;clearAutoplayCheck();
+      if(overlay)overlay.classList.remove("needs-tap");
+      pauseCommand();
+      setStatus("المقدمة متوقفة مؤقتًا — اضغط الشعار للمتابعة");
+      emitState();return;
+    }
+    if(resumeAfterNashra){setStatus("المقدمة متوقفة فقط أثناء النشرة الصباحية — ترجع بعدها");emitState();return;}
+    wantPlay=true;playerError=false;
+    if(overlay)overlay.classList.remove("needs-tap");
+    setStatus(playerReady?"الآن تشتغل المقدمة — صوت فقط مع شعار دم وذهب ★":"تتحضّر المقدمة — صوت فقط مع شعارنا…");
+    ensureApi();playCommand();scheduleAutoplayCheck();emitState();
   }
   function pauseCommand(){
     if(playerReady&&player){try{player.pauseVideo();}catch(e){}}
@@ -1473,7 +1540,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
           if(apiTimer){clearTimeout(apiTimer);apiTimer=null;}
           try{event.target.getIframe().title="مقدمة دم وذهب — من حلم الطفولة إلى نبض المدرجات";}catch(e){}
           if(isOpen&&wantPlay&&!resumeAfterNashra){
-            setStatus("الآن تشتغل المقدمة الأصلية — نفس الكلام ونفس الصوت ★");
+            setStatus("الآن تشتغل المقدمة — صوت فقط مع شعار دم وذهب ★");
             playCommand();
           }else{
             pauseCommand();
@@ -1485,12 +1552,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
           if(!window.YT)return;
           if(event.data===window.YT.PlayerState.PLAYING){
             if(!isOpen||!wantPlay||resumeAfterNashra){isPlaying=false;pauseCommand();emitState();return;}
-            isPlaying=true;playerError=false;
-            setStatus("الآن تشتغل المقدمة الأصلية — نفس الكلام ونفس الصوت ★");
+            isPlaying=true;playerError=false;clearAutoplayCheck();
+            if(overlay)overlay.classList.remove("needs-tap");
+            setStatus("الآن تشتغل المقدمة — صوت فقط مع شعار دم وذهب ★");
           }else if(event.data===window.YT.PlayerState.PAUSED){
             isPlaying=false;
             if(isOpen&&resumeAfterNashra)setStatus("المقدمة متوقفة فقط أثناء النشرة الصباحية — ترجع بعدها");
-            else if(isOpen)setStatus("المقدمة متوقفة مؤقتًا — اضغط ▶ داخل المشغّل للمتابعة");
+            else if(isOpen)setStatus("المقدمة متوقفة مؤقتًا — اضغط الشعار للمتابعة");
           }else if(event.data===window.YT.PlayerState.ENDED){
             isPlaying=false;finishIntro();
             return;
@@ -1499,7 +1567,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
         },
         onError:function(){
           isPlaying=false;playerError=true;
-          setStatus("تعذّر تشغيل الفيديو الأصلي مضمّنًا هنا — افتح «الفيديو الأصلي» أو كمّل إلى دم وذهب");
+          setStatus("تعذّر تشغيل الصوت هنا — افتح «الفيديو الأصلي» أو كمّل إلى دم وذهب");
           emitState();
         }
       }
@@ -1520,12 +1588,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     script.async=true;
     script.onerror=function(){
       apiLoading=false;
-      setStatus("تعذّر تحميل الفيديو الأصلي — تحقق من الإنترنت أو افتحه من رابطه");
+      setStatus("تعذّر تحميل الصوت — تحقق من الإنترنت أو افتح الفيديو الأصلي من رابطه");
       emitState();
     };
     document.head.appendChild(script);
     apiTimer=setTimeout(function(){
-      if(isOpen&&!playerReady)setStatus("المقدمة تتحضّر… إن لم تبدأ، اضغط ▶ داخل المشغّل أو افتح الفيديو الأصلي");
+      if(isOpen&&!playerReady)setStatus("المقدمة تتحضّر… إن لم تبدأ، اضغط شعار دم وذهب");
     },8000);
   }
   function openIntro(options){
@@ -1538,8 +1606,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     document.body.style.overflow="hidden";
     overlay.hidden=false;
     isOpen=true;wantPlay=true;resumeAfterNashra=false;playerError=false;
-    setStatus(playerReady?"الآن تشتغل المقدمة الأصلية — نفس الكلام ونفس الصوت ★":"تتحضّر المقدمة الأصلية…");
-    ensureApi();
+    setStatus(playerReady?"الآن تشتغل المقدمة — صوت فقط مع شعار دم وذهب ★":"المقدمة تنطلق مباشرة — صوت فقط مع شعارنا…");
+    if(overlay)overlay.classList.remove("needs-tap");
+    ensureApi();scheduleAutoplayCheck();
     if(playerReady&&player){
       try{player.seekTo(0,true);}catch(e){}
       playCommand();
@@ -1550,6 +1619,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   function closeOverlay(callFinish){
     if(!isOpen)return;
     isOpen=false;isPlaying=false;wantPlay=false;resumeAfterNashra=false;
+    clearAutoplayCheck();if(overlay)overlay.classList.remove("needs-tap");
     pauseCommand();
     if(playerReady&&player){try{player.seekTo(0,true);}catch(e){}}
     if(overlay)overlay.hidden=true;
@@ -1577,16 +1647,26 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     resumeAfterNashra:function(){
       if(!isOpen||!resumeAfterNashra)return false;
       resumeAfterNashra=false;wantPlay=true;
-      setStatus("رجعت المقدمة الأصلية بعد النشرة الصباحية ★");
+      setStatus("رجعت المقدمة بعد النشرة الصباحية — صوت فقط مع شعارنا ★");
       ensureApi();playCommand();emitState();return true;
     }
   };
   if(continueBtn)continueBtn.addEventListener("click",finishIntro);
   if(closeBtn)closeBtn.addEventListener("click",finishIntro);
+  if(playToggleBtn)playToggleBtn.addEventListener("click",function(event){event.stopPropagation();toggleAudio();});
+  if(logoStage){
+    logoStage.addEventListener("click",function(event){
+      if(event.target&&event.target.closest&&event.target.closest("button"))return;
+      toggleAudio();
+    });
+    logoStage.addEventListener("keydown",function(event){
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleAudio();}
+    });
+  }
   if(overlay)overlay.addEventListener("keydown",function(event){
     if(event.key==="Escape"){event.preventDefault();finishIntro();return;}
     if(event.key!=="Tab")return;
-    var focusable=Array.prototype.slice.call(overlay.querySelectorAll("button,a[href],iframe")).filter(function(el){return !el.disabled&&el.offsetParent!==null;});
+    var focusable=Array.prototype.slice.call(overlay.querySelectorAll("button,a[href],#dwOriginalLogoStage")).filter(function(el){return !el.disabled&&el.offsetParent!==null;});
     if(!focusable.length)return;
     var first=focusable[0],last=focusable[focusable.length-1];
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
@@ -1605,18 +1685,22 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   var reduce=false; try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   var lite=false; try{lite=localStorage.getItem("dw-lite")==="1"}catch(e){}
   if(seen||reduce||lite||document.body.classList.contains("lite")){ hide(); return; }
-  var playBtn=document.getElementById("dwIntroPlay");
   var enterBtn=document.getElementById("dwIntroEnter");
-  if(playBtn)playBtn.addEventListener("click",function(event){
-    event.stopPropagation();hide();
+  var launched=false;
+  function launchIntro(){
+    if(launched||done)return;launched=true;
+    hide();
     openIntro({continueLabel:"ادخل دم وذهب ★"});
-  });
+  }
   if(enterBtn)enterBtn.addEventListener("click",function(event){event.stopPropagation();hide();});
-  el.addEventListener("click",hide);
+  el.addEventListener("click",launchIntro);
   el.addEventListener("keydown",function(event){
-    if(event.target===el&&(event.key==="Enter"||event.key===" "||event.key==="Escape"))hide();
+    if(event.target!==el)return;
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();launchIntro();}
+    else if(event.key==="Escape")hide();
   });
-  timer=setTimeout(hide,6000);
+  /* الشعار أولًا، ثم المقدمة تنطلق مباشرة وحدها صوتًا فقط */
+  timer=setTimeout(launchIntro,1400);
 })();
 </script>
 <div class="pull-refresh" id="pullRefresh" aria-hidden="true">
@@ -3054,16 +3138,16 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="card songs-card">
     <div class="songs-hero">
       <div class="songs-stars" aria-hidden="true">★★★★☆</div>
-      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · أيقونة صوتية فقط · نسخة الإذاعة v53</div>
+      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · أيقونة صوتية فقط · نسخة الإذاعة v55</div>
       <h3>غنّي مع الفيراج</h3>
       <p>اضغط ▶ بجانب أي أغنية: تشتغل صوتًا فقط، بأيقونة صوتية عائمة تبقى تشتغل وين ما تمشي في التطبيق، دون فيديو ودون بحث في هاتفك. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
       <div class="songs-ident">
-        <button class="songs-ident-play" id="identPlay" type="button" aria-label="تشغيل مقدمة دم وذهب الأصلية: من حلم الطفولة إلى نبض المدرجات">▶ شغّل المقدمة الأصلية</button>
+        <button class="songs-ident-play" id="identPlay" type="button" aria-label="تشغيل مقدمة دم وذهب الأصلية: من حلم الطفولة إلى نبض المدرجات">▶ شغّل المقدمة — صوت فقط</button>
         <div class="songs-ident-text">
           <strong>🎙️ من حلم الطفولة إلى نبض المدرجات</strong>
-          <small>هكا نكبروا مع الترجي — نفس الكلام ونفس الصوت من الفيديو الأصلي، يشتغل مضمّنًا داخل التطبيق كمقدمة لدم وذهب قبل الإذاعة.</small>
+          <small>هكا نكبروا مع الترجي — تنطلق مباشرة بعد شعار التطبيق، صوت فقط وشعار دم وذهب هو الظاهر، بنفس الكلام ونفس الصوت من المصدر الأصلي.</small>
           <span class="songs-ident-credit">الفيديو الأصلي من إعداد aminecapture و@hey.emyne · <a href="https://www.youtube.com/watch?v=HQgG9Qla1jc" target="_blank" rel="noopener noreferrer">افتح الفيديو الأصلي</a></span>
-          <label class="songs-ident-toggle"><input id="identBeforeRadio" type="checkbox"> تشتغل المقدمة الأصلية قبل أول أغنية (اختياري)</label>
+          <label class="songs-ident-toggle"><input id="identBeforeRadio" type="checkbox"> تشتغل المقدمة صوتًا فقط قبل أول أغنية (اختياري)</label>
         </div>
       </div>
     </div>
@@ -4777,6 +4861,8 @@ var currentSongId=null,currentSongTitle="",songPlaying=false,songObjectUrl=null,
 /* أيقونة صوتية فقط: صوت دون فيديو، عائمة خارج الشاشات فتبقى تشتغل
    وين ما يمشي المستخدم، ودون بحث في هاتفه أبدًا. */
 var availableSongFiles=[];
+var pendingSongId=null,songRequestSeq=0,songCatalog=[],songCatalogPromise=null,songSourceRetried={};
+try{songPreviewCache=JSON.parse(localStorage.getItem("dw-song-previews-v2")||"{}")||{};}catch(e){songPreviewCache={};}
 var songBlobCache={},songBlobsReady=false;
 
 /* إذاعة داخلية متواصلة: أغنية بعد أغنية، وتتوقف فقط أثناء النشرة الصباحية */
@@ -4788,7 +4874,7 @@ function originalIntro(){return window.dwOriginalIntro||null;}
 function identIsPlaying(){var intro=originalIntro();return !!(intro&&intro.isOpen());}
 function syncIdentUI(){
  var btn=$("#identPlay");if(!btn)return;
- btn.textContent=identResumeAfterNashra?"⏸ أثناء النشرة":(identIsPlaying()?"▶ المقدمة تشتغل":"▶ شغّل المقدمة الأصلية");
+ btn.textContent=identResumeAfterNashra?"⏸ أثناء النشرة":(identIsPlaying()?"▶ المقدمة تشتغل":"▶ شغّل المقدمة — صوت فقط");
 }
 function finishIdent(){
  identResumeAfterNashra=false;syncIdentUI();
@@ -4804,7 +4890,7 @@ function playIdent(){
  if(!intro){finishIdent();return;}
  if(nashraIsPlaying()){
    identResumeAfterNashra=true;syncIdentUI();
-   toast("المقدمة الأصلية تشتغل بعد النشرة الصباحية ★");
+   toast("المقدمة تشتغل بعد النشرة الصباحية ★");
    return;
  }
  identResumeAfterNashra=false;
@@ -4891,7 +4977,7 @@ function syncSongUI(){
    var isCurrent=row.dataset.songId===currentSongId;
    row.classList.toggle("playing",isCurrent&&songPlaying);
    var btn=row.querySelector(".song-play");
-   if(btn){btn.textContent=(isCurrent&&songPlaying)?"⏸":"▶";btn.setAttribute("aria-label",((isCurrent&&songPlaying)?"إيقاف مؤقت ":"تشغيل ")+row.dataset.songTitle);}
+   if(btn){var isPending=row.dataset.songId===pendingSongId;btn.textContent=isPending?"⏳":((isCurrent&&songPlaying)?"⏸":"▶");btn.setAttribute("aria-label",(isPending?"جارٍ تجهيز ":((isCurrent&&songPlaying)?"إيقاف مؤقت ":"تشغيل "))+row.dataset.songTitle);}
  });
 }
 function setSongMediaSession(song){
@@ -4914,7 +5000,7 @@ function startSong(song,src,options){
  if(identIsPlaying())stopIdent();
  var audio=songAudio();if(!audio)return;
  if(songObjectUrl&&src!==songObjectUrl){URL.revokeObjectURL(songObjectUrl);songObjectUrl=null;}
- currentSongId=song.id;currentSongTitle=song.title;
+ currentSongId=song.id;currentSongTitle=song.title;if(pendingSongId===song.id)pendingSongId=null;
  songAutoStarted=!!options.auto;
  setSongMediaSession(song);
  audio.muted=false;audio.volume=1;audio.preload="auto";
@@ -4944,41 +5030,236 @@ function pauseSongPlayback(){
 function resumeSongPlayback(){
  if(nashraIsPlaying()){radioResumeAfterNashra=true;songPlaying=false;syncSongUI();return;}
  radioResumeAfterNashra=false;
- var audio=songAudio();if(!audio||!audio.src)return;
+ var audio=songAudio();if(!audio||!audio.src||audio.src.indexOf("data:")===0)return;
  var promise=audio.play();songPlaying=true;syncSongUI();
  if(promise&&promise.catch)promise.catch(function(){songPlaying=false;syncSongUI();});
 }
-function loadSongPreview(song,options){
- /* معاينة صوتية رسمية من متجر الموسيقى: صوت فقط، تشتغل داخل التطبيق مباشرة */
- if(songPreviewCache[song.id]){startSong(song,songPreviewCache[song.id],options);return;}
- var term=encodeURIComponent(song.title+" Curva Sud Tunisie Taraji");
- fetch("https://itunes.apple.com/search?term="+term+"&entity=song&limit=10")
-  .then(function(r){return r.json();})
-  .then(function(data){
-    var results=(data&&data.results)||[];
-    var pick=null;
-    for(var i=0;i<results.length;i++){
-      var it=results[i];
-      if(!it.previewUrl)continue;
-      var artist=(it.artistName||"").toLowerCase();
-      var track=(it.trackName||"").toLowerCase();
-      if(artist.indexOf("curva")>=0||artist.indexOf("taraji")>=0||artist.indexOf("mkach")>=0||artist.indexOf("esperance")>=0){pick=it;break;}
-      if(!pick&&track&&song.title&&track.indexOf(song.title.toLowerCase())>=0)pick=it;
-    }
-    if(currentSongId&&currentSongId!==song.id&&options.auto)return;
-    if(pick&&pick.previewUrl){
-      songPreviewCache[song.id]=pick.previewUrl;
-      startSong(song,pick.previewUrl,options);
-    }else if(options.auto){playNextRadioSong();}
-    else toast("تعذّر تشغيل هذه الأغنية الآن — جرّب أغنية أخرى يا مكشّخ");
-  })
-  .catch(function(){
-    if(options.auto)playNextRadioSong();
-    else toast("تحقق من الإنترنت لتشغيل الأغنية يا مكشّخ");
+/* ---------- محرك بحث الأغاني: مطابقة ذكية بين العنوان العربي وأسماء الألبومات اللاتينية ----------
+   الألبومات منشورة بأسماء مثل Taraji Music وCurva Sud Tunisie وVirage Sud Tunis
+   وMkachkhines Musical Group، وعناوين لاتينية مثل Awel Kelma وM3ak Tifare.
+   البحث القديم بالعنوان العربي فقط كان يفشل في أغلبها. */
+var songAliases={
+ "ghrami-biha-min-soghri":["Ghrami Biha Men Soghri"],
+ "milli-nhibbi":["Melli Nhebbi","Milli Nhibbi"],
+ "ya-falastin":["Ya Falastin","Ya Palestine"],
+ "taraji-dawla":["Taraji Dawla"],
+ "hathi-ichtna":["Hedhi 3ichetna","Hathi 3ichtna"],
+ "estamta-ya-mkashkh":["Estamta3 Ya Mkachakh","Istamta Ya Mkashkh"],
+ "inti-daqet-qalbi":["Enti Da9et 9albi"],
+ "alaab-ya-taraji":["Al3ab Ya Taraji"],
+ "taraji-lebled":["Taraji Lebled","ترجي لبلاد"],
+ "fajaana-elqara":["Faja3na El Qara"],
+ "elmuqawama-mustamirra":["El Mouqawama Moustamirra"],
+ "inti-eddonya":["Enti Eddonya"],
+ "khalli-elalam-yetfarraj":["Khali El 3alam Yetfaraj"],
+ "kifach":["Kifech","Kifach"],
+ "elalamiya":["El 3alamiya"],
+ "siamo-curva-differenti":["Siamo Curva Differenti","Siamo Differenti"],
+ "taraji-aqwa-solta":["Taraji A9wa Solta"],
+ "ahna-ouled-el-assima":["Ahna Ouled El 3asima"],
+ "yal-houkouma-liberta":["Yal Houkouma Liberta","Yal Hokouma Liberta"],
+ "contro-tutti":["Contro Tutti","Soli Contro Tutti"],
+ "ala-jel-taraji":["Aale Jel Taraji W Lyouma Jina","Ala Jel Taraji"],
+ "kilada-lyouma-zodmou":["Kil3ada Lyouma Zodmou"],
+ "men-beb-souika-jina":["Men Beb Souika Jina","Piste Men Beb Souika Jina"],
+ "bik-mahboul":["بيك مهبول"],
+ "samakom-ma-tchoufouha":["سماكم ما تشوفوها"],
+ "zhina-maak-fil-rabha":["زهينا معاك في الربحة"],
+ "taraji-wrak-rjel":["Taraji wrak rjel"],
+ "ness-el-ghorba":["Ness lghorba","Ness El Ghorba"],
+ "tifare-hamra-w-safra":["Tifare hamra w safra"],
+ "icha-ultras":["3icha Ultras"],
+ "rouh-el-assma":["Rouh El 3asma"],
+ "chabeb-el-assima":["Chabeb El 3asima"],
+ "maak-tifare":["M3ak Tifare"],
+ "taraji-al-podium":["Taraji 3al Podium"],
+ "jitkom-zehi":["Jitkom Zehi"]
+};
+function songNorm(v){
+ var t=String(v||"").toLowerCase();
+ try{t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}
+ return t.replace(/[\u064b-\u065f\u0640]/g,"")
+  .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+  .replace(/[3795]/g,"")
+  .replace(/[^a-z0-9\u0600-\u06ff]+/g," ")
+  .replace(/\s+/g," ").trim();
+}
+function songSkeleton(v){
+ return songNorm(v).replace(/[aeiouy]/g,"").replace(/\s+/g,"").replace(/(.)\1+/g,"$1");
+}
+function songLev(a,b){
+ if(!a.length)return b.length;if(!b.length)return a.length;
+ var prev=[],cur=[],i,j;
+ for(j=0;j<=b.length;j++)prev[j]=j;
+ for(i=1;i<=a.length;i++){
+   cur[0]=i;
+   for(j=1;j<=b.length;j++){
+     cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+   }
+   var tmp=prev;prev=cur;cur=tmp;
+ }
+ return prev[b.length];
+}
+function songTitleScore(song,candidateTitle){
+ var aliases=[song.title,song.file.replace(/-/g," ")].concat(songAliases[song.file]||[]);
+ var cand=songNorm(candidateTitle),candSkel=songSkeleton(candidateTitle),best=0;
+ if(!cand)return 0;
+ aliases.forEach(function(alias){
+   var a=songNorm(alias),aSkel=songSkeleton(alias),score=0;
+   if(!a)return;
+   if(a===cand)score=1;
+   else if(aSkel&&aSkel===candSkel)score=.97;
+   else{
+     var at=a.split(" "),ct=cand.split(" "),hit=0;
+     at.forEach(function(w){if(ct.indexOf(w)>=0)hit++;});
+     var dice=(2*hit)/(at.length+ct.length);
+     var lev=1-(songLev(aSkel,candSkel)/Math.max(aSkel.length,candSkel.length,1));
+     var contain=0;
+     if(aSkel.length>3&&candSkel.length>3&&(aSkel.indexOf(candSkel)>=0||candSkel.indexOf(aSkel)>=0))
+       contain=.92*(Math.min(aSkel.length,candSkel.length)/Math.max(aSkel.length,candSkel.length));
+     score=Math.max(dice,lev,contain);
+   }
+   if(score>best)best=score;
+ });
+ return best;
+}
+function songArtistTrusted(artist){
+ var a=songNorm(artist);
+ return /(taraji music|curva sud|virage sud|mkachkh|lemkachkh|zapatista|blood and gold|blood gold|fedayn|supras sud|matadors|esperance sportive)/.test(a);
+}
+function pickSongCandidate(song,candidates){
+ var best=null,bestScore=0;
+ (candidates||[]).forEach(function(c){
+   if(!c||!c.url||!c.title)return;
+   var score=songTitleScore(song,c.title);
+   var trusted=songArtistTrusted(c.artist);
+   if(trusted)score+=.08;
+   var threshold=trusted?.62:.92;
+   if(score>=threshold&&score>bestScore){best=c;bestScore=score;}
+ });
+ return best;
+}
+var songJsonpSeq=0;
+function songJsonp(url){
+ return new Promise(function(resolve,reject){
+   var cb="dwSongCb"+(++songJsonpSeq)+"_"+Math.floor(Math.random()*1e9);
+   var script=document.createElement("script"),done=false;
+   var timer=setTimeout(function(){finish(new Error("timeout"));},8000);
+   function finish(err,data){
+     if(done)return;done=true;clearTimeout(timer);
+     try{delete window[cb];}catch(e){window[cb]=undefined;}
+     if(script.parentNode)script.parentNode.removeChild(script);
+     if(err)reject(err);else resolve(data);
+   }
+   window[cb]=function(data){finish(null,data);};
+   script.onerror=function(){finish(new Error("load"));};
+   script.src=url+(url.indexOf("?")>=0?"&":"?")+"callback="+cb;
+   document.head.appendChild(script);
+ });
+}
+function itunesCandidates(data){
+ return ((data&&data.results)||[]).filter(function(it){return it&&it.previewUrl&&it.trackName;})
+  .map(function(it){return {title:it.trackName,artist:it.artistName||"",url:it.previewUrl};});
+}
+function deezerCandidates(data){
+ return ((data&&data.data)||[]).filter(function(it){return it&&it.preview&&it.title;})
+  .map(function(it){return {title:it.title,artist:(it.artist&&it.artist.name)||"",url:it.preview};});
+}
+function saveSongPreview(song,url){
+ songPreviewCache[song.id]=url;
+ try{localStorage.setItem("dw-song-previews-v2",JSON.stringify(songPreviewCache));}catch(e){}
+}
+/* فهرس الألبومات مرة واحدة: أغاني الفنانين المعروفين، فتشتغل الضغطة فورًا بعدها */
+function prefetchSongCatalog(){
+ if(songCatalogPromise)return songCatalogPromise;
+ try{
+   var cached=JSON.parse(localStorage.getItem("dw-song-catalog-v1")||"null");
+   if(cached&&cached.at&&Date.now()-cached.at<7*24*3600*1000&&cached.items&&cached.items.length){
+     songCatalog=cached.items;songCatalogPromise=Promise.resolve(songCatalog);return songCatalogPromise;
+   }
+ }catch(e){}
+ var jobs=[];
+ function lookup(id,country){
+   jobs.push(songJsonp("https://itunes.apple.com/lookup?id="+id+"&entity=song&limit=200&country="+country)
+     .then(itunesCandidates).catch(function(){return [];}));
+ }
+ lookup(1534619744,"TN"); /* Curva Sud Tunisie */
+ lookup(1534619744,"US");
+ ["Taraji Music","Virage Sud Tunis","Mkachkhines Musical Group"].forEach(function(name){
+   jobs.push(songJsonp("https://itunes.apple.com/search?term="+encodeURIComponent(name)+"&entity=musicArtist&limit=5&country=TN")
+     .then(function(data){
+       var artists=((data&&data.results)||[]).filter(function(a){return a.artistId&&songArtistTrusted(a.artistName);});
+       if(!artists.length)return [];
+       return songJsonp("https://itunes.apple.com/lookup?id="+artists[0].artistId+"&entity=song&limit=200&country=TN")
+         .then(itunesCandidates);
+     }).catch(function(){return [];}));
+ });
+ songCatalogPromise=Promise.all(jobs).then(function(groups){
+   var seen={},items=[];
+   groups.forEach(function(g){g.forEach(function(c){
+     var key=songNorm(c.title)+"|"+songNorm(c.artist);
+     if(!seen[key]){seen[key]=1;items.push(c);}
+   });});
+   if(items.length){
+     songCatalog=items;
+     try{localStorage.setItem("dw-song-catalog-v1",JSON.stringify({at:Date.now(),items:items}));}catch(e){}
+   }
+   return songCatalog;
+ }).catch(function(){return songCatalog;});
+ return songCatalogPromise;
+}
+function searchSongPreview(song){
+ var slug=song.file.replace(/-/g," ");
+ var alias=(songAliases[song.file]||[])[0]||slug;
+ var jobs=[
+   songJsonp("https://itunes.apple.com/search?term="+encodeURIComponent(alias+" Taraji Music")+"&entity=song&limit=25&country=TN").then(itunesCandidates),
+   songJsonp("https://itunes.apple.com/search?term="+encodeURIComponent(slug+" Curva Sud Tunisie")+"&entity=song&limit=25&country=TN").then(itunesCandidates),
+   songJsonp("https://itunes.apple.com/search?term="+encodeURIComponent(song.title+" Taraji Music")+"&entity=song&limit=25&country=TN").then(itunesCandidates),
+   songJsonp("https://itunes.apple.com/search?term="+encodeURIComponent(alias+" Virage Sud Tunis")+"&entity=song&limit=25").then(itunesCandidates),
+   songJsonp("https://api.deezer.com/search?q="+encodeURIComponent(alias+" Taraji Music")+"&limit=25&output=jsonp").then(deezerCandidates),
+   songJsonp("https://api.deezer.com/search?q="+encodeURIComponent(slug+" Curva Sud")+"&limit=25&output=jsonp").then(deezerCandidates)
+ ];
+ return Promise.all(jobs.map(function(j){return j.catch(function(){return [];});}))
+  .then(function(groups){
+    var all=[];groups.forEach(function(g){all=all.concat(g);});
+    return pickSongCandidate(song,all);
   });
+}
+function failSongPreview(song,options,seq){
+ if(seq!==songRequestSeq)return;
+ pendingSongId=null;
+ if(options.auto){
+   radioErrorStreak++;
+   if(radioErrorStreak<12){playNextRadioSong();return;}
+   songPlaying=false;syncSongUI();
+   toast("توقفت الإذاعة مؤقتًا — تحقق من الإنترنت ثم اضغط ▶ يا مكشّخ");
+   return;
+ }
+ songPlaying=false;syncSongUI();
+ toast("تعذّر تشغيل «"+song.title+"» الآن — تحقق من الإنترنت وجرّب مرة أخرى يا مكشّخ");
+}
+function loadSongPreview(song,options,seq){
+ if(songPreviewCache[song.id]){startSong(song,songPreviewCache[song.id],options);return;}
+ toast("🎵 جارٍ تجهيز «"+song.title+"»…");
+ var catalogWait=Promise.race([
+   prefetchSongCatalog(),
+   new Promise(function(resolve){setTimeout(function(){resolve(songCatalog);},6000);})
+ ]);
+ catalogWait.then(function(items){
+   if(seq!==songRequestSeq)return null;
+   var pick=pickSongCandidate(song,items&&items.length?items:songCatalog);
+   if(pick)return pick;
+   return searchSongPreview(song);
+ }).then(function(pick){
+   if(seq!==songRequestSeq)return;
+   if(pick&&pick.url){saveSongPreview(song,pick.url);startSong(song,pick.url,options);}
+   else failSongPreview(song,options,seq);
+ }).catch(function(){failSongPreview(song,options,seq);});
 }
 function loadSong(song,options){
  options=options||{};
+ var seq=++songRequestSeq;
+ pendingSongId=song.id;currentSongId=song.id;currentSongTitle=song.title;songPlaying=false;syncSongUI();
  /* تشغيل مباشر داخل التطبيق، دون بحث في هاتف المستخدم أبدًا */
  var blob=songBlobCache[song.id];
  if(blob){
@@ -4991,11 +5272,23 @@ function loadSong(song,options){
    startSong(song,"audio/songs/"+song.file+".mp3",options);
    return;
  }
- loadSongPreview(song,options);
+ loadSongPreview(song,options,seq);
+}
+function primeSongAudio(){
+ /* فتح الصوت داخل ضغطة المستخدم نفسها، حتى لا يمنع الهاتف التشغيل بعد انتهاء البحث */
+ var audio=songAudio();if(!audio||audio.src)return;
+ try{
+   audio.muted=true;
+   audio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+   var pr=audio.play();
+   if(pr&&pr.catch)pr.catch(function(){});
+ }catch(e){}
 }
 function playSong(song){
  var audio=songAudio();if(!audio)return;
- if(currentSongId===song.id&&audio.src){
+ if(pendingSongId===song.id){toast("🎵 جارٍ تجهيز «"+song.title+"»…");return;}
+ primeSongAudio();
+ if(currentSongId===song.id&&audio.src&&audio.src.indexOf("data:")!==0){
    if(nashraIsPlaying()){
      radioResumeAfterNashra=true;songPlaying=false;syncSongUI();
      toast("الإذاعة متوقفة أثناء النشرة الصباحية — ترجع بعدها ★");
@@ -5009,7 +5302,7 @@ function playSong(song){
  var identToggle=$("#identBeforeRadio");
  if(!identPlayedThisSession&&identToggle&&identToggle.checked&&!nashraIsPlaying()){
    identPendingSong=song;
-   toast("🎙️ مقدمة دم وذهب الأصلية — من حلم الطفولة إلى نبض المدرجات");
+   toast("🎙️ مقدمة دم وذهب — صوت فقط مع شعارنا");
    playIdent();
    return;
  }
@@ -5061,6 +5354,7 @@ function resumeRadioAfterNashra(){
  syncSongUI();
 }
 function stopSong(){
+ songRequestSeq++;pendingSongId=null;
  stopIdent();
  var audio=songAudio();
  if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
@@ -5155,7 +5449,15 @@ songFilesPreload();
    if(currentSongId)playNextRadioSong();
  });
  audio.addEventListener("error",function(){
-   if(!currentSongId||!audio.src)return;
+   if(!currentSongId||!audio.src||pendingSongId)return;
+   var failedSong=currentSong();
+   if(failedSong&&songPreviewCache[failedSong.id]&&!songSourceRetried[failedSong.id]){
+     songSourceRetried[failedSong.id]=1;
+     delete songPreviewCache[failedSong.id];
+     try{localStorage.setItem("dw-song-previews-v2",JSON.stringify(songPreviewCache));}catch(e){}
+     loadSong(failedSong,{auto:songAutoStarted,autoplay:!nashraIsPlaying()});
+     return;
+   }
    radioErrorStreak++;
    if(songAutoStarted&&radioErrorStreak<10){
      playNextRadioSong();return;
@@ -5180,6 +5482,7 @@ document.addEventListener("dw-original-intro-state",syncIdentUI);
 syncIdentUI();
 var quickSongsBtn=$("#quickSongs");
 if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){
+  prefetchSongCatalog();
   $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-treasury")});
   $$("nav button").forEach(function(b){
     if(b.dataset.nav==="treasury")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");

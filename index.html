@@ -1076,12 +1076,33 @@ html[data-theme="historic"] .hero-fifth{color:#ffffff;border-color:rgba(255,255,
 .hero-countdown .hc-time{direction:rtl;font-family:Cairo;font-weight:900;font-size:1.55rem;line-height:1.15;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
 .hero-countdown .hc-time b{color:var(--gold)}
 .hero-countdown .hc-time span{direction:ltr;unicode-bidi:embed}
-.hero-countdown .hc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:5px;animation:hcPulse 1.2s ease-in-out infinite;vertical-align:1px}
+.hero-countdown .hc-dot,.next-match .hc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:5px;animation:hcPulse 1.2s ease-in-out infinite;vertical-align:1px}
 @keyframes hcPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
 html[data-theme="historic"] .hero-countdown{background:linear-gradient(155deg,rgba(6,61,28,.95),rgba(4,41,15,.95) 72%);border-color:#fff;box-shadow:0 12px 30px rgba(6,61,28,.45),inset 0 -3px 0 #fff}
 html[data-theme="historic"] .hero-countdown .hc-label,html[data-theme="historic"] .hero-countdown .hc-time b{color:#fff}
 @media(max-width:420px){.hero-countdown{padding:7px 12px 8px;border-radius:15px}.hero-countdown .hc-time{font-size:1.28rem}.hero-countdown .hc-label{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.hero-countdown .hc-dot{animation:none}}
+/* افتتاح ذكي: شعار مع الفروع + المباراة القادمة المهمة */
+.branches-head{display:flex;align-items:center;gap:13px;margin:18px 0 12px;padding:12px 15px;border:2px solid var(--gold);border-radius:20px;background:linear-gradient(135deg,rgba(125,7,16,.96),rgba(11,11,13,.97) 72%);color:#fff;box-shadow:var(--shadow)}
+.branches-shield{display:flex;flex-direction:column;align-items:center;gap:1px;flex:0 0 auto;line-height:1}
+.branches-shield .bs-stars{color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.branches-shield img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.branches-head h2{font-size:1.5rem;font-weight:900;line-height:1.15}
+.branches-head p{font-weight:800;color:var(--gold-light)}
+.next-match{position:relative;overflow:hidden;margin:14px 0 12px;padding:16px;border:2px solid var(--gold);border-radius:22px;color:#fff;background:radial-gradient(circle at 88% 0,rgba(255,196,0,.28),transparent 42%),linear-gradient(155deg,rgba(160,0,20,.98),rgba(20,9,11,.98) 74%);box-shadow:0 16px 36px rgba(11,11,13,.4),inset 0 -4px 0 var(--red);text-align:center}
+.next-match .nm-kicker{display:inline-flex;align-items:center;gap:7px;padding:4px 13px;border:1px solid var(--gold);border-radius:999px;font-weight:900;font-size:.8rem;color:var(--gold-light);background:rgba(0,0,0,.35)}
+.next-match .nm-teams{display:flex;align-items:center;justify-content:center;gap:14px;margin:13px 0 4px;font-family:Cairo;font-weight:900;font-size:1.55rem;line-height:1.2}
+.next-match .nm-vs{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#1a1000;font-size:1rem;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.next-match .nm-meta{font-weight:800;color:#ffe9a8}
+.next-match .hc-time{display:block;margin-top:8px;direction:rtl;font-family:Cairo;font-weight:900;font-size:1.7rem;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.next-match .hc-time b{color:var(--gold)}
+.next-match .hc-time span{direction:ltr;unicode-bidi:embed}
+.next-match .nm-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:11px}
+.next-match .nm-chips span{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,196,0,.55);font-size:.82rem;font-weight:800}
+html[data-theme="historic"] .branches-head,html[data-theme="historic"] .next-match{background:linear-gradient(155deg,rgba(6,61,28,.97),rgba(4,41,15,.98) 74%);border-color:#fff}
+html[data-theme="historic"] .branches-head p,html[data-theme="historic"] .next-match .nm-kicker,html[data-theme="historic"] .next-match .nm-meta{color:#d8f3e0}
+@media(max-width:420px){.branches-shield img{width:48px;height:48px}.branches-head h2{font-size:1.28rem}.next-match .nm-teams{font-size:1.22rem;gap:9px}.next-match .nm-vs{width:36px;height:36px}.next-match .hc-time{font-size:1.38rem}}
+
 
 /* ---------- هوية خاصة لكل فرع ---------- */
 /* كرة القدم: الملعب والمدرجات — خطوط قميص عمودية حمراء وذهبية */
@@ -1337,15 +1358,18 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 <!-- ============ الرئيسية ============ -->
 <main>
 <section class="screen active" id="screen-home" aria-label="الرئيسية">
-  <div class="section-title"><h2>فروع الترجي</h2><span class="hint">كل فرع في قسمه الخاص</span></div>
+  <div class="branches-head"><span class="branches-shield" aria-hidden="true"><span class="bs-stars">★★★</span><img src="icons/icon-512.png" alt=""><span class="bs-stars">★★★★</span></span><div><h2>فروع الترجي ★</h2><p>دم وذهب — دائمًا مع الترجي · كل فرع في قسمه الخاص</p></div></div>
   <div class="branch-entry-grid">
     <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>الأخبار والمباريات والترتيب والتكهن والتصويت</p></span></button>
     <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
     <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
   </div>
-  <div class="hero-countdown" id="heroCountdown" role="timer" aria-label="العدّ التنازلي لمباراة الترجي وبيترو أتلتيكو">
-    <span class="hc-label"><span class="hc-dot" aria-hidden="true"></span>★ الترجي × بيترو أتلتيكو ★</span>
+  <div class="next-match" id="heroCountdown" role="timer" aria-label="المباراة القادمة المهمة: الترجي وبيترو أتلتيكو، والعدّ التنازلي لها">
+    <span class="nm-kicker"><span class="hc-dot" aria-hidden="true"></span>★ المباراة القادمة المهمة ★</span>
+    <div class="nm-teams"><span>الترجي</span><span class="nm-vs" aria-hidden="true">×</span><span>بيترو أتلتيكو</span></div>
+    <p class="nm-meta">دوري أبطال إفريقيا · الجولة 3 · الجمعة 18 ديسمبر 2026 · 20:00 · رادس</p>
     <span class="hc-time"><b id="heroCdDays">--</b> يوم <span id="heroCdClock">--:--:--</span></span>
+    <div class="nm-chips"><span>الترجي: 6 نقاط · صدارة المجموعة</span><span>بيترو: 4 نقاط</span><span>الحضور: 29 ألفًا · رصد أولي</span></div>
   </div>
   <div class="switch-row">
     <div style="flex:1">

@@ -753,12 +753,12 @@ html[data-theme="historic"] .dw-original-actions button{background:linear-gradie
 .song-actions{display:flex;gap:5px}
 .song-icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem}
 .song-icon[aria-pressed="true"]{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
-/* أيقونة صوتية فقط: عائمة خارج الشاشات، تبقى تشتغل وين ما يمشي المستخدم */
-.song-float{position:fixed;inset-inline-end:14px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:58;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 34px rgba(11,11,13,.45),inset 0 -4px 0 rgba(0,0,0,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم، دون أسماء الأغاني */
+.song-float{position:relative;z-index:1;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 34px rgba(11,11,13,.45),inset 0 -4px 0 rgba(0,0,0,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .song-float[hidden]{display:none!important}
 .song-float:active{transform:scale(.96)}
 .song-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.song-float .song-eq{display:flex;align-items:flex-end;gap:3.5px;height:30px}
+.song-float .song-eq{display:flex;align-items:flex-end;gap:3px;height:20px}
 .song-float .song-eq i{display:block;width:5px;border-radius:3px;background:var(--gold);height:35%}
 .song-float.playing{animation:songFloatPulse 1.8s ease-out infinite}
 .song-float.playing .song-eq i{animation:songEq .7s ease-in-out infinite alternate}
@@ -775,7 +775,7 @@ html[data-theme="historic"] .songs-hero{background:linear-gradient(145deg,#063d1
 html[data-theme="historic"] .song-chip[aria-pressed="true"],html[data-theme="historic"] .song-play,html[data-theme="historic"] .song-float{background:linear-gradient(160deg,#137a3a,#063d1c)}
 html[data-theme="historic"] .song-float{border-color:#fff}
 html[data-theme="historic"] .song-float .song-eq i{background:#fff}
-@media(max-width:420px){.song-row{grid-template-columns:42px 1fr auto;gap:8px;padding:9px}.song-play{width:42px;height:42px}.song-icon{width:32px;height:32px}}
+@media(max-width:420px){.song-row{grid-template-columns:42px 1fr auto;gap:8px;padding:9px}.song-play{width:42px;height:42px}.song-icon{width:32px;height:32px}.song-float{width:42px;height:42px}}
 
 /* ---------- bottom nav ---------- */
 nav{
@@ -837,7 +837,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8
  .refresh-btn svg{width:15px;height:15px}
  .refresh-status{display:none}
  .refresh-status.done,.refresh-status.error{display:block;flex:1 1 100%}
- .header-account{height:42px;max-width:calc(100% - 104px);padding:3px 4px 3px 8px}.fifth-top{font-size:.76rem;margin-bottom:5px;padding:3px 7px}
+ .header-account{height:42px;max-width:calc(100% - 158px);padding:3px 4px 3px 8px}.fifth-top{font-size:.76rem;margin-bottom:5px;padding:3px 7px}
  .header-account-avatar{width:22px;height:22px;font-size:.7rem}
  .header-account button{width:25px;height:25px;min-height:25px}
  .header-account-text b{max-width:110px;font-size:.86rem}
@@ -1722,6 +1722,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <button class="refresh-btn" id="refreshAppBtn" type="button" aria-label="تحديث التطبيق وجلب أحدث نسخة وبيانات">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
       <span id="refreshAppLabel">تحديث</span>
+    </button>
+    <button class="song-float" id="songFloat" type="button" aria-label="تشغيل إذاعة دم وذهب" title="إذاعة دم وذهب — اضغط للتشغيل أو الإيقاف المؤقت، ضغطة مطوّلة للإيقاف">
+      <span class="song-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
     <div class="header-account" id="headerAccount" hidden aria-live="polite">
       <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
@@ -3138,9 +3141,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="card songs-card">
     <div class="songs-hero">
       <div class="songs-stars" aria-hidden="true">★★★★☆</div>
-      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · أيقونة صوتية فقط · نسخة الإذاعة v55</div>
+      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · أيقونة الإذاعة أعلى الصفحة · نسخة الإذاعة v56</div>
       <h3>غنّي مع الفيراج</h3>
-      <p>اضغط ▶ بجانب أي أغنية: تشتغل صوتًا فقط، بأيقونة صوتية عائمة تبقى تشتغل وين ما تمشي في التطبيق، دون فيديو ودون بحث في هاتفك. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
+      <p>اضغط أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم، أو ▶ بجانب أي أغنية: تشتغل صوتًا فقط دون أسماء الأغاني، ودون فيديو ودون بحث في هاتفك. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
       <div class="songs-ident">
         <button class="songs-ident-play" id="identPlay" type="button" aria-label="تشغيل مقدمة دم وذهب الأصلية: من حلم الطفولة إلى نبض المدرجات">▶ شغّل المقدمة — صوت فقط</button>
         <div class="songs-ident-text">
@@ -3161,7 +3164,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <button class="song-chip" type="button" data-song-filter="memory" aria-pressed="false">ذكريات</button>
     </div>
     <div class="song-list" id="songList"></div>
-    <p class="small muted songs-note">أيقونة صوتية فقط: اضغط ▶ فتظهر الأيقونة العائمة وتبقى تشتغل في كل شاشات التطبيق. اضغط الأيقونة للإيقاف المؤقت أو الاستئناف، واضغطها مطوّلًا للإيقاف نهائيًا. تحتاج الأغاني إلى إنترنت، وتتواصل الإذاعة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها.</p>
+    <p class="small muted songs-note">أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم، دون أسماء الأغاني: اضغطها للتشغيل أو الإيقاف المؤقت أو الاستئناف، واضغطها مطوّلًا للإيقاف نهائيًا، وتبقى تشتغل في كل شاشات التطبيق. تحتاج الأغاني إلى إنترنت، وتتواصل الإذاعة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها.</p>
   </div>
 
   <h3 class="display" style="margin:6px 0 10px">كرة القدم</h3>
@@ -3441,9 +3444,6 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   </section>
 </div>
 
-<button class="song-float" id="songFloat" type="button" hidden aria-label="أيقونة أغاني المكشّخين الصوتية" title="اضغط للإيقاف المؤقت أو الاستئناف — ضغطة مطوّلة للإيقاف">
-  <span class="song-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</button>
 <audio id="songAudio" preload="auto" playsinline hidden></audio>
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
@@ -4961,14 +4961,15 @@ function currentSong(){var found=null;songs.forEach(function(song){if(song.id===
 function syncSongUI(){
  var icon=$("#songFloat");
  if(icon){
-   icon.hidden=!currentSongId;
+   /* أيقونة الإذاعة ثابتة أعلى الصفحة عند الاسم والمستخدم، دون أسماء الأغاني */
+   icon.hidden=false;
    icon.classList.toggle("playing",!!currentSongId&&songPlaying);
    icon.classList.toggle("paused",!!currentSongId&&!songPlaying);
    var label=radioResumeAfterNashra
      ?"الإذاعة متوقفة فقط أثناء النشرة الصباحية — ترجع بعدها"
-     :(songPlaying?"إيقاف مؤقت: ":"استئناف: ")+(currentSongTitle||"أغاني المكشّخين");
+     :(songPlaying?"إيقاف إذاعة دم وذهب مؤقتًا":(currentSongId?"استئناف إذاعة دم وذهب":"تشغيل إذاعة دم وذهب"));
    icon.setAttribute("aria-label",label);
-   icon.title=(currentSongTitle?currentSongTitle+" — ":"")+"اضغط للإيقاف المؤقت أو الاستئناف، ضغطة مطوّلة للإيقاف";
+   icon.title="إذاعة دم وذهب — اضغط للتشغيل أو الإيقاف المؤقت، ضغطة مطوّلة للإيقاف";
  }
  if("mediaSession" in navigator){
    try{navigator.mediaSession.playbackState=songPlaying?"playing":"paused";}catch(e){}
@@ -4984,7 +4985,7 @@ function setSongMediaSession(song){
  if(!("mediaSession" in navigator)||!window.MediaMetadata)return;
  try{
    navigator.mediaSession.metadata=new MediaMetadata({
-     title:song.title,
+     title:"إذاعة دم وذهب",
      artist:"أغاني المكشّخين — دم وذهب",
      album:"إذاعة داخلية متواصلة",
      artwork:[{src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}]
@@ -5236,11 +5237,11 @@ function failSongPreview(song,options,seq){
    return;
  }
  songPlaying=false;syncSongUI();
- toast("تعذّر تشغيل «"+song.title+"» الآن — تحقق من الإنترنت وجرّب مرة أخرى يا مكشّخ");
+ toast("تعذّر تشغيل الإذاعة الآن — تحقق من الإنترنت وجرّب مرة أخرى يا مكشّخ");
 }
 function loadSongPreview(song,options,seq){
  if(songPreviewCache[song.id]){startSong(song,songPreviewCache[song.id],options);return;}
- toast("🎵 جارٍ تجهيز «"+song.title+"»…");
+ toast("🎵 جارٍ تجهيز الإذاعة…");
  var catalogWait=Promise.race([
    prefetchSongCatalog(),
    new Promise(function(resolve){setTimeout(function(){resolve(songCatalog);},6000);})
@@ -5286,7 +5287,7 @@ function primeSongAudio(){
 }
 function playSong(song){
  var audio=songAudio();if(!audio)return;
- if(pendingSongId===song.id){toast("🎵 جارٍ تجهيز «"+song.title+"»…");return;}
+ if(pendingSongId===song.id){toast("🎵 جارٍ تجهيز الإذاعة…");return;}
  primeSongAudio();
  if(currentSongId===song.id&&audio.src&&audio.src.indexOf("data:")!==0){
    if(nashraIsPlaying()){
@@ -5308,7 +5309,7 @@ function playSong(song){
  }
  identPendingSong=null;
  loadSong(song,{autoplay:!nashraIsPlaying()});
- if(nashraIsPlaying())toast("تُجهَّز «"+song.title+"» وتشتغل بعد النشرة الصباحية ★");
+ if(nashraIsPlaying())toast("تُجهَّز الإذاعة وتشتغل بعد النشرة الصباحية ★");
 }
 function nextRadioSong(){
  var idx=-1;
@@ -5410,9 +5411,10 @@ $$("#songFilters .song-chip").forEach(function(chip){
 var songSearch=$("#songSearch");if(songSearch)songSearch.addEventListener("input",renderSongs);
 renderSongs();
 songFilesPreload();
-/* الأيقونة العائمة: ضغطة للإيقاف المؤقت أو الاستئناف، وضغطة مطوّلة للإيقاف نهائيًا */
+/* أيقونة الإذاعة أعلى الصفحة: ضغطة للتشغيل أو الإيقاف المؤقت، وضغطة مطوّلة للإيقاف نهائيًا */
 (function(){
  var icon=$("#songFloat"),audio=songAudio();
+ syncSongUI();
  if(icon){
    var pressTimer=null,longPressed=false;
    icon.addEventListener("pointerdown",function(){
@@ -5429,7 +5431,7 @@ songFilesPreload();
    icon.addEventListener("contextmenu",function(e){e.preventDefault();});
    icon.addEventListener("click",function(){
      if(longPressed){longPressed=false;return;}
-     if(!currentSongId)return;
+     if(!currentSongId){if(songs.length)playSong(songs[0]);return;}
      if(nashraIsPlaying()){
        radioResumeAfterNashra=true;songPlaying=false;syncSongUI();
        toast("الإذاعة متوقفة أثناء النشرة الصباحية — ترجع بعدها ★");

@@ -69,6 +69,8 @@ header::after{
   content:"";position:absolute;inset:auto 0 0 0;height:7px;pointer-events:none;
   background:repeating-linear-gradient(90deg,var(--red) 0 52px,var(--gold) 52px 104px,var(--black) 104px 112px);
 }
+.fifth-top{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:8px;margin:-2px 0 7px;padding:4px 10px;border:1px solid rgba(255,196,0,.7);border-radius:999px;background:linear-gradient(90deg,rgba(160,0,20,.9),rgba(20,9,11,.92),rgba(160,0,20,.9));color:var(--gold-light);font-family:Cairo;font-weight:900;font-size:.86rem;white-space:nowrap}
+.fifth-top .fifth-stars{color:var(--gold);letter-spacing:.12em}
 .head-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;position:relative;z-index:1}
 .crest{flex:0 0 auto;width:40px;height:47px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 .head-row h1{font-size:1.55rem;white-space:nowrap;font-weight:900;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.55)}
@@ -90,12 +92,12 @@ header::after{
 .search input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,196,0,.28)}
 .search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--gold)}
 /* compact account pill: one short line inside the refresh row, never a block over the news */
-.header-account{position:relative;z-index:1;display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(62%,340px);height:36px;margin-inline-start:auto;padding:3px 4px 3px 8px;border:1px solid rgba(255,196,0,.65);border-radius:999px;background:rgba(20,9,11,.88)}
+.header-account{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;max-width:min(68%,360px);height:44px;margin-inline-start:auto;padding:4px 5px 4px 10px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(135deg,rgba(160,0,20,.95),rgba(20,9,11,.95));box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .header-account[hidden]{display:none!important}
-.header-account-avatar{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.78rem;line-height:1;border:1.5px solid var(--red)}
-.header-account-text{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;line-height:1.2;white-space:nowrap}
-.header-account-text b{flex:0 1 auto;min-width:0;max-width:110px;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.header-account-text span{flex:0 1 auto;min-width:0;max-width:130px;color:var(--on-dark-muted);font-size:.68rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.header-account-avatar{flex:0 0 auto;width:32px;height:32px;font-size:1rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.78rem;line-height:1;border:1.5px solid var(--red)}
+.header-account-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.15;white-space:nowrap}
+.header-account-text b{flex:0 1 auto;min-width:0;max-width:150px;font-size:.95rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-account-text span{flex:0 1 auto;min-width:0;max-width:160px;color:var(--gold-light);font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
 .header-account button{flex:0 0 auto;width:28px;height:28px;min-height:28px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
 .header-account button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme="historic"] .header-account{border-color:rgba(255,255,255,.7);background:rgba(6,61,28,.9)}
@@ -701,11 +703,11 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8
  .refresh-btn svg{width:15px;height:15px}
  .refresh-status{display:none}
  .refresh-status.done,.refresh-status.error{display:block;flex:1 1 100%}
- .header-account{height:32px;max-width:calc(100% - 104px);padding:2px 3px 2px 7px}
+ .header-account{height:42px;max-width:calc(100% - 104px);padding:3px 4px 3px 8px}.fifth-top{font-size:.76rem;margin-bottom:5px;padding:3px 7px}
  .header-account-avatar{width:22px;height:22px;font-size:.7rem}
  .header-account button{width:25px;height:25px;min-height:25px}
- .header-account-text b{max-width:76px;font-size:.76rem}
- .header-account-text span{max-width:96px;font-size:.62rem}
+ .header-account-text b{max-width:110px;font-size:.86rem}
+ .header-account-text span{max-width:120px;font-size:.66rem}
  .card{padding:17px}.fan-shield{width:64px;height:75px;inset-inline-end:14px}
  .fan-preview .who{font-size:1.72rem;padding-inline-end:70px}
 }
@@ -1276,11 +1278,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 </div>
 <div class="app">
 <header>
+  <div class="fifth-top"><span class="fifth-stars" aria-hidden="true">★★★★★</span><span>الطريق إلى النجمة الخامسة</span><span class="fifth-stars" aria-hidden="true">★★★★★</span></div>
   <div class="head-row">
     <span class="shield-stars" aria-hidden="true"><span class="ss-top">★★★</span><img class="crest" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="درع دم وذهب الأصلي بألوان الترجي و1919"><span class="ss-bottom">★★★★</span></span>
     <div>
       <h1><span class="brand-blood">دم</span> <span class="brand-gold">وذهب</span></h1>
-      <p class="sub"><span>أخبار الترجي — قدم · يد · طائرة</span><span class="year-pill">1919</span><span class="fifth-star"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الطريق إلى النجمة الخامسة</span></p>
+      <p class="sub"><span>أخبار الترجي — قدم · يد · طائرة</span><span class="year-pill">1919</span></p>
     </div>
     <span class="badge-demo">أخبار محدّثة في 14 ديسمبر 2026 · نشرة صباح 14 ديسمبر</span>
   </div>
@@ -1440,6 +1443,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card dynamic">
       <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
       <ul>
+        <li>قصي السميري عاد من الإعارة والتحق بمجموعة الترجي في تدريبات اليوم، ليعزّز خيارات الفريق قبل الموعد الإفريقي أمام بيترو أتلتيكو (رصد أولي بانتظار التأكيد الرسمي).</li>
         <li>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو الجمعة برادس، مع نحو ألفي تذكرة «مدارج بيلوز» منتظرة بعد احتساب الاشتراكات (رصد أولي بانتظار التأكيد الرسمي وموعد الطرح).</li>
         <li>أخبار أكاديمية الترجي: برنامج أسبوع 15–20 ديسمبر 2026 كاملًا في قسمه الجديد — تدريبات، 20 مباراة ودية، و4 مباريات بطولة تُحدد مواقيتها خلال الأسبوع.</li>
         <li>تحليل بالأرقام: الترجي جمع 15 نقطة أمام نفس المنافسين الثمانية هذا الموسم مقابل 17 الموسم الماضي، وحصيلة بابلو فرانكو 6 مباريات دون هزيمة وهدفان فقط في شباكه.</li>
@@ -1526,7 +1530,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 18:02</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 18:23</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 14 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -1537,6 +1541,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="notif-preview" id="liveNotif" aria-live="polite"></div>
   </div>
   <div id="newsList">
+    <article class="card news" data-sport="football">
+      <div class="meta"><span class="tag">رصد أولي</span><span class="tag sport">كرة القدم · عودة من الإعارة</span></div>
+      <h3>قصي السميري يعود إلى الترجي ويلتحق بالمجموعة</h3>
+      <p class="muted">★★★★★ عاد قصي السميري من الإعارة والتحق بمجموعة الترجي خلال تدريبات اليوم، لينضم إلى تحضيرات الفريق قبل الموعد الإفريقي المنتظر أمام بيترو أتلتيكو يوم الجمعة 18 ديسمبر 2026 برادس. عودة تعزّز خيارات الإطار الفني في هذه المرحلة من الموسم، ويُرقّى وسم هذا الخبر عند تأكيده رسميًا.</p>
+      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 18:23</span></div>
+    </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag">رصد أولي</span><span class="tag sport">كرة القدم · دوري أبطال إفريقيا</span></div>
       <h3>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو</h3>

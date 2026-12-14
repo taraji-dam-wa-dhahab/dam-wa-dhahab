@@ -774,11 +774,22 @@ html[data-theme="historic"] .dw-original-actions button{background:linear-gradie
 .spotify-playlist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .spotify-playlist-head strong{font-family:Cairo;font-size:1.02rem;color:#fff}
 .spotify-playlist-head a{color:var(--gold);font-weight:900;text-decoration:none}
-.spotify-embed{min-height:380px;border-radius:14px;overflow:hidden;background:#121212}
-.spotify-embed iframe{display:block;width:100%!important;height:380px;border:0;border-radius:14px}
-.spotify-loading{display:grid;place-items:center;min-height:380px;padding:18px;box-sizing:border-box;text-align:center;color:#f4e7c3;font-weight:800;line-height:1.7}
+/* مصدر الأغاني لا يظهر في الواجهة: المشغّل مرسوم خارج الشاشات المخفية
+   حتى يشتغل الصوت عادي، لكنه غير مرئي ولا يقبل اللمس. */
+.spotify-embed{position:fixed;right:0;bottom:0;width:320px;height:152px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+.spotify-embed iframe{display:block;width:320px!important;height:152px;border:0}
+.spotify-loading{display:none}
+.radio-play-btn{display:block;width:100%;margin:2px 0 10px;border:1.5px solid var(--gold);border-radius:999px;padding:12px 16px;background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;font:inherit;font-weight:900;cursor:pointer}
 .spotify-loading a{color:var(--gold);font-weight:900}
 .spotify-note{display:block;margin-top:9px;color:#f4e7c3;font-weight:700;line-height:1.65}
+.spotify-groups-label{display:block;margin:2px 0 8px;color:#f4e7c3;font-weight:900}
+.spotify-groups{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 11px;scrollbar-width:none}
+.spotify-groups::-webkit-scrollbar{display:none}
+.spotify-group{flex:0 0 auto;border:1.5px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-weight:900;cursor:pointer}
+.spotify-group[aria-pressed="true"]{background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff}
+html[data-theme="historic"] .spotify-groups-label{color:#eafff1}
+html[data-theme="historic"] .spotify-group{border-color:#fff}
+html[data-theme="historic"] .spotify-group[aria-pressed="true"]{background:linear-gradient(160deg,#137a3a,#063d1c)}
 html[data-theme="historic"] .spotify-playlist{border-color:#fff;background:rgba(255,255,255,.12)}
 html[data-theme="historic"] .spotify-playlist-head a,html[data-theme="historic"] .spotify-loading a{color:#fff}
 html[data-theme="historic"] .spotify-note,html[data-theme="historic"] .spotify-loading{color:#eafff1}
@@ -3149,13 +3160,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <div class="section-title" style="margin-top:4px"><h2>خزينة باب سويقة</h2><span class="hint">ألقاب موثقة باختصار</span></div>
 
 
-  <div class="section-title" id="songsSection"><h2>أغاني المكشّخين ★</h2><span class="hint">قائمة Spotify · 125 أغنية · الإذاعة من أول دخول</span></div>
+  <div class="section-title" id="songsSection"><h2>أغاني المكشّخين ★</h2><span class="hint">Curva Sud · Fedayn · Zapa · Mkachkhine · Virage Sud · أغاني الترجي فقط</span></div>
   <div class="card songs-card">
     <div class="songs-hero">
       <div class="songs-stars" aria-hidden="true">★★★★☆</div>
-      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · قائمة Spotify · أيقونة الإذاعة أعلى الصفحة · نسخة الإذاعة v59</div>
+      <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة · مرتبة من الأعلى إلى Hkeya · أغاني الترجي فقط · بدون حساب · نسخة الإذاعة v62</div>
       <h3>غنّي مع الفيراج</h3>
-      <p>أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم تشغّل قائمة الترجي على Spotify، 125 أغنية، من أول دخول بعد المقدمة، دون أسماء الأغاني بجانب الأيقونة ودون بحث في هاتفك. إن منع الهاتف الصوت التلقائي، تشتغل وحدها مع أول لمسة. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
+      <p>أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم تشغّل أغاني الترجي فقط مرتبة من أول أغنية في الأعلى إلى آخر أغنية Hkeya، ثم ترجع وحدها من الأول، ومن فرقها: Curva Sud وFedayn وZapa وMkachkhine وVirage Sud، من أول دخول بعد المقدمة، دون حساب ودون أسماء الأغاني بجانب الأيقونة ودون بحث في هاتفك ودون أغاني فرق أخرى. إن منع الهاتف الصوت التلقائي، تشتغل وحدها مع أول لمسة. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
       <div class="songs-ident">
         <button class="songs-ident-play" id="identPlay" type="button" aria-label="تشغيل مقدمة دم وذهب الأصلية: من حلم الطفولة إلى نبض المدرجات">▶ شغّل المقدمة — صوت فقط</button>
         <div class="songs-ident-text">
@@ -3166,9 +3177,18 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
         </div>
       </div>
       <div class="spotify-playlist" id="spotifyPlaylist">
-        <div class="spotify-playlist-head"><strong>🎵 قائمة الترجي على Spotify · 125 أغنية</strong><a href="https://open.spotify.com/playlist/5hAj4LeYMz75DyZlCkW4p2" target="_blank" rel="noopener noreferrer">افتح القائمة</a></div>
-        <div class="spotify-embed"><div id="spotifyEmbed"><div class="spotify-loading" id="spotifyLoading">جارٍ تجهيز قائمة Spotify داخل دم وذهب…<br><a href="https://open.spotify.com/playlist/5hAj4LeYMz75DyZlCkW4p2" target="_blank" rel="noopener noreferrer">افتحها مباشرة إن تأخر التحميل</a></div></div></div>
-        <small class="spotify-note">اضغط أيقونة الإذاعة أعلى الصفحة للتشغيل أو الإيقاف المؤقت، وضغطة مطوّلة للإيقاف. قد يطلب Spotify تسجيل الدخول للتشغيل الكامل حسب الحساب.</small>
+        <div class="spotify-playlist-head"><strong id="spotifySourceTitle">🎵 إذاعة دم وذهب مرتبة · من الأعلى إلى Hkeya</strong></div>
+        <button class="radio-play-btn" id="radioPlayBtn" type="button">▶ شغّل الإذاعة عادي — بدون حساب</button>
+        <span class="spotify-groups-label">فرق الترجي — أغاني الترجي فقط:</span>
+        <div class="spotify-groups" id="spotifyGroups" role="group" aria-label="فرق أغاني الترجي">
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:playlist:5hAj4LeYMz75DyZlCkW4p2" data-spotify-title="🎵 إذاعة دم وذهب مرتبة · من الأعلى إلى Hkeya" aria-pressed="true">الكل مرتب ★</button>
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:artist:7koVmdm5Jteak8zQkdN940" data-spotify-title="🎵 Curva Sud Tunisie — أغاني الترجي فقط" aria-pressed="false">Curva Sud</button>
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:artist:45yInMUDpbl42d6ROBYfeX" data-spotify-title="🎵 Fedayn Esperantistes — أغاني الترجي فقط" aria-pressed="false">Fedayn</button>
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:artist:1ePH24E8PeGtVD5LJsNkgs" data-spotify-title="🎵 Zapatista Esperanza — أغاني الترجي فقط" aria-pressed="false">Zapa</button>
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:artist:7hDEtQQzrzowuqCkT9sJqA" data-spotify-title="🎵 Mkachkhines Musical Group — أغاني الترجي فقط" aria-pressed="false">Mkachkhine</button>
+          <button class="spotify-group" type="button" data-spotify-uri="spotify:artist:5ZeBpOwlmFYRPk7rScvbMW" data-spotify-title="🎵 Virage Sud Tunis — أغاني الترجي فقط" aria-pressed="false">Virage Sud</button>
+        </div>
+        <small class="spotify-note">«الكل مرتب» يبدأ من أول أغنية في الأعلى ويمشي بالترتيب إلى آخر أغنية Hkeya ثم يرجع من الأول. الأغاني تشتغل عادي داخل دم وذهب، بدون حساب. اضغط أيقونة الإذاعة أعلى الصفحة للتشغيل أو الإيقاف المؤقت، وضغطة مطوّلة للإيقاف والرجوع للأول عند التشغيل من جديد. أغاني الترجي فقط.</small>
       </div>
     </div>
     <input class="song-search" id="songSearch" type="search" placeholder="ابحث عن أغنية…" aria-label="بحث في أغاني المكشّخين">
@@ -3181,7 +3201,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <button class="song-chip" type="button" data-song-filter="memory" aria-pressed="false">ذكريات</button>
     </div>
     <div class="song-list" id="songList"></div>
-    <p class="small muted songs-note">أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم تشغّل قائمة Spotify من أول دخول بعد المقدمة، دون أسماء الأغاني بجانبها: اضغطها للإيقاف المؤقت أو الاستئناف، واضغطها مطوّلًا للإيقاف، وتبقى تشتغل في كل شاشات التطبيق. تتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها.</p>
+    <p class="small muted songs-note">أيقونة الإذاعة أعلى الصفحة عند الاسم والمستخدم تشغّل أغاني الترجي فقط من Curva Sud وFedayn وZapa وMkachkhine وVirage Sud من أول دخول بعد المقدمة، دون أسماء الأغاني بجانبها: اضغطها للإيقاف المؤقت أو الاستئناف، واضغطها مطوّلًا للإيقاف، وتبقى تشتغل في كل شاشات التطبيق. تتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها.</p>
   </div>
 
   <h3 class="display" style="margin:6px 0 10px">كرة القدم</h3>
@@ -3462,6 +3482,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 </div>
 
 <audio id="songAudio" preload="auto" playsinline hidden></audio>
+<div class="spotify-embed" aria-hidden="true"><div id="spotifyEmbed"></div></div>
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
@@ -4941,9 +4962,15 @@ var currentSongId=null,currentSongTitle="",songPlaying=false;
    لا تُشغَّل إلا ملفات audio/songs/*.mp3 المدرجة هنا بعد رفعها فعلًا. */
 var availableSongFiles=[];
 var pendingSongId=null,songRequestSeq=0,songMp3Failed={};
-/* قائمة Spotify التي أرسلها صاحب التطبيق: مصدر الإذاعة داخل التطبيق */
+/* قائمة Spotify التي أرسلها صاحب التطبيق وفرق الترجي تحتها:
+   Curva Sud وFedayn وZapa وMkachkhine وVirage Sud — أغاني الترجي فقط. */
 var spotifyPlaylistId="5hAj4LeYMz75DyZlCkW4p2";
-var spotifyController=null,spotifyReady=false,spotifyPlaying=false,spotifyStarted=false,spotifyFallback=false,spotifyApiRequested=false;
+var spotifyCurrentUri="spotify:playlist:"+spotifyPlaylistId;
+/* الترتيب المطلوب: من أول أغنية في أعلى القائمة إلى آخر أغنية Hkeya،
+   ثم ترجع الإذاعة وحدها من الأول ولا تتجاوز Hkeya إلى ما بعدها. */
+var spotifyLastTrackUri="spotify:track:0uVD6YOYNohder7pNLH0Lb";
+var spotifyOrderedPlaylist=true,spotifyNeedsRestart=false,spotifyCurrentTrackUri="",spotifyBoundaryTimer=null,spotifyBoundaryArmed=false;
+var spotifyController=null,spotifyReady=false,spotifyPlaying=false,spotifyStarted=false,spotifyFallback=false,spotifyApiRequested=false,spotifyPlayRetryTimers=[];
 
 /* إذاعة داخلية متواصلة: أغنية بعد أغنية، وتتوقف فقط أثناء النشرة الصباحية */
 var radioResumeAfterNashra=false,songAutoStarted=false,radioErrorStreak=0;
@@ -5015,6 +5042,8 @@ function syncSongUI(){
    icon.setAttribute("aria-label",label);
    icon.title="إذاعة دم وذهب — اضغط للتشغيل أو الإيقاف المؤقت، ضغطة مطوّلة للإيقاف";
  }
+ var radioBtn=$("#radioPlayBtn");
+ if(radioBtn)radioBtn.textContent=(songPlaying||spotifyPlaying)?"⏸ أوقف الإذاعة مؤقتًا":"▶ شغّل الإذاعة عادي — بدون حساب";
  if("mediaSession" in navigator){
    try{navigator.mediaSession.playbackState=(songPlaying||spotifyPlaying)?"playing":"paused";}catch(e){}
  }
@@ -5098,18 +5127,91 @@ function scrollToSpotifyPlaylist(){
    window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
  },90);
 }
+function spotifyUriParts(uri){
+ var parts=String(uri||"").split(":");
+ return {type:parts[1]||"playlist",id:parts[2]||spotifyPlaylistId};
+}
+function spotifyIsOrderedPlaylist(){
+ return spotifyOrderedPlaylist&&spotifyCurrentUri==="spotify:playlist:"+spotifyPlaylistId;
+}
+function clearSpotifyBoundaryTimer(){
+ if(spotifyBoundaryTimer)clearTimeout(spotifyBoundaryTimer);
+ spotifyBoundaryTimer=null;
+}
+function loadSpotifyEntity(uri){
+ if(!spotifyController)return false;
+ try{
+   if(typeof spotifyController.loadEntity==="function"){spotifyController.loadEntity(uri);return true;}
+   if(typeof spotifyController.loadUri==="function"){spotifyController.loadUri(uri);return true;}
+ }catch(e){}
+ return false;
+}
+function restartSpotifyOrderedPlaylist(){
+ if(!spotifyIsOrderedPlaylist())return false;
+ clearSpotifyBoundaryTimer();
+ spotifyBoundaryArmed=false;spotifyCurrentTrackUri="";spotifyNeedsRestart=false;
+ spotifyStarted=false;spotifyPlaying=false;radioUserStopped=false;radioAutoplayWanted=true;
+ if(spotifyController){
+   loadSpotifyEntity(spotifyCurrentUri);
+   setTimeout(function(){
+     if(!nashraIsPlaying()&&!identIsPlaying()&&!radioUserStopped)playSpotifyRadio();
+   },650);
+ }else if(spotifyFallback){
+   spotifyFallback=false;installSpotifyFallback();
+   toast("🎵 إذاعة دم وذهب من أول أغنية في الأعلى");
+ }else{
+   loadSpotifyApi();
+ }
+ syncSongUI();
+ return true;
+}
+function scheduleSpotifyBoundary(position,duration,isPaused){
+ clearSpotifyBoundaryTimer();
+ if(!spotifyIsOrderedPlaylist()||spotifyCurrentTrackUri!==spotifyLastTrackUri||isPaused||nashraIsPlaying()||identIsPlaying()||radioUserStopped)return;
+ position=Number(position);duration=Number(duration);
+ if(!isFinite(position)||!isFinite(duration)||duration<=0)return;
+ var remaining=duration-position;
+ if(remaining<=0)return;
+ spotifyBoundaryTimer=setTimeout(function(){
+   spotifyBoundaryTimer=null;
+   if(spotifyIsOrderedPlaylist()&&spotifyCurrentTrackUri===spotifyLastTrackUri&&spotifyPlaying&&!nashraIsPlaying()&&!identIsPlaying()&&!radioUserStopped){
+     restartSpotifyOrderedPlaylist();
+   }
+ },Math.max(250,remaining+250));
+}
 function installSpotifyFallback(){
  if(spotifyController||spotifyFallback)return;
  var el=spotifyEmbedEl();if(!el)return;
  spotifyFallback=true;
  el.innerHTML="";
  var frame=document.createElement("iframe");
- frame.title="قائمة الترجي على Spotify";
- frame.src="https://open.spotify.com/embed/playlist/"+spotifyPlaylistId+"?utm_source=generator&theme=0";
+ var parts=spotifyUriParts(spotifyCurrentUri);
+ frame.title="إذاعة دم وذهب";
+ frame.src="https://open.spotify.com/embed/"+parts.type+"/"+parts.id+"?utm_source=generator&theme=0";
  frame.loading="lazy";
  frame.setAttribute("allow","autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
  frame.setAttribute("allowfullscreen","");
  el.appendChild(frame);
+ syncSongUI();
+}
+function selectSpotifySource(uri,title,btn){
+ if(!uri)return;
+ clearSpotifyBoundaryTimer();
+ spotifyCurrentUri=uri;
+ spotifyOrderedPlaylist=uri==="spotify:playlist:"+spotifyPlaylistId;
+ spotifyNeedsRestart=false;spotifyCurrentTrackUri="";spotifyBoundaryArmed=false;
+ $$("#spotifyGroups .spotify-group").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+ var titleEl=$("#spotifySourceTitle");if(titleEl&&title)titleEl.textContent=title;
+ spotifyStarted=false;spotifyPlaying=false;radioUserStopped=false;radioAutoplayWanted=true;
+ if(spotifyController){
+   loadSpotifyEntity(uri);
+   setTimeout(function(){if(!nashraIsPlaying()&&!identIsPlaying())playSpotifyRadio();},650);
+ }else if(spotifyFallback){
+   spotifyFallback=false;installSpotifyFallback();
+   toast("🎵 أغاني الترجي فقط يا مكشّخ");
+ }else{
+   loadSpotifyApi();
+ }
  syncSongUI();
 }
 function loadSpotifyApi(){
@@ -5118,14 +5220,22 @@ function loadSpotifyApi(){
  window.onSpotifyIframeApiReady=function(IFrameAPI){
    if(spotifyFallback||spotifyController)return;
    var el=spotifyEmbedEl();if(!el)return;
-   IFrameAPI.createController(el,{width:"100%",height:380,uri:"spotify:playlist:"+spotifyPlaylistId},function(controller){
+   IFrameAPI.createController(el,{width:320,height:152,uri:spotifyCurrentUri},function(controller){
      spotifyController=controller;
      controller.addListener("ready",function(){
        spotifyReady=true;syncSongUI();
        if(radioAutoplayWanted&&!radioUserStopped)setTimeout(startRadioFromEntry,80);
      });
-     controller.addListener("playback_started",function(){
-       spotifyStarted=true;spotifyPlaying=true;syncSongUI();
+     controller.addListener("playback_started",function(e){
+       var playingUri=e&&e.data?String(e.data.playingURI||""):"";
+       if(spotifyIsOrderedPlaylist()&&spotifyBoundaryArmed&&playingUri&&playingUri!==spotifyLastTrackUri&&!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying()){
+         /* انتهت Hkeya وبدأ ما بعدها: نرجع فورًا لأول أغنية في الأعلى */
+         restartSpotifyOrderedPlaylist();
+         return;
+       }
+       if(playingUri)spotifyCurrentTrackUri=playingUri;
+       spotifyBoundaryArmed=spotifyIsOrderedPlaylist()&&spotifyCurrentTrackUri===spotifyLastTrackUri;
+       spotifyStarted=true;spotifyPlaying=true;clearSpotifyPlayRetries();syncSongUI();
      });
      controller.addListener("playback_update",function(e){
        if(e&&e.data){
@@ -5134,6 +5244,14 @@ function loadSpotifyApi(){
          spotifyPlaying=!e.data.isPaused;
          if(spotifyPlaying)radioAutoplayWanted=true;
          else if(wasPlaying&&!radioResumeAfterNashra&&!identIsPlaying())radioAutoplayWanted=false;
+         if(spotifyPlaying)scheduleSpotifyBoundary(e.data.position,e.data.duration,e.data.isPaused);
+         else{
+           clearSpotifyBoundaryTimer();
+           var pos=Number(e.data.position),dur=Number(e.data.duration);
+           if(spotifyIsOrderedPlaylist()&&spotifyBoundaryArmed&&wasPlaying&&isFinite(pos)&&isFinite(dur)&&dur>0&&pos>=dur-250&&!radioResumeAfterNashra&&!identIsPlaying()&&!radioUserStopped){
+             setTimeout(function(){if(!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying())restartSpotifyOrderedPlaylist();},250);
+           }
+         }
          syncSongUI();
        }
      });
@@ -5146,26 +5264,45 @@ function loadSpotifyApi(){
  document.body.appendChild(script);
  setTimeout(function(){if(!spotifyController)installSpotifyFallback();},12000);
 }
+function clearSpotifyPlayRetries(){
+ spotifyPlayRetryTimers.forEach(function(t){clearTimeout(t);});
+ spotifyPlayRetryTimers=[];
+}
+function trySpotifyPlay(){
+ if(!spotifyController||!spotifyReady)return false;
+ try{
+   if(spotifyStarted&&controllerResumeAvailable())spotifyController.resume();
+   else spotifyController.play();
+ }catch(e){try{spotifyController.play();}catch(e2){return false;}}
+ spotifyStarted=true;
+ return true;
+}
 function playSpotifyRadio(){
  if(nashraIsPlaying()){radioResumeAfterNashra=true;syncSongUI();return true;}
  if(identIsPlaying())return true;
  radioUserStopped=false;radioAutoplayWanted=true;
+ if(spotifyNeedsRestart&&spotifyIsOrderedPlaylist())return restartSpotifyOrderedPlaylist();
  loadSpotifyApi();
  if(spotifyController&&spotifyReady){
-   try{
-     if(spotifyStarted&&controllerResumeAvailable())spotifyController.resume();
-     else spotifyController.play();
-   }catch(e){try{spotifyController.togglePlay();}catch(e2){}}
-   spotifyStarted=true;
+   trySpotifyPlay();
+   /* إن لم يصل تأكيد التشغيل، نعيد المحاولة وحدها حتى يخرج الصوت عادي */
+   clearSpotifyPlayRetries();
+   [900,2000,4000].forEach(function(delay){
+     spotifyPlayRetryTimers.push(setTimeout(function(){
+       if(!spotifyPlaying&&radioAutoplayWanted&&!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying())trySpotifyPlay();
+     },delay));
+   });
    syncSongUI();
    return true;
  }
- if(spotifyFallback){scrollToSpotifyPlaylist();toast("اضغط ▶ في قائمة Spotify يا مكشّخ");return true;}
+ if(spotifyFallback){toast("🎵 جارٍ تجهيز إذاعة دم وذهب…");return true;}
  syncSongUI();
  return true;
 }
 function controllerResumeAvailable(){return !!(spotifyController&&typeof spotifyController.resume==="function");}
 function pauseSpotifyRadio(){
+ clearSpotifyPlayRetries();
+ clearSpotifyBoundaryTimer();
  if(spotifyController&&spotifyPlaying){try{spotifyController.pause();}catch(e){}}
  spotifyPlaying=false;syncSongUI();
 }
@@ -5200,7 +5337,7 @@ function loadSong(song,options){
    }
    syncSongUI();
    playSpotifyRadio();
-   if(!options.auto)toast("🎵 تشتغل قائمة Spotify يا مكشّخ");
+   if(!options.auto)toast("🎵 تشتغل أغاني الترجي فقط يا مكشّخ");
    return;
  }
  pendingSongId=song.id;currentSongId=song.id;currentSongTitle=song.title;songPlaying=false;syncSongUI();
@@ -5287,6 +5424,10 @@ function stopSong(){
  songRequestSeq++;pendingSongId=null;
  stopIdent();
  pauseSpotifyRadio();
+ /* الإيقاف النهائي يرجع بالإذاعة المرتبة لأول أغنية عند التشغيل من جديد */
+ clearSpotifyBoundaryTimer();
+ spotifyBoundaryArmed=false;spotifyCurrentTrackUri="";spotifyStarted=false;spotifyPlaying=false;
+ spotifyNeedsRestart=spotifyIsOrderedPlaylist();
  var audio=songAudio();
  if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
  currentSongId=null;currentSongTitle="";songPlaying=false;radioResumeAfterNashra=false;songAutoStarted=false;radioErrorStreak=0;radioAutoplayWanted=false;radioUserStopped=true;
@@ -5312,7 +5453,7 @@ function renderSongs(){
      '<button class="song-icon song-fav" type="button" aria-pressed="'+fav+'" aria-label="مفضلة '+song.title+'">★</button>'+
      '<button class="song-icon song-share" type="button" aria-label="مشاركة '+song.title+'">↗</button></div>';
    row.querySelector("h4").textContent=song.title;
-   row.querySelector("p").textContent=song.label+((availableSongFiles.indexOf(song.file)>=0&&!songMp3Failed[song.file])?" · 🎵 MP3 جاهز":" · 🎵 قائمة Spotify");
+   row.querySelector("p").textContent=song.label+((availableSongFiles.indexOf(song.file)>=0&&!songMp3Failed[song.file])?" · 🎵 MP3 جاهز":" · 🎵 أغاني الترجي فقط");
    row.querySelector(".song-play").addEventListener("click",function(){playSong(song);});
    row.querySelector(".song-fav").addEventListener("click",function(){
      var f=songFavs(),i=f.indexOf(song.id);
@@ -5443,6 +5584,16 @@ function armRadioEntryAutoplay(){
 document.addEventListener("click",function(event){
  if(event.target&&event.target.id==="dwIntroEnter")setTimeout(startRadioFromEntry,80);
 });
+$$("#spotifyGroups .spotify-group").forEach(function(btn){
+ btn.addEventListener("click",function(){selectSpotifySource(btn.dataset.spotifyUri,btn.dataset.spotifyTitle,btn);});
+});
+var radioPlayBtn=$("#radioPlayBtn");
+if(radioPlayBtn)radioPlayBtn.addEventListener("click",function(){
+ if(spotifyPlaying||songPlaying){radioAutoplayWanted=false;pauseSpotifyRadio();pauseSongPlayback();return;}
+ radioUserStopped=false;radioAutoplayWanted=true;
+ if(identIsPlaying())stopIdent();
+ playSpotifyRadio();
+});
 loadSpotifyApi();
 armRadioEntryAutoplay();
 var quickSongsBtn=$("#quickSongs");
@@ -5451,7 +5602,7 @@ if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){
   $$("nav button").forEach(function(b){
     if(b.dataset.nav==="treasury")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  toast("🎵 أغاني المكشّخين — قائمة Spotify، إذاعة داخلية متواصلة");
+  toast("🎵 أغاني الترجي فقط — Curva Sud · Fedayn · Zapa · Mkachkhine · Virage Sud");
   setTimeout(function(){
     var sec=$("#songsSection");if(!sec)return;
     var header=document.querySelector("header");

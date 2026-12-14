@@ -688,14 +688,34 @@ details .body{padding:0 18px 18px}
 .song-actions{display:flex;gap:5px}
 .song-icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1rem}
 .song-icon[aria-pressed="true"]{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
-.song-player{margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;background:#000}
+.song-player{position:relative;margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;background:linear-gradient(145deg,rgba(92,7,16,.96),rgba(11,11,13,.96));color:#fff;box-shadow:inset 0 -4px 0 var(--red)}
 .song-player[hidden]{display:none!important}
-.song-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.song-now{padding:10px 13px;background:var(--black);color:#fff;font-weight:900}
+/* صوت فقط MP3: مشغّل صوت أصلي دون أي فيديو ودون يوتيوب */
+.song-player audio{display:none}
+.song-progress{display:flex;align-items:center;gap:10px;padding:0 15px 14px;font-weight:800;font-size:.82rem;color:#f4e7c3}
+.song-progress input{flex:1;accent-color:var(--gold);cursor:pointer}
+.song-add{margin-top:10px}
+.song-audio-bar{display:flex;align-items:center;gap:12px;padding:14px 15px}
+.song-eq{display:flex;align-items:flex-end;gap:3px;height:30px;flex:0 0 auto}
+.song-eq i{display:block;width:5px;border-radius:3px;background:var(--gold);height:35%}
+.song-player.playing .song-eq i{animation:songEq .7s ease-in-out infinite alternate}
+.song-player.playing .song-eq i:nth-child(2){animation-delay:.15s}
+.song-player.playing .song-eq i:nth-child(3){animation-delay:.3s}
+.song-player.playing .song-eq i:nth-child(4){animation-delay:.45s}
+@keyframes songEq{from{height:25%}to{height:100%}}
+.song-now{flex:1;min-width:0;font-weight:900;line-height:1.4}
+.song-now small{display:block;color:#f4e7c3;font-weight:700}
 .song-now span{color:var(--gold)}
+.song-controls{display:flex;gap:7px;flex:0 0 auto}
+.song-ctl{border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;font:inherit;font-weight:900;padding:9px 15px;cursor:pointer}
+.song-ctl.ghost{background:transparent;color:#f4e7c3}
+.song-row.playing{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold) inset}
+@media(prefers-reduced-motion:reduce){.song-player.playing .song-eq i{animation:none;height:70%}}
 .songs-note{margin-top:12px}
 html[data-theme="historic"] .songs-hero{background:linear-gradient(145deg,#063d1c,#0b2413);border-color:#fff}
-html[data-theme="historic"] .song-chip[aria-pressed="true"],html[data-theme="historic"] .song-play{background:linear-gradient(160deg,#137a3a,#063d1c)}
+html[data-theme="historic"] .song-chip[aria-pressed="true"],html[data-theme="historic"] .song-play,html[data-theme="historic"] .song-ctl:not(.ghost){background:linear-gradient(160deg,#137a3a,#063d1c)}
+html[data-theme="historic"] .song-player{background:linear-gradient(145deg,#063d1c,#0b2413);border-color:#fff;box-shadow:inset 0 -4px 0 #137a3a}
+html[data-theme="historic"] .song-eq i{background:#fff}
 @media(max-width:420px){.song-row{grid-template-columns:42px 1fr auto;gap:8px;padding:9px}.song-play{width:42px;height:42px}.song-icon{width:32px;height:32px}}
 
 /* ---------- bottom nav ---------- */
@@ -2807,7 +2827,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="songs-hero">
       <div class="songs-stars" aria-hidden="true">★★★★☆</div>
       <h3>غنّي مع الفيراج</h3>
-      <p>اختر أغنية وشغّلها داخل التطبيق، وخلّي صوت المكشّخين يعلى قبل بيترو. الطريق إلى النجمة الخامسة.</p>
+      <p>اختر أغنية واسمعها MP3 صوتًا فقط داخل التطبيق، وخلّي صوت المكشّخين يعلى قبل بيترو. الطريق إلى النجمة الخامسة.</p>
     </div>
     <input class="song-search" id="songSearch" type="search" placeholder="ابحث عن أغنية…" aria-label="بحث في أغاني المكشّخين">
     <div class="song-filters" id="songFilters" role="group" aria-label="تصنيفات الأغاني">
@@ -2820,10 +2840,23 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
     <div class="song-list" id="songList"></div>
     <div class="song-player" id="songPlayer" hidden>
-      <div class="song-now">الآن تشتغل: <span id="songNowTitle"></span></div>
-      <iframe id="songFrame" title="مشغّل أغاني المكشّخين" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="song-audio-bar">
+        <div class="song-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="song-now"><small>🎵 صوت فقط — الآن تشتغل</small><span id="songNowTitle"></span></div>
+        <div class="song-controls">
+          <button class="song-ctl" id="songToggle" type="button" aria-label="إيقاف مؤقت أو استئناف الأغنية">⏸ إيقاف مؤقت</button>
+          <button class="song-ctl ghost" id="songStop" type="button" aria-label="إيقاف الأغنية نهائيًا">✕ إيقاف</button>
+        </div>
+      </div>
+      <div class="song-progress">
+        <span id="songTimeNow">0:00</span>
+        <input id="songSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="تقديم أو تأخير الأغنية">
+        <span id="songTimeTotal">0:00</span>
+      </div>
+      <audio id="songAudio" preload="none"></audio>
     </div>
-    <p class="small muted songs-note">التشغيل داخل التطبيق بالمشغّل المضمّن، والمفضلة تُحفظ على جهازك.</p>
+    <input id="songFileInput" type="file" accept="audio/*,.mp3" hidden>
+    <p class="small muted songs-note">الأغاني MP3 صوت فقط، دون يوتيوب ودون فيديو. اضغط ▶ للتشغيل واضغطها مرة أخرى للإيقاف المؤقت. إن لم يكن ملف الأغنية مضافًا بعد، اضغط ⬆ بجانبها وأضف MP3 من جهازك، وسيُحفظ على جهازك ويشتغل حتى بعد إغلاق التطبيق.</p>
   </div>
 
   <h3 class="display" style="margin:6px 0 10px">كرة القدم</h3>
@@ -4401,22 +4434,122 @@ if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
   },80);
 });
 
-/* ---------- أغاني المكشّخين: تشغيل مضمّن داخل التطبيق ومفضلة محلية ---------- */
+/* ---------- أغاني المكشّخين: MP3 صوت فقط دون يوتيوب، ومفضلة محلية ---------- */
 var songs=[
- {id:"Z90h6qDL7ZY",title:"غرامي بيها من صغري",cat:"memory",label:"الأكثر استماعًا · نحو 3.8 مليون مشاهدة"},
- {id:"pNx39Xl6hfU",title:"Unico Amore",cat:"stands",label:"مدرجات · نحو 2.1 مليون مشاهدة"},
- {id:"f2dGIKK0FRo",title:"ملي نحبي",cat:"memory",label:"ذكريات · نحو 1.6 مليون مشاهدة"},
- {id:"T7MO436VqnE",title:"Virage La Camorra",cat:"fire",label:"حماسية · نحو 580 ألف مشاهدة"},
- {id:"cBjPGt3_Vl8",title:"يا فلسطين",cat:"palestine",label:"فلسطين · صوت الفيراج في كل مباراة"},
- {id:"ejDO4Bpt0Bw",title:"ترجي دولة قالها ناس بكري",cat:"stands",label:"مدرجات · هتاف الدولة"},
- {id:"YXHQDm_Gxzk",start:256,title:"Allez Hooligans Allez",cat:"fire",label:"حماسية · من أكثر الأهازيج انتشارًا"},
- {id:"0AYF-hxAHzE",title:"Grande Amore",cat:"stands",label:"مدرجات · حب كبير"},
- {id:"FoO9sHy3Cvc",title:"حكايتي معاك فاتت الحدود",cat:"memory",label:"ذكريات · حكاية العمر"},
- {id:"OG7c9CtPBxs",title:"نحكي عليك انت",cat:"fire",label:"حماسية · قوي النيفو"},
- {id:"WHIbwyUuuoQ",title:"ألتراس المكشخين وزاباتيستا إسبيرنزا",cat:"fire",label:"حماسية · أجواء الفيراج"},
- {id:"HQgG9Qla1jc",title:"من حلم الطفولة إلى نبض المدرجات",cat:"memory",label:"ذكريات · هكا نكبروا مع الترجي"}
+ {id:"Z90h6qDL7ZY",file:"ghrami-biha-min-soghri",title:"غرامي بيها من صغري",cat:"memory",label:"الأكثر استماعًا · نحو 3.8 مليون استماع"},
+ {id:"pNx39Xl6hfU",file:"unico-amore",title:"Unico Amore",cat:"stands",label:"مدرجات · نحو 2.1 مليون استماع"},
+ {id:"f2dGIKK0FRo",file:"milli-nhibbi",title:"ملي نحبي",cat:"memory",label:"ذكريات · نحو 1.6 مليون استماع"},
+ {id:"T7MO436VqnE",file:"virage-la-camorra",title:"Virage La Camorra",cat:"fire",label:"حماسية · نحو 580 ألف استماع"},
+ {id:"cBjPGt3_Vl8",file:"ya-falastin",title:"يا فلسطين",cat:"palestine",label:"فلسطين · صوت الفيراج في كل مباراة"},
+ {id:"ejDO4Bpt0Bw",file:"taraji-dawla",title:"ترجي دولة قالها ناس بكري",cat:"stands",label:"مدرجات · هتاف الدولة"},
+ {id:"YXHQDm_Gxzk",file:"allez-hooligans",start:256,title:"Allez Hooligans Allez",cat:"fire",label:"حماسية · من أكثر الأهازيج انتشارًا"},
+ {id:"0AYF-hxAHzE",file:"grande-amore",title:"Grande Amore",cat:"stands",label:"مدرجات · حب كبير"},
+ {id:"FoO9sHy3Cvc",file:"hkayti-maak",title:"حكايتي معاك فاتت الحدود",cat:"memory",label:"ذكريات · حكاية العمر"},
+ {id:"OG7c9CtPBxs",file:"nahki-alik-inta",title:"نحكي عليك انت",cat:"fire",label:"حماسية · قوي النيفو"},
+ {id:"WHIbwyUuuoQ",file:"ultras-mkashkhin",title:"ألتراس المكشخين وزاباتيستا إسبيرنزا",cat:"fire",label:"حماسية · أجواء الفيراج"},
+ {id:"HQgG9Qla1jc",file:"min-holm-etofoula",title:"من حلم الطفولة إلى نبض المدرجات",cat:"memory",label:"ذكريات · هكا نكبروا مع الترجي"},
+ {id:"yMCeBREpU2I",file:"tarja-bina-layyam",title:"ترجع بينا ليامات",cat:"memory",label:"ذكريات · أيام التسعينات"},
+ {id:"Arl6x4vjOBg",file:"palestina-liberi",title:"Palestina Liberi",cat:"palestine",label:"فلسطين · صوت الكورفا سود"},
+ {id:"JpUsmIaIQnY",file:"forza-ragazzi",title:"Forza Ragazzi",cat:"fire",label:"حماسية · ألتراس المكشّخين"},
+ {id:"UvL39pEJsNw",file:"taraji-dawla-w-khshina",title:"الترجي دولة وخشينة عليكم",cat:"stands",label:"مدرجات · من ألبوم الكورفا سود"},
+ {id:"1Be4EzZCiig",file:"ostourat-lamiric",title:"أسطورة لاميريك",cat:"fire",label:"حماسية · كي تدور الماكينا"},
+ {id:"OGb_ZF5VQw0",file:"hathi-ichtna",title:"هاذي عيشتنا",cat:"stands",label:"مدرجات · أجواء الجمهور"},
+ {id:"GBt-AllT-RM",file:"kif-essaqr",title:"كيف الصقر راسي ما نواطي",cat:"fire",label:"حماسية · ديما في العلالي"},
+ {id:"ZvHAvUWC_iY",file:"cocktail-ahla-aghani",title:"كوكتال أحلى أغاني الترجي",cat:"memory",label:"ذكريات · تجميعة المكشّخين"}
 ];
 var songFilter="all";
+var currentSongId=null,songPlaying=false,songObjectUrl=null,pendingSongFile=null;
+function songAudio(){return $("#songAudio");}
+function fmtSongTime(sec){
+ if(!isFinite(sec)||sec<0)sec=0;
+ var m=Math.floor(sec/60),s=Math.floor(sec%60);
+ return m+":"+(s<10?"0":"")+s;
+}
+/* حفظ ملفات MP3 التي يضيفها المستخدم من جهازه، على جهازه فقط */
+function songDb(){
+ return new Promise(function(resolve,reject){
+   if(!window.indexedDB){reject(new Error("no-idb"));return;}
+   var req=indexedDB.open("dw-songs",1);
+   req.onupgradeneeded=function(){req.result.createObjectStore("files");};
+   req.onsuccess=function(){resolve(req.result);};
+   req.onerror=function(){reject(req.error);};
+ });
+}
+function songFileGet(id){
+ return songDb().then(function(db){
+   return new Promise(function(resolve){
+     var tx=db.transaction("files","readonly").objectStore("files").get(id);
+     tx.onsuccess=function(){resolve(tx.result||null);};
+     tx.onerror=function(){resolve(null);};
+   });
+ }).catch(function(){return null;});
+}
+function songFilePut(id,file){
+ return songDb().then(function(db){
+   return new Promise(function(resolve){
+     var tx=db.transaction("files","readwrite").objectStore("files").put(file,id);
+     tx.onsuccess=function(){resolve(true);};
+     tx.onerror=function(){resolve(false);};
+   });
+ }).catch(function(){return false;});
+}
+function syncSongUI(){
+ var player=$("#songPlayer"),toggle=$("#songToggle");
+ if(player)player.classList.toggle("playing",songPlaying);
+ if(toggle)toggle.textContent=songPlaying?"⏸ إيقاف مؤقت":"▶ استئناف";
+ $$("#songList .song-row").forEach(function(row){
+   var isCurrent=row.dataset.songId===currentSongId;
+   row.classList.toggle("playing",isCurrent&&songPlaying);
+   var btn=row.querySelector(".song-play");
+   if(btn){btn.textContent=(isCurrent&&songPlaying)?"⏸":"▶";btn.setAttribute("aria-label",((isCurrent&&songPlaying)?"إيقاف مؤقت ":"تشغيل MP3 ")+row.dataset.songTitle);}
+ });
+}
+function startSong(song,src){
+ var audio=songAudio();if(!audio)return;
+ if(songObjectUrl&&src!==songObjectUrl){URL.revokeObjectURL(songObjectUrl);songObjectUrl=null;}
+ currentSongId=song.id;
+ $("#songNowTitle").textContent=song.title;
+ $("#songPlayer").hidden=false;
+ audio.src=src;
+ var promise=audio.play();
+ if(promise&&promise.catch)promise.catch(function(){
+   songPlaying=false;syncSongUI();
+   toast("تعذّر تشغيل MP3 — أضف الملف من جهازك بزر ⬆");
+ });
+ songPlaying=true;syncSongUI();
+ $("#songPlayer").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function playSong(song){
+ var audio=songAudio();if(!audio)return;
+ if(currentSongId===song.id&&audio.src){
+   if(audio.paused){audio.play();songPlaying=true;}
+   else{audio.pause();songPlaying=false;}
+   syncSongUI();return;
+ }
+ /* أولًا: ملف أضافه المستخدم وحُفظ على جهازه، ثم ملف التطبيق audio/songs/<file>.mp3 */
+ songFileGet(song.id).then(function(blob){
+   if(blob){
+     if(songObjectUrl)URL.revokeObjectURL(songObjectUrl);
+     songObjectUrl=URL.createObjectURL(blob);
+     startSong(song,songObjectUrl);
+   }else{
+     startSong(song,"audio/songs/"+song.file+".mp3");
+   }
+ });
+}
+function stopSong(){
+ var audio=songAudio();
+ if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
+ if(songObjectUrl){URL.revokeObjectURL(songObjectUrl);songObjectUrl=null;}
+ currentSongId=null;songPlaying=false;
+ $("#songPlayer").hidden=true;
+ syncSongUI();
+}
+function askSongFile(song){
+ pendingSongFile=song;
+ var input=$("#songFileInput");
+ if(input){input.value="";input.click();}
+}
 function songFavs(){try{return JSON.parse(localStorage.getItem("dw-song-favs")||"[]")}catch(e){return[]}}
 function saveSongFavs(f){try{localStorage.setItem("dw-song-favs",JSON.stringify(f))}catch(e){}}
 function renderSongs(){
@@ -4429,20 +4562,17 @@ function renderSongs(){
  });
  list.innerHTML=shown.length?"":'<p class="muted" style="margin:4px">لا أغنية هنا بعد — جرّب تصنيفًا آخر يا مكشّخ.</p>';
  shown.forEach(function(song){
-   var row=document.createElement("div");row.className="song-row";
+   var row=document.createElement("div");row.className="song-row";row.dataset.songId=song.id;row.dataset.songTitle=song.title;
    var fav=favs.indexOf(song.id)>=0;
    row.innerHTML='<button class="song-play" type="button" aria-label="تشغيل '+song.title+'">▶</button>'+
      '<div><h4></h4><p></p></div>'+
-     '<div class="song-actions"><button class="song-icon song-fav" type="button" aria-pressed="'+fav+'" aria-label="مفضلة '+song.title+'">★</button>'+
+     '<div class="song-actions"><button class="song-icon song-upload" type="button" aria-label="إضافة ملف MP3 من جهازك لأغنية '+song.title+'" title="أضف MP3 من جهازك">⬆</button>'+
+     '<button class="song-icon song-fav" type="button" aria-pressed="'+fav+'" aria-label="مفضلة '+song.title+'">★</button>'+
      '<button class="song-icon song-share" type="button" aria-label="مشاركة '+song.title+'">↗</button></div>';
    row.querySelector("h4").textContent=song.title;
    row.querySelector("p").textContent=song.label;
-   row.querySelector(".song-play").addEventListener("click",function(){
-     $("#songNowTitle").textContent=song.title;
-     $("#songFrame").src="https://www.youtube.com/embed/"+song.id+"?autoplay=1&playsinline=1&rel=0"+(song.start?"&start="+song.start:"");
-     $("#songPlayer").hidden=false;
-     $("#songPlayer").scrollIntoView({behavior:"smooth",block:"center"});
-   });
+   row.querySelector(".song-play").addEventListener("click",function(){playSong(song);});
+   row.querySelector(".song-upload").addEventListener("click",function(){askSongFile(song);});
    row.querySelector(".song-fav").addEventListener("click",function(){
      var f=songFavs(),i=f.indexOf(song.id);
      if(i>=0)f.splice(i,1);else f.push(song.id);
@@ -4457,6 +4587,7 @@ function renderSongs(){
    });
    list.appendChild(row);
  });
+ syncSongUI();
 }
 $$("#songFilters .song-chip").forEach(function(chip){
  chip.addEventListener("click",function(){
@@ -4467,6 +4598,50 @@ $$("#songFilters .song-chip").forEach(function(chip){
 });
 var songSearch=$("#songSearch");if(songSearch)songSearch.addEventListener("input",renderSongs);
 renderSongs();
+var songToggleBtn=$("#songToggle");
+if(songToggleBtn)songToggleBtn.addEventListener("click",function(){
+ var audio=songAudio();
+ if(!currentSongId||!audio||!audio.src)return;
+ if(audio.paused){audio.play();songPlaying=true;}
+ else{audio.pause();songPlaying=false;}
+ syncSongUI();
+});
+var songStopBtn=$("#songStop");
+if(songStopBtn)songStopBtn.addEventListener("click",stopSong);
+(function(){
+ var audio=songAudio(),seek=$("#songSeek");
+ if(!audio)return;
+ audio.addEventListener("loadedmetadata",function(){
+   $("#songTimeTotal").textContent=fmtSongTime(audio.duration);
+ });
+ audio.addEventListener("timeupdate",function(){
+   $("#songTimeNow").textContent=fmtSongTime(audio.currentTime);
+   if(seek&&audio.duration)seek.value=String(audio.currentTime/audio.duration*100);
+ });
+ audio.addEventListener("play",function(){songPlaying=true;syncSongUI();});
+ audio.addEventListener("pause",function(){if(currentSongId){songPlaying=false;syncSongUI();}});
+ audio.addEventListener("ended",function(){songPlaying=false;syncSongUI();toast("انتهت الأغنية يا مكشّخ ★");});
+ audio.addEventListener("error",function(){
+   if(!currentSongId)return;
+   songPlaying=false;syncSongUI();
+   toast("ملف MP3 لهذه الأغنية لم يُضف بعد — اضغط ⬆ وأضفه من جهازك");
+ });
+ if(seek)seek.addEventListener("input",function(){
+   if(audio.duration)audio.currentTime=Number(seek.value)/100*audio.duration;
+ });
+ var input=$("#songFileInput");
+ if(input)input.addEventListener("change",function(){
+   var file=input.files&&input.files[0],song=pendingSongFile;
+   if(!file||!song)return;
+   songFilePut(song.id,file).then(function(saved){
+     toast(saved?"حُفظ MP3 «"+song.title+"» على جهازك ★":"سيشتغل MP3 الآن، لكن تعذّر حفظه على الجهاز");
+     if(songObjectUrl)URL.revokeObjectURL(songObjectUrl);
+     songObjectUrl=URL.createObjectURL(file);
+     currentSongId=null;
+     startSong(song,songObjectUrl);
+   });
+ });
+})();
 var quickSongsBtn=$("#quickSongs");
 if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){
   $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-treasury")});

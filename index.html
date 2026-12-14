@@ -145,6 +145,12 @@ html[data-theme="historic"] .guest-register-benefits li{border-color:rgba(255,25
 .academy-summary div{border:1.5px solid rgba(255,196,0,.6);border-radius:14px;padding:10px;background:rgba(0,0,0,.35);text-align:center}
 .academy-summary b{display:block;font-family:Cairo;font-weight:900;color:var(--gold-light);font-size:1.05rem;line-height:1.4}
 .academy-summary span{color:var(--on-dark-muted);font-weight:700;font-size:.84rem;line-height:1.55}
+.academy-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.academy-gallery figure{margin:0;border:1.5px solid rgba(255,196,0,.6);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.35)}
+.academy-gallery a{display:block}
+.academy-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.academy-gallery figcaption{padding:8px 10px;font-family:Cairo;font-weight:900;color:#fff;font-size:.86rem;text-align:center;line-height:1.5}
+html[data-theme="historic"] .academy-gallery figure{border-color:rgba(255,255,255,.65)}
 .academy-details{border:1.5px solid rgba(255,196,0,.55);border-radius:14px;background:rgba(0,0,0,.32);margin-bottom:10px;overflow:hidden}
 .academy-details summary{cursor:pointer;list-style:none;padding:13px 15px;font-family:Cairo;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
 .academy-details summary::-webkit-details-marker{display:none}
@@ -659,7 +665,7 @@ nav button[aria-current="page"]::after{content:"";position:absolute;bottom:4px;w
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- شريط الإجراءات السريعة أسفل التطبيق ---------- */
 .quick-dock{position:fixed;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));z-index:49;display:flex;gap:8px;padding:6px;border-radius:999px;background:linear-gradient(150deg,rgba(20,9,11,.94),rgba(92,7,16,.94));border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(11,11,13,.38),inset 0 -3px 0 var(--red)}
-.quick-dock button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.92rem;padding:8px 6px;white-space:nowrap}
+.quick-dock button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.88rem;padding:8px 4px;white-space:nowrap}
 .quick-dock button:active{transform:scale(.97)}
 .quick-dock button[hidden]{display:none!important}
 .quick-dock svg{width:20px;height:20px;flex:0 0 auto;stroke:var(--gold);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -669,7 +675,7 @@ html[data-theme="historic"] .quick-dock{background:linear-gradient(150deg,rgba(6
 html[data-theme="historic"] .quick-dock svg{stroke:#fff}
 html[data-theme="historic"] .quick-dock .quick-register{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c}
 html[data-theme="historic"] .quick-dock .quick-register svg{stroke:#063d1c}
-@media(max-width:380px){.quick-dock button{font-size:.84rem;gap:5px}.quick-dock svg{width:18px;height:18px}}
+@media(max-width:380px){.quick-dock button{font-size:.78rem;gap:4px}.quick-dock svg{width:17px;height:17px}}
 footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8px}
 .footer-shield{width:42px;height:49px;margin:0 auto 8px}
 @media(max-width:480px){
@@ -1688,6 +1694,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div><b>18 و20 ديسمبر</b><span>4 مباريات بطولة</span></div>
     </div>
 
+    <div class="academy-gallery" aria-label="صور برنامج الأكاديمية">
+      <figure><a href="images/academy-training.jpg" target="_blank" rel="noopener"><img src="images/academy-training.jpg" alt="برنامج تدريبات أكاديمية الترجي من 15 إلى 20 ديسمبر 2026" loading="lazy"></a><figcaption>تدريبات الأسبوع · 15–20 ديسمبر</figcaption></figure>
+      <figure><a href="images/academy-friendly-rades.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-rades.jpg" alt="المباريات الودية لأكاديمية الترجي يوم 17 ديسمبر 2026 في رادس" loading="lazy"></a><figcaption>وديات الخميس 17 · رادس</figcaption></figure>
+      <figure><a href="images/academy-friendly-linden.jpg" target="_blank" rel="noopener"><img src="images/academy-friendly-linden.jpg" alt="المباريات الودية لأكاديمية الترجي يومي 19 و20 ديسمبر 2026" loading="lazy"></a><figcaption>وديات 19 و20 ديسمبر · Linden</figcaption></figure>
+      <figure><a href="images/academy-championship.jpg" target="_blank" rel="noopener"><img src="images/academy-championship.jpg" alt="مباريات بطولة أكاديمية الترجي يومي 18 و20 ديسمبر 2026" loading="lazy"></a><figcaption>بطولة 18 و20 ديسمبر</figcaption></figure>
+    </div>
+
     <details class="academy-details" open>
       <summary><span class="tag official">رسمي</span> تدريبات الأسبوع · 15–20 ديسمبر</summary>
       <div class="academy-table-wrap"><table class="academy-table">
@@ -1771,7 +1784,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <p class="academy-note">توقيت مباريات البطولة يُحدد خلال الأسبوع، ونحدّثه هنا عند إعلانه.</p>
     </details>
 
-    <div class="academy-foot"><span>★★★★★ الطريق إلى النجمة الخامسة يبدأ من الأكاديمية</span><span>آخر تحديث: 14 ديسمبر 2026، 17:57</span></div>
+    <div class="academy-foot"><span>★★★★★ الطريق إلى النجمة الخامسة يبدأ من الأكاديمية</span><span>آخر تحديث: 14 ديسمبر 2026، 18:12</span></div>
   </section>
 
   <div class="section-title"><h2>سؤال الترجي اليومي</h2><span class="hint">كرة القدم فقط</span></div>
@@ -2937,6 +2950,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
+  <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickRate" type="button" aria-label="تقييم الجمهور للأخبار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>تقييم الجمهور</button>
   <button id="quickShare" type="button" aria-label="مشاركة التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.2 10.8 6.6-4M8.2 13.2l6.6 4"/></svg>مشاركة</button>
 </div>
@@ -4164,6 +4178,15 @@ if(guestLoginBtn)guestLoginBtn.addEventListener("click",function(){openAuth("log
 var quickRegisterBtn=$("#quickRegister");
 if(quickRegisterBtn)quickRegisterBtn.addEventListener("click",function(){
   openAuth("register","سجّل حسابك لتتكهن وتصوّت وتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.",this);
+});
+var quickAcademyBtn=$("#quickAcademy");
+if(quickAcademyBtn)quickAcademyBtn.addEventListener("click",function(){
+  var homeBtn=$('nav button[data-nav="home"]');
+  if(homeBtn)homeBtn.click();
+  setTimeout(function(){
+    var sec=document.querySelector("#academySection");
+    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  },380);
 });
 var quickRateBtn=$("#quickRate");
 if(quickRateBtn)quickRateBtn.addEventListener("click",function(){

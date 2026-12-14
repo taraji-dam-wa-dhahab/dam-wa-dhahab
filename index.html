@@ -1058,6 +1058,21 @@ html[data-theme="historic"] .hero-fifth{color:#ffffff;border-color:rgba(255,255,
 .hero-shield{width:54px;height:54px;display:block;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
 @media(max-width:420px){.hero-shield{width:46px;height:46px}.shield-stars .ss-top,.shield-stars .ss-bottom{font-size:.66rem}}
 
+/* عدّاد بيترو البارز فوق صورة الجمهور — إضافة مع بقاء العدّاد الأصلي في بطاقة النجمة الخامسة */
+.hero-countdown{position:absolute;top:14px;inset-inline-start:14px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px 10px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(155deg,rgba(160,0,20,.94),rgba(20,9,11,.94) 72%);color:#fff;cursor:pointer;font:inherit;box-shadow:0 12px 30px rgba(11,11,13,.45),inset 0 -3px 0 var(--red);-webkit-tap-highlight-color:transparent}
+.hero-countdown:active{transform:scale(.97)}
+.hero-countdown .hc-label{font-family:Cairo;font-weight:900;font-size:.82rem;color:var(--gold-light);white-space:nowrap}
+.hero-countdown .hc-time{direction:rtl;font-family:Cairo;font-weight:900;font-size:1.55rem;line-height:1.15;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
+.hero-countdown .hc-time b{color:var(--gold)}
+.hero-countdown .hc-time span{direction:ltr;unicode-bidi:embed}
+.hero-countdown .hc-sub{font-size:.72rem;font-weight:800;color:var(--on-dark-muted);white-space:nowrap}
+.hero-countdown .hc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:5px;animation:hcPulse 1.2s ease-in-out infinite;vertical-align:1px}
+@keyframes hcPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+html[data-theme="historic"] .hero-countdown{background:linear-gradient(155deg,rgba(6,61,28,.95),rgba(4,41,15,.95) 72%);border-color:#fff;box-shadow:0 12px 30px rgba(6,61,28,.45),inset 0 -3px 0 #fff}
+html[data-theme="historic"] .hero-countdown .hc-label,html[data-theme="historic"] .hero-countdown .hc-time b{color:#fff}
+@media(max-width:420px){.hero-countdown{top:10px;inset-inline-start:10px;padding:7px 12px 8px;border-radius:15px}.hero-countdown .hc-time{font-size:1.28rem}.hero-countdown .hc-label{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.hero-countdown .hc-dot{animation:none}}
+
 /* ---------- هوية خاصة لكل فرع ---------- */
 /* كرة القدم: الملعب والمدرجات — خطوط قميص عمودية حمراء وذهبية */
 .card.news[data-sport="football"],.card.match[data-sport="football"],.fixture-row[data-sport="football"]{
@@ -1315,6 +1330,11 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <figure class="hero-fans">
     <img src="images/hero-fans.jpg" alt="جمهور الترجي يرفع أعلامًا حمراء وذهبية في المدرجات" width="1920" height="1280" loading="lazy" decoding="async">
     <span class="shield-stars hero-shield-wrap" aria-hidden="true"><span class="ss-top">★★★</span><img class="hero-shield" src="icons/icon-512.png" alt="" aria-hidden="true"><span class="ss-bottom">★★★★</span></span>
+    <button class="hero-countdown" id="heroCountdown" type="button" aria-label="العدّ التنازلي لمباراة الترجي وبيترو أتلتيكو، اضغط للتكهن بالمباراة">
+      <span class="hc-label"><span class="hc-dot" aria-hidden="true"></span>★ الترجي × بيترو أتلتيكو بعد ★</span>
+      <span class="hc-time"><b id="heroCdDays">--</b> يوم <span id="heroCdClock">--:--:--</span></span>
+      <span class="hc-sub">الجمعة 18 ديسمبر · 20:00 · رادس — اضغط وتكهّن</span>
+    </button>
     <figcaption><span class="stars" aria-hidden="true">★★★★★</span><div class="hero-title">دم وذهب</div><div class="hero-sub">دائمًا مع الترجي</div><div class="hero-fifth"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الطريق إلى النجمة الخامسة</div></figcaption>
   </figure>
 
@@ -4527,19 +4547,24 @@ $("#goPredict").addEventListener("click",function(){
 (function(){
   var target=new Date("2026-12-18T20:00:00+01:00").getTime();
   var d=$("#fifthDays"),h=$("#fifthHours"),m=$("#fifthMinutes"),sec=$("#fifthSeconds");
+  var hd=$("#heroCdDays"),hc=$("#heroCdClock");
   function pad(n){return (n<10?"0":"")+n}
   function tick(){
     if(!d||!h||!m||!sec)return;
     var diff=target-Date.now();
-    if(diff<=0){d.textContent="0";h.textContent="00";m.textContent="00";sec.textContent="00";return}
+    if(diff<=0){d.textContent="0";h.textContent="00";m.textContent="00";sec.textContent="00";if(hd)hd.textContent="0";if(hc)hc.textContent="00:00:00";return}
     var total=Math.floor(diff/1000);
     d.textContent=String(Math.floor(total/86400));
     h.textContent=pad(Math.floor(total%86400/3600));
     m.textContent=pad(Math.floor(total%3600/60));
     sec.textContent=pad(total%60);
+    if(hd)hd.textContent=d.textContent;
+    if(hc)hc.textContent=h.textContent+":"+m.textContent+":"+sec.textContent;
   }
   tick();setInterval(tick,1000);
   var btn=$("#fifthPredictBtn");
+  var heroBtn=$("#heroCountdown");
+  if(heroBtn&&btn)heroBtn.addEventListener("click",function(){btn.click()});
   if(btn)btn.addEventListener("click",function(){
     var navBtn=$('nav button[data-nav="vote"]');
     if(navBtn)navBtn.click();

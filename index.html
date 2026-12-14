@@ -667,17 +667,19 @@ nav button[aria-current="page"]::after{content:"";position:absolute;bottom:4px;w
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- شريط الإجراءات السريعة أسفل التطبيق ---------- */
 .quick-dock{position:fixed;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));z-index:49;display:flex;gap:8px;padding:6px;border-radius:999px;background:linear-gradient(150deg,rgba(20,9,11,.94),rgba(92,7,16,.94));border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(11,11,13,.38),inset 0 -3px 0 var(--red)}
-.quick-dock button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.88rem;padding:8px 4px;white-space:nowrap}
+.quick-dock button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.82rem;padding:8px 3px;white-space:nowrap}
 .quick-dock button:active{transform:scale(.97)}
 .quick-dock button[hidden]{display:none!important}
 .quick-dock svg{width:20px;height:20px;flex:0 0 auto;stroke:var(--gold);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .quick-dock .quick-register{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00}
+.quick-dock .quick-download{background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.quick-dock .quick-download svg{stroke:var(--gold-light)}
 .quick-dock .quick-register svg{stroke:#2a1c00}
 html[data-theme="historic"] .quick-dock{background:linear-gradient(150deg,rgba(6,61,28,.95),rgba(4,41,15,.95));border-color:#fff;box-shadow:0 12px 30px rgba(6,61,28,.38),inset 0 -3px 0 #fff}
 html[data-theme="historic"] .quick-dock svg{stroke:#fff}
 html[data-theme="historic"] .quick-dock .quick-register{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c}
 html[data-theme="historic"] .quick-dock .quick-register svg{stroke:#063d1c}
-@media(max-width:380px){.quick-dock button{font-size:.78rem;gap:4px}.quick-dock svg{width:17px;height:17px}}
+@media(max-width:420px){.quick-dock{gap:5px;padding:5px}.quick-dock button{font-size:.72rem;gap:3px}.quick-dock svg{width:16px;height:16px}}
 footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8px}
 .footer-shield{width:42px;height:49px;margin:0 auto 8px}
 @media(max-width:480px){
@@ -988,6 +990,16 @@ html[data-theme="historic"] .daily-num.downloads{color:var(--red)}
 html[data-theme="historic"] .download-card h2,html[data-theme="historic"] .download-card h3{color:#fff}
 html[data-theme="historic"] .download-status{color:#fff}
 @media(max-width:420px){.download-actions{grid-template-columns:1fr}.download-actions .btn.wide{grid-column:auto}.download-note{grid-column:auto}}
+/* تحميل التطبيق: ورقة سفلية تفتح من أيقونة «تحميل» أسفل التطبيق */
+.download-sheet{position:fixed;inset:0;z-index:70;background:rgba(5,2,3,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.download-sheet[hidden]{display:none!important}
+.download-sheet .download-card{width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:downloadSheetUp .28s ease both}
+@keyframes downloadSheetUp{from{transform:translateY(36px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.download-sheet .sheet-grip{width:52px;height:5px;border-radius:999px;background:var(--gold);margin:0 auto 12px}
+.download-sheet .sheet-close{position:absolute;top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(255,255,255,.10);color:#fff;font-size:1.15rem;font-weight:900;line-height:1;z-index:2}
+html[data-theme="historic"] .download-sheet .download-card{background:linear-gradient(150deg,#063d1c 45%,#04290f);border-color:#fff}
+html[data-theme="historic"] .download-sheet .sheet-grip{background:#fff}
+
 
 /* ---------- الصور الداخلية ---------- */
 .hero-fans{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:15px;box-shadow:var(--shadow-lift);border:1px solid var(--line);aspect-ratio:16/9;background:var(--black)}
@@ -1357,6 +1369,36 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <button class="btn yellow" id="fifthPredictBtn" type="button">★ تكهّن بمباراة بيترو أتلتيكو ★</button>
   </section>
 
+  <div class="switch-row">
+    <div style="flex:1">
+      <b>شنوّة تبدّل اليوم؟</b>
+      <p class="small muted">بطاقة ديناميكية تظهر عند وجود تحديث مرتبط بالأخبار، وتختفي تمامًا عند إطفائها.</p>
+    </div>
+    <button class="switch" id="dynamicToggle" role="switch" aria-checked="true" aria-label="إظهار المحتوى الديناميكي"></button>
+  </div>
+
+  <div id="dynamicZone">
+    <article class="card dynamic">
+      <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
+      <ul>
+        <li>الترجي يتمنّى الشفاء العاجل لمحمود الخطيب، رئيس النادي الأهلي، في رسالة مساندة رسمية من الهيئة المديرة وعلى رأسها حمدي المدب.</li>
+        <li>قصي السميري عاد من الإعارة والتحق بمجموعة الترجي في تدريبات اليوم (رصد أولي بانتظار التأكيد الرسمي).</li>
+        <li>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو الجمعة برادس، مع نحو ألفي تذكرة «مدارج بيلوز» منتظرة بعد احتساب الاشتراكات (رصد أولي بانتظار التأكيد الرسمي وموعد الطرح).</li>
+        <li>أخبار أكاديمية الترجي: برنامج أسبوع 15–20 ديسمبر 2026 كاملًا في قسمه الجديد — تدريبات، 20 مباراة ودية، و4 مباريات بطولة تُحدد مواقيتها خلال الأسبوع.</li>
+        <li>تحليل بالأرقام: الترجي جمع 15 نقطة أمام نفس المنافسين الثمانية هذا الموسم مقابل 17 الموسم الماضي، وحصيلة بابلو فرانكو 6 مباريات دون هزيمة وهدفان فقط في شباكه.</li>
+        <li>حارس الترجي بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026، والنتائج في بداية جانفي المقبل (رصد أولي بانتظار التأكيد الرسمي).</li>
+        <li>في مثل هذا اليوم 14 ديسمبر 2024: الترجي أطاح ببيراميدز 2–0 في رادس بهدفي البلايلي وموكوانا، وبيراميدز تُوّج بطلًا لتلك النسخة.</li>
+        <li>قبل موعد الجمعة الإفريقي: بيترو أتلتيكو، خصم الترجي القادم، فاز أمس 4–0 على إف سي لواندا ويتصدّر الدوري الأنغولي بـ34 نقطة دون هزيمة.</li>
+        <li>نشرة صباحية صوتية جديدة لليوم في الصفحة الرئيسية، بأهم أخبار الفروع الثلاثة.</li>
+        <li>التركيز الآن على الموعد الإفريقي: الترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس، بصافرة الحكم التشادي الحاجي علاو محمد والغاني دانيال ني آيي لاريا لتقنية الفيديو.</li>
+        <li>أصدر الترجي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي ويتضامن معه بعد الشتائم التي تعرّض لها خلال مباراة الملعب التونسي.</li>
+        <li>تعادل الترجي أمس 1–1 مع الملعب التونسي، فبقي ثانيًا بـ21 نقطة خلف اتحاد بن قردان بفارق الأهداف.</li>
+        <li>كرة اليد: صدارة بطولة النخبة بالعلامة الكاملة — 14 فوزًا من 14 مباراة و42 نقطة، وبرنامج الجولة 15 لم يُعلن بعد.</li>
+        <li>الكرة الطائرة: أكابر الترجي في صدارة المجموعة بـ18 نقطة بعد الفوز في صفاقس 3–1 على النادي الصفاقسي.</li>
+      </ul>
+    </article>
+  </div>
+
   <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">14 ديسمبر 2026</span></div>
   <div class="card feature-card gold-top" id="homeNashra">
     <div class="audio">
@@ -1383,132 +1425,6 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       </div>
     </details>
   </div>
-
-  <div class="card download-card dw-download-card">
-    <h2>حمّل دم وذهب</h2>
-    <p class="download-lead">ثبّت التطبيق على هاتفك بضغطة واحدة، وخلّي أخبار الترجي ديما قريبة منك.</p>
-    <div class="download-actions">
-      <button class="btn wide" type="button" data-dw-install><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>ثبّت التطبيق على هاتفك</button>
-      <a class="btn yellow wide" href="https://github.com/taraji-dam-wa-dhahab/dam-wa-dhahab/releases/latest/download/dam-wa-dhahab.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>تحميل APK للأندرويد</a>
-      <p class="download-note">إن ظهر تنبيه «مصادر غير معروفة» اسمح بالتثبيت لهذا الملف.</p>
-      <button class="btn ghost" type="button" data-dw-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>انسخ رابط التطبيق</button>
-    </div>
-    <div class="download-help" data-dw-install-help hidden></div>
-    <p class="download-status" data-dw-download-status aria-live="polite"></p>
-  </div>
-
-  <section class="card first100-card" id="first100Card" aria-labelledby="first100Title">
-    <h2 id="first100Title">مسابقة أول 100 مكشّخ ★</h2>
-    <p class="first100-lead">أول 100 حساب مسجّل في دم وذهب يحصلون شارة ذهبية خاصة «من أول 100 مكشّخ» تظهر في حسابهم وبطاقة المكشّخ ولوحات الصدارة، مع رقمهم التسلسلي.</p>
-    <div class="first100-count" id="first100Count" aria-live="polite">جارٍ حساب المسجلين…</div>
-    <div class="first100-progress" role="progressbar" aria-label="تقدم مسابقة أول 100 مكشخ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="first100Progress"><i id="first100ProgressFill"></i></div>
-    <p class="first100-status" id="first100Status" aria-live="polite">نحسب العدد الحقيقي من الحسابات المسجلة الآن.</p>
-    <button class="btn yellow wide" id="first100Register" type="button" style="margin-top:12px">سجّل حسابك وكن من أول 100 ★</button>
-  </section>
-
-  <div class="card account-strip" id="accountStrip">
-    <div id="accountGuest" class="row" style="width:100%">
-      <div style="flex:1;min-width:200px">
-        <b class="display">حساب المكشّخ</b>
-        <p class="small muted">تصفّح كزائر كما تشاء، أما التكهن والتصويت فيتطلبان التسجيل حتى يظهر اسم الفائز صحيحًا في لوحات الصدارة.</p>
-      </div>
-      <button class="btn" id="openRegister" type="button">تسجيل حساب</button>
-      <button class="btn ghost" id="openLogin" type="button">دخول</button>
-    </div>
-    <div id="accountUser" class="row" style="width:100%" hidden>
-      <div class="avatar" id="accountAvatar" aria-hidden="true">م</div>
-      <div style="flex:1;min-width:160px">
-        <b class="display" id="accountName"></b><span class="first100-badge" id="accountFirst100Badge" hidden></span>
-        <p class="small muted" id="accountHandle"></p>
-      </div>
-      <button class="btn ghost" id="logoutBtn" type="button">تسجيل الخروج</button>
-    </div>
-  </div>
-
-
-  <div class="section-title"><h2>مستوى المكشّخ</h2><span class="hint">شارات من نقاطك</span></div>
-  <div class="card feature-card gold-top" id="levelCard">
-    <div class="level-head">
-      <img class="identity-shield level-shield" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true">
-      <div style="flex:1;min-width:190px">
-        
-        <div class="level-name" id="levelName">مشجع جديد</div>
-        <p class="small muted" id="levelDetail">نقاطك: 0 — اجمع 25 نقطة لتصبح «مكشّخ صاعد».</p>
-      </div>
-    </div>
-    <div class="level-progress" aria-hidden="true"><i id="levelProgress"></i></div>
-    <div class="level-badges" id="levelBadges" role="group" aria-label="مستويات المكشخ وشاراتها"></div>
-    <p class="small muted" style="margin-top:11px">اضغط أي شارة لمعرفة شرطها. تُحتسب النقاط هنا من التكهن والتشكيلة وسلسلة النار وتحدي الأسبوع.</p>
-  </div>
-
-  <div class="filters" role="group" aria-label="تصفية حسب الفرع">
-    <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
-    <button class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
-    <button class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
-    <button class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
-  </div>
-
-  <div class="switch-row">
-    <div style="flex:1">
-      <b>شنوّة تبدّل اليوم؟</b>
-      <p class="small muted">بطاقة ديناميكية تظهر عند وجود تحديث مرتبط بالأخبار، وتختفي تمامًا عند إطفائها.</p>
-    </div>
-    <button class="switch" id="dynamicToggle" role="switch" aria-checked="true" aria-label="إظهار المحتوى الديناميكي"></button>
-  </div>
-
-  <div id="dynamicZone">
-    <article class="card dynamic">
-      <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
-      <ul>
-        <li>قصي السميري عاد من الإعارة والتحق بمجموعة الترجي في تدريبات اليوم (رصد أولي بانتظار التأكيد الرسمي).</li>
-        <li>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو الجمعة برادس، مع نحو ألفي تذكرة «مدارج بيلوز» منتظرة بعد احتساب الاشتراكات (رصد أولي بانتظار التأكيد الرسمي وموعد الطرح).</li>
-        <li>أخبار أكاديمية الترجي: برنامج أسبوع 15–20 ديسمبر 2026 كاملًا في قسمه الجديد — تدريبات، 20 مباراة ودية، و4 مباريات بطولة تُحدد مواقيتها خلال الأسبوع.</li>
-        <li>تحليل بالأرقام: الترجي جمع 15 نقطة أمام نفس المنافسين الثمانية هذا الموسم مقابل 17 الموسم الماضي، وحصيلة بابلو فرانكو 6 مباريات دون هزيمة وهدفان فقط في شباكه.</li>
-        <li>حارس الترجي بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026، والنتائج في بداية جانفي المقبل (رصد أولي بانتظار التأكيد الرسمي).</li>
-        <li>في مثل هذا اليوم 14 ديسمبر 2024: الترجي أطاح ببيراميدز 2–0 في رادس بهدفي البلايلي وموكوانا، وبيراميدز تُوّج بطلًا لتلك النسخة.</li>
-        <li>قبل موعد الجمعة الإفريقي: بيترو أتلتيكو، خصم الترجي القادم، فاز أمس 4–0 على إف سي لواندا ويتصدّر الدوري الأنغولي بـ34 نقطة دون هزيمة.</li>
-        <li>نشرة صباحية صوتية جديدة لليوم في الصفحة الرئيسية، بأهم أخبار الفروع الثلاثة.</li>
-        <li>التركيز الآن على الموعد الإفريقي: الترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس، بصافرة الحكم التشادي الحاجي علاو محمد والغاني دانيال ني آيي لاريا لتقنية الفيديو.</li>
-        <li>أصدر الترجي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي ويتضامن معه بعد الشتائم التي تعرّض لها خلال مباراة الملعب التونسي.</li>
-        <li>تعادل الترجي أمس 1–1 مع الملعب التونسي، فبقي ثانيًا بـ21 نقطة خلف اتحاد بن قردان بفارق الأهداف.</li>
-        <li>كرة اليد: صدارة بطولة النخبة بالعلامة الكاملة — 14 فوزًا من 14 مباراة و42 نقطة، وبرنامج الجولة 15 لم يُعلن بعد.</li>
-        <li>الكرة الطائرة: أكابر الترجي في صدارة المجموعة بـ18 نقطة بعد الفوز في صفاقس 3–1 على النادي الصفاقسي.</li>
-      </ul>
-    </article>
-  </div>
-
-  <article class="card predict" style="margin-top:16px">
-    <div class="row"><h3>تكهّن واربح النقاط — كل فرع وحده</h3></div>
-    <p class="muted" style="margin-top:8px;position:relative;z-index:1">لكل فرع تكهّنه ونقاطه ولوحة صدارته: <b>كرة القدم</b> النتيجة والهداف (10/3/5)، <b>كرة اليد</b> أهداف الترجي فوق 30 أم 30 أو أقل (5 نقاط)، <b>الكرة الطائرة</b> نتيجة الأشواط (10/3).</p>
-    <div class="home-branch-points">
-      <span>نقاط كرة القدم <b data-points="football">0</b></span>
-      <span>نقاط كرة اليد <b data-points="handball">0</b></span>
-      <span>نقاط الكرة الطائرة <b data-points="volleyball">0</b></span>
-    </div>
-    <div class="predict-actions">
-      <button class="btn yellow" id="goPredict">ابدأ التكهن الآن</button>
-    </div>
-  </article>
-
-
-  <div class="section-title"><h2>تحدي الأسبوع</h2><span class="hint">مهمة وشارة</span></div>
-  <div class="card feature-card" id="weeklyChallenge">
-    <div class="row"><b class="display" style="font-size:1.14rem">مهمة هذا الأسبوع: عِش الفروع الثلاثة</b><span class="spacer"></span></div>
-    <p class="small muted" style="margin-top:6px">أكمل الخطوات الثلاث داخل التطبيق لتحصل على شارة «تحدي الأسبوع» و10 نقاط تضاف لمستوى المكشّخ.</p>
-    <div class="challenge-steps">
-      <div class="challenge-step" data-challenge-step="predict"><span class="mark">1</span><span>أكّد تكهنًا واحدًا في أي فرع</span></div>
-      <div class="challenge-step" data-challenge-step="vote"><span class="mark">2</span><span>صوّت في أي فئة من تصويت الجمهور</span></div>
-      <div class="challenge-step" data-challenge-step="quiz"><span class="mark">3</span><span>أجب عن سؤال الترجي اليومي</span></div>
-    </div>
-    <div class="row"><b id="challengeProgress">تقدمك: 0 من 3</b><span class="spacer"></span>
-      <button class="btn yellow" id="claimChallenge" disabled>استلم الشارة والنقاط</button></div>
-    <div class="challenge-badge" id="challengeBadge">
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true">
-      <div><b class="display" style="color:var(--gold)">شارة تحدي الأسبوع</b>
-      <p class="small" style="color:var(--on-dark-muted)">أكملت مهمة الأسبوع — مبروك يا مكشّخ.</p></div>
-    </div>
-  </div>
-
 
   <div class="section-title"><h2>فروع الترجي</h2><span class="hint">كل فرع في قسمه الخاص</span></div>
   <div class="branch-entry-grid">
@@ -1539,6 +1455,13 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <p class="guest-register-note">التصفح كزائر يبقى ممكنًا، أما التكهن والتصويت فيتطلبان حسابًا حتى يظهر اسم الفائز صحيحًا.</p>
   </section>
 
+  <div class="filters" role="group" aria-label="تصفية حسب الفرع">
+    <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
+    <button class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
+    <button class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
+  </div>
+
   <div class="section-title"><h2>آخر الأخبار</h2><span class="hint">محدّثة في 14 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
 
   <div class="card live-bar" id="liveNewsBar">
@@ -1547,7 +1470,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 18:23</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 19:05</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 14 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -1558,6 +1481,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="notif-preview" id="liveNotif" aria-live="polite"></div>
   </div>
   <div id="newsList">
+    <article class="card news" data-sport="football">
+      <div class="meta"><span class="tag official">رسمي</span><span class="tag sport">كرة القدم · رسالة مساندة</span></div>
+      <h3>الترجي يتمنّى الشفاء العاجل لمحمود الخطيب</h3>
+      <p class="muted">★★★★★ توجّهت الهيئة المديرة للترجي الرياضي التونسي، وعلى رأسها حمدي المدب، بخالص الأمنيات بالشفاء العاجل للكابتن محمود الخطيب، رئيس النادي الأهلي، داعيةً الله أن يمنّ عليه بموفور الصحة والعافية، بعد سفره إلى ألمانيا لإجراء جراحة عاجلة.</p>
+      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:05</span></div>
+    </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag">رصد أولي</span><span class="tag sport">كرة القدم · عودة من الإعارة</span></div>
       <h3>قصي السميري يعود إلى الترجي ويلتحق بالمجموعة</h3>
@@ -1814,32 +1743,48 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="academy-foot"><span>★★★★★ الطريق إلى النجمة الخامسة يبدأ من الأكاديمية</span><span>آخر تحديث: 14 ديسمبر 2026، 18:12</span></div>
   </section>
 
-  <div class="section-title"><h2>سؤال الترجي اليومي</h2><span class="hint">كرة القدم فقط</span></div>
-  <div class="quiz">
-    <div class="row"><span class="tag sport">كرة القدم</span><span class="spacer"></span><span class="streak" id="streak">سلسلة: 0 أيام</span></div>
-    <p class="q">كم مرة فاز الترجي بدوري أبطال إفريقيا لكرة القدم؟</p>
-    <div class="opts" id="quizOpts">
-      <button class="opt" data-ok="0">3 مرات</button>
-      <button class="opt" data-ok="1">4 مرات</button>
-      <button class="opt" data-ok="0">5 مرات</button>
+
+  <section class="card first100-card" id="first100Card" aria-labelledby="first100Title">
+    <h2 id="first100Title">مسابقة أول 100 مكشّخ ★</h2>
+    <p class="first100-lead">أول 100 حساب مسجّل في دم وذهب يحصلون شارة ذهبية خاصة «من أول 100 مكشّخ» تظهر في حسابهم وبطاقة المكشّخ ولوحات الصدارة، مع رقمهم التسلسلي.</p>
+    <div class="first100-count" id="first100Count" aria-live="polite">جارٍ حساب المسجلين…</div>
+    <div class="first100-progress" role="progressbar" aria-label="تقدم مسابقة أول 100 مكشخ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="first100Progress"><i id="first100ProgressFill"></i></div>
+    <p class="first100-status" id="first100Status" aria-live="polite">نحسب العدد الحقيقي من الحسابات المسجلة الآن.</p>
+    <button class="btn yellow wide" id="first100Register" type="button" style="margin-top:12px">سجّل حسابك وكن من أول 100 ★</button>
+  </section>
+
+</section>
+
+<!-- ============ خريطة الجمهور ومنافسة الولايات ============ -->
+<section class="screen" id="screen-fans" aria-label="خريطة الجمهور ومنافسة الولايات">
+  <div class="section-title" style="margin-top:4px"><h2>خريطة الجمهور ومنافسة الولايات</h2><span class="hint">★ قسم الجمهور ★</span></div>
+  <p class="small muted" style="margin:0 0 14px">هنا يجتمع جمهور الترجي من كل الولايات والمدن والجالية بالخارج: شارك مدينتك أو بلدك فقط دون أي موقع دقيق، وانضم لفريق ولايتك، فنقاط كل فريق هي مجموع نقاط مكشّخيه وكلها تبدأ من الصفر.</p>
+  <div class="section-title"><h2>خريطة جمهور الترجي</h2><span class="hint">اختيارية، مدينة/بلد فقط</span></div>
+  <div class="card">
+    <p class="small muted" style="margin-bottom:12px">يشارك المشجع مدينته أو بلده فقط، دون أي موقع دقيق. كل الأعداد تبدأ من الصفر.</p>
+    <div class="bar-row"><span class="city">تونس العاصمة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">صفاقس</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">سوسة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="bar-row"><span class="city">الجالية بالخارج</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
+    <div class="field" style="margin-top:14px"><label for="fanCity">مدينتك أو بلدك (اختياري)</label>
+      <input id="fanCity" type="text" maxlength="40" placeholder="مثال: بنزرت"></div>
+    <button class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
+    <div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:16px" id="cityCompetition">
+      <div class="row"><b class="display" style="font-size:1.12rem">منافسة الولايات والمدن</b><span class="spacer"></span><span class="tag demo-tag">تبدأ من الصفر</span></div>
+      <p class="small muted" style="margin:6px 0 10px">نقاط كل مدينة أو ولاية هي مجموع نقاط مكشّخيها في التكهن والتشكيلة، وكلها تبدأ من الصفر. اختر فريقك وانضم إليه، وستُبرز مدينتك في الترتيب.</p>
+      <div id="cityList"></div>
+      <div class="field" style="margin-top:14px"><label for="cityTeam">فريق مدينتك أو ولايتك</label>
+        <select id="cityTeam">
+          <option>تونس العاصمة</option><option>الجالية بالخارج</option><option>صفاقس</option>
+          <option>سوسة</option><option>نابل</option><option>بنزرت</option><option>القيروان</option>
+        </select></div>
+      <button class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
+      <p class="small muted" id="cityTeamMsg" aria-live="polite" style="margin-top:9px">لم تنضم بعد إلى فريق مدينة.</p>
     </div>
-    <p class="small muted" id="quizMsg" style="margin-top:12px" aria-live="polite">اختر إجابة لترى النتيجة فورًا.</p>
+
   </div>
 
-
-  <div class="section-title"><h2>اعرف اللاعب</h2><span class="hint">لعبة تلميحات متدرجة · كرة القدم فقط</span></div>
-  <div class="card feature-card" id="guessPlayer">
-    <div class="row"><span class="spacer"></span><span class="streak" id="guessScore">نقاط اللعبة: 0</span></div>
-    <p class="small muted" style="margin-top:9px">خمّن اللاعب من التلميحات: كل تلميح إضافي ينقص نقاط الجولة (تبدأ من 10). اللاعبون من قائمة الفريق الأول.</p>
-    <ol class="hint-list" id="guessHints" aria-live="polite"></ol>
-    <div class="feature-actions" style="margin-top:4px">
-      <button class="btn ghost" id="guessHintBtn">تلميح إضافي (−2 نقاط)</button>
-      <button class="btn ghost" id="guessNext" hidden>اللاعب التالي</button>
-    </div>
-    <div class="guess-opts" id="guessOpts" role="group" aria-label="خيارات اللاعب"></div>
-    <p class="small" id="guessMsg" aria-live="polite" style="margin-top:11px;font-weight:700">اختر اسمًا متى عرفته — كلما بكرت، زادت نقاطك.</p>
-  </div>
-
+  <button class="btn ghost" type="button" data-open-screen="home" style="width:100%;margin-top:6px">عودة للرئيسية</button>
   <div class="section-title"><h2>بطاقة المكشّخ</h2><span class="hint">خصّصها وشارك معاينتها</span></div>
   <div class="card">
     <div class="field"><label for="fanName">اسمك على البطاقة</label>
@@ -1895,73 +1840,6 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
     <button class="btn yellow" id="copyShare" style="width:100%;margin-top:14px">نسخ نص البطاقة</button>
   </div>
-
-  <div class="section-title"><h2>بلّغ عن خطأ</h2></div>
-  <div class="card">
-    <div class="field"><label for="reportType">نوع الخطأ</label>
-      <select id="reportType"><option>تاريخ أو موعد</option><option>نتيجة</option><option>اسم أو معلومة</option><option>أخرى</option></select></div>
-    <div class="field"><label for="reportText">وصف الخطأ</label>
-      <textarea id="reportText" placeholder="اكتب ما لاحظته…"></textarea></div>
-    <button class="btn" id="reportBtn" style="width:100%">إرسال البلاغ</button>
-    <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
-  </div>
-  <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · العدّ يبدأ من الصفر</span></div>
-  <div class="card stats-card" id="appStats">
-    <div class="stats-head">
-      <span class="display">عدادات الجمهور ★</span>
-      <span class="tag demo-tag">أرقام حقيقية من قاعدة البيانات</span>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-tile hero"><div class="stat-num" id="statVisitsToday">0</div><div class="stat-lbl">زوار اليوم</div><div class="stat-sub">زيارات مسجّلة اليوم</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statVisits">0</div><div class="stat-lbl">مجموع الزوار</div><div class="stat-sub">منذ الإطلاق</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statDownloads">0</div><div class="stat-lbl">تحميلات وتثبيتات</div><div class="stat-sub">تحميل APK وتثبيت من الرابط</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statRegistered">0</div><div class="stat-lbl">المسجلون</div><div class="stat-sub">حسابات حقيقية</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statVotes">0</div><div class="stat-lbl">الأصوات</div><div class="stat-sub">تصويت الجمهور</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statPredictions">0</div><div class="stat-lbl">التكهنات</div><div class="stat-sub">كل الفروع</div></div>
-      <div class="stat-tile"><div class="stat-num" id="statSuggestions">0</div><div class="stat-lbl">الاقتراحات</div><div class="stat-sub">صندوق الاقتراحات</div></div>
-    </div>
-    <div class="daily-wrap">
-      <p class="daily-title">الزوار والتحميلات والتثبيتات — آخر 7 أيام بالأرقام</p>
-      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span></div>
-      <div id="statDaily"></div>
-    </div>
-    <p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. كل العدادات تبدأ من <b>الصفر</b>، والأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
-  </div>
-  </div>
-
-</section>
-
-<!-- ============ خريطة الجمهور ومنافسة الولايات ============ -->
-<section class="screen" id="screen-fans" aria-label="خريطة الجمهور ومنافسة الولايات">
-  <div class="section-title" style="margin-top:4px"><h2>خريطة الجمهور ومنافسة الولايات</h2><span class="hint">★ قسم الجمهور ★</span></div>
-  <p class="small muted" style="margin:0 0 14px">هنا يجتمع جمهور الترجي من كل الولايات والمدن والجالية بالخارج: شارك مدينتك أو بلدك فقط دون أي موقع دقيق، وانضم لفريق ولايتك، فنقاط كل فريق هي مجموع نقاط مكشّخيه وكلها تبدأ من الصفر.</p>
-  <div class="section-title"><h2>خريطة جمهور الترجي</h2><span class="hint">اختيارية، مدينة/بلد فقط</span></div>
-  <div class="card">
-    <p class="small muted" style="margin-bottom:12px">يشارك المشجع مدينته أو بلده فقط، دون أي موقع دقيق. كل الأعداد تبدأ من الصفر.</p>
-    <div class="bar-row"><span class="city">تونس العاصمة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">صفاقس</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">سوسة</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="bar-row"><span class="city">الجالية بالخارج</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><b>0</b></div>
-    <div class="field" style="margin-top:14px"><label for="fanCity">مدينتك أو بلدك (اختياري)</label>
-      <input id="fanCity" type="text" maxlength="40" placeholder="مثال: بنزرت"></div>
-    <button class="btn ghost" id="addCity" style="width:100%">إضافة مدينتي</button>
-    <div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:16px" id="cityCompetition">
-      <div class="row"><b class="display" style="font-size:1.12rem">منافسة الولايات والمدن</b><span class="spacer"></span><span class="tag demo-tag">تبدأ من الصفر</span></div>
-      <p class="small muted" style="margin:6px 0 10px">نقاط كل مدينة أو ولاية هي مجموع نقاط مكشّخيها في التكهن والتشكيلة، وكلها تبدأ من الصفر. اختر فريقك وانضم إليه، وستُبرز مدينتك في الترتيب.</p>
-      <div id="cityList"></div>
-      <div class="field" style="margin-top:14px"><label for="cityTeam">فريق مدينتك أو ولايتك</label>
-        <select id="cityTeam">
-          <option>تونس العاصمة</option><option>الجالية بالخارج</option><option>صفاقس</option>
-          <option>سوسة</option><option>نابل</option><option>بنزرت</option><option>القيروان</option>
-        </select></div>
-      <button class="btn" id="joinCityTeam" style="width:100%">انضم لفريق مدينتي</button>
-      <p class="small muted" id="cityTeamMsg" aria-live="polite" style="margin-top:9px">لم تنضم بعد إلى فريق مدينة.</p>
-    </div>
-
-  </div>
-
-  <button class="btn ghost" type="button" data-open-screen="home" style="width:100%;margin-top:6px">عودة للرئيسية</button>
 </section>
 
 <!-- ============ المباريات ============ -->
@@ -2350,6 +2228,53 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <!-- ============ التصويت ============ -->
 <section class="screen" id="screen-vote" aria-label="التكهن والتصويت">
+  <div class="card account-strip" id="accountStrip">
+    <div id="accountGuest" class="row" style="width:100%">
+      <div style="flex:1;min-width:200px">
+        <b class="display">حساب المكشّخ</b>
+        <p class="small muted">تصفّح كزائر كما تشاء، أما التكهن والتصويت فيتطلبان التسجيل حتى يظهر اسم الفائز صحيحًا في لوحات الصدارة.</p>
+      </div>
+      <button class="btn" id="openRegister" type="button">تسجيل حساب</button>
+      <button class="btn ghost" id="openLogin" type="button">دخول</button>
+    </div>
+    <div id="accountUser" class="row" style="width:100%" hidden>
+      <div class="avatar" id="accountAvatar" aria-hidden="true">م</div>
+      <div style="flex:1;min-width:160px">
+        <b class="display" id="accountName"></b><span class="first100-badge" id="accountFirst100Badge" hidden></span>
+        <p class="small muted" id="accountHandle"></p>
+      </div>
+      <button class="btn ghost" id="logoutBtn" type="button">تسجيل الخروج</button>
+    </div>
+  </div>
+
+
+  <div class="section-title"><h2>مستوى المكشّخ</h2><span class="hint">شارات من نقاطك</span></div>
+  <div class="card feature-card gold-top" id="levelCard">
+    <div class="level-head">
+      <img class="identity-shield level-shield" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true">
+      <div style="flex:1;min-width:190px">
+        
+        <div class="level-name" id="levelName">مشجع جديد</div>
+        <p class="small muted" id="levelDetail">نقاطك: 0 — اجمع 25 نقطة لتصبح «مكشّخ صاعد».</p>
+      </div>
+    </div>
+    <div class="level-progress" aria-hidden="true"><i id="levelProgress"></i></div>
+    <div class="level-badges" id="levelBadges" role="group" aria-label="مستويات المكشخ وشاراتها"></div>
+    <p class="small muted" style="margin-top:11px">اضغط أي شارة لمعرفة شرطها. تُحتسب النقاط هنا من التكهن والتشكيلة وسلسلة النار وتحدي الأسبوع.</p>
+  </div>
+  <article class="card predict" style="margin-top:16px">
+    <div class="row"><h3>تكهّن واربح النقاط — كل فرع وحده</h3></div>
+    <p class="muted" style="margin-top:8px;position:relative;z-index:1">لكل فرع تكهّنه ونقاطه ولوحة صدارته: <b>كرة القدم</b> النتيجة والهداف (10/3/5)، <b>كرة اليد</b> أهداف الترجي فوق 30 أم 30 أو أقل (5 نقاط)، <b>الكرة الطائرة</b> نتيجة الأشواط (10/3).</p>
+    <div class="home-branch-points">
+      <span>نقاط كرة القدم <b data-points="football">0</b></span>
+      <span>نقاط كرة اليد <b data-points="handball">0</b></span>
+      <span>نقاط الكرة الطائرة <b data-points="volleyball">0</b></span>
+    </div>
+    <div class="predict-actions">
+      <button class="btn yellow" id="goPredict">ابدأ التكهن الآن</button>
+    </div>
+  </article>
+
   <div class="section-title" style="margin-top:4px"><h2>التكهن — كل فرع وحده</h2><span class="hint">بطاقة ونقاط ولوحة صدارة مستقلة لكل فرع</span></div>
   <p class="muted small" style="margin-bottom:6px">لكل فرع تكهّنه الخاص ونقاطه الخاصة ولوحة صدارته الخاصة — نقاط كرة القدم لا تختلط بنقاط كرة اليد أو الكرة الطائرة، وتظهر المباراة القادمة المؤكدة لكل فرع.</p>
 
@@ -2707,6 +2632,50 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
   </div>
 
+  <div class="section-title"><h2>تحدي الأسبوع</h2><span class="hint">مهمة وشارة</span></div>
+  <div class="card feature-card" id="weeklyChallenge">
+    <div class="row"><b class="display" style="font-size:1.14rem">مهمة هذا الأسبوع: عِش الفروع الثلاثة</b><span class="spacer"></span></div>
+    <p class="small muted" style="margin-top:6px">أكمل الخطوات الثلاث داخل التطبيق لتحصل على شارة «تحدي الأسبوع» و10 نقاط تضاف لمستوى المكشّخ.</p>
+    <div class="challenge-steps">
+      <div class="challenge-step" data-challenge-step="predict"><span class="mark">1</span><span>أكّد تكهنًا واحدًا في أي فرع</span></div>
+      <div class="challenge-step" data-challenge-step="vote"><span class="mark">2</span><span>صوّت في أي فئة من تصويت الجمهور</span></div>
+      <div class="challenge-step" data-challenge-step="quiz"><span class="mark">3</span><span>أجب عن سؤال الترجي اليومي</span></div>
+    </div>
+    <div class="row"><b id="challengeProgress">تقدمك: 0 من 3</b><span class="spacer"></span>
+      <button class="btn yellow" id="claimChallenge" disabled>استلم الشارة والنقاط</button></div>
+    <div class="challenge-badge" id="challengeBadge">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true">
+      <div><b class="display" style="color:var(--gold)">شارة تحدي الأسبوع</b>
+      <p class="small" style="color:var(--on-dark-muted)">أكملت مهمة الأسبوع — مبروك يا مكشّخ.</p></div>
+    </div>
+  </div>
+
+
+  <div class="section-title"><h2>سؤال الترجي اليومي</h2><span class="hint">كرة القدم فقط</span></div>
+  <div class="quiz">
+    <div class="row"><span class="tag sport">كرة القدم</span><span class="spacer"></span><span class="streak" id="streak">سلسلة: 0 أيام</span></div>
+    <p class="q">كم مرة فاز الترجي بدوري أبطال إفريقيا لكرة القدم؟</p>
+    <div class="opts" id="quizOpts">
+      <button class="opt" data-ok="0">3 مرات</button>
+      <button class="opt" data-ok="1">4 مرات</button>
+      <button class="opt" data-ok="0">5 مرات</button>
+    </div>
+    <p class="small muted" id="quizMsg" style="margin-top:12px" aria-live="polite">اختر إجابة لترى النتيجة فورًا.</p>
+  </div>
+
+
+  <div class="section-title"><h2>اعرف اللاعب</h2><span class="hint">لعبة تلميحات متدرجة · كرة القدم فقط</span></div>
+  <div class="card feature-card" id="guessPlayer">
+    <div class="row"><span class="spacer"></span><span class="streak" id="guessScore">نقاط اللعبة: 0</span></div>
+    <p class="small muted" style="margin-top:9px">خمّن اللاعب من التلميحات: كل تلميح إضافي ينقص نقاط الجولة (تبدأ من 10). اللاعبون من قائمة الفريق الأول.</p>
+    <ol class="hint-list" id="guessHints" aria-live="polite"></ol>
+    <div class="feature-actions" style="margin-top:4px">
+      <button class="btn ghost" id="guessHintBtn">تلميح إضافي (−2 نقاط)</button>
+      <button class="btn ghost" id="guessNext" hidden>اللاعب التالي</button>
+    </div>
+    <div class="guess-opts" id="guessOpts" role="group" aria-label="خيارات اللاعب"></div>
+    <p class="small" id="guessMsg" aria-live="polite" style="margin-top:11px;font-weight:700">اختر اسمًا متى عرفته — كلما بكرت، زادت نقاطك.</p>
+  </div>
 </section>
 
 <!-- ============ الخزينة ============ -->
@@ -2871,6 +2840,39 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <a class="btn ghost" href="privacy.html" style="width:100%;margin-bottom:10px">سياسة الخصوصية</a>
     <a class="btn ghost" href="mailto:Ziedmeddeb86@gmail.com" style="width:100%">للتواصل: Ziedmeddeb86@gmail.com</a>
   </div>
+  <div class="section-title"><h2>بلّغ عن خطأ</h2></div>
+  <div class="card">
+    <div class="field"><label for="reportType">نوع الخطأ</label>
+      <select id="reportType"><option>تاريخ أو موعد</option><option>نتيجة</option><option>اسم أو معلومة</option><option>أخرى</option></select></div>
+    <div class="field"><label for="reportText">وصف الخطأ</label>
+      <textarea id="reportText" placeholder="اكتب ما لاحظته…"></textarea></div>
+    <button class="btn" id="reportBtn" style="width:100%">إرسال البلاغ</button>
+    <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
+  </div>
+  <div id="ownerStats" hidden>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · العدّ يبدأ من الصفر</span></div>
+  <div class="card stats-card" id="appStats">
+    <div class="stats-head">
+      <span class="display">عدادات الجمهور ★</span>
+      <span class="tag demo-tag">أرقام حقيقية من قاعدة البيانات</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-tile hero"><div class="stat-num" id="statVisitsToday">0</div><div class="stat-lbl">زوار اليوم</div><div class="stat-sub">زيارات مسجّلة اليوم</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statVisits">0</div><div class="stat-lbl">مجموع الزوار</div><div class="stat-sub">منذ الإطلاق</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statDownloads">0</div><div class="stat-lbl">تحميلات وتثبيتات</div><div class="stat-sub">تحميل APK وتثبيت من الرابط</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statRegistered">0</div><div class="stat-lbl">المسجلون</div><div class="stat-sub">حسابات حقيقية</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statVotes">0</div><div class="stat-lbl">الأصوات</div><div class="stat-sub">تصويت الجمهور</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statPredictions">0</div><div class="stat-lbl">التكهنات</div><div class="stat-sub">كل الفروع</div></div>
+      <div class="stat-tile"><div class="stat-num" id="statSuggestions">0</div><div class="stat-lbl">الاقتراحات</div><div class="stat-sub">صندوق الاقتراحات</div></div>
+    </div>
+    <div class="daily-wrap">
+      <p class="daily-title">الزوار والتحميلات والتثبيتات — آخر 7 أيام بالأرقام</p>
+      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span></div>
+      <div id="statDaily"></div>
+    </div>
+    <p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. كل العدادات تبدأ من <b>الصفر</b>، والأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
+  </div>
+  </div>
 </section>
 
 <footer><img class="identity-shield footer-shield" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" aria-hidden="true"><span class="stars" aria-hidden="true">★★★</span>دم وذهب. الأخبار والنتائج حقيقية ومحدّثة في 13 ديسمبر 2026 مع وسم تحقق كل خبر ووقت تحديثه.</footer>
@@ -2959,9 +2961,28 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
+  <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
   <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickRate" type="button" aria-label="تقييم الجمهور للأخبار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>تقييم الجمهور</button>
   <button id="quickShare" type="button" aria-label="مشاركة التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.2 10.8 6.6-4M8.2 13.2l6.6 4"/></svg>مشاركة</button>
+</div>
+
+
+<div class="download-sheet" id="downloadSheet" hidden role="dialog" aria-modal="true" aria-labelledby="downloadSheetTitle">
+  <div class="card download-card dw-download-card">
+    <button class="sheet-close" id="downloadSheetClose" type="button" aria-label="إغلاق تحميل التطبيق">✕</button>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="downloadSheetTitle">حمّل دم وذهب ★</h2>
+    <p class="download-lead">ثبّت التطبيق على هاتفك بضغطة واحدة، وخلّي أخبار الترجي ديما قريبة منك. الطريق إلى النجمة الخامسة.</p>
+    <div class="download-actions">
+      <button class="btn wide" type="button" data-dw-install><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>ثبّت التطبيق على هاتفك</button>
+      <a class="btn yellow wide" href="https://github.com/taraji-dam-wa-dhahab/dam-wa-dhahab/releases/latest/download/dam-wa-dhahab.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>تحميل APK للأندرويد</a>
+      <p class="download-note">إن ظهر تنبيه «مصادر غير معروفة» اسمح بالتثبيت لهذا الملف.</p>
+      <button class="btn ghost" type="button" data-dw-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>انسخ رابط التطبيق</button>
+    </div>
+    <div class="download-help" data-dw-install-help hidden></div>
+    <p class="download-status" data-dw-download-status aria-live="polite"></p>
+  </div>
 </div>
 
 <nav aria-label="التنقل الرئيسي">
@@ -4187,6 +4208,18 @@ if(guestLoginBtn)guestLoginBtn.addEventListener("click",function(){openAuth("log
 var quickRegisterBtn=$("#quickRegister");
 if(quickRegisterBtn)quickRegisterBtn.addEventListener("click",function(){
   openAuth("register","سجّل حسابك لتتكهن وتصوّت وتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.",this);
+});
+var quickDownloadBtn=$("#quickDownload"),downloadSheet=$("#downloadSheet");
+function closeDownloadSheet(){if(downloadSheet)downloadSheet.hidden=true;if(quickDownloadBtn)quickDownloadBtn.focus()}
+if(quickDownloadBtn&&downloadSheet)quickDownloadBtn.addEventListener("click",function(){
+  downloadSheet.hidden=false;
+  var closeBtn=$("#downloadSheetClose");if(closeBtn)closeBtn.focus();
+});
+var downloadSheetCloseBtn=$("#downloadSheetClose");
+if(downloadSheetCloseBtn)downloadSheetCloseBtn.addEventListener("click",closeDownloadSheet);
+if(downloadSheet)downloadSheet.addEventListener("click",function(e){if(e.target===downloadSheet)closeDownloadSheet()});
+document.addEventListener("keydown",function(e){
+  if(downloadSheet&&!downloadSheet.hidden&&e.key==="Escape")closeDownloadSheet();
 });
 var quickAcademyBtn=$("#quickAcademy");
 if(quickAcademyBtn)quickAcademyBtn.addEventListener("click",function(){

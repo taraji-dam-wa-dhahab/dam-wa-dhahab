@@ -30,14 +30,14 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(174px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{
   margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:var(--fs);
   color:var(--ink);line-height:1.7;
   background:
     repeating-linear-gradient(90deg,transparent 0 116px,rgba(200,16,29,.045) 116px 118px,transparent 118px 234px,rgba(255,196,0,.055) 234px 236px),
     var(--bg);
-  padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding-bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 }
 body.big-font{--fs:19px}
 body.lite *{animation:none!important;transition:none!important;box-shadow:none!important}
@@ -616,12 +616,25 @@ nav button[aria-current="page"]{color:var(--gold);background:rgba(255,196,0,.13)
 nav button[aria-current="page"]::after{content:"";position:absolute;bottom:4px;width:22px;height:3px;border-radius:3px;background:var(--red)}
 @media(max-width:420px){nav button{font-size:.69rem}nav button svg{width:21px;height:21px}}
 .toast{
-  position:fixed;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;
+  position:fixed;bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;
   transform:translate(-50%,20px);background:var(--black);color:#fff;border:1.5px solid var(--gold);
   padding:12px 20px;border-radius:20px;font-weight:800;line-height:1.55;opacity:0;pointer-events:none;transition:.3s;z-index:60;width:max-content;max-width:min(92vw,520px);text-align:center;
   box-shadow:0 14px 34px rgba(0,0,0,.35);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- شريط الإجراءات السريعة أسفل التطبيق ---------- */
+.quick-dock{position:fixed;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));z-index:49;display:flex;gap:8px;padding:6px;border-radius:999px;background:linear-gradient(150deg,rgba(20,9,11,.94),rgba(92,7,16,.94));border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(11,11,13,.38),inset 0 -3px 0 var(--red)}
+.quick-dock button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.92rem;padding:8px 6px;white-space:nowrap}
+.quick-dock button:active{transform:scale(.97)}
+.quick-dock button[hidden]{display:none!important}
+.quick-dock svg{width:20px;height:20px;flex:0 0 auto;stroke:var(--gold);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.quick-dock .quick-register{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00}
+.quick-dock .quick-register svg{stroke:#2a1c00}
+html[data-theme="historic"] .quick-dock{background:linear-gradient(150deg,rgba(6,61,28,.95),rgba(4,41,15,.95));border-color:#fff;box-shadow:0 12px 30px rgba(6,61,28,.38),inset 0 -3px 0 #fff}
+html[data-theme="historic"] .quick-dock svg{stroke:#fff}
+html[data-theme="historic"] .quick-dock .quick-register{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c}
+html[data-theme="historic"] .quick-dock .quick-register svg{stroke:#063d1c}
+@media(max-width:380px){.quick-dock button{font-size:.84rem;gap:5px}.quick-dock svg{width:18px;height:18px}}
 footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8px}
 .footer-shield{width:42px;height:49px;margin:0 auto 8px}
 @media(max-width:480px){
@@ -2784,6 +2797,12 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   </section>
 </div>
 
+<div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
+  <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
+  <button id="quickRate" type="button" aria-label="تقييم الجمهور للتطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>تقييم الجمهور</button>
+  <button id="quickShare" type="button" aria-label="مشاركة التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.2 10.8 6.6-4M8.2 13.2l6.6 4"/></svg>مشاركة</button>
+</div>
+
 <nav aria-label="التنقل الرئيسي">
   <button data-nav="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
   <button data-nav="matches"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3 2.2-1.15 3.5h-3.7L9 9.4z"/><path d="M12 3v4.2M20.6 9.3 15 9.4M17.6 18.2l-3.75-3.3M6.4 18.2l3.75-3.3M3.4 9.3 9 9.4"/></svg>المباريات</button>
@@ -3912,6 +3931,8 @@ function updateAuthUI(){
   $("#accountUser").hidden=!account;
   var guestCard=$("#guestRegisterCard");
   if(guestCard)guestCard.hidden=!!account;
+  var quickRegister=$("#quickRegister");
+  if(quickRegister)quickRegister.hidden=!!account;
   var headerAccount=$("#headerAccount");
   if(headerAccount)headerAccount.hidden=!account;
   if(account){
@@ -3949,6 +3970,29 @@ if(guestRegBtn)guestRegBtn.addEventListener("click",function(){
 });
 var guestLoginBtn=$("#guestLoginBtn");
 if(guestLoginBtn)guestLoginBtn.addEventListener("click",function(){openAuth("login","",this)});
+var quickRegisterBtn=$("#quickRegister");
+if(quickRegisterBtn)quickRegisterBtn.addEventListener("click",function(){
+  openAuth("register","سجّل حسابك لتتكهن وتصوّت وتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.",this);
+});
+var quickRateBtn=$("#quickRate");
+if(quickRateBtn)quickRateBtn.addEventListener("click",function(){
+  var moreBtn=$('nav button[data-nav="more"]');
+  if(moreBtn)moreBtn.click();
+  setTimeout(function(){
+    var rating=$("#appRating");
+    if(rating)rating.scrollIntoView({behavior:"smooth",block:"start"});
+  },380);
+});
+var quickShareBtn=$("#quickShare");
+if(quickShareBtn)quickShareBtn.addEventListener("click",function(){
+  var shareUrl="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/";
+  var shareText="دم وذهب — تطبيق أخبار التَّرَجِّي: كرة قدم ويد وطائرة، نتائج وترتيب وروزنامة ونشرة صوتية وتكهن وتصويت. ثبّته من الرابط، وسجّل حسابك لتكون من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.";
+  if(navigator.share){
+    navigator.share({title:"دم وذهب — أخبار الترجي",text:shareText,url:shareUrl}).catch(function(){});
+  }else{
+    copyText(shareText+" "+shareUrl,"نُسخ نص المشاركة والرابط — الصقه أين تحب يا مكشّخ");
+  }
+});
 $("#authTabRegister").addEventListener("click",function(){setAuthMode("register")});
 $("#authTabLogin").addEventListener("click",function(){setAuthMode("login")});
 $("#authClose").addEventListener("click",closeAuth);

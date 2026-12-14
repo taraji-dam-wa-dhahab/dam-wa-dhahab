@@ -766,14 +766,6 @@ html[data-theme="historic"] .dw-original-actions button{background:linear-gradie
 @keyframes songFloatPulse{0%{box-shadow:0 14px 34px rgba(11,11,13,.45),0 0 0 0 rgba(255,196,0,.45)}70%{box-shadow:0 14px 34px rgba(11,11,13,.45),0 0 0 14px rgba(255,196,0,0)}100%{box-shadow:0 14px 34px rgba(11,11,13,.45),0 0 0 0 rgba(255,196,0,0)}}
 .song-row.playing{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold) inset}
 @media(prefers-reduced-motion:reduce){.song-float.playing{animation:none}.song-float.playing .song-eq i{animation:none;height:70%}}
-/* مصدر الأغاني لا يظهر في الواجهة: المشغّل مرسوم خارج الشاشات المخفية
-   حتى يشتغل الصوت عادي، لكنه غير مرئي ولا يقبل اللمس. */
-.spotify-embed{position:fixed;right:0;bottom:0;width:320px;height:152px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
-.spotify-embed iframe{display:block;width:320px!important;height:152px;border:0}
-.spotify-loading{display:none}
-.spotify-loading a{color:var(--gold);font-weight:900}
-.spotify-note{display:block;margin-top:9px;color:#f4e7c3;font-weight:700;line-height:1.65}
-html[data-theme="historic"] html[data-theme="historic"] html[data-theme="historic"] html[data-theme="historic"] html[data-theme="historic"] .spotify-note,html[data-theme="historic"] .spotify-loading{color:#eafff1}
 .songs-note{margin-top:12px}
 html[data-theme="historic"] .songs-hero{background:linear-gradient(145deg,#063d1c,#0b2413);border-color:#fff}
 html[data-theme="historic"] .song-chip[aria-pressed="true"],html[data-theme="historic"] .song-play,html[data-theme="historic"] .song-float{background:linear-gradient(160deg,#137a3a,#063d1c)}
@@ -3426,7 +3418,6 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 </div>
 
 <audio id="songAudio" preload="auto" playsinline hidden></audio>
-<div class="spotify-embed" aria-hidden="true"><div id="spotifyEmbed"></div></div>
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
@@ -4906,15 +4897,12 @@ var currentSongId=null,currentSongTitle="",songPlaying=false;
    لا تُشغَّل إلا ملفات audio/songs/*.mp3 المدرجة هنا بعد رفعها فعلًا. */
 var availableSongFiles=[];
 var pendingSongId=null,songRequestSeq=0,songMp3Failed={};
-/* قائمة Spotify التي أرسلها صاحب التطبيق وفرق الترجي تحتها:
-   Curva Sud وFedayn وZapa وMkachkhine وVirage Sud — أغاني الترجي فقط. */
-var spotifyPlaylistId="5hAj4LeYMz75DyZlCkW4p2";
-var spotifyCurrentUri="spotify:playlist:"+spotifyPlaylistId;
-/* الترتيب المطلوب: من أول أغنية في أعلى القائمة إلى آخر أغنية Hkeya،
-   ثم ترجع الإذاعة وحدها من الأول ولا تتجاوز Hkeya إلى ما بعدها. */
-var spotifyLastTrackUri="spotify:track:0uVD6YOYNohder7pNLH0Lb";
-var spotifyOrderedPlaylist=true,spotifyNeedsRestart=false,spotifyCurrentTrackUri="",spotifyBoundaryTimer=null,spotifyBoundaryArmed=false;
-var spotifyController=null,spotifyReady=false,spotifyPlaying=false,spotifyStarted=false,spotifyFallback=false,spotifyApiRequested=false,spotifyPlayRetryTimers=[];
+/* إذاعة دم وذهب: أغاني الترجي فقط من فرقه الخمسة، MP3 مباشر داخل
+   التطبيق بمشغّل الصوت نفسه، دون حساب ودون إظهار مصدر الأغاني.
+   المشغّل المضمّن المخفي السابق كان صامتًا على الهاتف، فاستُبدل بصوت
+   مباشر يشتغل فعليًا بضغطة الأيقونة أو الأغنية. */
+var radioArtists=["Curva Sud Tunisie","Virage Sud Tunis","Mkachkhines Musical Group","Zapatista Esperanza","Fedayn Esperantistes","Taraji Music"];
+var radioTracks=[],radioTrackIndex=-1,radioCatalogPromise=null,radioCatalogAt=0,radioCatalogPlaying=false,radioCatalogStarted=false,radioWantedSong=null,radioRefreshTimer=null;
 
 /* أغنية بعد أغنية، وتتوقف فقط أثناء النشرة الصباحية */
 var radioResumeAfterNashra=false,songAutoStarted=false,radioErrorStreak=0;
@@ -4936,7 +4924,7 @@ function finishIdent(){
  if(pending){loadSong(pending,{autoplay:!nashraIsPlaying()});return;}
  if(identResumeRadio){
    identResumeRadio=false;
-   if(currentSongId&&!nashraIsPlaying())resumeSongPlayback();
+   if(!nashraIsPlaying())resumeSongPlayback();
    return;
  }
  startRadioFromEntry();
@@ -4950,7 +4938,7 @@ function playIdent(){
    return;
  }
  identResumeAfterNashra=false;
- if(currentSongId&&songIsAudible()){
+ if(songIsAudible()){
    identResumeRadio=true;pauseSongPlayback();songPlaying=false;syncSongUI();
  }
  identPlayedThisSession=true;
@@ -4978,16 +4966,16 @@ function syncSongUI(){
  if(icon){
    /* أيقونة الإذاعة ثابتة أعلى الصفحة عند الاسم والمستخدم، دون أسماء الأغاني */
    icon.hidden=false;
-   icon.classList.toggle("playing",songPlaying||spotifyPlaying||!!pendingSongId||(radioAutoplayWanted&&!radioUserStopped));
-   icon.classList.toggle("paused",(!!currentSongId||spotifyStarted)&&!songPlaying&&!spotifyPlaying&&!pendingSongId&&!radioAutoplayWanted);
+   icon.classList.toggle("playing",songPlaying||radioCatalogPlaying||!!pendingSongId||(radioAutoplayWanted&&!radioUserStopped));
+   icon.classList.toggle("paused",(!!currentSongId||radioCatalogStarted)&&!songPlaying&&!radioCatalogPlaying&&!pendingSongId&&!radioAutoplayWanted);
    var label=radioResumeAfterNashra
      ?"الإذاعة متوقفة فقط أثناء النشرة الصباحية — ترجع بعدها"
-     :((songPlaying||spotifyPlaying)?"إيقاف إذاعة دم وذهب مؤقتًا":((currentSongId||spotifyStarted)?"استئناف إذاعة دم وذهب":"تشغيل إذاعة دم وذهب"));
+     :((songPlaying||radioCatalogPlaying)?"إيقاف إذاعة دم وذهب مؤقتًا":((currentSongId||radioCatalogStarted)?"استئناف إذاعة دم وذهب":"تشغيل إذاعة دم وذهب"));
    icon.setAttribute("aria-label",label);
    icon.title="إذاعة دم وذهب — اضغط للتشغيل أو الإيقاف المؤقت، ضغطة مطوّلة للإيقاف";
  }
  if("mediaSession" in navigator){
-   try{navigator.mediaSession.playbackState=(songPlaying||spotifyPlaying)?"playing":"paused";}catch(e){}
+   try{navigator.mediaSession.playbackState=(songPlaying||radioCatalogPlaying)?"playing":"paused";}catch(e){}
  }
  $$("#songList .song-row").forEach(function(row){
    var isCurrent=row.dataset.songId===currentSongId;
@@ -5046,181 +5034,159 @@ function songIsAudible(){
 }
 function pauseSongPlayback(){
  var audio=songAudio();if(audio)audio.pause();
- songPlaying=false;syncSongUI();
+ songPlaying=false;radioCatalogPlaying=false;syncSongUI();
 }
 function resumeSongPlayback(){
  if(nashraIsPlaying()){radioResumeAfterNashra=true;songPlaying=false;syncSongUI();return;}
  radioResumeAfterNashra=false;
- var audio=songAudio();if(!audio||!audio.src||audio.src.indexOf("/audio/songs/")<0||!/\.mp3($|\?)/i.test(audio.src))return;
- var promise=audio.play();songPlaying=true;syncSongUI();
+ var audio=songAudio();if(!audio||!audio.src){playRadioCatalog(null);return;}
+ if(radioCatalogStarted&&Date.now()-radioCatalogAt>8*60*1000){
+   /* رابط صوت قديم: كتالوج جديد ثم نفس الأغنية برابط حي */
+   fetchRadioCatalog(true).then(function(){if(!radioUserStopped&&!nashraIsPlaying())startRadioTrack(radioTrackIndex,null);});
+   return;
+ }
+ var promise=audio.play();songPlaying=true;radioCatalogPlaying=radioCatalogStarted;syncSongUI();
  if(promise&&promise.catch)promise.catch(function(err){songPlaying=false;if(err&&err.name==="NotAllowedError")radioAutoplayWanted=true;syncSongUI();});
 }
-/* ---------- قائمة Spotify ----------
-   المشغّل الرسمي المضمّن، مربوط بأيقونة الإذاعة أعلى الصفحة.
-   لا نسخ ولا تحويل: الصوت يأتي من Spotify مباشرة داخل التطبيق. */
-function spotifyEmbedEl(){return $("#spotifyEmbed");}
-function spotifyUriParts(uri){
- var parts=String(uri||"").split(":");
- return {type:parts[1]||"playlist",id:parts[2]||spotifyPlaylistId};
+/* ---------- إذاعة دم وذهب: MP3 مباشر ----------
+   كتالوج أغاني فرق الترجي فقط، يُجلب عند فتح التطبيق حتى تكون
+   الضغطة الأولى على الأيقونة أو الأغنية تشغيلًا فوريًا للصوت. */
+function radioNorm(text){
+ return String(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+  .replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
 }
-function spotifyIsOrderedPlaylist(){
- return spotifyOrderedPlaylist&&spotifyCurrentUri==="spotify:playlist:"+spotifyPlaylistId;
+function radioJsonp(url){
+ return new Promise(function(resolve,reject){
+  var cb="dwRadio"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+  var script=document.createElement("script"),done=false;
+  var timer=setTimeout(function(){finish(new Error("timeout"));},12000);
+  function finish(err,data){
+   if(done)return;done=true;clearTimeout(timer);
+   try{delete window[cb];}catch(e){window[cb]=undefined;}
+   if(script.parentNode)script.parentNode.removeChild(script);
+   if(err)reject(err);else resolve(data);
+  }
+  window[cb]=function(data){finish(null,data);};
+  script.onerror=function(){finish(new Error("load"));};
+  script.src=url+(url.indexOf("?")>=0?"&":"?")+"output=jsonp&callback="+cb;
+  document.body.appendChild(script);
+ });
 }
-function clearSpotifyBoundaryTimer(){
- if(spotifyBoundaryTimer)clearTimeout(spotifyBoundaryTimer);
- spotifyBoundaryTimer=null;
+function radioArtistTracks(name){
+ return radioJsonp("https://api.deezer.com/search/artist?q="+encodeURIComponent(name)+"&limit=10").then(function(res){
+  var list=(res&&res.data)||[],wanted=radioNorm(name),artist=null;
+  list.forEach(function(a){if(!artist&&radioNorm(a.name)===wanted)artist=a;});
+  if(!artist)return [];
+  return radioJsonp("https://api.deezer.com/artist/"+artist.id+"/top?limit=100").then(function(top){
+   return ((top&&top.data)||[]).filter(function(t){
+    return t&&t.preview&&t.artist&&radioNorm(t.artist.name)===wanted;
+   }).map(function(t){return {id:String(t.id),title:t.title||"",artist:t.artist.name,preview:t.preview};});
+  });
+ }).catch(function(){return [];});
 }
-function loadSpotifyEntity(uri){
- if(!spotifyController)return false;
- try{
-   if(typeof spotifyController.loadEntity==="function"){spotifyController.loadEntity(uri);return true;}
-   if(typeof spotifyController.loadUri==="function"){spotifyController.loadUri(uri);return true;}
- }catch(e){}
- return false;
+function fetchRadioCatalog(force){
+ var now=Date.now();
+ if(!force&&radioTracks.length&&now-radioCatalogAt<8*60*1000)return Promise.resolve(radioTracks);
+ if(radioCatalogPromise)return radioCatalogPromise;
+ radioCatalogPromise=Promise.all(radioArtists.map(radioArtistTracks)).then(function(groups){
+  var seen={},tracks=[];
+  groups.forEach(function(group){group.forEach(function(t){
+   var key=t.id||radioNorm(t.artist+" "+t.title);
+   if(seen[key])return;seen[key]=1;tracks.push(t);
+  });});
+  /* تبدأ الإذاعة بأول أغنية في القائمة التي أرسلها صاحب التطبيق */
+  var first=-1;
+  tracks.forEach(function(t,i){if(first<0&&radioNorm(t.title)==="dale est dale ohh")first=i;});
+  if(first>0)tracks.unshift(tracks.splice(first,1)[0]);
+  if(tracks.length){
+   var current=radioTracks[radioTrackIndex];
+   radioTracks=tracks;radioCatalogAt=Date.now();
+   if(current){var ni=-1;tracks.forEach(function(t,i){if(t.id===current.id)ni=i;});if(ni>=0)radioTrackIndex=ni;}
+  }
+  radioCatalogPromise=null;
+  return radioTracks;
+ }).catch(function(){radioCatalogPromise=null;return radioTracks;});
+ return radioCatalogPromise;
 }
-function restartSpotifyOrderedPlaylist(){
- if(!spotifyIsOrderedPlaylist())return false;
- clearSpotifyBoundaryTimer();
- spotifyBoundaryArmed=false;spotifyCurrentTrackUri="";spotifyNeedsRestart=false;
- spotifyStarted=false;spotifyPlaying=false;radioUserStopped=false;radioAutoplayWanted=true;
- if(spotifyController){
-   loadSpotifyEntity(spotifyCurrentUri);
-   setTimeout(function(){
-     if(!nashraIsPlaying()&&!identIsPlaying()&&!radioUserStopped)playSpotifyRadio();
-   },650);
- }else if(spotifyFallback){
-   spotifyFallback=false;installSpotifyFallback();
-   toast("🎵 إذاعة دم وذهب من أول أغنية في الأعلى");
- }else{
-   loadSpotifyApi();
- }
- syncSongUI();
+function prefetchRadioCatalog(){
+ fetchRadioCatalog(false);
+ if(radioRefreshTimer)clearInterval(radioRefreshTimer);
+ /* روابط الصوت قصيرة العمر: تُجدَّد وحدها قبل انتهائها */
+ radioRefreshTimer=setInterval(function(){fetchRadioCatalog(true);},8*60*1000);
+}
+function radioTrackIndexForSong(song){
+ if(!song||!radioTracks.length)return -1;
+ var wanted=[radioNorm(song.title),radioNorm(String(song.file||"").replace(/-/g," "))],found=-1;
+ radioTracks.forEach(function(t,i){
+  if(found>=0)return;
+  var title=radioNorm(t.title);
+  if(wanted.indexOf(title)>=0)found=i;
+ });
+ if(found>=0)return found;
+ radioTracks.forEach(function(t,i){
+  if(found>=0)return;
+  var title=radioNorm(t.title);
+  wanted.forEach(function(w){if(found<0&&w&&title&&(title.indexOf(w)>=0||w.indexOf(title)>=0))found=i;});
+ });
+ return found;
+}
+function startRadioTrack(index,song){
+ var audio=songAudio();if(!audio||!radioTracks.length)return false;
+ if(nashraIsPlaying()){radioResumeAfterNashra=true;syncSongUI();return true;}
+ if(identIsPlaying())stopIdent();
+ radioTrackIndex=((index%radioTracks.length)+radioTracks.length)%radioTracks.length;
+ var track=radioTracks[radioTrackIndex];
+ currentSongId=song?song.id:null;currentSongTitle=song?song.title:"";
+ pendingSongId=null;radioCatalogStarted=true;radioResumeAfterNashra=false;
+ setSongMediaSession(song||{title:""});
+ audio.muted=false;audio.volume=1;audio.preload="auto";
+ if(audio.getAttribute("src")!==track.preview){audio.src=track.preview;audio.load();}
+ var promise=audio.play();
+ songPlaying=true;radioCatalogPlaying=true;syncSongUI();
+ if(promise&&promise.catch)promise.catch(function(err){
+  songPlaying=false;radioCatalogPlaying=false;
+  if(err&&err.name==="NotAllowedError"){radioAutoplayWanted=true;syncSongUI();return;}
+  /* رابط منتهٍ أو مقطوع: كتالوج جديد ثم الأغنية التي بعدها وحدها */
+  fetchRadioCatalog(true).then(function(){
+   if(!radioUserStopped&&radioAutoplayWanted&&!nashraIsPlaying())startRadioTrack(radioTrackIndex+1,null);
+  });
+  syncSongUI();
+ });
  return true;
 }
-function scheduleSpotifyBoundary(position,duration,isPaused){
- clearSpotifyBoundaryTimer();
- if(!spotifyIsOrderedPlaylist()||spotifyCurrentTrackUri!==spotifyLastTrackUri||isPaused||nashraIsPlaying()||identIsPlaying()||radioUserStopped)return;
- position=Number(position);duration=Number(duration);
- if(!isFinite(position)||!isFinite(duration)||duration<=0)return;
- var remaining=duration-position;
- if(remaining<=0)return;
- spotifyBoundaryTimer=setTimeout(function(){
-   spotifyBoundaryTimer=null;
-   if(spotifyIsOrderedPlaylist()&&spotifyCurrentTrackUri===spotifyLastTrackUri&&spotifyPlaying&&!nashraIsPlaying()&&!identIsPlaying()&&!radioUserStopped){
-     restartSpotifyOrderedPlaylist();
-   }
- },Math.max(250,remaining+250));
-}
-function installSpotifyFallback(){
- if(spotifyController||spotifyFallback)return;
- var el=spotifyEmbedEl();if(!el)return;
- spotifyFallback=true;
- el.innerHTML="";
- var frame=document.createElement("iframe");
- var parts=spotifyUriParts(spotifyCurrentUri);
- frame.title="إذاعة دم وذهب";
- frame.src="https://open.spotify.com/embed/"+parts.type+"/"+parts.id+"?utm_source=generator&theme=0";
- frame.loading="lazy";
- frame.setAttribute("allow","autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
- frame.setAttribute("allowfullscreen","");
- el.appendChild(frame);
- syncSongUI();
-}
-function loadSpotifyApi(){
- if(spotifyApiRequested)return;
- spotifyApiRequested=true;
- window.onSpotifyIframeApiReady=function(IFrameAPI){
-   if(spotifyFallback||spotifyController)return;
-   var el=spotifyEmbedEl();if(!el)return;
-   IFrameAPI.createController(el,{width:320,height:152,uri:spotifyCurrentUri},function(controller){
-     spotifyController=controller;
-     controller.addListener("ready",function(){
-       spotifyReady=true;syncSongUI();
-       if(radioAutoplayWanted&&!radioUserStopped)setTimeout(startRadioFromEntry,80);
-     });
-     controller.addListener("playback_started",function(e){
-       var playingUri=e&&e.data?String(e.data.playingURI||""):"";
-       if(spotifyIsOrderedPlaylist()&&spotifyBoundaryArmed&&playingUri&&playingUri!==spotifyLastTrackUri&&!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying()){
-         /* انتهت Hkeya وبدأ ما بعدها: نرجع فورًا لأول أغنية في الأعلى */
-         restartSpotifyOrderedPlaylist();
-         return;
-       }
-       if(playingUri)spotifyCurrentTrackUri=playingUri;
-       spotifyBoundaryArmed=spotifyIsOrderedPlaylist()&&spotifyCurrentTrackUri===spotifyLastTrackUri;
-       spotifyStarted=true;spotifyPlaying=true;clearSpotifyPlayRetries();syncSongUI();
-     });
-     controller.addListener("playback_update",function(e){
-       if(e&&e.data){
-         var wasPlaying=spotifyPlaying;
-         spotifyStarted=true;
-         spotifyPlaying=!e.data.isPaused;
-         if(spotifyPlaying)radioAutoplayWanted=true;
-         else if(wasPlaying&&!radioResumeAfterNashra&&!identIsPlaying())radioAutoplayWanted=false;
-         if(spotifyPlaying)scheduleSpotifyBoundary(e.data.position,e.data.duration,e.data.isPaused);
-         else{
-           clearSpotifyBoundaryTimer();
-           var pos=Number(e.data.position),dur=Number(e.data.duration);
-           if(spotifyIsOrderedPlaylist()&&spotifyBoundaryArmed&&wasPlaying&&isFinite(pos)&&isFinite(dur)&&dur>0&&pos>=dur-250&&!radioResumeAfterNashra&&!identIsPlaying()&&!radioUserStopped){
-             setTimeout(function(){if(!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying())restartSpotifyOrderedPlaylist();},250);
-           }
-         }
-         syncSongUI();
-       }
-     });
-   });
- };
- var script=document.createElement("script");
- script.src="https://open.spotify.com/embed/iframe-api/v1";
- script.async=true;
- script.onerror=function(){installSpotifyFallback();};
- document.body.appendChild(script);
- setTimeout(function(){if(!spotifyController)installSpotifyFallback();},12000);
-}
-function clearSpotifyPlayRetries(){
- spotifyPlayRetryTimers.forEach(function(t){clearTimeout(t);});
- spotifyPlayRetryTimers=[];
-}
-function trySpotifyPlay(){
- if(!spotifyController||!spotifyReady)return false;
- try{
-   if(spotifyStarted&&controllerResumeAvailable())spotifyController.resume();
-   else spotifyController.play();
- }catch(e){try{spotifyController.play();}catch(e2){return false;}}
- spotifyStarted=true;
- return true;
-}
-function playSpotifyRadio(){
+function playRadioCatalog(song){
  if(nashraIsPlaying()){radioResumeAfterNashra=true;syncSongUI();return true;}
  if(identIsPlaying())return true;
  radioUserStopped=false;radioAutoplayWanted=true;
- if(spotifyNeedsRestart&&spotifyIsOrderedPlaylist())return restartSpotifyOrderedPlaylist();
- loadSpotifyApi();
- if(spotifyController&&spotifyReady){
-   trySpotifyPlay();
-   /* إن لم يصل تأكيد التشغيل، نعيد المحاولة وحدها حتى يخرج الصوت عادي */
-   clearSpotifyPlayRetries();
-   [900,2000,4000].forEach(function(delay){
-     spotifyPlayRetryTimers.push(setTimeout(function(){
-       if(!spotifyPlaying&&radioAutoplayWanted&&!radioUserStopped&&!nashraIsPlaying()&&!identIsPlaying())trySpotifyPlay();
-     },delay));
-   });
-   syncSongUI();
-   return true;
+ if(song)radioWantedSong=song;
+ if(radioTracks.length){
+  var idx=radioTrackIndexForSong(radioWantedSong);
+  radioWantedSong=null;
+  return startRadioTrack(idx>=0?idx:(radioTrackIndex>=0?radioTrackIndex:0),song||null);
  }
- if(spotifyFallback){toast("🎵 جارٍ تجهيز إذاعة دم وذهب…");return true;}
- syncSongUI();
+ pendingSongId=song?song.id:null;syncSongUI();
+ fetchRadioCatalog(false).then(function(tracks){
+  pendingSongId=null;
+  if(radioUserStopped||!radioAutoplayWanted||nashraIsPlaying()||identIsPlaying()){syncSongUI();return;}
+  if(!tracks.length){songPlaying=false;radioCatalogPlaying=false;syncSongUI();toast("تعذّر تجهيز الإذاعة — تحقق من الإنترنت وحاول مجددًا");return;}
+  var idx=radioTrackIndexForSong(radioWantedSong);
+  var wanted=radioWantedSong;radioWantedSong=null;
+  startRadioTrack(idx>=0?idx:0,wanted);
+ });
  return true;
 }
-function controllerResumeAvailable(){return !!(spotifyController&&typeof spotifyController.resume==="function");}
-function pauseSpotifyRadio(){
- clearSpotifyPlayRetries();
- clearSpotifyBoundaryTimer();
- if(spotifyController&&spotifyPlaying){try{spotifyController.pause();}catch(e){}}
- spotifyPlaying=false;syncSongUI();
+function pauseRadioCatalog(){
+ var audio=songAudio();if(audio)audio.pause();
+ songPlaying=false;radioCatalogPlaying=false;syncSongUI();
+}
+function playNextRadioTrack(){
+ if(!radioTracks.length){playRadioCatalog(null);return;}
+ startRadioTrack(radioTrackIndex+1,null);
 }
 /* ---------- MP3 فقط ----------
-   مصدر الأغاني الوحيد ملفات audio/songs/*.mp3 داخل التطبيق.
-   لا iTunes ولا Deezer ولا يوتيوب ولا معاينات ولا ملفات من الهاتف. */
+   ملفات audio/songs/*.mp3 المرفوعة تشتغل أولًا إن وُجدت، وإلا
+   إذاعة MP3 المباشرة أعلاه. دون حساب ودون ملفات من الهاتف. */
 function playableSongs(){
  return songs.filter(function(song){
    return availableSongFiles.indexOf(song.file)>=0&&!songMp3Failed[song.file];
@@ -5236,7 +5202,7 @@ function handleSongSourceFailure(song,options){
    if(radioErrorStreak<=playable.length+1){playNextRadioSong();return;}
  }
  syncSongUI();renderSongs();
- playSpotifyRadio();
+ playRadioCatalog(song);
 }
 function loadSong(song,options){
  options=options||{};
@@ -5248,8 +5214,7 @@ function loadSong(song,options){
      if(playable.length){loadSong(playable[0],options);return;}
    }
    syncSongUI();
-   playSpotifyRadio();
-   if(!options.auto)toast("🎵 تشتغل أغاني الترجي فقط يا مكشّخ");
+   playRadioCatalog(song);
    return;
  }
  pendingSongId=song.id;currentSongId=song.id;currentSongTitle=song.title;songPlaying=false;syncSongUI();
@@ -5259,14 +5224,14 @@ function playSong(song){
  var audio=songAudio();if(!audio)return;
  radioUserStopped=false;radioAutoplayWanted=true;
  if(pendingSongId===song.id){toast("🎵 جارٍ تجهيز الإذاعة…");return;}
- if(currentSongId===song.id&&audio.src&&audio.src.indexOf("/audio/songs/")>=0&&/\.mp3($|\?)/i.test(audio.src)){
+ if(currentSongId===song.id&&audio.src){
    if(nashraIsPlaying()){
      radioResumeAfterNashra=true;songPlaying=false;syncSongUI();
      toast("الإذاعة متوقفة أثناء النشرة الصباحية — ترجع بعدها ★");
      return;
    }
    radioResumeAfterNashra=false;
-   if(songPlaying){radioAutoplayWanted=false;pauseSongPlayback();}else resumeSongPlayback();
+   if(songPlaying){radioAutoplayWanted=false;pauseSongPlayback();radioCatalogPlaying=false;syncSongUI();}else resumeSongPlayback();
    return;
  }
  radioErrorStreak=0;
@@ -5289,7 +5254,7 @@ function nextRadioSong(){
 }
 function playNextRadioSong(){
  var playable=playableSongs();
- if(!playable.length){songPlaying=false;syncSongUI();return;}
+ if(!playable.length){playNextRadioTrack();return;}
  var idx=-1;
  playable.forEach(function(song,i){if(song.id===currentSongId)idx=i;});
  loadSong(playable[(idx+1)%playable.length],{auto:true,autoplay:!nashraIsPlaying()});
@@ -5301,9 +5266,9 @@ function pauseRadioForNashra(){
    if(intro)intro.pauseForNashra();
    syncIdentUI();
  }
- if(spotifyPlaying){
+ if(radioCatalogPlaying||songIsAudible()){
    radioResumeAfterNashra=true;
-   pauseSpotifyRadio();syncSongUI();
+   pauseRadioCatalog();syncSongUI();
    toast("توقفت الإذاعة الداخلية أثناء النشرة الصباحية");
  }else if(currentSongId&&songIsAudible()){
    radioResumeAfterNashra=true;
@@ -5323,8 +5288,8 @@ function resumeRadioAfterNashra(){
  }
  if(!radioResumeAfterNashra)return;
  radioResumeAfterNashra=false;
- if(spotifyStarted){
-   playSpotifyRadio();
+ if(radioCatalogStarted&&songAudio()&&songAudio().src){
+   resumeSongPlayback();
    toast("رجعت الإذاعة الداخلية المتواصلة ★");
  }else if(currentSongId){
    resumeSongPlayback();
@@ -5335,11 +5300,9 @@ function resumeRadioAfterNashra(){
 function stopSong(){
  songRequestSeq++;pendingSongId=null;
  stopIdent();
- pauseSpotifyRadio();
- /* الإيقاف النهائي يرجع بالإذاعة المرتبة لأول أغنية عند التشغيل من جديد */
- clearSpotifyBoundaryTimer();
- spotifyBoundaryArmed=false;spotifyCurrentTrackUri="";spotifyStarted=false;spotifyPlaying=false;
- spotifyNeedsRestart=spotifyIsOrderedPlaylist();
+ pauseRadioCatalog();
+ /* الإيقاف النهائي يرجع بالإذاعة لأول أغنية عند التشغيل من جديد */
+ radioTrackIndex=-1;radioCatalogStarted=false;radioCatalogPlaying=false;radioWantedSong=null;
  var audio=songAudio();
  if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
  currentSongId=null;currentSongTitle="";songPlaying=false;radioResumeAfterNashra=false;songAutoStarted=false;radioErrorStreak=0;radioAutoplayWanted=false;radioUserStopped=true;
@@ -5412,8 +5375,8 @@ renderSongs();
    icon.addEventListener("contextmenu",function(e){e.preventDefault();});
    icon.addEventListener("click",function(){
      if(longPressed){longPressed=false;return;}
-     if(spotifyPlaying){radioAutoplayWanted=false;pauseSpotifyRadio();return;}
-     if(!currentSongId){var playable=playableSongs();if(playable.length)playSong(playable[0]);else playSpotifyRadio();return;}
+     if(songPlaying||radioCatalogPlaying){radioAutoplayWanted=false;pauseRadioCatalog();return;}
+     if(!currentSongId&&!(songAudio()&&songAudio().src)){var playable=playableSongs();if(playable.length)playSong(playable[0]);else playRadioCatalog(null);return;}
      if(nashraIsPlaying()){
        radioResumeAfterNashra=true;songPlaying=false;syncSongUI();
        toast("الإذاعة متوقفة أثناء النشرة الصباحية — ترجع بعدها ★");
@@ -5421,21 +5384,27 @@ renderSongs();
      }
      radioResumeAfterNashra=false;
      if(identIsPlaying())stopIdent();
-     if(songPlaying){radioAutoplayWanted=false;pauseSongPlayback();}
-     else if(spotifyStarted){playSpotifyRadio();}
+     if(songPlaying){radioAutoplayWanted=false;pauseRadioCatalog();}
      else{radioUserStopped=false;radioAutoplayWanted=true;resumeSongPlayback();}
    });
  }
  if(!audio)return;
- audio.addEventListener("playing",function(){radioErrorStreak=0;songPlaying=true;syncSongUI();});
- audio.addEventListener("play",function(){songPlaying=true;syncSongUI();});
- audio.addEventListener("pause",function(){if(currentSongId){songPlaying=false;syncSongUI();}});
+ audio.addEventListener("playing",function(){radioErrorStreak=0;songPlaying=true;if(radioCatalogStarted)radioCatalogPlaying=true;syncSongUI();});
+ audio.addEventListener("play",function(){songPlaying=true;if(radioCatalogStarted)radioCatalogPlaying=true;syncSongUI();});
+ audio.addEventListener("pause",function(){songPlaying=false;radioCatalogPlaying=false;syncSongUI();});
  audio.addEventListener("ended",function(){
    /* إذاعة متواصلة: تنتهي أغنية فتبدأ التي بعدها وحدها، والأيقونة تبقى تشتغل */
-   if(currentSongId)playNextRadioSong();
+   if(radioCatalogStarted)playNextRadioTrack();
+   else if(currentSongId)playNextRadioSong();
  });
  audio.addEventListener("error",function(){
-   if(!currentSongId||!audio.src||audio.src.indexOf("/audio/songs/")<0||pendingSongId)return;
+   if(pendingSongId||!audio.src)return;
+   if(radioCatalogStarted){
+     fetchRadioCatalog(true).then(function(){
+       if(!radioUserStopped&&radioAutoplayWanted&&!nashraIsPlaying()&&!identIsPlaying())playNextRadioTrack();
+     });
+     return;
+   }
    var failedSong=currentSong();
    if(failedSong)handleSongSourceFailure(failedSong,{auto:songAutoStarted});
  });
@@ -5470,10 +5439,10 @@ function radioIntroWillShow(){
 }
 function startRadioFromEntry(){
  if(radioUserStopped||!radioAutoplayWanted||nashraIsPlaying()||identIsPlaying()||radioIntroWillShow())return;
- if(songIsAudible()||spotifyPlaying||pendingSongId)return;
+ if(songIsAudible()||radioCatalogPlaying||pendingSongId)return;
  radioEntryStarted=true;
  var playable=playableSongs();
- if(!playable.length){playSpotifyRadio();syncSongUI();return;}
+ if(!playable.length){playRadioCatalog(null);syncSongUI();return;}
  loadSong(playable[0],{auto:true,autoplay:true});
  syncSongUI();
 }
@@ -5484,8 +5453,8 @@ function armRadioEntryAutoplay(){
  /* إن منع الهاتف الصوت التلقائي: أول لمسة في أي مكان تشغّل الإذاعة وحدها */
  ["pointerdown","touchstart","keydown"].forEach(function(ev){
    document.addEventListener(ev,function(){
-     if(radioUserStopped||!radioAutoplayWanted||songIsAudible()||spotifyPlaying||identIsPlaying()||nashraIsPlaying())return;
-     if(currentSongId&&songAudio()&&songAudio().src&&songAudio().src.indexOf("/audio/songs/")>=0&&!pendingSongId){
+     if(radioUserStopped||!radioAutoplayWanted||songIsAudible()||radioCatalogPlaying||identIsPlaying()||nashraIsPlaying())return;
+     if(songAudio()&&songAudio().src&&!pendingSongId){
        resumeSongPlayback();
      }else if(!pendingSongId){
        startRadioFromEntry();
@@ -5494,9 +5463,9 @@ function armRadioEntryAutoplay(){
  });
 }
 document.addEventListener("click",function(event){
- if(event.target&&event.target.id==="dwIntroEnter")setTimeout(startRadioFromEntry,80);
+ if(event.target&&event.target.id==="dwIntroEnter")startRadioFromEntry();
 });
-loadSpotifyApi();
+prefetchRadioCatalog();
 armRadioEntryAutoplay();
 var quickSongsBtn=$("#quickSongs");
 if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){

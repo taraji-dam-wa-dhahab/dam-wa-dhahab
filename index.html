@@ -184,19 +184,6 @@ html[data-theme="historic"] .academy-table th{background:#128a3e}
 html[data-theme="historic"] .academy-table td:first-child{color:#063d1c}
 html[data-theme="historic"] .academy-table .time{background:#fff;color:#063d1c}
 /* handball seniors programme: our own design, no source name in the interface */
-.handball-program-details{border:1.5px solid rgba(255,196,0,.65);border-radius:14px;background:linear-gradient(155deg,var(--red-dark) 0%,var(--coal) 68%);margin:12px 0 10px;overflow:hidden}
-.handball-program-details summary{cursor:pointer;list-style:none;padding:13px 15px;font-family:Cairo;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;line-height:1.6}
-.handball-program-details summary::-webkit-details-marker{display:none}
-.handball-program-details summary::after{content:"\25BC";margin-inline-start:auto;color:var(--gold);font-size:.8rem;transition:transform .2s}
-.handball-program-details[open] summary::after{transform:rotate(180deg)}
-.handball-program-table{min-width:560px}
-.handball-program-table td:nth-child(2){white-space:normal;min-width:220px;text-align:right}
-.handball-program-table td:nth-child(3),.handball-program-table td:nth-child(4){white-space:normal;min-width:120px}
-.handball-program-table tr.taraji-row td{background:#ffe08a;color:#3a2400}
-.handball-program-table tr.taraji-row td:first-child{color:var(--red-dark)}
-html[data-theme="historic"] .handball-program-details{background:linear-gradient(155deg,#0a5c2c 0%,#063d1c 68%);border-color:#fff}
-html[data-theme="historic"] .handball-program-details summary::after{color:#fff}
-html[data-theme="historic"] .handball-program-table tr.taraji-row td{background:#dff5e6;color:#063d1c}
 .refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .refresh-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:36px;height:36px;padding:5px 13px;font-size:.9rem;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
 .refresh-btn:hover{filter:brightness(1.08)}
@@ -1731,7 +1718,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <span class="shield-stars" aria-hidden="true"><span class="ss-top">★★★</span><img class="crest" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+2K/Ysdi5INiv2YUg2YjYsNmH2Kg8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7Yr9ix2Lkg2KPYtdmE2Yog2KjYo9mE2YjYp9mGINin2YTYqtix2KzZijog2K7Yt9mI2Lcg2K3Zhdix2KfYoSDZiNiw2YfYqNmK2KnYjCDZgti32LHYqSDZhti12YHZh9inINij2K3ZhdixINmI2YbYtdmB2YfYpyDYsNmH2KjZitiMINmG2KzZhdipINmI2LPZhtipIDE5MTkuPC9kZXNjPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJzaGllbGRDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDEwIDEwMCAyM3Y0NWMwIDI5LTE2IDQ3LTQwIDU4QzM2IDExNSAyMCA5NyAyMCA2OFYyM1oiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImRyb3BDbGlwIj4KICAgICAgPHBhdGggZD0iTTYwIDM5YzggMTIgMTcgMjIgMTcgMzNhMTcgMTcgMCAxIDEtMzQgMGMwLTExIDktMjEgMTctMzNaIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZTI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmYzQwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThmMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsb29kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmMjYzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M4MTAxZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDA3MTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIG9yaWdpbmFsIGFwcCBzaGllbGQ6IHN0cmlwZWQgc2hpcnQgZmllbGQsIHNwbGl0IGJsb29kL2dvbGQgZHJvcCwgMTkxOSAtLT4KICA8cGF0aCBkPSJNNjAgNCAxMDYgMTl2NDljMCAzNC0xOSA1NS00NiA2OEMzMyAxMjMgMTQgMTAyIDE0IDY4VjE5WiIgZmlsbD0iIzBiMGIwZCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjc2hpZWxkQ2xpcCkiPgogICAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iODAiIGhlaWdodD0iMTE2IiBmaWxsPSIjMTExMTE0Ii8+CiAgICA8IS0tIHNoaXJ0IHN0cmlwZXMgLS0+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjM2IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI1MiIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjY4IiB5PSIxMCIgd2lkdGg9IjE2IiBoZWlnaHQ9Ijg4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4OCIgZmlsbD0idXJsKCNibG9vZCkiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijg4IiBmaWxsPSJub25lIi8+CiAgICA8IS0tIGJsYWNrIGNoaWVmIHdpdGggYSBzaW5nbGUgZ29sZCBzdGFyIC0tPgogICAgPHBhdGggZD0iTTIwIDEwaDgwdjI1SDIwWiIgZmlsbD0iIzBiMGIwZCIvPgogICAgPHBhdGggZD0iTTIwIDM1aDgwIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0ibTYwIDE1IDMuMSA2LjMgNi45IDEtNSA0LjkgMS4yIDYuOEw2MCAzMC44bC02LjIgMy4yTDU1IDI3LjJsLTUtNC45IDYuOS0xWiIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgPCEtLSBzcGxpdCBkcm9wIC0tPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2Ryb3BDbGlwKSI+CiAgICAgIDxyZWN0IHg9IjQzIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSIjOGYwYTEzIi8+CiAgICAgIDxyZWN0IHg9IjYwIiB5PSIzOSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjUxIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI1MiIgY3k9IjY4IiByeD0iNSIgcnk9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA1MiA2OCkiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MCAzOWM4IDEyIDE3IDIyIDE3IDMzYTE3IDE3IDAgMSAxLTM0IDBjMC0xMSA5LTIxIDE3LTMzWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAzOXY1MSIgc3Ryb2tlPSIjMGIwYjBkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBmb3VuZGF0aW9uIHllYXIgLS0+CiAgICA8cGF0aCBkPSJNMjAgOTZoODB2MzBIMjBaIiBmaWxsPSIjMGIwYjBkIi8+CiAgICA8cGF0aCBkPSJNMjAgOTZoODAiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI2MCIgeT0iMTE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9InVybCgjZ29sZCkiPjE5MTk8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik02MCAxMCAxMDAgMjN2NDVjMCAyOS0xNiA0Ny00MCA1OEMzNiAxMTUgMjAgOTcgMjAgNjhWMjNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYzQiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="درع دم وذهب الأصلي بألوان الترجي و1919"><span class="ss-bottom">★★★★</span></span>
     <div>
       <h1><span class="brand-blood">دم</span> <span class="brand-gold">وذهب</span></h1>
-      <p class="sub"><span>أخبار الترجي — قدم · يد · طائرة</span><span class="year-pill">1919</span></p>
+      <p class="sub"><span>الترجي فقط — قدم · يد · طائرة</span><span class="year-pill">1919</span></p>
     </div>
     <span class="badge-demo">أخبار محدّثة في 14 ديسمبر 2026 · نشرة صباح 14 ديسمبر</span>
   </div>
@@ -1765,9 +1752,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 <section class="screen active" id="screen-home" aria-label="الرئيسية">
   <div class="branches-head"><span class="branches-shield" aria-hidden="true"><span class="bs-stars">★★★</span><img src="icons/icon-512.png" alt=""><span class="bs-stars">★★★★</span></span><div><h2>فروع الترجي ★</h2><p>دم وذهب — دائمًا مع الترجي · كل فرع في قسمه الخاص</p></div></div>
   <div class="branch-entry-grid">
-    <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>الأخبار والمباريات والترتيب والتكهن والتصويت</p></span></button>
-    <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
-    <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>الأخبار والمباريات والترتيب والبث والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>أخبار الترجي ومبارياته وموقعه والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="handball"><img src="images/handball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة اليد</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
+    <button class="branch-entry" type="button" data-branch-open="volleyball"><img src="images/volleyball.jpg" alt="" loading="lazy"><span class="be-body"><span class="be-stars">★★★★★</span><h3>الكرة الطائرة</h3><p>أخبار الترجي ومبارياته وموقعه والبث والتكهن والتصويت</p></span></button>
   </div>
   <div class="next-match" id="heroCountdown" role="timer" aria-label="المباراة القادمة المهمة: الترجي وبيترو أتلتيكو، والعدّ التنازلي لها">
     <span class="nm-kicker"><span class="hc-dot" aria-hidden="true"></span>★ المباراة القادمة المهمة ★</span>
@@ -1805,25 +1792,23 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card dynamic">
       <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
       <ul>
-        <li>برنامج كرة اليد أكابر كاملًا: الوطني «أ» الخميس 17 ديسمبر 2026 في 15:00، والنخبة الجمعة 18 ديسمبر؛ والترجي يحلّ ضيفًا على نادي كرة اليد بجمال في 18:00 بقاعة جمال بحضور 770 متفرجًا محليًا.</li>
+        <li>كرة اليد أكابر: الترجي يحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة 18 ديسمبر 2026 في 18:00 بقاعة جمال، بحضور 770 متفرجًا محليًا.</li>
         <li>كرة القدم شبان: ستة دربيات ضد النادي الإفريقي يوم الأربعاء 16 ديسمبر 2026 في بطولة الرابطة المحترفة 1 شبان، دون حضور جمهور — أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00، وأصاغر 16 في 13:30، بين مركب الحديقة أ ومركب الحديقة ب.</li>
-        <li>في مثل هذا اليوم 14 ديسمبر 2011: الترجي واجه مونتيري المكسيكي في كأس العالم للأندية باليابان في مباراة المركز الخامس، وانتهت 3–2 لمونتيري بعد تقدّم الترجي بهدف يانيك ندجينغ، وهدف ثانٍ من ركلة جزاء لخالد المولهي.</li>
-        <li>الترجي ثاني أفضل أندية إفريقيا في القرن 21 بـ78 نقطة في الترتيب المتداول، خلف الأهلي المصري (108) وقبل تي بي مازيمبي (67.50)، بتصميم خاص بـ«دم وذهب» (رصد أولي بانتظار التأكيد الرسمي لمعايير الترتيب).</li>
-        <li>الترجي يتمنّى الشفاء العاجل لمحمود الخطيب، رئيس النادي الأهلي، في رسالة مساندة رسمية من الهيئة المديرة وعلى رأسها حمدي المدب.</li>
+        <li>في مثل هذا اليوم 14 ديسمبر 2011: سجّل يانيك ندجينغ وخالد المولهي هدفي الترجي في أول مشاركة له في كأس العالم للأندية باليابان.</li>
+        <li>الترجي ثاني أفضل أندية إفريقيا في القرن 21 بـ78 نقطة في الترتيب المتداول (رصد أولي بانتظار التأكيد الرسمي لمعايير الترتيب).</li>
         <li>قصي السميري عاد من الإعارة والتحق بمجموعة الترجي في تدريبات اليوم (رصد أولي بانتظار التأكيد الرسمي).</li>
         <li>السماح بحضور 29 ألف مشجّع في مباراة الترجي وبيترو أتلتيكو الجمعة برادس، مع نحو ألفي تذكرة «مدارج بيلوز» منتظرة بعد احتساب الاشتراكات (رصد أولي بانتظار التأكيد الرسمي وموعد الطرح).</li>
         <li>أخبار أكاديمية الترجي: برنامج أسبوع 15–20 ديسمبر 2026 كاملًا في قسمه الجديد — تدريبات، 20 مباراة ودية، و4 مباريات بطولة تُحدد مواقيتها خلال الأسبوع.</li>
         <li>تحليل بالأرقام: الترجي جمع 15 نقطة أمام نفس المنافسين الثمانية هذا الموسم مقابل 17 الموسم الماضي، وحصيلة بابلو فرانكو 6 مباريات دون هزيمة وهدفان فقط في شباكه.</li>
         <li>حارس الترجي بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026، والنتائج في بداية جانفي المقبل (رصد أولي بانتظار التأكيد الرسمي).</li>
-        <li>في مثل هذا اليوم 14 ديسمبر 2024: الترجي أطاح ببيراميدز 2–0 في رادس بهدفي البلايلي وموكوانا، وبيراميدز تُوّج بطلًا لتلك النسخة.</li>
-        <li>قبل موعد الجمعة الإفريقي: بيترو أتلتيكو، خصم الترجي القادم، فاز أمس 4–0 على إف سي لواندا ويتصدّر الدوري الأنغولي بـ34 نقطة دون هزيمة.</li>
+        <li>في مثل هذا اليوم 14 ديسمبر 2024: فاز الترجي 2–0 في رادس بهدفي يوسف البلايلي وإلياس موكوانا.</li>
         <li>نشرة صباحية صوتية جديدة لليوم في الصفحة الرئيسية، بأهم أخبار الفروع الثلاثة.</li>
         <li>التركيز الآن على الموعد الإفريقي: الترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس، بصافرة الحكم التشادي الحاجي علاو محمد والغاني دانيال ني آيي لاريا لتقنية الفيديو.</li>
         <li>أصدر الترجي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي ويتضامن معه بعد الشتائم التي تعرّض لها خلال مباراة الملعب التونسي.</li>
-        <li>تعادل الترجي أمس 1–1 مع الملعب التونسي، فبقي ثانيًا بـ21 نقطة خلف اتحاد بن قردان بفارق الأهداف.</li>
+        <li>تعادل الترجي أمس 1–1، فبقي ثانيًا في البطولة بـ21 نقطة.</li>
         <li>كرة اليد أكابر: الترجي في صدارة بطولة النخبة بالعلامة الكاملة (14 فوزًا و42 نقطة)، ويحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة 18 ديسمبر 2026 في 18:00 بقاعة جمال، ضمن الجولة 15 — قبل مباراة بيترو أتلتيكو في كرة القدم بساعتين.</li>
-        <li>كرة اليد شبان: أصاغر الترجي خسروا 21–24 أمام شبيبة الشيحية في مباراة متأخرة، وفاز الأداني «ب» على الزيتونة 30–18 والأداني «أ» 29–17؛ ومدارس الترجي تشارك الخميس 17 ديسمبر في دورة ودية بقاعة بني خيار مع المعمورة والحمامات وجمال ومدنين.</li>
-        <li>الكرة الطائرة: أكابر الترجي في صدارة المجموعة بـ18 نقطة بعد الفوز في صفاقس 3–1 على النادي الصفاقسي.</li>
+        <li>كرة اليد شبان: فاز أداني الترجي «ب» 30–18 والأداني «أ» 29–17، وخسر الأصاغر 21–24؛ ومدارس الترجي تشارك الخميس 17 ديسمبر في دورة ودية بقاعة بني خيار.</li>
+        <li>الكرة الطائرة: أكابر الترجي في صدارة المجموعة بـ18 نقطة بعد الفوز 3–1 في صفاقس.</li>
       </ul>
     </article>
   </div>
@@ -1835,7 +1820,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <button class="chip" data-filter="youth" aria-pressed="false">شبان</button>
   </div>
 
-  <div class="section-title"><h2>آخر الأخبار</h2><span class="hint">محدّثة في 14 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
+  <div class="section-title"><h2>آخر أخبار الترجي</h2><span class="hint">محدّثة في 14 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
 
   <div class="card live-bar" id="liveNewsBar">
     <div class="row">
@@ -1854,48 +1839,11 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="notif-preview" id="liveNotif" aria-live="polite"></div>
   </div>
   <div id="newsList">
-    <article class="card news" data-sport="handball">
-      <div class="meta"><span class="tag sport">كرة اليد · أكابر · برنامج الجولة</span><span class="tag official">رسمي</span></div>
-      <h3>برنامج كرة اليد أكابر: النخبة الجمعة والوطني «أ» الخميس</h3>
-      <a href="images/news-handball-jemmal.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-jemmal.jpg" alt="لاعبو الترجي لكرة اليد قبل مباراة" loading="lazy"></a>
-      <p class="muted">★★★★★ برنامج أكابر كرة اليد للموسم الرياضي 2026-2027 كاملًا بتصميمنا: قسم الوطني «أ»، المرحلة الأولى، الجولة السابعة إيابًا (14/14)، يوم الخميس 17 ديسمبر 2026 وكل مبارياته في 15:00؛ وقسم النخبة أكابر، المرحلة الأولى، الجولة الرابعة إيابًا (15/22)، يوم الجمعة 18 ديسمبر 2026. مباراة الترجي في النخبة عند نادي كرة اليد بجمال في 18:00 بقاعة جمال، بحضور 770 متفرجًا محليًا، وقبل مباراة بيترو أتلتيكو في كرة القدم برادس بساعتين.</p>
-      <details class="handball-program-details" open>
-        <summary><span class="tag official">النخبة</span> الجمعة 18 ديسمبر 2026 · الجولة الرابعة إيابًا (15/22)</summary>
-        <div class="academy-table-wrap"><table class="academy-table handball-program-table">
-          <thead><tr><th>التوقيت</th><th>المباراة</th><th>القاعة (الولاية)</th><th>الجمهور / الملاحظات</th></tr></thead>
-          <tbody>
-            <tr><td><span class="time">17:00</span></td><td>الجمعية الرياضية بالحمامات × النادي الإفريقي</td><td>الحمامات (نابل)</td><td>1275 متفرجًا محليًا</td></tr>
-            <tr><td><span class="time">17:00</span></td><td>مكارم المهدية × النادي الرياضي بساقية الزيت</td><td>رشاد خوجة (المهدية)</td><td>800 متفرج محلي</td></tr>
-            <tr class="taraji-row"><td><span class="time">18:00</span></td><td>نادي كرة اليد بجمال × الترجي الرياضي التونسي</td><td>جمال (المنستير)</td><td>770 متفرجًا محليًا</td></tr>
-            <tr><td><span class="time">17:00</span></td><td>النسر الرياضي بطبلبة × نادي سبورتينغ المكنين</td><td>طبلبة (المنستير)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
-            <tr><td><span class="time">17:00</span></td><td>المنزه الرياضي × البعث الرياضي ببني خيار</td><td>الهادي خفشة (تونس)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
-            <tr><td><span class="time">17:00</span></td><td>الاتحاد الرياضي التميمي × النجم الرياضي الساحلي</td><td>منزل تميم (نابل)</td><td>1000 متفرج محلي</td></tr>
-          </tbody>
-        </table></div>
-      </details>
-      <details class="handball-program-details">
-        <summary><span class="tag confirmed">الوطني «أ»</span> الخميس 17 ديسمبر 2026 · الجولة السابعة إيابًا (14/14)</summary>
-        <div class="academy-table-wrap"><table class="academy-table handball-program-table">
-          <thead><tr><th>التوقيت</th><th>المباراة</th><th>القاعة (الولاية)</th><th>الجمهور / الملاحظات</th></tr></thead>
-          <tbody>
-            <tr><td><span class="time">15:00</span></td><td>المستقبل الرياضي بمجاز الباب × الشبيبة الرياضية بقرمبالية</td><td>مجاز الباب (باجة)</td><td>250 متفرجًا محليًا</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>الملعب النابلي × أولمبيك سليمان</td><td>بئر شلوف (نابل)</td><td>1200 متفرج محلي</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>النادي الرياضي بالمرسى × الملعب التونسي</td><td>رجاء حيدر بالمرسى (تونس)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>الأمل الرياضي بحمام سوسة × النادي الرياضي البنزرتي</td><td>حمام سوسة (سوسة)</td><td>1000 متفرج محلي</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>الاتحاد الرياضي بقرمدة × النادي الرياضي بهيبون</td><td>ساقية الزيت (صفاقس)</td><td>200 متفرج محلي</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>أولمبيك مدنين لكرة اليد × الهلال الرياضي بمساكن</td><td>مدنين (مدنين)</td><td>850 متفرجًا محليًا</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>النادي الرياضي الهلالي × نادي كرة اليد بقصور الساف</td><td>قصر هلال (المنستير)</td><td>650 متفرجًا محليًا</td></tr>
-            <tr><td><span class="time">15:00</span></td><td>الشبيبة الرياضية بالشيحية × الاتحاد الرياضي بصيادة</td><td>الشيحية (صفاقس)</td><td>350 متفرجًا محليًا</td></tr>
-          </tbody>
-        </table></div>
-      </details>
-      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 22:06</span></div>
-    </article>
     <article class="card news" data-sport="football" data-youth="1">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag youth">🌱 شبان</span><span class="tag official">رسمي</span></div>
-      <h3>شبان كرة القدم: ستة دربيات ضد النادي الإفريقي يوم الأربعاء دون حضور جمهور</h3>
-      <a href="images/youth-derbies-assignments.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/youth-derbies-assignments.jpg" alt="تعيينات دربيات شبان الترجي ضد النادي الإفريقي بتصميم دم وذهب: ستة دربيات يوم الأربعاء 16 ديسمبر 2026" loading="lazy"></a>
-      <p class="muted">★★★★★ تعيينات رسمية مصحّحة: شبان الترجي في كرة القدم يواجهون النادي الإفريقي في ستة دربيات يوم الأربعاء 16 ديسمبر 2026، ضمن بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال، وكلها دون حضور جمهور. البرنامج كاملًا: أداني 14، النادي الإفريقي × الترجي في 08:30 بمركب الحديقة أ؛ أصاغر 17، الترجي × النادي الإفريقي في 08:30 بمركب الحديقة ب؛ أداني 15، النادي الإفريقي × الترجي في 11:00 بمركب الحديقة أ؛ الأواسط، الترجي × النادي الإفريقي في 11:00 بمركب الحديقة ب؛ النخبة، الترجي × النادي الإفريقي في 13:00 بالحديقة ب المعشب؛ وأصاغر 16، النادي الإفريقي × الترجي في 13:30 بمركب الحديقة أ. وآخر النتائج الرسمية لشبان الترجي كانت في 29 نوفمبر 2026 أمام نادي حمام الأنف ومقرين الرياضية: 7 انتصارات وتعادل واحد دون أي هزيمة. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
+      <h3>شبان الترجي لكرة القدم: ستة دربيات يوم الأربعاء دون حضور جمهور</h3>
+      <a href="images/youth-derbies-assignments.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/youth-derbies-assignments.jpg" alt="تعيينات دربيات شبان الترجي بتصميم دم وذهب: ستة دربيات يوم الأربعاء 16 ديسمبر 2026" loading="lazy"></a>
+      <p class="muted">★★★★★ تعيينات رسمية مصحّحة لشبان الترجي في كرة القدم: ستة دربيات يوم الأربعاء 16 ديسمبر 2026، ضمن بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال، وكلها دون حضور جمهور. أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30، بين مركب الحديقة أ ومركب الحديقة ب. وآخر نتائج شبان الترجي: 7 انتصارات وتعادل واحد دون أي هزيمة. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 20:21</span></div>
     </article>
     <article class="card news" data-sport="handball">
@@ -1907,31 +1855,23 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <article class="card news" data-sport="handball" data-youth="1">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag youth">🌱 شبان</span><span class="tag official">رسمي</span></div>
-      <h3>شبان اليد: فوزان للأداني أمام الزيتونة وخسارة الأصاغر في الشيحية، والمدارس في دورة بني خيار الخميس</h3>
+      <h3>شبان الترجي لكرة اليد: فوزان للأداني، والمدارس في دورة بني خيار الخميس</h3>
       <a href="images/news-handball-youth.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-youth.jpg" alt="لاعبو الترجي لكرة اليد في تجمّع قبل المباراة" loading="lazy"></a>
-      <p class="muted">★★★★★ في نتائج شبان كرة اليد، خسر أصاغر الترجي أمام شبيبة الشيحية 21–24 في قاعة الشيحية في مباراة متأخرة من بطولة النخبة للأصاغر، فيما فاز الأداني «ب» على الزيتونة الرياضية 30–18 والأداني «أ» 29–17. وقادمًا، تشارك مدارس الترجي يوم الخميس 17 ديسمبر 2026 في دورة ودية خاصة بصنف المدارس بقاعة بني خيار، إلى جانب الشبيبة الرياضية بالمعمورة وجمعية الحمامات ونادي كرة اليد بجمال ونادي كرة اليد بمدنين، بدعوة من البعث الرياضي ببني خيار دعمًا للأصناف الشابة. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
+      <p class="muted">★★★★★ في نتائج شبان الترجي لكرة اليد، فاز الأداني «ب» 30–18 والأداني «أ» 29–17، وخسر الأصاغر 21–24 في مباراة متأخرة من بطولة النخبة للأصاغر. وقادمًا، تشارك مدارس الترجي يوم الخميس 17 ديسمبر 2026 في دورة ودية خاصة بصنف المدارس بقاعة بني خيار. برامج ونتائج فقط، دون بيانات شخصية للشبان.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:56</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · ذاكرة باب سويقة</span><span class="tag confirmed">في مثل هذا اليوم</span></div>
-      <h3>كيما اليوم 2011: الترجي ضد مونتيري في كأس العالم للأندية</h3>
-      <a href="images/news-monterrey-2011.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-monterrey-2011.jpg" alt="لقطة من مباراة الترجي ومونتيري في كأس العالم للأندية 2011 باليابان" loading="lazy"></a>
-      <p class="muted">★★★★★ في مثل هذا اليوم، 14 ديسمبر 2011، واجه الترجي الرياضي التونسي مونتيري المكسيكي على ملعب تويوتا باليابان في مباراة تحديد المركز الخامس من كأس العالم للأندية. تقدّم الترجي بهدف يانيك ندجينغ في الدقيقة 31، قبل أن يقلب مونتيري النتيجة بثلاثة أهداف متتالية لهيرام ميير في الدقيقة 39 وألدو دي نيغريس في الدقيقة 44 وخيسوس زافالا في الدقيقة 47. وقلّص خالد المولهي الفارق من ركلة جزاء في الدقيقة 76، لتنتهي المباراة بفوز مونتيري 3–2 ويحلّ الترجي سادسًا في أول مشاركة له في كأس العالم للأندية.</p>
+      <h3>كيما اليوم 2011: هدفا الترجي في أول مشاركة له في كأس العالم للأندية</h3>
+      <a href="images/news-monterrey-2011.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-monterrey-2011.jpg" alt="لقطة من مشاركة الترجي في كأس العالم للأندية 2011 باليابان" loading="lazy"></a>
+      <p class="muted">★★★★★ في مثل هذا اليوم، 14 ديسمبر 2011، خاض الترجي الرياضي التونسي مباراة تحديد المركز الخامس من كأس العالم للأندية على ملعب تويوتا باليابان. سجّل يانيك ندجينغ هدف الترجي الأول في الدقيقة 31، وأضاف خالد المولهي الهدف الثاني من ركلة جزاء في الدقيقة 76، في أول مشاركة للترجي في كأس العالم للأندية.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:43</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · ترتيب قاري</span><span class="tag">رصد أولي</span></div>
       <h3>الترجي ثاني أفضل أندية إفريقيا في القرن 21</h3>
-      <a href="images/africa-ranking-21c.jpg" target="_blank" rel="noopener"><img src="images/africa-ranking-21c.jpg" alt="ترتيب أفضل أندية إفريقيا في القرن 21 بتصميم دم وذهب: الترجي التونسي ثانيًا بـ78 نقطة" loading="lazy" style="width:100%;border-radius:14px;border:2px solid #d4af37;margin:8px 0"></a>
-      <p class="muted">★★★★★ حلّ الترجي الرياضي التونسي ثانيًا في ترتيب أفضل أندية إفريقيا في القرن 21 المتداول، برصيد 78.00 نقطة، خلف الأهلي المصري المتصدّر بـ108.00 نقاط، وقبل تي بي مازيمبي الثالث بـ67.50 نقطة. وجاء النجم الساحلي رابعًا بـ59.00 نقطة، والنادي الرياضي الصفاقسي في المركز 11 بـ33.50 نقطة، فيما حلّ بيترو أتلتيكو، خصم الترجي يوم الجمعة في دوري أبطال إفريقيا، في المركز 20 بـ22.00 نقطة. أعدنا رسم الجدول كاملًا بتصميمنا الخاص دون تغيير أي رقم، ويبقى وسم الخبر رصدًا أوليًا بانتظار التأكيد الرسمي لمعايير هذا الترتيب.</p>
+      <p class="muted">★★★★★ حلّ الترجي الرياضي التونسي ثانيًا في ترتيب أفضل أندية إفريقيا في القرن 21 المتداول، برصيد 78.00 نقطة. يبقى وسم الخبر رصدًا أوليًا بانتظار التأكيد الرسمي لمعايير هذا الترتيب.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:35</span></div>
-    </article>
-    <article class="card news" data-sport="football">
-      <div class="meta"><span class="tag sport">كرة القدم · رسالة مساندة</span><span class="tag official">رسمي</span></div>
-      <h3>الترجي يتمنّى الشفاء العاجل لمحمود الخطيب</h3>
-      <a href="images/khatib.jpg" target="_blank" rel="noopener"><img src="images/khatib.jpg" alt="الترجي يتمنّى الشفاء العاجل للكابتن محمود الخطيب" loading="lazy" style="width:100%;border-radius:14px;border:2px solid #d4af37;margin:8px 0"></a>
-      <p class="muted">★★★★★ توجّهت الهيئة المديرة للترجي الرياضي التونسي، وعلى رأسها حمدي المدب، بخالص الأمنيات بالشفاء العاجل للكابتن محمود الخطيب، رئيس النادي الأهلي، داعيةً الله أن يمنّ عليه بموفور الصحة والعافية، بعد سفره إلى ألمانيا لإجراء جراحة عاجلة.</p>
-      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 19:29</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · عودة من الإعارة</span><span class="tag">رصد أولي</span></div>
@@ -1951,57 +1891,50 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="meta"><span class="tag sport">كرة القدم · البطولة</span><span class="tag confirmed">تحليل بالأرقام</span></div>
       <h3>نفس المنافسين، حصيلة مختلفة: الترجي بين الموسمين وبصمة فرانكو</h3>
       <a href="images/news-franco.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-franco.jpg" alt="بابلو فرانكو مدرب الترجي في التدريبات" loading="lazy"></a>
-      <p class="muted">★★★★★ قارنّا مباريات الترجي في البطولة أمام المنافسين الثمانية أنفسهم الذين واجههم في الموسمين، وفي الملعب نفسه كل مرة: جمع هذا الموسم 15 نقطة مقابل 17 في المباريات ذاتها الموسم الماضي، أي نقطتين أقل، بأربعة انتصارات وثلاثة تعادلات وهزيمة، مقابل خمسة انتصارات وتعادلين وهزيمة. هجوميًا سجّل أكثر (11 هدفًا مقابل 8) لكنه قبل أيضًا أكثر (8 مقابل 3). النقاط الضائعة جاءت أمام شبيبة العمران (−3) والنادي الصفاقسي (−2)، بينما ربح نقاطًا أمام الاتحاد المنستيري (+2) والملعب التونسي (+1).</p>
-      <p class="muted">أما بابلو فرانكو، الذي بدأ أمام الأولمبي الباجي في الجولة الخامسة، فحصيلته في خمس من هذه المباريات الثماني 9 نقاط مقابل 8 الموسم الماضي ودون هزيمة، وفي البطولة ككل لعب 6 مباريات: 3 انتصارات و3 تعادلات وهدفان فقط في شباكه. وبعد 10 جولات يملك الترجي 21 نقطة كما في الموسم الماضي، لكنه ثانٍ اليوم خلف اتحاد بن قردان بفارق الأهداف بعدما كان ثالثًا. المقارنتان القادمتان: الترجي الجرجيسي في رادس (2–2 الموسم الماضي)، ثم اتحاد بن قردان خارج الديار (فاز الترجي 1–0). ملاحظة: حمام الأنف وحمام سوسة صعدا هذا الموسم فلا مقارنة معهما. كيف ترى حصيلة فرانكو حتى الآن يا مكشّخ؟</p>
+      <p class="muted">★★★★★ قارنّا حصيلة الترجي في البطولة أمام المنافسين الثمانية أنفسهم الذين واجههم في الموسمين، وفي الملعب نفسه كل مرة: جمع هذا الموسم 15 نقطة مقابل 17 في المباريات ذاتها الموسم الماضي، بأربعة انتصارات وثلاثة تعادلات وهزيمة. هجوميًا سجّل الترجي 11 هدفًا مقابل 8، وقبل 8 أهداف مقابل 3.</p>
+      <p class="muted">أما بابلو فرانكو، الذي بدأ في الجولة الخامسة، فحصيلته في خمس من هذه المباريات الثماني 9 نقاط مقابل 8 الموسم الماضي ودون هزيمة، وفي البطولة ككل لعب الترجي معه 6 مباريات: 3 انتصارات و3 تعادلات وهدفان فقط في شباكه. وبعد 10 جولات يملك الترجي 21 نقطة كما في الموسم الماضي، وهو ثانٍ اليوم بعدما كان ثالثًا. كيف ترى حصيلة فرانكو حتى الآن يا مكشّخ؟</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 17:46</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · جوائز السنة</span><span class="tag">رصد أولي</span></div>
       <h3>بشير بن سعيد ضمن المرشحين لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026</h3>
       <a href="images/news-ben-said.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-ben-said.jpg" alt="بشير بن سعيد حارس الترجي" loading="lazy"></a>
-      <p class="muted">ظهر اسم حارس الترجي بشير بن سعيد ضمن قائمة المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026 في الاستفتاء السنوي في نسخته الخامسة عشرة، إلى جانب خليل العياري وإسماعيل الغربي وعلي معلول وغيث الزعلوني. تُعلن النتائج في بداية جانفي المقبل، ويُرقّى وسم هذا الخبر عند تأكيده رسميًا.</p>
+      <p class="muted">ظهر اسم حارس الترجي بشير بن سعيد ضمن قائمة المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة 2026 في الاستفتاء السنوي في نسخته الخامسة عشرة. تُعلن النتائج في بداية جانفي المقبل، ويُرقّى وسم هذا الخبر عند تأكيده رسميًا.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 15:00</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · ذاكرة باب سويقة</span><span class="tag confirmed">في مثل هذا اليوم</span></div>
-      <h3>في مثل هذا اليوم: الترجي يطيح ببيراميدز 2–0 في رادس</h3>
-      <a href="images/news-pyramides.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-pyramides.jpg" alt="لقطات من مباراة الترجي وبيراميدز في رادس" loading="lazy"></a>
-      <p class="muted">في 14 ديسمبر 2024، فاز الترجي على نادي بيراميدز المصري 2–0 على أرضية الملعب الأولمبي حمادي العقربي برادس، لحساب الجولة الثالثة من دور المجموعات لدوري أبطال إفريقيا، المجموعة الرابعة، بهدفي يوسف البلايلي وإلياس موكوانا. بيراميدز تُوّج بطلًا لتلك النسخة في النهاية.</p>
+      <h3>في مثل هذا اليوم: فوز الترجي 2–0 في رادس</h3>
+      <a href="images/news-pyramides.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-pyramides.jpg" alt="لقطات من فوز الترجي في رادس" loading="lazy"></a>
+      <p class="muted">في 14 ديسمبر 2024، فاز الترجي 2–0 على أرضية الملعب الأولمبي حمادي العقربي برادس، لحساب الجولة الثالثة من دور المجموعات لدوري أبطال إفريقيا، المجموعة الرابعة، بهدفي يوسف البلايلي وإلياس موكوانا.</p>
       <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 10:40</span></div>
-    </article>
-    <article class="card news" data-sport="football">
-      <div class="meta"><span class="tag sport">كرة القدم · قبل المباراة الإفريقية</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>خصم الجمعة يصل منتشيًا: بيترو أتلتيكو يفوز 4–0 ويتصدّر في أنغولا</h3>
-      <a href="images/news-petro-form.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-petro-form.jpg" alt="فريق بيترو أتلتيكو الأنغولي" loading="lazy"></a>
-      <p class="muted">قبل مواجهة الترجي يوم الجمعة 18 ديسمبر 2026 في 20:00 برادس ضمن الجولة الثالثة من دوري أبطال إفريقيا، فاز بيترو أتلتيكو أمس الأحد 4–0 على إف سي لواندا في الدوري الأنغولي، ليرفع رصيده إلى 34 نقطة في الصدارة دون هزيمة. إفريقيًا يملك بيترو 4 نقاط في المجموعة الأولى خلف الترجي المتصدّر بـ6 نقاط.</p>
-      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 10:00</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
       <h3>الترجي يدافع عن البلايلي ويتضامن معه</h3>
       <a href="images/news-belaili.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-belaili.jpg" alt="يوسف البلايلي بقميص الترجي" loading="lazy"></a>
-      <p class="muted">أصدر الترجي بلاغًا رسميًا يدافع فيه عن لاعبه يوسف البلايلي بعد الشتائم التي تعرّض لها من جماهير منافسة خلال مباراة الملعب التونسي، معبّرًا عن تضامنه الكامل معه ومشيدًا باحترافيته وضبط نفسه.</p>
+      <p class="muted">أصدر الترجي بلاغًا رسميًا يدافع فيه عن لاعبه يوسف البلايلي بعد الشتائم التي تعرّض لها من جماهير منافسة، معبّرًا عن تضامنه الكامل معه ومشيدًا باحترافيته وضبط نفسه.</p>
       <div class="foot"><span>آخر تحديث</span><span>13 ديسمبر 2026 مساءً</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>تعادل الترجي 1–1 مع الملعب التونسي ويبقى ثانيًا في البطولة</h3>
-      <a href="images/news-stade-tunisien.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-stade-tunisien.jpg" alt="لوكاس ريبيرو صاحب هدف الترجي أمام الملعب التونسي" loading="lazy"></a>
-      <p class="muted">في ملعب الهادي النيفر، ضمن مباراة مؤجلة من الجولة العاشرة، تقدّم الملعب التونسي بهدف يوسف أومارو في الدقيقة 29، وعادل لوكاس ريبيرو للترجي في الدقيقة 82. أصبح رصيد الترجي 21 نقطة في المركز الثاني خلف اتحاد بن قردان بفارق الأهداف.</p>
+      <h3>تعادل الترجي 1–1 ويبقى ثانيًا في البطولة</h3>
+      <a href="images/news-stade-tunisien.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-stade-tunisien.jpg" alt="لوكاس ريبيرو صاحب هدف الترجي" loading="lazy"></a>
+      <p class="muted">في ملعب الهادي النيفر، ضمن مباراة مؤجلة من الجولة العاشرة، عادل لوكاس ريبيرو للترجي في الدقيقة 82. أصبح رصيد الترجي 21 نقطة في المركز الثاني.</p>
       <div class="foot"><span>آخر تحديث</span><span>13 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
-      <h3>تأجيل كأس السوبر بين النادي الإفريقي والترجي</h3>
+      <h3>تأجيل مباراة الترجي في كأس السوبر</h3>
       <a href="images/news-super-postponed.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-super-postponed.jpg" alt="ملعب حمادي العقربي برادس في مباراة دربي" loading="lazy"></a>
       <p class="muted">أُعلن رسميًا تأجيل كأس السوبر، الذي كان مقررًا في 31 جانفي 2027، إلى موعد يُحدد لاحقًا.</p>
       <div class="foot"><span>آخر تحديث</span><span>12 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>فوز 3–1 في صفاقس وصدارة المجموعة بـ18 نقطة</h3>
-      <a href="images/news-volley-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-sfax.jpg" alt="لقطة من مباراة الترجي والنادي الصفاقسي في الكرة الطائرة" loading="lazy"></a>
-      <p class="muted">في قاعة الرائد البجاوي بصفاقس، ضمن الجولة الثانية إيابًا، فاز أكابر الترجي على النادي الصفاقسي بثلاثة أشواط مقابل شوط: 23–25، 25–7، 25–22، 25–16، فتصدّر مجموعته بـ18 نقطة بعد 7 جولات. بُثت المباراة على الوطنية 2.</p>
+      <h3>فوز أكابر الترجي للطائرة 3–1 في صفاقس وصدارة المجموعة بـ18 نقطة</h3>
+      <a href="images/news-volley-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-sfax.jpg" alt="لقطة من مباراة أكابر الترجي للكرة الطائرة" loading="lazy"></a>
+      <p class="muted">في قاعة الرائد البجاوي بصفاقس، ضمن الجولة الثانية إيابًا، فاز أكابر الترجي بثلاثة أشواط مقابل شوط: 23–25، 25–7، 25–22، 25–16، فتصدّر مجموعته بـ18 نقطة بعد 7 جولات. بُثت المباراة على الوطنية 2.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <div class="stream-actions">
@@ -2013,9 +1946,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة · كبريات</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>كبريات الترجي يخسرن 2–3 أمام النادي الصفاقسي</h3>
+      <h3>كبريات الترجي يخسرن 2–3 في صفاقس</h3>
       <a href="images/news-volley-women-sfax.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-sfax.jpg" alt="كبريات الترجي في الكرة الطائرة" loading="lazy"></a>
-      <p class="muted">خسرت كبريات الترجي أمام النادي الصفاقسي بثلاثة أشواط مقابل شوطين: 25–20 للصفاقسي، ثم 25–18 و25–22 للترجي، ثم 25–11 و15–13 للصفاقسي.</p>
+      <p class="muted">خسرت كبريات الترجي بثلاثة أشواط مقابل شوطين: خسرن الشوط الأول 20–25، وفزن بالثاني 25–18 والثالث 25–22، ثم خسرن الرابع 11–25 والفاصل 13–15.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق</span></div>
         <div class="stream-actions">
@@ -2028,9 +1961,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag official">رسمي</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>العلامة الكاملة: الفوز الرابع عشر على التوالي في بطولة النخبة</h3>
+      <h3>العلامة الكاملة: فوز الترجي الرابع عشر على التوالي في بطولة النخبة</h3>
       <a href="images/news-handball-mahdia.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-mahdia.jpg" alt="فريق الترجي لكرة اليد" loading="lazy"></a>
-      <p class="muted">فاز الترجي 29–22 على مكارم المهدية في الجولة 14 من بطولة النخبة لكرة اليد، محققًا فوزه الرابع عشر على التوالي ومحافظًا على الصدارة بـ42 نقطة.</p>
+      <p class="muted">فاز الترجي 29–22 في الجولة 14 من بطولة النخبة لكرة اليد، محققًا فوزه الرابع عشر على التوالي ومحافظًا على الصدارة بـ42 نقطة.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">عند إعلان البث الرسمي أو المأذون للمباراة القادمة، يظهر هنا زر «شاهد مباشرة» ويشتغل البث داخل التطبيق دون مغادرته.</p>
@@ -2042,16 +1975,16 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>فوز 3–1 على نواذيبو وصدارة المجموعة الأولى في دوري الأبطال</h3>
-      <a href="images/news-nouadhibou.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-nouadhibou.jpg" alt="احتفال لاعبي الترجي في مباراة نواذيبو بدوري أبطال إفريقيا" loading="lazy"></a>
+      <h3>فوز الترجي 3–1 وصدارة المجموعة الأولى في دوري الأبطال</h3>
+      <a href="images/news-nouadhibou.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-nouadhibou.jpg" alt="احتفال لاعبي الترجي بدوري أبطال إفريقيا" loading="lazy"></a>
       <p class="muted">في نواكشوط، ضمن الجولة الثانية من مجموعات دوري أبطال إفريقيا، سجّل كاستييو في الدقيقة 11، والبلايلي في الدقيقة 24 — هدف الترجي رقم 500 في دوري الأبطال — والجبالي في الدقيقة 90+1. يتصدّر الترجي المجموعة الأولى بـ6 نقاط.</p>
       <div class="foot"><span>آخر تحديث</span><span>7 ديسمبر 2026</span></div>
     </article>
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>فوز 31–27 على جمعية الحمامات في الجولة 13</h3>
+      <h3>فوز الترجي 31–27 في الجولة 13 لكرة اليد</h3>
       <a href="images/news-handball-hammamet.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-hammamet.jpg" alt="احتفال لاعبي الترجي لكرة اليد" loading="lazy"></a>
-      <p class="muted">واصل الترجي نتائجه الإيجابية في بطولة النخبة لكرة اليد بفوزه على جمعية الحمامات بنتيجة 31–27 في الجولة الثالثة عشرة.</p>
+      <p class="muted">واصل الترجي نتائجه الإيجابية في بطولة النخبة لكرة اليد بفوزه بنتيجة 31–27 في الجولة الثالثة عشرة.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">بث المباراة القادمة يُعلن قبلها، وعند تأكيده يشتغل داخل التطبيق بزر «شاهد مباشرة». بث رسمي أو مأذون فقط.</p>
@@ -2065,8 +1998,8 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag official">رسمي</span><span class="tag confirmed">مؤكد</span></div>
       <h3>الترجي يتوج بكأس السوبر للكرة الطائرة</h3>
-      <a href="images/news-volley-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-super.jpg" alt="لقطة من مباراة الترجي والنجم الساحلي في الكرة الطائرة" loading="lazy"></a>
-      <p class="muted">تُوّج الترجي بكأس السوبر بفوزه 3–1 على النجم الساحلي في قصر الرياضة بالمنزه، بنتائج أشواط: 18–25، 25–22، 25–20، 25–23.</p>
+      <a href="images/news-volley-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-super.jpg" alt="لقطة من مباراة الترجي في الكرة الطائرة" loading="lazy"></a>
+      <p class="muted">تُوّج الترجي بكأس السوبر بفوزه 3–1 في قصر الرياضة بالمنزه، بنتائج أشواط: 18–25، 25–22، 25–20، 25–23.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">الإعادة متاحة داخل التطبيق</span></div>
         <div class="stream-actions">
@@ -2079,9 +2012,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </article>
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة · سيدات</span><span class="tag confirmed">مؤكد</span></div>
-      <h3>سيدات الترجي يخسرن نهائي السوبر 2–3 أمام النادي النسائي بقرطاج</h3>
+      <h3>سيدات الترجي يخسرن نهائي السوبر 2–3</h3>
       <a href="images/news-volley-women-super.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-volley-women-super.jpg" alt="سيدات الترجي للكرة الطائرة" loading="lazy"></a>
-      <p class="muted">خسرت سيدات الترجي نهائي كأس السوبر للسيدات بثلاثة أشواط مقابل شوطين أمام النادي النسائي بقرطاج.</p>
+      <p class="muted">خسرت سيدات الترجي نهائي كأس السوبر للسيدات بثلاثة أشواط مقابل شوطين.</p>
       <div class="stream-box">
         <div class="row"><span class="tag replay">إعادة</span><span class="src">لا إعادة مؤكدة داخل التطبيق بعد</span></div>
         <p class="stream-note">عند توفر إعادة رسمية أو مأذونة يظهر هنا زر «شاهد الإعادة» ويشتغل المشغّل داخل التطبيق، وبث المباراة القادمة يُعلن قبلها. بث رسمي أو مأذون فقط.</p>
@@ -2113,9 +2046,9 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <summary>نص النشرة</summary>
       <div class="body">
         <p>نشرة دم وذهب اليومية، الاثنين الرابع عشر من ديسمبر ألفين وستة وعشرين. أهلًا بكم يا مكشّخين.</p>
-        <p>كرة القدم: بعد التعادل أمس مع الملعب التونسي بهدف لمثله في ملعب الهادي النيفر، بقي الترجي ثانيًا في البطولة بواحد وعشرين نقطة، خلف اتحاد بن قردان بفارق الأهداف. كما أصدر النادي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي ويتضامن معه بعد الشتائم التي تعرّض لها خلال المباراة. والآن يتجه التركيز إلى الموعد الإفريقي الكبير: الترجي يستقبل بيترو أتلتيكو الأنغولي يوم الجمعة الثامن عشر من ديسمبر، في الثامنة مساءً، على ملعب حمادي العقربي برادس، ضمن الجولة الثالثة من دوري أبطال إفريقيا، في الطريق إلى النجمة الخامسة. ويدير اللقاء الحكم التشادي الحاجي علاو محمد، ويتولى الغاني دانيال ني آيي لاريا تقنية الفيديو المساعد.</p>
-        <p>كرة اليد: يواصل الترجي صدارته لبطولة النخبة بالعلامة الكاملة، بأربعة عشر فوزًا من أربع عشرة مباراة واثنتين وأربعين نقطة، ويحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة 18 ديسمبر 2026 في 18:00 بقاعة جمال ضمن الجولة الخامسة عشرة. وشبان اليد: فوزان للأداني أمام الزيتونة وخسارة الأصاغر في الشيحية، ومدارس الترجي في دورة ودية ببني خيار يوم الخميس 17 ديسمبر.</p>
-        <p>الكرة الطائرة: أكابر الترجي في صدارة مجموعتهم بثماني عشرة نقطة بعد الفوز في صفاقس بثلاثة أشواط مقابل شوط واحد، أما الكبريات فخسرن أمام النادي الصفاقسي بشوطين مقابل ثلاثة أشواط في مباراة متقاربة.</p>
+        <p>كرة القدم: بعد التعادل أمس بهدف لمثله في ملعب الهادي النيفر، بقي الترجي ثانيًا في البطولة بواحد وعشرين نقطة. كما أصدر النادي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي ويتضامن معه بعد الشتائم التي تعرّض لها خلال المباراة. والآن يتجه التركيز إلى الموعد الإفريقي الكبير: الترجي يستقبل بيترو أتلتيكو الأنغولي يوم الجمعة الثامن عشر من ديسمبر، في الثامنة مساءً، على ملعب حمادي العقربي برادس، ضمن الجولة الثالثة من دوري أبطال إفريقيا، في الطريق إلى النجمة الخامسة. ويدير اللقاء الحكم التشادي الحاجي علاو محمد، ويتولى الغاني دانيال ني آيي لاريا تقنية الفيديو المساعد.</p>
+        <p>كرة اليد: يواصل الترجي صدارته لبطولة النخبة بالعلامة الكاملة، بأربعة عشر فوزًا من أربع عشرة مباراة واثنتين وأربعين نقطة، ويحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة 18 ديسمبر 2026 في 18:00 بقاعة جمال ضمن الجولة الخامسة عشرة. وشبان اليد: فوزان لأداني الترجي وخسارة للأصاغر، ومدارس الترجي في دورة ودية ببني خيار يوم الخميس 17 ديسمبر.</p>
+        <p>الكرة الطائرة: أكابر الترجي في صدارة مجموعتهم بثماني عشرة نقطة بعد الفوز في صفاقس بثلاثة أشواط مقابل شوط واحد، أما كبريات الترجي فخسرن بشوطين مقابل ثلاثة أشواط في مباراة متقاربة.</p>
         <p>هذه كانت نشرة اليوم. دم وذهب، دائمًا مع الترجي.</p>
       </div>
     </details>
@@ -2355,19 +2288,19 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-football" aria-label="قسم كرة القدم">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="true">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/football.jpg" alt="كرة القدم في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة القدم</h2><p>خطوط القميص والمدرجات · أخبار ومباريات وترتيب وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/football.jpg" alt="كرة القدم في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة القدم</h2><p>خطوط القميص والمدرجات · أخبار الترجي ومبارياته وموقعه وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="football">تكهّن كرة القدم</button>
     <button class="btn" type="button" data-branch-vote="fRound">صوّت في كرة القدم</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="section-title"><h2>أخبار كرة القدم</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div class="section-title"><h2>أخبار الترجي — كرة القدم</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="football"></div>
-  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة القدم فقط</span></div>
+  <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم فقط</span></div>
   <div data-branch-fixtures="football"></div>
-  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">كرة القدم فقط</span></div>
+  <div class="section-title"><h2>آخر نتائج الترجي</h2><span class="hint">كرة القدم فقط</span></div>
   <div data-branch-results="football"></div>
-  <div class="section-title"><h2>ترتيب كرة القدم</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div class="section-title"><h2>موقع الترجي — كرة القدم</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
   <div data-branch-standings="football"></div>
   <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
   <div data-branch-stream="football"></div>
@@ -2380,19 +2313,19 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-handball" aria-label="قسم كرة اليد">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="true">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/handball.jpg" alt="كرة اليد في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة اليد</h2><p>سرعة القاعة وخطوطها المائلة · أخبار ومباريات وترتيب وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/handball.jpg" alt="كرة اليد في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>كرة اليد</h2><p>سرعة القاعة وخطوطها المائلة · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="handball">تكهّن كرة اليد</button>
     <button class="btn" type="button" data-branch-vote="hRound">صوّت في كرة اليد</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="section-title"><h2>أخبار كرة اليد</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div class="section-title"><h2>أخبار الترجي — كرة اليد</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="handball"></div>
-  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة اليد فقط</span></div>
+  <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة اليد فقط</span></div>
   <div data-branch-fixtures="handball"></div>
-  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">كرة اليد فقط</span></div>
+  <div class="section-title"><h2>آخر نتائج الترجي</h2><span class="hint">كرة اليد فقط</span></div>
   <div data-branch-results="handball"></div>
-  <div class="section-title"><h2>ترتيب كرة اليد</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div class="section-title"><h2>موقع الترجي — كرة اليد</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
   <div data-branch-standings="handball"></div>
   <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
   <div data-branch-stream="handball"></div>
@@ -2405,19 +2338,19 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
 <section class="screen branch-screen" id="screen-branch-volleyball" aria-label="قسم الكرة الطائرة">
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="true">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
-  <div class="branch-hero"><img src="images/volleyball.jpg" alt="الكرة الطائرة في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>الكرة الطائرة</h2><p>خطوط الشبكة الأفقية · أخبار ومباريات وترتيب وبث وتكهن وتصويت</p></div></div>
+  <div class="branch-hero"><img src="images/volleyball.jpg" alt="الكرة الطائرة في الترجي" loading="lazy"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>الكرة الطائرة</h2><p>خطوط الشبكة الأفقية · أخبار الترجي ومبارياته وموقعه وبث وتكهن وتصويت</p></div></div>
   <div class="branch-actions">
     <button class="btn yellow" type="button" data-branch-predict="volleyball">تكهّن الكرة الطائرة</button>
     <button class="btn" type="button" data-branch-vote="vRound">صوّت في الكرة الطائرة</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="section-title"><h2>أخبار الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
+  <div class="section-title"><h2>أخبار الترجي — الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="volleyball"></div>
-  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
+  <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
   <div data-branch-fixtures="volleyball"></div>
-  <div class="section-title"><h2>آخر النتائج</h2><span class="hint">الكرة الطائرة فقط</span></div>
+  <div class="section-title"><h2>آخر نتائج الترجي</h2><span class="hint">الكرة الطائرة فقط</span></div>
   <div data-branch-results="volleyball"></div>
-  <div class="section-title"><h2>ترتيب الكرة الطائرة</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div class="section-title"><h2>موقع الترجي — الكرة الطائرة</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
   <div data-branch-standings="volleyball"></div>
   <div class="section-title"><h2>البث</h2><span class="hint">داخل التطبيق · رسمي أو مأذون فقط</span></div>
   <div data-branch-stream="volleyball"></div>
@@ -2429,17 +2362,17 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 </section>
 
 <section class="screen" id="screen-matches" aria-label="المباريات">
-  <div class="section-title" style="margin-top:4px"><h2>آخر النتائج</h2><span class="hint">نتائج حقيقية محدّثة في 13 ديسمبر 2026</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>آخر نتائج الترجي</h2><span class="hint">نتائج حقيقية محدّثة في 13 ديسمبر 2026</span></div>
   <div class="switch-row">
     <div style="flex:1"><b>وضع المباريات الكبيرة</b>
       <p class="small muted">يبرز آخر مباراة في كرة القدم ويختصر الواجهة حولها.</p></div>
     <button class="switch" id="bigToggle" role="switch" aria-checked="false" aria-label="وضع المباريات الكبيرة"></button>
   </div>
-  <div class="big-banner">آخر مباراة: الملعب التونسي 1 – 1 الترجي · 13 ديسمبر 2026</div>
-  <div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
+  <div class="big-banner">آخر مباراة للترجي: تعادل 1 – 1 · 13 ديسمبر 2026</div>
+  <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
   <div class="card feature-card">
     <p class="small muted" style="margin-bottom:12px"><b>تنبيه:</b> مواعيد مباريات البطولة الثلاث القادمة مؤكدة بوسم «رسمي». مباريات دوري أبطال إفريقيا في نوافذها المعلنة بوسم «قابل للتعديل»، ويُؤكَّد يوم كل مباراة وتوقيتها قبل انطلاقها.</p>
-    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة خاصة بصنف المدارس مع الشبيبة الرياضية بالمعمورة وجمعية الحمامات ونادي كرة اليد بجمال ونادي كرة اليد بمدنين.</p></div></div>
+    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
   </div>
 
 
@@ -2584,32 +2517,29 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   </article>
 
 
-  <div class="section-title" id="standings"><h2>الترتيب</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
+  <div class="section-title" id="standings"><h2>موقع الترجي في الترتيب</h2><span class="hint">مؤكد · آخر تحديث 13 ديسمبر 2026</span></div>
   <div class="card">
-    <div class="standings-tabs" role="tablist" aria-label="ترتيب الفروع">
+    <div class="standings-tabs" role="tablist" aria-label="موقع الترجي في فروع الترتيب">
       <button class="chip" type="button" role="tab" data-standings-tab="football" aria-selected="true" aria-pressed="true">كرة القدم</button>
       <button class="chip" type="button" role="tab" data-standings-tab="handball" aria-selected="false" aria-pressed="false">كرة اليد</button>
       <button class="chip" type="button" role="tab" data-standings-tab="volleyball" aria-selected="false" aria-pressed="false">الكرة الطائرة</button>
     </div>
     <div class="standings-panel" data-standings-panel="football">
       <div class="branch-banner"><img src="images/football.jpg" alt="لاعب كرة قدم بقميص مخطط أحمر وذهبي في الملعب" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <p class="standings-sub">الرابطة المحترفة الأولى — بعد الجولة 10</p>
-      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>هزيمة</th><th>له</th><th>عليه</th></tr></thead><tbody><tr><td>1</td><td class="team">اتحاد بن قردان</td><td class="pts">21</td><td>10</td><td>6</td><td>3</td><td>1</td><td>16</td><td>8</td></tr><tr class="taraji"><td>2</td><td class="team">الترجي الرياضي</td><td class="pts">21</td><td>10</td><td>6</td><td>3</td><td>1</td><td>13</td><td>8</td></tr><tr><td>3</td><td class="team">الملعب التونسي</td><td class="pts">20</td><td>10</td><td>6</td><td>2</td><td>2</td><td>13</td><td>8</td></tr><tr><td>4</td><td class="team">الاتحاد المنستيري</td><td class="pts">19</td><td>10</td><td>5</td><td>4</td><td>1</td><td>14</td><td>8</td></tr><tr><td>5</td><td class="team">النادي الصفاقسي</td><td class="pts">19</td><td>10</td><td>5</td><td>4</td><td>1</td><td>11</td><td>6</td></tr><tr><td>6</td><td class="team">النادي الإفريقي</td><td class="pts">18</td><td>10</td><td>5</td><td>3</td><td>2</td><td>11</td><td>7</td></tr><tr><td>7</td><td class="team">النادي البنزرتي</td><td class="pts">15</td><td>10</td><td>4</td><td>3</td><td>3</td><td>11</td><td>10</td></tr><tr><td>8</td><td class="team">تقدم ساقية الداير</td><td class="pts">14</td><td>10</td><td>3</td><td>5</td><td>2</td><td>6</td><td>4</td></tr><tr><td>9</td><td class="team">النجم الساحلي</td><td class="pts">12</td><td>9</td><td>3</td><td>3</td><td>3</td><td>10</td><td>11</td></tr><tr><td>10</td><td class="team">شبيبة العمران</td><td class="pts">10</td><td>10</td><td>2</td><td>4</td><td>4</td><td>7</td><td>11</td></tr><tr><td>11</td><td class="team">الترجي الجرجيسي</td><td class="pts">10</td><td>10</td><td>3</td><td>1</td><td>6</td><td>9</td><td>11</td></tr><tr><td>12</td><td class="team">نجم المتلوي</td><td class="pts">10</td><td>10</td><td>3</td><td>1</td><td>6</td><td>9</td><td>14</td></tr><tr><td>13</td><td class="team">مستقبل المرسى</td><td class="pts">8</td><td>9</td><td>1</td><td>5</td><td>3</td><td>8</td><td>8</td></tr><tr><td>14</td><td class="team">نادي حمام الأنف</td><td class="pts">8</td><td>10</td><td>2</td><td>2</td><td>6</td><td>5</td><td>11</td></tr><tr><td>15</td><td class="team">الأولمبي الباجي</td><td class="pts">5</td><td>10</td><td>0</td><td>5</td><td>5</td><td>8</td><td>14</td></tr><tr><td>16</td><td class="team">أمل حمام سوسة</td><td class="pts">2</td><td>10</td><td>0</td><td>2</td><td>8</td><td>2</td><td>14</td></tr></tbody></table></div>
+      <p class="standings-sub">الرابطة المحترفة الأولى — موقع الترجي بعد الجولة 10</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>موقع الترجي</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>هزيمة</th><th>له</th><th>عليه</th></tr></thead><tbody><tr class="taraji"><td>2</td><td class="team">الترجي الرياضي</td><td class="pts">21</td><td>10</td><td>6</td><td>3</td><td>1</td><td>13</td><td>8</td></tr></tbody></table></div>
       <p class="standings-sub">دوري أبطال إفريقيا — المجموعة الأولى</p>
       <p class="small"><b>الترجي الرياضي</b> يتصدّر المجموعة الأولى بـ<b>6 نقاط</b> من مباراتين.</p>
     </div>
     <div class="standings-panel" data-standings-panel="handball" hidden>
       <div class="branch-banner"><img src="images/handball.jpg" alt="لاعب كرة يد يصوّب نحو المرمى" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <p class="standings-sub">بطولة النخبة — بعد الجولة 14</p>
-      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">42</td><td>14</td></tr><tr><td>2</td><td class="team">بعث بني خيار</td><td class="pts">35</td><td>14</td></tr><tr><td>3</td><td class="team">النجم الساحلي</td><td class="pts">34</td><td>14</td></tr><tr><td>4</td><td class="team">النادي الإفريقي</td><td class="pts">34</td><td>14</td></tr><tr><td>5</td><td class="team">نادي ساقية الزيت</td><td class="pts">33</td><td>14</td></tr><tr><td>6</td><td class="team">جمعية الحمامات</td><td class="pts">30</td><td>14</td></tr><tr><td>7</td><td class="team">سبورتينغ المكنين</td><td class="pts">26</td><td>14</td></tr><tr><td>8</td><td class="team">نادي كرة اليد بجمال</td><td class="pts">26</td><td>14</td></tr><tr><td>9</td><td class="team">مكارم المهدية</td><td class="pts">24</td><td>14</td></tr><tr><td>10</td><td class="team">المنزه الرياضي</td><td class="pts">20</td><td>14</td></tr><tr><td>11</td><td class="team">نسر طبلبة</td><td class="pts">18</td><td>14</td></tr><tr><td>12</td><td class="team">الاتحاد التميمي</td><td class="pts">14</td><td>14</td></tr></tbody></table></div>
+      <p class="standings-sub">بطولة النخبة — موقع الترجي بعد الجولة 14</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>موقع الترجي</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">42</td><td>14</td></tr></tbody></table></div>
     </div>
     <div class="standings-panel" data-standings-panel="volleyball" hidden>
       <div class="branch-banner"><img src="images/volleyball.jpg" alt="لاعب كرة طائرة يضرب الكرة فوق الشبكة" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <p class="standings-sub">القسم الوطني أ — المجموعة الأولى، بعد الجولة 7 (الثلاثة الأوائل)</p>
-      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">18</td><td>7</td></tr><tr><td>2</td><td class="team">النادي الصفاقسي</td><td class="pts">17</td><td>7</td></tr><tr><td>3</td><td class="team">سعيدية سيدي بوسعيد</td><td class="pts">15</td><td>7</td></tr></tbody></table></div>
-      <p class="small muted standings-note">ترتيب بقية فرق المجموعة يُحدّث عند تأكيده.</p>
-      <p class="standings-sub">القسم الوطني أ — المجموعة الثانية، بعد الجولة 7</p>
-      <div class="standings-scroll"><table class="standings"><thead><tr><th>#</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr><td>1</td><td class="team">النجم الساحلي</td><td class="pts">21</td><td>7</td></tr><tr><td>2</td><td class="team">مولودية بوسالم</td><td class="pts">17</td><td>7</td></tr><tr><td>3</td><td class="team">الأولمبي القليبي</td><td class="pts">12</td><td>7</td></tr><tr><td>4</td><td class="team">اتحاد النقل الصفاقسي</td><td class="pts">8</td><td>7</td></tr><tr><td>5</td><td class="team">نادي حمام الأنف</td><td class="pts">5</td><td>7</td></tr><tr><td>6</td><td class="team">اتصالات صفاقس</td><td class="pts">0</td><td>7</td></tr></tbody></table></div>
+      <p class="standings-sub">القسم الوطني أ — موقع الترجي بعد الجولة 7</p>
+      <div class="standings-scroll"><table class="standings"><thead><tr><th>موقع الترجي</th><th class="team">الفريق</th><th>نقاط</th><th>لعب</th></tr></thead><tbody><tr class="taraji"><td>1</td><td class="team">الترجي الرياضي</td><td class="pts">18</td><td>7</td></tr></tbody></table></div>
     </div>
     <p class="small muted standings-note"><span class="tag">مؤكد</span> آخر تحديث: 13 ديسمبر 2026</p>
   </div>
@@ -2712,10 +2642,10 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </div>
   </div>
 
-<div class="section-title"><h2>المباريات القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
+<div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم وكرة اليد · محدّثة في 13 ديسمبر 2026</span></div>
   <div class="card feature-card">
     <p class="small muted" style="margin-bottom:12px"><b>تنبيه:</b> مواعيد مباريات البطولة الثلاث القادمة مؤكدة بوسم «رسمي». مباريات دوري أبطال إفريقيا في نوافذها المعلنة بوسم «قابل للتعديل»، ويُؤكَّد يوم كل مباراة وتوقيتها قبل انطلاقها.</p>
-    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة خاصة بصنف المدارس مع الشبيبة الرياضية بالمعمورة وجمعية الحمامات ونادي كرة اليد بجمال ونادي كرة اليد بمدنين.</p></div></div>
+    <div class="fixture-list"><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 3</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × بيترو أتلتيكو</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 20:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 11 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي</b></p><p class="small"><span class="when">الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 12 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الاتحاد الرياضي ببن قردان × الترجي الرياضي التونسي</b></p><p class="small"><span class="when">السبت 26 ديسمبر 2026 · 14:00 · ملعب 7 مارس ببن قردان</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · البطولة، الجولة 13 ذهابًا</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي الرياضي التونسي × النادي الرياضي البنزرتي</b></p><p class="small"><span class="when">الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 4</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">بيترو أتلتيكو × الترجي</b></p><p class="small"><span class="when">نافذة 8–10 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 5</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">ويليت × الترجي</b></p><p class="small"><span class="when">نافذة 15–17 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · دوري أبطال إفريقيا، الجولة 6</span><span class="tag adjustable">قابل للتعديل</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">الترجي × نواذيبو</b></p><p class="small"><span class="when">نافذة 22–24 جانفي 2027 — اليوم والتوقيت يُؤكَّدان قبل المباراة</span></p></div><div class="fixture-row" data-sport="football"><div class="row"><span class="tag sport">كرة القدم · شبان · بطولة الشبان</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">شبان الترجي × النادي الإفريقي — ستة دربيات</b></p><p class="small"><span class="when">الأربعاء 16 ديسمبر 2026 · من 08:30 إلى 13:30 · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور</span></p><p class="small muted">أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00 بالحديقة ب المعشب، وأصاغر 16 في 13:30. بطولة الرابطة المحترفة 1 شبان، الجولة الخامسة إياب شمال.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · بطولة النخبة، الجولة 15</span><span class="tag official">رسمي</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">نادي كرة اليد بجمال × الترجي الرياضي</b></p><p class="small"><span class="when">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</span></p><p class="small muted">الترجي متصدّر بالعلامة الكاملة بـ42 نقطة، ولقاء الذهاب انتهى 39–18 للترجي. في اليوم نفسه مباراة بيترو أتلتيكو في كرة القدم برادس في 20:00.</p></div><div class="fixture-row handball"><div class="row"><span class="tag sport">كرة اليد · شبان · صنف المدارس</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><button class="btn ghost remind" data-remind aria-pressed="false">ذكّرني</button></div><p style="margin-top:7px"><b class="display">مدارس الترجي في دورة ودية ببني خيار</b></p><p class="small"><span class="when">الخميس 17 ديسمبر 2026 · قاعة بني خيار</span></p><p class="small muted">دورة ودية خاصة بصنف مدارس الترجي.</p></div></div>
   </div>
 
   <div class="section-title"><h2>تقويم المباريات في هاتفك</h2><span class="hint">الفروع الثلاثة · تنبيه قبل المباراة</span></div>
@@ -3289,7 +3219,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
   <details open>
     <summary>موسم 2026-2027 — تقرير حتى 13 ديسمبر 2026</summary>
     <div class="body">
-      <p><b>كرة القدم:</b> ثاني الرابطة المحترفة الأولى بـ21 نقطة من 10 مباريات (6 فوز و3 تعادل وهزيمة)، آخرها التعادل 1–1 مع الملعب التونسي في مباراة مؤجلة من الجولة العاشرة (أومارو د29، لوكاس ريبيرو د82). إفريقيًا يتصدر المجموعة الأولى لدوري الأبطال بـ6 نقاط من مباراتين، منها الفوز 3–1 على نواذيبو في نواكشوط بهدف الترجي رقم 500 في المسابقة. أُعلن رسميًا تأجيل كأس السوبر أمام النادي الإفريقي، الذي كان مقررًا في 31 جانفي 2027، إلى موعد يُحدد لاحقًا، وأصدر النادي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي. المواعيد المؤكدة القادمة: بيترو أتلتيكو 18 ديسمبر 2026 برادس، ثم الجرجيسي وبن قردان والبنزرتي في البطولة.</p>
+      <p><b>كرة القدم:</b> ثاني الرابطة المحترفة الأولى بـ21 نقطة من 10 مباريات (6 فوز و3 تعادل وهزيمة)، آخرها تعادل الترجي 1–1 في مباراة مؤجلة من الجولة العاشرة بهدف لوكاس ريبيرو في الدقيقة 82. إفريقيًا يتصدر المجموعة الأولى لدوري الأبطال بـ6 نقاط من مباراتين، منها الفوز 3–1 على نواذيبو في نواكشوط بهدف الترجي رقم 500 في المسابقة. أُعلن رسميًا تأجيل مباراة الترجي في كأس السوبر، التي كانت مقررة في 31 جانفي 2027، إلى موعد يُحدد لاحقًا, وأصدر النادي بلاغًا رسميًا يدافع فيه عن يوسف البلايلي. المواعيد المؤكدة القادمة: بيترو أتلتيكو 18 ديسمبر 2026 برادس، ثم الجرجيسي وبن قردان والبنزرتي في البطولة.</p>
       <p><b>كرة اليد:</b> صدارة بطولة النخبة بالعلامة الكاملة بعد الجولة 14: 14 فوزًا من 14 مباراة و42 نقطة، آخرها الفوز 29–22 على مكارم المهدية، وقبلها 31–27 على جمعية الحمامات.</p>
       <p><b>الكرة الطائرة:</b> تتويج أكابر الرجال بكأس السوبر في 27 نوفمبر 2026 بالفوز 3–1 على النجم الساحلي بقصر الرياضة بالمنزه، وصدارة المجموعة الأولى في القسم الوطني أ بـ18 نقطة بعد 7 جولات، آخرها الفوز 3–1 في صفاقس على النادي الصفاقسي. كبريات الترجي خسرن نهائي السوبر 2–3 أمام النادي النسائي بقرطاج، ثم 2–3 أمام النادي الصفاقسي.</p>
     </div>
@@ -3372,7 +3302,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
 
   <div class="section-title"><h2>عن التطبيق</h2></div>
   <div class="card">
-    <p class="small muted" style="margin:0 0 12px">دم وذهب — أخبار الترجي الرياضي التونسي: كرة قدم ويد وطائرة وأكاديمية. الطريق إلى النجمة الخامسة ★</p>
+    <p class="small muted" style="margin:0 0 12px">دم وذهب — الترجي فقط: كرة قدم ويد وطائرة وأكاديمية. الطريق إلى النجمة الخامسة ★</p>
     <a class="btn ghost" href="privacy.html" style="width:100%;margin-bottom:10px">سياسة الخصوصية</a>
     <a class="btn ghost" href="mailto:Ziedmeddeb86@gmail.com" style="width:100%">للتواصل: Ziedmeddeb86@gmail.com</a>
   </div>

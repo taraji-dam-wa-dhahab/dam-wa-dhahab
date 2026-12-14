@@ -673,21 +673,24 @@ details .body{padding:0 18px 18px}
 .stat-tile.hero .stat-sub{color:var(--on-dark-muted);margin-top:3px}
 .daily-wrap{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:15px 14px 6px;background:var(--surface)}
 .daily-title{font-family:Cairo;font-weight:900;font-size:1.05rem;margin-bottom:10px}
-.daily-head,.daily-row{display:grid;grid-template-columns:1fr 76px 92px;align-items:center;gap:8px;padding:8px 4px}
-.daily-head{font-size:.85rem;font-weight:900;color:var(--muted);border-bottom:2px solid var(--red)}
+.daily-head,.daily-row{display:grid;grid-template-columns:minmax(72px,1.35fr) repeat(4,minmax(42px,1fr));align-items:center;gap:5px;padding:8px 2px}
+.daily-head{font-size:.8rem;line-height:1.4;font-weight:900;color:var(--muted);border-bottom:2px solid var(--red)}
 .daily-head span:not(:first-child),.daily-num{text-align:center}
 .daily-row{border-bottom:1px solid var(--line)}
 .daily-row:last-child{border-bottom:0}
-.daily-day{font-weight:800}
-.daily-day small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
-.daily-num{font-family:Cairo;font-size:1.5rem;font-weight:900;line-height:1.2}
+.daily-day{font-weight:800;min-width:0}
+.daily-day small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.daily-num{font-family:Cairo;font-size:1.35rem;font-weight:900;line-height:1.2;min-width:0}
 .daily-num.visitors{color:var(--red)}
 .daily-num.downloads{color:var(--gold-dark)}
+.daily-num.registrations{color:var(--ink)}
+.daily-num.predictions{color:var(--red-dark)}
 .daily-row.total{border-top:3px solid var(--gold);box-shadow:inset 0 3px 0 -1px var(--red);background:var(--surface2);border-radius:0 0 12px 12px}
 .daily-row.total .daily-day{font-family:Cairo;font-weight:900}
-@media (prefers-color-scheme:dark){.daily-num.downloads{color:var(--gold)}.daily-num.visitors{color:var(--red-bright)}}
+@media (prefers-color-scheme:dark){.daily-num.downloads{color:var(--gold)}.daily-num.visitors{color:var(--red-bright)}.daily-num.predictions{color:#ffb3b8}}
 .stats-note{margin-top:13px;color:var(--muted);font-size:.87rem}
-@media(max-width:420px){.stat-num{font-size:2.25rem}.stat-tile.hero .stat-num{font-size:2.9rem}.stat-tile.hero.daily-hero .stat-num{font-size:2.65rem}.daily-num{font-size:1.3rem}}
+@media(max-width:420px){.stat-num{font-size:2.25rem}.stat-tile.hero .stat-num{font-size:2.9rem}.stat-tile.hero.daily-hero .stat-num{font-size:2.65rem}.stats-card{padding:16px 12px}.daily-wrap{padding:12px 8px 4px}.daily-head,.daily-row{grid-template-columns:minmax(64px,1.3fr) repeat(4,minmax(38px,1fr));gap:4px}.daily-head{font-size:.72rem}.daily-head span{overflow-wrap:anywhere}.daily-day{font-size:.88rem}.daily-day small{font-size:.72rem}.daily-num{font-size:1.18rem}}
+@media(max-width:360px){.daily-head{font-size:.68rem}.daily-day{font-size:.82rem}.daily-num{font-size:1.08rem}}
 
 
 /* ---------- أغاني المكشّخين ---------- */
@@ -3115,8 +3118,8 @@ img{max-width:100%}
       <div class="stat-tile"><div class="stat-num" id="statSuggestions">0</div><div class="stat-lbl">الاقتراحات</div><div class="stat-sub">صندوق الاقتراحات</div></div>
     </div>
     <div class="daily-wrap">
-      <p class="daily-title">الزوار والتحميلات والتثبيتات — آخر 7 أيام بالأرقام</p>
-      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span></div>
+      <p class="daily-title">الزوار والتحميلات والتثبيتات والتسجيلات والتوقعات — آخر 7 أيام بالأرقام</p>
+      <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span><span>التسجيلات</span><span>التوقعات</span></div>
       <div id="statDaily"></div>
     </div>
     <p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّادا اليوم يبدآن من <b>الصفر</b> عند منتصف الليل بتوقيت تونس، والمجاميع منذ الإطلاق محفوظة ولا تُمسح. الأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
@@ -4334,6 +4337,18 @@ function sbCountRows(table){
   return sbFetch("/rest/v1/"+table+"?select=id&limit=10000")
     .then(function(rows){return (rows||[]).length});
 }
+function sbAddCreatedCounts(rows,days,field){
+  if(!Array.isArray(rows))return;
+  var byKey={};
+  days.forEach(function(day){byKey[day.key]=day});
+  rows.forEach(function(row){
+    if(!row||!row.created_at)return;
+    var created=new Date(row.created_at);
+    if(isNaN(created.getTime()))return;
+    var day=byKey[sbDayKey(created)];
+    if(day)day[field]++;
+  });
+}
 function syncOwnerStats(){
   var box=$("#ownerStats");if(!box)return;
   if(!isOwnerAccount()){box.hidden=true;return}
@@ -4342,7 +4357,9 @@ function syncOwnerStats(){
   return Promise.allSettled([
     sbCountRows("profiles"),sbCountRows("votes"),
     sbCountRows("predictions"),sbCountRows("suggestions"),
-    sbFetch("/rest/v1/events?select=kind,day&limit=10000")
+    sbFetch("/rest/v1/events?select=kind,day&limit=10000"),
+    sbFetch("/rest/v1/profiles?select=created_at&limit=10000"),
+    sbFetch("/rest/v1/predictions?select=created_at&limit=10000")
   ]).then(function(r){
     set("#statRegistered",r[0].status==="fulfilled"?r[0].value:0);
     set("#statVotes",r[1].status==="fulfilled"?r[1].value:0);
@@ -4356,7 +4373,8 @@ function syncOwnerStats(){
     for(var i=6;i>=0;i--){
       var day=sbDayOffset(today,-i);
       days.push({key:day.key,label:labels[day.weekday],
-        sub:day.day+" "+months[day.month-1]+(i===0?" — اليوم":""),v:0,dl:0});
+        sub:day.day+" "+months[day.month-1]+(i===0?" — اليوم":""),
+        v:0,dl:0,reg:0,pred:0});
     }
     (events||[]).forEach(function(e){
       if(e.kind==="visit"){visits++;if(e.day===today)visitsToday++}
@@ -4373,20 +4391,29 @@ function syncOwnerStats(){
         }
       });
     });
+    /* Daily registrations/predictions use created_at in Tunis time.
+       Their separate total counters above still come from row counts,
+       so a failed date fetch cannot break those totals. */
+    if(r[5].status==="fulfilled")sbAddCreatedCounts(r[5].value,days,"reg");
+    if(r[6].status==="fulfilled")sbAddCreatedCounts(r[6].value,days,"pred");
     set("#statVisitsToday",visitsToday);
     set("#statVisitsTotal",visits);
     set("#statDownloadsToday",downloadsAndInstallsToday);
     set("#statDownloadsTotal",downloadsAndInstalls);
-    var tv=0,td=0,html="";
+    var tv=0,td=0,tr=0,tp=0,html="";
     days.slice().reverse().forEach(function(x){
-      tv+=x.v;td+=x.dl;
+      tv+=x.v;td+=x.dl;tr+=x.reg;tp+=x.pred;
       html+='<div class="daily-row"><span class="daily-day">'+x.label+
         '<small>'+x.sub+'</small></span><span class="daily-num visitors">'+x.v+
-        '</span><span class="daily-num downloads">'+x.dl+'</span></div>';
+        '</span><span class="daily-num downloads">'+x.dl+
+        '</span><span class="daily-num registrations">'+x.reg+
+        '</span><span class="daily-num predictions">'+x.pred+'</span></div>';
     });
     html+='<div class="daily-row total"><span class="daily-day">مجموع آخر 7 أيام</span>'+
       '<span class="daily-num visitors">'+tv+'</span>'+
-      '<span class="daily-num downloads">'+td+'</span></div>';
+      '<span class="daily-num downloads">'+td+'</span>'+
+      '<span class="daily-num registrations">'+tr+'</span>'+
+      '<span class="daily-num predictions">'+tp+'</span></div>';
     var daily=$("#statDaily");if(daily)daily.innerHTML=html;
     if(!events){
       var note=$("#statNote");

@@ -681,6 +681,18 @@ details .body{padding:0 18px 18px}
 @media(prefers-reduced-motion:reduce){.songs-radio i{animation:none}}
 html[data-theme="historic"] .songs-radio{border-color:#fff;background:rgba(255,255,255,.14)}
 html[data-theme="historic"] .songs-radio i{background:#fff}
+.songs-ident{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border:1.5px solid var(--gold);border-radius:14px;background:rgba(0,0,0,.38)}
+.songs-ident-text{flex:1;min-width:0}
+.songs-ident-text strong{display:block;font-family:Cairo;font-size:1.02rem;line-height:1.45;color:#fff}
+.songs-ident-text small{display:block;margin-top:3px;color:#f4e7c3;font-weight:700;line-height:1.55}
+.songs-ident-play{flex:0 0 auto;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(145deg,var(--red-bright),#7a0714);color:#fff;font-family:Cairo;font-weight:900;padding:11px 15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.songs-ident-play:active{transform:scale(.98)}
+.songs-ident-toggle{display:flex;align-items:center;gap:7px;margin-top:9px;color:#f4e7c3;font-weight:800;font-size:.88rem;cursor:pointer}
+.songs-ident-toggle input{width:18px;height:18px;accent-color:var(--gold)}
+html[data-theme="historic"] .songs-ident{border-color:#fff;background:rgba(255,255,255,.12)}
+html[data-theme="historic"] .songs-ident-play{border-color:#fff;background:linear-gradient(145deg,#0a6b32,#063d1c)}
+html[data-theme="historic"] .songs-ident-text small,html[data-theme="historic"] .songs-ident-toggle{color:#eafff1}
+@media(max-width:430px){.songs-ident{align-items:flex-start}.songs-ident-play{padding:10px 12px}}
 .song-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
 .song-filters::-webkit-scrollbar{display:none}
 .song-chip{flex:0 0 auto;border:1.5px solid var(--gold);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:900;cursor:pointer}
@@ -2835,6 +2847,15 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <div class="songs-radio"><i aria-hidden="true"></i>إذاعة داخلية متواصلة</div>
       <h3>غنّي مع الفيراج</h3>
       <p>اختر أغنية واسمعها MP3 صوتًا فقط داخل التطبيق، وخلّي صوت المكشّخين يعلى قبل بيترو. الإذاعة متواصلة من أغنية لأغنية، وتتوقف فقط أثناء النشرة الصباحية ثم ترجع وحدها. الطريق إلى النجمة الخامسة.</p>
+      <div class="songs-ident">
+        <button class="songs-ident-play" id="identPlay" type="button" aria-label="تشغيل كلام دم وذهب: من حلم الطفولة إلى نبض المدرجات">▶ اسمع الكلام</button>
+        <div class="songs-ident-text">
+          <strong>🎙️ من حلم الطفولة إلى نبض المدرجات</strong>
+          <small>هكا نكبروا مع الترجي — نفس العبارة بصوتنا الخاص، شارة دم وذهب قبل الإذاعة، دون نسخ صوت الفيديو.</small>
+          <label class="songs-ident-toggle"><input id="identBeforeRadio" type="checkbox" checked> يشتغل الكلام قبل أول أغنية</label>
+        </div>
+        <audio id="identAudio" src="audio/dam-wa-dhahab-ident.mp3" preload="metadata"></audio>
+      </div>
     </div>
     <input class="song-search" id="songSearch" type="search" placeholder="ابحث عن أغنية…" aria-label="بحث في أغاني المكشّخين">
     <div class="song-filters" id="songFilters" role="group" aria-label="تصنيفات الأغاني">
@@ -4558,7 +4579,51 @@ var songFilter="all";
 var currentSongId=null,songPlaying=false,songObjectUrl=null,pendingSongFile=null;
 /* إذاعة داخلية متواصلة: أغنية بعد أغنية، وتتوقف فقط أثناء النشرة الصباحية */
 var radioResumeAfterNashra=false,songAutoStarted=false,radioErrorStreak=0;
+/* كلام دم وذهب: نفس عبارة الفيديو بصوتنا الخاص، شارة قبل الإذاعة */
+var identPlayedThisSession=false,identPendingSong=null,identResumeRadio=false,identResumeAfterNashra=false;
 function nashraIsPlaying(){var n=$("#nashraAudio");return !!(n&&!n.paused&&!n.ended);}
+function identAudio(){return $("#identAudio");}
+function identIsPlaying(){var a=identAudio();return !!(a&&!a.paused&&!a.ended);}
+function syncIdentUI(){
+ var btn=$("#identPlay"),a=identAudio();if(!btn)return;
+ btn.textContent=identResumeAfterNashra?"⏸ أثناء النشرة":(identIsPlaying()?"⏸ إيقاف الكلام":(a&&a.currentTime>0&&!a.ended?"▶ كمّل الكلام":"▶ اسمع الكلام"));
+}
+function finishIdent(){
+ identResumeAfterNashra=false;syncIdentUI();
+ var pending=identPendingSong;identPendingSong=null;
+ if(pending){loadSong(pending,{scroll:true,autoplay:!nashraIsPlaying()});return;}
+ if(identResumeRadio){
+   identResumeRadio=false;
+   var audio=songAudio();
+   if(currentSongId&&audio&&audio.src&&audio.paused&&!audio.ended&&!nashraIsPlaying()){
+     var promise=audio.play();
+     if(promise&&promise.catch)promise.catch(function(){songPlaying=false;syncSongUI();});
+     songPlaying=true;syncSongUI();
+   }
+ }
+}
+function playIdent(){
+ var a=identAudio();if(!a)return;
+ if(nashraIsPlaying()){
+   identResumeAfterNashra=true;syncIdentUI();
+   toast("الكلام يشتغل بعد النشرة الصباحية ★");
+   return;
+ }
+ identResumeAfterNashra=false;
+ var audio=songAudio();
+ if(currentSongId&&audio&&audio.src&&!audio.paused){
+   identResumeRadio=true;audio.pause();songPlaying=false;syncSongUI();
+ }
+ identPlayedThisSession=true;
+ var promise=a.play();
+ if(promise&&promise.catch)promise.catch(function(){syncIdentUI();finishIdent();});
+ syncIdentUI();
+}
+function stopIdent(){
+ var a=identAudio();
+ if(a){a.pause();a.currentTime=0;}
+ identPendingSong=null;identResumeRadio=false;identResumeAfterNashra=false;syncIdentUI();
+}
 function songAudio(){return $("#songAudio");}
 function fmtSongTime(sec){
  if(!isFinite(sec)||sec<0)sec=0;
@@ -4607,6 +4672,7 @@ function syncSongUI(){
 }
 function startSong(song,src,options){
  options=options||{};
+ if(identIsPlaying())stopIdent();
  var audio=songAudio();if(!audio)return;
  if(songObjectUrl&&src!==songObjectUrl){URL.revokeObjectURL(songObjectUrl);songObjectUrl=null;}
  currentSongId=song.id;
@@ -4651,6 +4717,14 @@ function playSong(song){
    syncSongUI();return;
  }
  radioErrorStreak=0;
+ var identToggle=$("#identBeforeRadio");
+ if(!identPlayedThisSession&&identToggle&&identToggle.checked&&!nashraIsPlaying()){
+   identPendingSong=song;
+   toast("🎙️ من حلم الطفولة إلى نبض المدرجات");
+   playIdent();
+   return;
+ }
+ identPendingSong=null;
  loadSong(song,{scroll:true,autoplay:!nashraIsPlaying()});
  if(nashraIsPlaying())toast("تُجهَّز «"+song.title+"» وتشتغل بعد النشرة الصباحية ★");
 }
@@ -4664,6 +4738,9 @@ function playNextRadioSong(){
  if(next)loadSong(next,{scroll:false,auto:true,autoplay:!nashraIsPlaying()});
 }
 function pauseRadioForNashra(){
+ if(identIsPlaying()){
+   identResumeAfterNashra=true;identAudio().pause();syncIdentUI();
+ }
  var audio=songAudio();
  if(currentSongId&&audio&&audio.src&&!audio.paused){
    radioResumeAfterNashra=true;
@@ -4674,6 +4751,9 @@ function pauseRadioForNashra(){
  }
 }
 function resumeRadioAfterNashra(){
+ if(identResumeAfterNashra){
+   identResumeAfterNashra=false;syncIdentUI();playIdent();return;
+ }
  if(!radioResumeAfterNashra)return;
  radioResumeAfterNashra=false;
  var audio=songAudio();
@@ -4686,6 +4766,7 @@ function resumeRadioAfterNashra(){
  syncSongUI();
 }
 function stopSong(){
+ stopIdent();
  var audio=songAudio();
  if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
  if(songObjectUrl){URL.revokeObjectURL(songObjectUrl);songObjectUrl=null;}
@@ -4756,6 +4837,7 @@ if(songToggleBtn)songToggleBtn.addEventListener("click",function(){
    return;
  }
  radioResumeAfterNashra=false;
+ if(identIsPlaying())stopIdent();
  if(audio.paused){audio.play();songPlaying=true;}
  else{audio.pause();songPlaying=false;}
  syncSongUI();
@@ -4810,6 +4892,28 @@ if(songStopBtn)songStopBtn.addEventListener("click",stopSong);
      startSong(song,songObjectUrl);
    });
  });
+})();
+var identPlayBtn=$("#identPlay");
+if(identPlayBtn)identPlayBtn.addEventListener("click",function(){
+ var a=identAudio();if(!a)return;
+ if(identIsPlaying()){a.pause();syncIdentUI();}
+ else playIdent();
+});
+var identToggleEl=$("#identBeforeRadio");
+if(identToggleEl){
+ try{identToggleEl.checked=localStorage.getItem("dw-ident-before-radio")!=="0";}catch(e){}
+ identToggleEl.addEventListener("change",function(){
+   try{localStorage.setItem("dw-ident-before-radio",identToggleEl.checked?"1":"0");}catch(e){}
+   toast(identToggleEl.checked?"🎙️ الكلام يشتغل قبل أول أغنية":"الكلام عند الضغط عليه فقط");
+ });
+}
+(function(){
+ var a=identAudio();if(!a)return;
+ a.addEventListener("play",syncIdentUI);
+ a.addEventListener("pause",syncIdentUI);
+ a.addEventListener("ended",function(){a.currentTime=0;finishIdent();});
+ a.addEventListener("error",function(){if(identPendingSong||identResumeRadio)finishIdent();else syncIdentUI();});
+ syncIdentUI();
 })();
 var quickSongsBtn=$("#quickSongs");
 if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){

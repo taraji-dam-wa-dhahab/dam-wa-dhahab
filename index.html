@@ -313,6 +313,14 @@ html[data-theme="historic"] .news-img{border-color:#1a7a3c}
 .tag.youth{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00;border:1.5px solid var(--red);box-shadow:inset 0 -3px 0 var(--red)}
 html[data-theme="historic"] .tag.youth{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c;border-color:#1a7a3c;box-shadow:inset 0 -3px 0 #1a7a3c}
 .news.youth-flash{outline:3px solid var(--gold);outline-offset:3px;transition:outline-color .3s}
+/* مرشّح الشبان: أيقونة شبان تعرض أخبار الشبان فقط، لا تصعد فقط */
+.chip[data-filter="youth"]{border-color:var(--gold);box-shadow:inset 0 -4px 0 var(--red)}
+.chip[data-filter="youth"]::before{content:"🌱";width:auto;height:auto;background:none;border:none;font-size:.95rem;line-height:1}
+.chip[data-filter="youth"][aria-pressed="true"]{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00;border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
+html[data-theme="historic"] .chip[data-filter="youth"]{border-color:#1a7a3c;box-shadow:inset 0 -4px 0 #1a7a3c}
+html[data-theme="historic"] .chip[data-filter="youth"][aria-pressed="true"]{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c;border-color:#1a7a3c;box-shadow:inset 0 -4px 0 #1a7a3c}
+/* الترويسة لاصقة وعالية: لا تختبئ الأخبار والمرشّحات تحتها عند النزول إليها */
+.filters,#newsList .news{scroll-margin-top:190px}
 .empty{display:none;text-align:center;color:var(--muted);padding:26px 10px;font-weight:700}
 
 /* ---------- quiz ---------- */
@@ -1441,6 +1449,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <button class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
     <button class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
     <button class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
+    <button class="chip" data-filter="youth" aria-pressed="false">شبان</button>
   </div>
 
   <div class="section-title"><h2>آخر الأخبار</h2><span class="hint">محدّثة في 14 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
@@ -4110,7 +4119,7 @@ var activeFilter="all";
 function applyNews(){
   var q=$("#search").value.trim(),visible=0;
   $$("#newsList .news").forEach(function(card){
-    var okSport=activeFilter==="all"||card.dataset.sport===activeFilter;
+    var okSport=activeFilter==="all"||(activeFilter==="youth"?card.dataset.youth==="1":card.dataset.sport===activeFilter);
     var okQ=!q||card.textContent.indexOf(q)>-1;
     card.style.display=(okSport&&okQ)?"":"none";
     if(okSport&&okQ)visible++;
@@ -4313,12 +4322,27 @@ if(quickAcademyBtn)quickAcademyBtn.addEventListener("click",function(){
 });
 var quickYouthBtn=$("#quickYouth");
 if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
-  var homeBtn=$('nav button[data-nav="home"]');
-  if(homeBtn)homeBtn.click();
+  /* أخبار الشبان تظهر فعلًا: نفعّل الرئيسية دون صعود ناعم ينافس النزول،
+     ثم نصفّي الأخبار على الشبان فقط وننزل إليها تحت الترويسة اللاصقة */
+  $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-home")});
+  $$("nav button").forEach(function(b){
+    if(b.dataset.nav==="home")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  var search=$("#search");if(search)search.value="";
+  var youthChip=$('.chip[data-filter="youth"]');
+  if(youthChip)youthChip.click();else applyNews();
+  toast("🌱 أخبار شبان الترجي — كرة قدم وكرة يد");
   setTimeout(function(){
     var first=document.querySelector('#newsList .news[data-youth="1"]');
-    if(first){first.scrollIntoView({behavior:"smooth",block:"start"});first.classList.add("youth-flash");setTimeout(function(){first.classList.remove("youth-flash")},2200);}
-  },380);
+    var target=document.querySelector(".filters")||first;
+    if(target){
+      var header=document.querySelector("header");
+      var offset=(header?header.offsetHeight:0)+8;
+      var y=target.getBoundingClientRect().top+window.scrollY-offset;
+      window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
+    }
+    if(first){first.classList.add("youth-flash");setTimeout(function(){first.classList.remove("youth-flash")},2200);}
+  },80);
 });
 var quickRateBtn=$("#quickRate");
 if(quickRateBtn)quickRateBtn.addEventListener("click",function(){

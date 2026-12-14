@@ -1,5 +1,5 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
-const CACHE = "dam-wa-dhahab-v48";
+const CACHE = "dam-wa-dhahab-v49";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (isPageRequest(req, url)) {
     // network-first للصفحة: أحدث نسخة دائمًا، والتخزين احتياطي دون إنترنت فقط
     event.respondWith(
-      fetch(req)
+      fetch(req.url,{cache:"no-store",credentials:"same-origin"})
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

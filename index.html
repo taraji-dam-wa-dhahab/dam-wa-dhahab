@@ -122,21 +122,26 @@ html[data-theme="historic"] .first100-card::before{background:repeating-linear-g
 html[data-theme="historic"] .first100-count{color:#fff}
 html[data-theme="historic"] .first100-badge{background:#fff;border-color:#128a3e;color:#063d1c}
 /* guest registration card: home, above the news, guests only */
-.guest-register-card{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(150deg,var(--red-dark) 0%,var(--coal) 58%);color:var(--on-dark);box-shadow:var(--shadow-lift);text-align:center}
+.guest-register-card{position:relative;overflow:hidden;margin:14px 0 16px;padding:26px 20px 22px;border:3px solid var(--gold);border-radius:26px;background:radial-gradient(circle at 85% 0,rgba(255,196,0,.32),transparent 44%),linear-gradient(150deg,var(--red-dark) 0%,var(--coal) 62%);color:var(--on-dark);box-shadow:0 20px 44px rgba(11,11,13,.45),inset 0 -5px 0 var(--red);text-align:center}
 .guest-register-card[hidden]{display:none!important}
-.guest-register-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
-.guest-register-stars{color:var(--star-on-dark);letter-spacing:.35em;font-size:1rem;text-shadow:0 1px 7px rgba(0,0,0,.45);margin-top:4px}
-.guest-register-card h2{font-family:Cairo;font-weight:900;font-size:1.55rem;margin:6px 0 6px;color:#fff}
-.guest-register-lead{color:var(--on-dark-muted);font-weight:700;line-height:1.8;margin:0 auto 12px;max-width:560px}
-.guest-register-benefits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px;padding:0;list-style:none}
-.guest-register-benefits li{border:1.5px solid rgba(255,196,0,.65);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.88rem;color:var(--gold-light);background:rgba(0,0,0,.35)}
+.guest-register-card::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.guest-register-stars{color:var(--star-on-dark);letter-spacing:.4em;font-size:1.25rem;text-shadow:0 1px 8px rgba(0,0,0,.5);margin-top:6px}
+.guest-first100-badge{display:inline-flex;align-items:center;gap:8px;margin:12px auto 4px;padding:9px 22px;border-radius:999px;border:2.5px solid #fff3b0;background:linear-gradient(160deg,#ffe066,#ffc400 55%,#e0a800);color:#241a00;font-family:Cairo;font-weight:900;font-size:1.22rem;line-height:1.3;box-shadow:0 10px 26px rgba(255,196,0,.4),inset 0 -3px 0 rgba(122,0,16,.55);animation:guestBadgePulse 1.6s ease-in-out infinite}
+@keyframes guestBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.guest-first100-badge{animation:none}}
+.guest-register-card h2{font-family:Cairo;font-weight:900;font-size:1.95rem;line-height:1.35;margin:10px 0 8px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.guest-register-lead{color:#ffe9a8;font-weight:800;font-size:1.05rem;line-height:1.85;margin:0 auto 14px;max-width:600px}
+.guest-register-benefits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px;padding:0;list-style:none}
+.guest-register-benefits li{border:1.5px solid rgba(255,196,0,.7);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.92rem;color:var(--gold-light);background:rgba(0,0,0,.4)}
 .guest-register-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.guest-register-actions .btn{flex:1 1 200px;max-width:320px;padding:14px 20px;font-size:1.08rem}
+.guest-register-actions .btn{flex:1 1 220px;max-width:360px;padding:17px 22px;font-size:1.18rem}
 .guest-register-actions .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
-.guest-register-note{color:var(--on-dark-muted);font-weight:700;font-size:.85rem;margin-top:12px}
-html[data-theme="historic"] .guest-register-card{background:linear-gradient(150deg,#0a5c2c 0%,#063d1c 58%);border-color:#fff}
+.guest-register-note{color:var(--on-dark-muted);font-weight:700;font-size:.88rem;margin-top:14px}
+@media(max-width:420px){.guest-register-card{padding:22px 15px 19px}.guest-register-card h2{font-size:1.6rem}.guest-first100-badge{font-size:1.05rem;padding:8px 17px}.guest-register-actions .btn{font-size:1.08rem;padding:15px 18px}}
+html[data-theme="historic"] .guest-register-card{background:radial-gradient(circle at 85% 0,rgba(255,255,255,.25),transparent 44%),linear-gradient(150deg,#0a5c2c 0%,#063d1c 62%);border-color:#fff}
 html[data-theme="historic"] .guest-register-card::before{background:repeating-linear-gradient(90deg,#128a3e 0 44px,#fff 44px 88px,#063d1c 88px 96px)}
 html[data-theme="historic"] .guest-register-benefits li{border-color:rgba(255,255,255,.7);color:#fff}
+html[data-theme="historic"] .guest-register-lead{color:#d8f3e0}
 /* academy news: our own design, no club crest */
 .academy-card{position:relative;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(155deg,var(--red-dark) 0%,var(--coal) 62%);color:var(--on-dark);box-shadow:var(--shadow-lift)}
 .academy-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
@@ -1371,6 +1376,23 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <span class="hc-time"><b id="heroCdDays">--</b> يوم <span id="heroCdClock">--:--:--</span></span>
     <div class="nm-chips"><span>الترجي: 6 نقاط · صدارة المجموعة</span><span>بيترو: 4 نقاط</span><span>الحضور: 29 ألفًا · رصد أولي</span></div>
   </div>
+  <section class="card guest-register-card" id="guestRegisterCard" aria-labelledby="guestRegisterTitle">
+    <div class="guest-register-stars" aria-hidden="true">★★★★★</div>
+    <div class="guest-first100-badge" aria-label="شارة أول 100 مكشخ الذهبية"><span aria-hidden="true">★</span> من أول 100 مكشّخ <span aria-hidden="true">★</span></div>
+    <h2 id="guestRegisterTitle">يا مكشّخ، بلاصتك في أول 100 تستنى فيك</h2>
+    <p class="guest-register-lead">التسجيل مجاني وفي ثوانٍ، وتبقى داخل حسابك ديما دون إعادة تسجيل. سجّل توّا وتكهّن بنتيجة الترجي × بيترو أتلتيكو يوم الجمعة وهدافها قبل ما يقفل التكهن عند الانطلاق.</p>
+    <ul class="guest-register-benefits">
+      <li>★ شارة أول 100 مكشّخ الذهبية</li>
+      <li>التكهن بالنتيجة والهداف</li>
+      <li>تصويت لاعب الجولة والشهر</li>
+      <li>اسمك في لوحات الصدارة</li>
+    </ul>
+    <div class="guest-register-actions">
+      <button class="btn yellow" id="guestRegisterBtn" type="button">سجّل توّا وخذ شارتك الذهبية ★</button>
+      <button class="btn ghost" id="guestLoginBtn" type="button">عندي حساب — دخول</button>
+    </div>
+    <p class="guest-register-note">التصفح كزائر يبقى ممكنًا، أما التكهن والتصويت فيتطلبان حسابًا حتى يظهر اسم الفائز صحيحًا.</p>
+  </section>
   <div class="switch-row">
     <div style="flex:1">
       <b>شنوّة تبدّل اليوم؟</b>
@@ -1732,22 +1754,6 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     </details>
 
     <div class="academy-foot"><span>★★★★★ الطريق إلى النجمة الخامسة يبدأ من الأكاديمية</span><span>آخر تحديث: 14 ديسمبر 2026، 18:12</span></div>
-  </section>
-  <section class="card guest-register-card" id="guestRegisterCard" aria-labelledby="guestRegisterTitle">
-    <div class="guest-register-stars" aria-hidden="true">★★★★★</div>
-    <h2 id="guestRegisterTitle">يا مكشّخ، سجّل حسابك في دم وذهب</h2>
-    <p class="guest-register-lead">التسجيل مجاني وفي ثوانٍ، وتبقى داخل حسابك ديما دون إعادة تسجيل. سجّل توّا وتكهّن بنتيجة الترجي × بيترو أتلتيكو يوم الجمعة وهدافها قبل ما يقفل التكهن عند الانطلاق.</p>
-    <ul class="guest-register-benefits">
-      <li>★ شارة أول 100 مكشّخ الذهبية</li>
-      <li>التكهن بالنتيجة والهداف</li>
-      <li>تصويت لاعب الجولة والشهر</li>
-      <li>اسمك في لوحات الصدارة</li>
-    </ul>
-    <div class="guest-register-actions">
-      <button class="btn yellow" id="guestRegisterBtn" type="button">سجّل حسابك الآن ★</button>
-      <button class="btn ghost" id="guestLoginBtn" type="button">عندي حساب — دخول</button>
-    </div>
-    <p class="guest-register-note">التصفح كزائر يبقى ممكنًا، أما التكهن والتصويت فيتطلبان حسابًا حتى يظهر اسم الفائز صحيحًا.</p>
   </section>
   <section class="card first100-card" id="first100Card" aria-labelledby="first100Title">
     <h2 id="first100Title">مسابقة أول 100 مكشّخ ★</h2>

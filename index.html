@@ -520,6 +520,20 @@ body.big-match .big-banner{display:block}
 .choice-btn[aria-pressed="true"] span{color:#4a3a00}
 .choice-btn[disabled]{opacity:.65;cursor:default}
 .branch-lb{margin-top:-4px}
+.winner-board{border-top:5px solid var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--surface) 55%)}
+.winner-row{padding:13px 4px;border-bottom:1px solid var(--line)}
+.winner-row:last-child{border-bottom:0}
+.winner-row .winner-branch{font-family:Cairo;font-weight:900;color:var(--red)}
+.winner-row .winner-name{font-family:Cairo;font-size:1.28rem;font-weight:900;line-height:1.5}
+.winner-row .winner-detail{color:var(--muted);font-size:.92rem}
+.winner-row.is-winner{background:rgba(255,196,0,.14);border:1.5px solid rgba(255,196,0,.75);border-radius:16px;padding:13px 14px;margin-top:10px}
+.home-winner{border:2px solid var(--gold);background:linear-gradient(150deg,var(--coal) 45%,var(--red-dark));color:#fff;text-align:center}
+.home-winner h2{color:var(--gold);font-size:1.45rem;font-weight:900}
+.home-winner .home-winner-stars{color:var(--gold);letter-spacing:.35em;font-size:1.05rem}
+.home-winner .winner-name{font-family:Cairo;font-size:1.3rem;font-weight:900;line-height:1.6}
+.home-winner .winner-detail{color:var(--on-dark-muted);font-size:.92rem}
+.home-winner .btn{margin-top:12px}
+.lb-row .you-chip{background:var(--red);color:#fff;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:900;white-space:nowrap}
 .home-branch-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .home-branch-points span{background:rgba(255,255,255,.08);border:1px solid rgba(255,196,0,.4);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.89rem}
 .home-branch-points b{color:var(--gold);font-family:Cairo}
@@ -1519,6 +1533,12 @@ img{max-width:100%}
     <span class="hc-time"><b id="heroCdDays">--</b> يوم <span id="heroCdClock">--:--:--</span></span>
     <div class="nm-chips"><span>الترجي: 6 نقاط · صدارة المجموعة</span><span>بيترو: 4 نقاط</span><span>الحضور: 29 ألفًا · رصد أولي</span></div>
   </div>
+  <section class="card home-winner" id="homeWinnerCard" hidden aria-live="polite" aria-label="فائز التكهن">
+    <div class="home-winner-stars" aria-hidden="true">★★★★★</div>
+    <h2>🏆 فائز التكهن</h2>
+    <div id="homeWinnerList"></div>
+    <button type="button" class="btn yellow" id="homeWinnerBtn">شوف لوحة الصدارة</button>
+  </section>
   <section class="card guest-register-card" id="guestRegisterCard" aria-labelledby="guestRegisterTitle">
     <div class="guest-register-stars" aria-hidden="true">★★★★★</div>
     <div class="guest-first100-badge" aria-label="شارة أول 100 مكشخ الذهبية"><span aria-hidden="true">★</span> من أول 100 مكشّخ <span aria-hidden="true">★</span></div>
@@ -2477,6 +2497,12 @@ img{max-width:100%}
     </div>
   </article>
 
+  <div class="section-title" style="margin-top:4px"><h2>🏆 فائز التكهن</h2><span class="hint">يظهر الاسم تلقائيًا</span></div>
+  <div class="card winner-board" id="winnerBoard" aria-live="polite">
+    <p class="small muted">بعد نهاية المباراة وإدخال نتيجتها الرسمية، يُحسب كل تكهن تلقائيًا ويظهر اسم صاحب أعلى نقاط هنا وفي الرئيسية ولوحة الصدارة. عند التعادل تظهر أسماء الفائزين كلهم.</p>
+    <div id="winnerBoardList"></div>
+  </div>
+
   <div class="section-title" style="margin-top:4px"><h2>التكهن — كل فرع وحده</h2><span class="hint">بطاقة ونقاط ولوحة صدارة مستقلة لكل فرع</span></div>
   <p class="muted small" style="margin-bottom:6px">لكل فرع تكهّنه الخاص ونقاطه الخاصة ولوحة صدارته الخاصة — نقاط كرة القدم لا تختلط بنقاط كرة اليد أو الكرة الطائرة، وتظهر المباراة القادمة المؤكدة لكل فرع.</p>
 
@@ -2536,10 +2562,9 @@ img{max-width:100%}
     <div class="predict-actions">
       <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن كرة القدم</button>
       <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
-    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
+    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة ويظهر اسم الفائز تلقائيًا.</p>
   </article>
   <div class="card branch-lb" data-lb-card="football">
     <div class="row"><b class="display">لوحة صدارة كرة القدم</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
@@ -2576,10 +2601,9 @@ img{max-width:100%}
     <div class="predict-actions">
       <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن كرة اليد</button>
       <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
-    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
+    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة ويظهر اسم الفائز تلقائيًا.</p>
   </article>
   <div class="card branch-lb" data-lb-card="handball">
     <div class="row"><b class="display">لوحة صدارة كرة اليد</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
@@ -2619,10 +2643,9 @@ img{max-width:100%}
     <div class="predict-actions">
       <button type="button" class="btn yellow" data-act="confirm">تأكيد تكهن الكرة الطائرة</button>
       <button type="button" class="btn ghost" data-act="edit" style="display:none">تعديل التكهن</button>
-      <button type="button" class="btn ghost" data-act="simulate" style="display:none">احتساب النقاط</button>
     </div>
     <div class="predict-summary" data-summary aria-live="polite"></div>
-    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة.</p>
+    <p class="small muted" style="margin-top:12px;position:relative;z-index:1">يُقفل التكهن عند انطلاق المباراة، ويمكنك تعديله قبل القفل. تُحتسب النقاط بعد نهاية المباراة ويظهر اسم الفائز تلقائيًا.</p>
   </article>
   <div class="card branch-lb" data-lb-card="volleyball">
     <div class="row"><b class="display">لوحة صدارة الكرة الطائرة</b><span class="spacer"></span><span class="small muted">تبدأ من الصفر</span></div>
@@ -2645,6 +2668,7 @@ img{max-width:100%}
       <li><b>كرة اليد:</b> عدد أهداف الترجي — «فوق 30 هدفًا» أو «30 هدفًا أو أقل» (الحدّ 30.5، فلا تعادل)، والاختيار الصحيح 5 نقاط.</li>
       <li><b>الكرة الطائرة:</b> نتيجة الأشواط (3–0 أو 3–1 أو 3–2 للترجي أو للمنافس) — نتيجة دقيقة 10 نقاط، والفائز الصحيح فقط 3.</li>
       <li>تكهن واحد لكل مباراة في كل فرع، يُقفل عند انطلاقها، والتعديل ممكن قبل القفل فقط.</li>
+      <li>بعد إدخال النتيجة الرسمية يُحسب كل تكهن تلقائيًا، ويظهر اسم الفائز — أو الفائزين عند التعادل — في بطاقة «فائز التكهن» وفي الرئيسية ولوحة الصدارة.</li>
       <li>النقاط للمتعة والترتيب بين الجمهور فقط: لا مال ولا جوائز مالية ولا مراهنة.</li>
     </ul>
   </div>
@@ -3758,6 +3782,160 @@ var SB_MATCH_IDS={
   handball:"handball-2026-12-18-jemmal",
   volleyball:"volleyball-2026-12-next"
 };
+
+/* ===== Prediction settlement: official result -> automatic winner =====
+   The hourly/editorial update only enters the OFFICIAL result here;
+   scoring, personal points, leaderboards and the winner's name are then
+   computed automatically from every saved prediction. Never invent a
+   result: leave result:null until the official score is known.
+   Result formats:
+     football:   {home:2,away:1,scorers:["يوسف البلايلي"],ownGoal:false}
+     handball:   {goals:32}              (Taraji goals only)
+     volleyball: {home:3,away:1}         (sets, Taraji first)
+   When moving to the next match, move the settled entry into
+   PREDICTION_RESULTS (keyed by match_id) so season points and the last
+   winner keep working, then point SB_MATCH_IDS / PREDICTION_MATCHES at
+   the new match with result:null. */
+var PREDICTION_MATCHES={
+  football:{branch:"football",branchLabel:"كرة القدم",matchId:SB_MATCH_IDS.football,
+    label:"الترجي × بيترو أتلتيكو",kickoff:"2026-12-18T20:00:00+01:00",result:null},
+  handball:{branch:"handball",branchLabel:"كرة اليد",matchId:SB_MATCH_IDS.handball,
+    label:"نادي كرة اليد بجمال × الترجي",kickoff:"2026-12-18T18:00:00+01:00",result:null},
+  volleyball:{branch:"volleyball",branchLabel:"الكرة الطائرة",matchId:SB_MATCH_IDS.volleyball,
+    label:"الترجي × المنافس",kickoff:null,result:null}
+};
+var PREDICTION_RESULTS={};
+var predictionWinners={football:null,handball:null,volleyball:null};
+var predictionWinnersLoaded=false;
+function predictionMatch(branch){return PREDICTION_MATCHES[branch]||null}
+function predictionMatchById(matchId){
+  var branch,current=null;
+  for(branch in PREDICTION_MATCHES)
+    if(PREDICTION_MATCHES[branch].matchId===matchId)
+      current=PREDICTION_MATCHES[branch];
+  var archived=PREDICTION_RESULTS[matchId]||null;
+  if(current&&current.result)return current;
+  if(archived&&archived.result)return archived;
+  return current||archived;
+}
+function predictionSettledMatches(branch){
+  var out=[],seen={},m=PREDICTION_MATCHES[branch];
+  if(m&&m.result){out.push(m);seen[m.matchId]=true}
+  Object.keys(PREDICTION_RESULTS).forEach(function(id){
+    var r=PREDICTION_RESULTS[id];
+    if(r&&r.branch===branch&&r.result&&!seen[r.matchId||id])out.push(r);
+  });
+  return out.sort(function(a,b){
+    return new Date(b.kickoff||0)-new Date(a.kickoff||0)});
+}
+function predictionHasSettled(){
+  return Object.keys(PREDICTION_MATCHES).some(function(branch){
+    return predictionSettledMatches(branch).length>0});
+}
+function predictionLocked(branch){
+  var m=predictionMatch(branch);
+  if(!m)return false;
+  if(m.result)return true;
+  return !!(m.kickoff&&Date.now()>=new Date(m.kickoff).getTime());
+}
+function predictionScore(branch,payload,result){
+  if(!payload||!result)return null;
+  if(branch==="football"){
+    var ph=Number(payload.home),pa=Number(payload.away);
+    var rh=Number(result.home),ra=Number(result.away);
+    if(!isFinite(ph)||!isFinite(pa)||!isFinite(rh)||!isFinite(ra))return null;
+    var exact=ph===rh&&pa===ra;
+    var winnerOk=Math.sign(ph-pa)===Math.sign(rh-ra);
+    var scorers=result.scorers||[];
+    var scorerOk=false;
+    if(payload.scorer==="لا هدف للترجي")scorerOk=rh===0;
+    else if(payload.scorer==="هدف عكسي / لاعب من المنافس")
+      scorerOk=!!result.ownGoal;
+    else scorerOk=scorers.indexOf(payload.scorer)>-1;
+    return {points:(exact?10:(winnerOk?3:0))+(scorerOk?5:0),
+            exact:exact,correct:exact||winnerOk,scorerOk:scorerOk};
+  }
+  if(branch==="handball"){
+    var goals=Number(result.goals);
+    if(!isFinite(goals)||(payload.choice!=="over"&&payload.choice!=="under"))
+      return null;
+    var correct=(payload.choice==="over")===(goals>30.5);
+    return {points:correct?5:0,exact:correct,correct:correct,scorerOk:false};
+  }
+  if(branch==="volleyball"){
+    var parts=String(payload.choice||"").split("-").map(Number);
+    var vh=Number(result.home),va=Number(result.away);
+    if(parts.length!==2||!isFinite(parts[0])||!isFinite(parts[1])||
+       !isFinite(vh)||!isFinite(va))return null;
+    var exactV=parts[0]===vh&&parts[1]===va;
+    var winnerV=(parts[0]>parts[1])===(vh>va);
+    return {points:exactV?10:(winnerV?3:0),exact:exactV,
+            correct:exactV||winnerV,scorerOk:false};
+  }
+  return null;
+}
+function predictionPayloadText(branch,payload){
+  if(!payload)return "";
+  if(branch==="football")
+    return "الترجي "+payload.home+" – "+payload.away+" المنافس · الهداف: "+payload.scorer;
+  if(branch==="handball")
+    return "أهداف الترجي: "+(payload.choice==="over"?"فوق 30 هدفًا":"30 هدفًا أو أقل");
+  var parts=String(payload.choice||"").split("-");
+  return "الأشواط: الترجي "+parts[0]+" – "+parts[1]+" المنافس";
+}
+function predictionResultText(branch,result){
+  if(!result)return "";
+  if(branch==="football")
+    return "النتيجة الرسمية: الترجي "+result.home+" – "+result.away+" المنافس"+
+      ((result.scorers&&result.scorers.length)?
+        " · هدافو الترجي: "+result.scorers.join("، "):"");
+  if(branch==="handball")
+    return "النتيجة الرسمية: سجّل الترجي "+result.goals+" هدفًا";
+  return "النتيجة الرسمية: الترجي "+result.home+" – "+result.away+" المنافس بالأشواط";
+}
+function predictionRowPoints(row){
+  var m=row?predictionMatchById(row.match_id):null;
+  if(m&&m.result){
+    var s=predictionScore(m.branch,row.payload,m.result);
+    return s?s.points:0;
+  }
+  return Number(row&&row.points)||0;
+}
+function predictionRowDate(row){
+  var m=row?predictionMatchById(row.match_id):null;
+  if(m&&m.result&&m.kickoff)return new Date(m.kickoff);
+  return row&&row.created_at?new Date(row.created_at):new Date();
+}
+function predictionFanName(uid){
+  var pr=sbProfiles[uid];
+  return pr?(pr.display_name+" (@"+pr.username+")"):"مكشّخ";
+}
+function computePredictionWinners(rows){
+  rows=rows||[];
+  Object.keys(PREDICTION_MATCHES).forEach(function(branch){
+    var settled=predictionSettledMatches(branch);
+    if(!settled.length){predictionWinners[branch]=null;return}
+    var match=settled[0];
+    var scored=rows.filter(function(r){
+      return r.branch===branch&&r.match_id===match.matchId;
+    }).map(function(r){
+      var s=predictionScore(branch,r.payload,match.result);
+      return {user_id:r.user_id,name:predictionFanName(r.user_id),
+              points:s?s.points:0,payload:r.payload,
+              created_at:r.created_at||""};
+    });
+    var maxPoints=scored.reduce(function(mx,e){
+      return Math.max(mx,e.points)},0);
+    var entries=maxPoints>0?scored.filter(function(e){
+      return e.points===maxPoints;
+    }).sort(function(a,b){
+      return String(a.created_at).localeCompare(String(b.created_at))}):[];
+    predictionWinners[branch]={branch:branch,match:match,entries:entries,
+      maxPoints:maxPoints,total:scored.length};
+  });
+  predictionWinnersLoaded=true;
+  return predictionWinners;
+}
 function sbSavePrediction(branch){
   return sbEnsureFresh().then(function(){
     return sbFetch("/rest/v1/predictions?on_conflict=user_id,match_id",{
@@ -3785,11 +3963,47 @@ function sbApplyPrediction(branch,row){
     $$("[data-volley-choice]").forEach(function(x){
       x.setAttribute("aria-pressed",String(x.dataset.volleyChoice===p.choice))});
   }
+  b.predictionRow=row;
   lockControls(branch,true);
+  var match=predictionMatch(branch);
+  if(match&&match.result){
+    showActions(branch,"settled");
+    var score=predictionScore(branch,p,match.result);
+    var pts=score?score.points:0;
+    var win=predictionWinners[branch];
+    var isWinner=!!(win&&account&&win.entries.some(function(e){
+      return e.user_id===account.id}));
+    setSummary(branch,
+      (isWinner?'<span class="big">🏆 مبروك يا مكشّخ — أنت فائز تكهن '+b.label+' ★</span><br>':
+        '<span class="big">حُسم تكهن '+b.label+'</span><br>')+
+      esc(predictionResultText(branch,match.result))+'<br>'+
+      'تكهنك: '+esc(predictionPayloadText(branch,p))+'<br>'+
+      '<b>نقاطك من هذه المباراة: '+pts+' نقطة</b>'+
+      (win&&win.entries.length&&!isWinner?
+        '<br><span class="small">🏆 الفائز: '+
+        esc(win.entries.map(function(e){return e.name}).join(" · "))+
+        ' ('+win.maxPoints+' نقطة)</span>':""));
+    return;
+  }
+  if(predictionLocked(branch)){
+    showActions(branch,"locked");
+    setSummary(branch,'<span class="big">تكهنك في '+b.label+' مقفل 🔒</span><br>'+
+      predictionText(branch)+
+      '<br><span class="small">انطلقت المباراة وقُفل التكهن. بعد النتيجة الرسمية تُحسب نقاطك ويظهر اسم الفائز تلقائيًا.</span>');
+    return;
+  }
   showActions(branch,"confirmed");
   setSummary(branch,'<span class="big">تكهنك في '+b.label+' محفوظ ✓</span><br>'+
     predictionText(branch)+
-    '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق.</span>');
+    '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق. بعد النتيجة الرسمية يظهر اسم الفائز تلقائيًا.</span>');
+}
+function refreshSettledPredictionSummaries(){
+  if(typeof branches==="undefined")return;
+  Object.keys(branches).forEach(function(branch){
+    var b=branches[branch],match=predictionMatch(branch);
+    if(b.predictionRow&&match&&match.result)
+      sbApplyPrediction(branch,b.predictionRow);
+  });
 }
 function sbLoadMyPredictions(){
   if(!account)return Promise.resolve();
@@ -3799,7 +4013,7 @@ function sbLoadMyPredictions(){
       branches[branch].points=0;branches[branch].awarded=0;
     });
     (rows||[]).forEach(function(r){
-      if(branches[r.branch])branches[r.branch].points+=(r.points||0);
+      if(branches[r.branch])branches[r.branch].points+=predictionRowPoints(r);
     });
     (rows||[]).forEach(function(r){
       if(branches[r.branch]&&r.match_id===SB_MATCH_IDS[r.branch])
@@ -3809,31 +4023,46 @@ function sbLoadMyPredictions(){
   });
 }
 function sbLoadLeaderboards(){
-  return Promise.all([
-    sbLoadProfiles(),
-    sbFetch("/rest/v1/predictions?select=user_id,branch,points,created_at&limit=10000")
-  ]).then(function(res){
+  var settled=predictionHasSettled();
+  var columns=settled?
+    "user_id,branch,match_id,payload,points,created_at":
+    "user_id,branch,match_id,points,created_at";
+  var fetchRows=sbFetch("/rest/v1/predictions?select="+columns+"&limit=10000")
+   .catch(function(err){
+     /* If payloads are not readable, keep the old points leaderboard
+        working instead of breaking the whole screen. */
+     if(!settled)throw err;
+     return sbFetch("/rest/v1/predictions?select=user_id,branch,match_id,points,created_at&limit=10000");
+   });
+  return Promise.all([sbLoadProfiles(),fetchRows]).then(function(res){
     var rows=res[1]||[],now=new Date();
     var weekAgo=new Date(now-7*86400000),monthAgo=new Date(now-30*86400000);
+    computePredictionWinners(rows);
     Object.keys(branches).forEach(function(branch){
       ["week","month","season"].forEach(function(period){
-        var totals={};
+        var totals={},firstAt={};
         rows.forEach(function(r){
           if(r.branch!==branch)return;
-          var t=r.created_at?new Date(r.created_at):now;
+          var t=predictionRowDate(r);
           if(period==="week"&&t<weekAgo)return;
           if(period==="month"&&t<monthAgo)return;
-          if(account&&r.user_id===account.id)return;
-          totals[r.user_id]=(totals[r.user_id]||0)+(r.points||0);
+          totals[r.user_id]=(totals[r.user_id]||0)+predictionRowPoints(r);
+          if(!firstAt[r.user_id]||t<firstAt[r.user_id])firstAt[r.user_id]=t;
         });
         lbData[branch][period]=Object.keys(totals).map(function(uid){
-          var pr=sbProfiles[uid];
-          var name=pr?(pr.display_name+" (@"+pr.username+")"):"مكشّخ";
-          return [esc(name)+sbFirst100BadgeHtml(uid),totals[uid]];
-        }).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+          return [esc(predictionFanName(uid))+sbFirst100BadgeHtml(uid),
+                  totals[uid],uid,firstAt[uid]];
+        }).sort(function(a,b){
+          return (b[1]-a[1])||(a[3]-b[3]);
+        }).slice(0,10);
+        if(period==="season"&&account&&typeof branches!=="undefined")
+          branches[branch].points=totals[account.id]||0;
       });
       renderLeaderboard(branch);
     });
+    if(typeof syncPoints==="function")syncPoints();
+    if(typeof renderWinnerBoard==="function")renderWinnerBoard();
+    refreshSettledPredictionSummaries();
   });
 }
 function sbParseSuggestion(row){
@@ -5022,14 +5251,9 @@ renderScorerList();
    less (30.5 line, correct = 5). Volleyball: set score (exact 10, winner 3).
    Points are for fun and ranking only — no money. */
 var branches={
-  football:{label:"كرة القدم",points:0,awarded:0,prediction:null,simulated:false,home:2,away:1},
-  handball:{label:"كرة اليد",points:0,awarded:0,prediction:null,simulated:false,choice:"over"},
-  volleyball:{label:"الكرة الطائرة",points:0,awarded:0,prediction:null,simulated:false,choice:"3-1"}
-};
-var simResult={
-  football:{home:2,away:1,scorer:"يوسف البلايلي"},
-  handball:{goals:32},
-  volleyball:{home:3,away:1}
+  football:{label:"كرة القدم",points:0,awarded:0,prediction:null,home:2,away:1},
+  handball:{label:"كرة اليد",points:0,awarded:0,prediction:null,choice:"over"},
+  volleyball:{label:"الكرة الطائرة",points:0,awarded:0,prediction:null,choice:"3-1"}
 };
 function branchCard(branch){return $('[data-branch-card="'+branch+'"]')}
 function syncPoints(){
@@ -5052,11 +5276,12 @@ function showActions(branch,state){
   var edit=$('[data-act="edit"]',card);
   edit.style.display=state==="open"?"none":"";
   edit.textContent=state==="done"?"تكهن جديد":"تعديل التكهن";
-  $('[data-act="simulate"]',card).style.display=state==="confirmed"?"":"none";
+  if(state==="locked"||state==="settled")edit.style.display="none";
 }
 function resetBranch(branch){
+  if(predictionLocked(branch))return;
   var b=branches[branch];
-  b.points-=b.awarded;b.awarded=0;b.prediction=null;b.simulated=false;
+  b.points-=b.awarded;b.awarded=0;b.prediction=null;b.predictionRow=null;b.simulated=false;
   var s=$("[data-summary]",branchCard(branch));
   s.className="predict-summary";s.innerHTML="";
   lockControls(branch,false);
@@ -5073,6 +5298,11 @@ function predictionText(branch){
   return 'الأشواط: الترجي <b>'+parts[0]+' – '+parts[1]+'</b> المنافس';
 }
 function confirmBranch(branch,btn){
+  if(predictionLocked(branch)){
+    lockControls(branch,true);showActions(branch,"locked");
+    toast("قُفل تكهن "+branches[branch].label+" عند انطلاق المباراة — يظهر اسم الفائز تلقائيًا بعد النتيجة الرسمية");
+    return;
+  }
   if(!requireAccount("تأكيد التكهن",btn))return;
   var b=branches[branch];
   if(branch==="football")
@@ -5084,7 +5314,7 @@ function confirmBranch(branch,btn){
   markChallenge("predict");
   setSummary(branch,'<span class="big">تكهنك في '+b.label+' محفوظ ✓</span><br>'+
     predictionText(branch)+
-    '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق. تُحتسب نقاط '+b.label+'.</span>');
+    '<br><span class="small">يمكنك تعديله قبل انطلاق المباراة، ويُقفل عند الانطلاق. بعد النتيجة الرسمية تُحسب نقاطك ويظهر اسم الفائز تلقائيًا.</span>');
   toast("حُفظ تكهنك في "+b.label+" — بالتوفيق يا مكشّخ");
   sbSavePrediction(branch).then(function(){
     sbLoadLeaderboards().catch(function(){});
@@ -5092,57 +5322,17 @@ function confirmBranch(branch,btn){
     toast(sbArabicError(err,"تعذّر حفظ التكهن في قاعدة البيانات — حاول تأكيده مجددًا."));
   });
 }
-function simulateBranch(branch){
-  var b=branches[branch];
-  if(!b.prediction||b.simulated)return;
-  b.simulated=true;
-  var sim=simResult[branch],detail="",max=0;
-  if(branch==="football"){
-    max=15;
-    var exact=b.prediction.home===sim.home&&b.prediction.away===sim.away;
-    var winnerOk=Math.sign(b.prediction.home-b.prediction.away)===Math.sign(sim.home-sim.away);
-    var scorerOk=b.prediction.scorer===sim.scorer;
-    b.awarded=(exact?10:(winnerOk?3:0))+(scorerOk?5:0);
-    detail='<span class="big">نتيجة المباراة: الترجي '+sim.home+' – '+sim.away+' المنافس</span><br>'+
-      'تكهنك: '+b.prediction.home+' – '+b.prediction.away+' · الهداف المتكهن به: '+b.prediction.scorer+
-      '<br>هداف المباراة: '+sim.scorer+
-      '<br>'+(exact?'نتيجة دقيقة تمامًا: <b>+10 نقاط</b>':(winnerOk?'الفائز الصحيح: <b>+3 نقاط</b>':'النتيجة لم تصب: <b>0 نقطة</b>'))+
-      (scorerOk?' · الهداف الصحيح: <b>+5 نقاط</b>':' · الهداف لم يصب: <b>+0</b>');
-  }else if(branch==="handball"){
-    max=5;
-    var over=sim.goals>30.5;
-    var correct=(b.prediction.choice==="over")===over;
-    b.awarded=correct?5:0;
-    detail='<span class="big">نتيجة المباراة: سجّل الترجي '+sim.goals+' هدفًا</span><br>'+
-      'تكهنك: '+(b.prediction.choice==="over"?"فوق 30 هدفًا":"30 هدفًا أو أقل")+
-      ' — و'+sim.goals+' هدفًا يعني «'+(over?"فوق 30":"30 أو أقل")+'» (الحدّ الفاصل 30.5).'+
-      '<br>'+(correct?'اختيار صحيح: <b>+5 نقاط</b>':'اختيار خاطئ: <b>0 نقطة</b>');
-  }else{
-    max=10;
-    var parts=b.prediction.choice.split("-").map(Number);
-    var exactV=parts[0]===sim.home&&parts[1]===sim.away;
-    var winnerV=(parts[0]>parts[1])===(sim.home>sim.away);
-    b.awarded=exactV?10:(winnerV?3:0);
-    detail='<span class="big">نتيجة المباراة: الترجي '+sim.home+' – '+sim.away+' المنافس بالأشواط</span><br>'+
-      'تكهنك: '+parts[0]+' – '+parts[1]+
-      '<br>'+(exactV?'نتيجة أشواط دقيقة: <b>+10 نقاط</b>':(winnerV?'الفائز الصحيح: <b>+3 نقاط</b>':'النتيجة لم تصب: <b>0 نقطة</b>'));
-  }
-  b.points+=b.awarded;
-  showActions(branch,"done");
-  setSummary(branch,detail+
-    '<br><b>ربحت '+b.awarded+' من '+max+' نقاط — نقاطك في '+b.label+' الآن '+b.points+'.</b>'+
-    '<br><span class="small">تُحتسب النقاط بعد نهاية المباراة الفعلية.</span>');
-  syncPoints();
-  toast(b.awarded>0?("مبروك! ربحت "+b.awarded+" نقاط في "+b.label):("لا نقاط في "+b.label+" هذه المرة — جرّب المباراة القادمة"));
-}
 Object.keys(branches).forEach(function(branch){
   var card=branchCard(branch);
   $('[data-act="confirm"]',card).addEventListener("click",function(){confirmBranch(branch,this)});
   $('[data-act="edit"]',card).addEventListener("click",function(){
+    if(predictionLocked(branch)){
+      toast("قُفل التكهن عند انطلاق المباراة — لا تعديل بعد القفل");
+      return;
+    }
     resetBranch(branch);
     toast("عدّل تكهنك في "+branches[branch].label+" ثم أكّده من جديد — قبل القفل");
   });
-  $('[data-act="simulate"]',card).addEventListener("click",function(){simulateBranch(branch)});
 });
 /* football steppers */
 $$("[data-step-f]").forEach(function(btn){
@@ -5206,6 +5396,103 @@ $("#goPredict").addEventListener("click",function(){
   });
 })();
 
+
+/* winner board: the name appears automatically once the official
+   result is entered in PREDICTION_MATCHES / PREDICTION_RESULTS. */
+function winnerRowHtml(branch){
+  var match=predictionMatch(branch),win=predictionWinners[branch];
+  var shown=(win&&win.match.result)?win.match:match;
+  var head='<div class="winner-branch">'+esc(shown.branchLabel)+' · '+esc(shown.label)+'</div>';
+  if(win&&win.match.result){
+    var resultLine='<div class="winner-detail">'+
+      esc(predictionResultText(branch,win.match.result))+'</div>';
+    if(win.entries.length){
+      var names=win.entries.map(function(e){
+        return esc(e.name)+sbFirst100BadgeHtml(e.user_id)}).join(" · ");
+      var details=win.entries.map(function(e){
+        return esc(e.name)+": "+esc(predictionPayloadText(branch,e.payload));
+      }).join("<br>");
+      return '<div class="winner-row is-winner">'+head+
+        '<div class="winner-name">🏆 '+(win.entries.length>1?"الفائزون":"الفائز")+': '+names+' ★</div>'+
+        '<div class="winner-detail">'+win.maxPoints+' نقطة · '+details+'</div>'+
+        resultLine+'</div>';
+    }
+    return '<div class="winner-row">'+head+
+      '<div class="winner-name">'+(win.total?
+        "لا فائز هذه المرة — لم يصب أي تكهن":"لا تكهنات مسجلة لهذه المباراة")+'</div>'+
+      resultLine+'</div>';
+  }
+  var status;
+  if(!predictionWinnersLoaded)
+    status="يظهر اسم الفائز تلقائيًا بعد نهاية المباراة والنتيجة الرسمية.";
+  else if(predictionLocked(branch))
+    status="انطلقت المباراة وقُفل التكهن — يظهر اسم الفائز تلقائيًا فور إدخال النتيجة الرسمية.";
+  else if(match.kickoff)
+    status="التكهن مفتوح قبل انطلاق المباراة — يظهر اسم الفائز تلقائيًا بعد نهايتها والنتيجة الرسمية.";
+  else
+    status="يظهر اسم الفائز تلقائيًا بعد المباراة والنتيجة الرسمية.";
+  return '<div class="winner-row">'+head+
+    '<div class="winner-detail">'+status+'</div></div>';
+}
+function renderWinnerBoard(){
+  var list=$("#winnerBoardList");
+  if(list)
+    list.innerHTML=Object.keys(PREDICTION_MATCHES).map(winnerRowHtml).join("");
+  var home=$("#homeWinnerCard"),homeList=$("#homeWinnerList");
+  if(!home||!homeList)return;
+  var fresh=Object.keys(predictionWinners).filter(function(branch){
+    var win=predictionWinners[branch];
+    if(!win||!win.entries.length)return false;
+    if(!win.match.kickoff)return true;
+    return Date.now()-new Date(win.match.kickoff).getTime()<7*86400000;
+  });
+  home.hidden=!fresh.length;
+  if(fresh.length)
+    homeList.innerHTML=fresh.map(function(branch){
+      var win=predictionWinners[branch];
+      var names=win.entries.map(function(e){
+        return esc(e.name)+sbFirst100BadgeHtml(e.user_id)}).join(" · ");
+      return '<div class="winner-name">'+esc(win.match.branchLabel)+': '+names+' ★</div>'+
+        '<div class="winner-detail">'+esc(win.match.label)+' · '+win.maxPoints+' نقطة</div>';
+    }).join("");
+}
+function applyPredictionLockState(branch){
+  if(!predictionLocked(branch))return;
+  var b=branches[branch],match=predictionMatch(branch);
+  lockControls(branch,true);
+  if(b.prediction){showActions(branch,match.result?"settled":"locked");return}
+  showActions(branch,match.result?"settled":"locked");
+  setSummary(branch,'<span class="big">'+(match.result?
+      "حُسم تكهن "+b.label:"قُفل تكهن "+b.label+" 🔒")+'</span><br>'+
+    '<span class="small">'+(match.result?
+      esc(predictionResultText(branch,match.result))+
+        " — اسم الفائز ظاهر في بطاقة «فائز التكهن» ولوحة الصدارة.":
+      "انطلقت المباراة وقُفل التكهن. بعد النتيجة الرسمية تُحسب النقاط ويظهر اسم الفائز تلقائيًا.")+
+    '</span>');
+}
+Object.keys(branches).forEach(function(branch){
+  applyPredictionLockState(branch);
+  var match=predictionMatch(branch);
+  if(match&&match.kickoff&&!match.result){
+    var delay=new Date(match.kickoff).getTime()-Date.now();
+    if(delay>0&&delay<2147000000)
+      setTimeout(function(){
+        applyPredictionLockState(branch);
+        renderWinnerBoard();
+      },delay+1000);
+  }
+});
+renderWinnerBoard();
+var homeWinnerBtn=$("#homeWinnerBtn");
+if(homeWinnerBtn)homeWinnerBtn.addEventListener("click",function(){
+  var navBtn=$('nav button[data-nav="vote"]');
+  if(navBtn)navBtn.click();
+  setTimeout(function(){
+    var board=$("#winnerBoard");
+    if(board)board.scrollIntoView({behavior:"smooth",block:"start"});
+  },80);
+});
+
 /* leaderboards: one per branch */
 var lbData={
   football:{week:[],month:[],season:[]},
@@ -5219,12 +5506,22 @@ function renderLeaderboard(branch){
   $$("[data-lb-period]",card).forEach(function(b){
     b.setAttribute("aria-pressed",String(b.dataset.lbPeriod===lbPeriod[branch]));
   });
-  var html="";
-  lbData[branch][lbPeriod[branch]].forEach(function(row,i){
-    html+='<div class="lb-row'+(i===0?" first":"")+'"><span class="lb-rank">'+(i+1)+'</span><b>'+row[0]+'</b><span class="lb-pts">'+row[1]+' نقطة</span></div>';
+  var rows=lbData[branch][lbPeriod[branch]];
+  var topPoints=rows.length?rows[0][1]:0;
+  var html="",youListed=false;
+  rows.forEach(function(row,i){
+    var isYou=!!(account&&row[2]===account.id);
+    if(isYou)youListed=true;
+    var rank=1+rows.filter(function(r){return r[1]>row[1]}).length;
+    var isTop=topPoints>0&&row[1]===topPoints;
+    html+='<div class="lb-row'+(isTop?" first":"")+(isYou?" you":"")+'">'+
+      '<span class="lb-rank">'+(isTop?"🏆":rank)+'</span><b>'+row[0]+
+      (isYou?' <span class="you-chip">أنت</span>':"")+'</b>'+
+      '<span class="lb-pts">'+row[1]+' نقطة</span></div>';
   });
-  if(!lbData[branch][lbPeriod[branch]].length)html+='<p class="small muted" style="margin-top:10px">لا ترتيب بعد — الكل يبدأ من الصفر، وصفّك أول الصفوف.</p>';
-  html+='<div class="lb-row you"><span class="lb-rank">أنت</span><b>'+esc(accountLabel())+(account?sbFirst100BadgeHtml(account.id):"")+' · نقاطك في '+branches[branch].label+'</b><span class="lb-pts">'+branches[branch].points+' نقطة</span></div>';
+  if(!rows.length)html+='<p class="small muted" style="margin-top:10px">لا ترتيب بعد — الكل يبدأ من الصفر، واسم الفائز يظهر هنا تلقائيًا بعد النتيجة الرسمية.</p>';
+  if(!youListed)
+    html+='<div class="lb-row you"><span class="lb-rank">أنت</span><b>'+esc(accountLabel())+(account?sbFirst100BadgeHtml(account.id):"")+' · نقاطك في '+branches[branch].label+'</b><span class="lb-pts">'+branches[branch].points+' نقطة</span></div>';
   $("[data-lb-list]",card).innerHTML=html;
 }
 Object.keys(branches).forEach(function(branch){
@@ -5332,7 +5629,7 @@ function playerGroup(name){
   return "";
 }
 var lineup={formation:"4-3-3",picks:[null,null,null,null,null,null,null,null,null,null,null],
-  captain:null,saved:false,locked:false,points:0,awarded:0,simulated:false};
+  captain:null,saved:false,locked:false,points:0,awarded:0};
 var activeSlot=null;
 function lineupSlots(){return formations[lineup.formation]}
 function pickedCount(){return lineup.picks.filter(Boolean).length}

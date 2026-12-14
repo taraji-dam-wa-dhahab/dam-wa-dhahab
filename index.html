@@ -183,6 +183,20 @@ html[data-theme="historic"] .academy-summary b{color:#fff}
 html[data-theme="historic"] .academy-table th{background:#128a3e}
 html[data-theme="historic"] .academy-table td:first-child{color:#063d1c}
 html[data-theme="historic"] .academy-table .time{background:#fff;color:#063d1c}
+/* handball seniors programme: our own design, no source name in the interface */
+.handball-program-details{border:1.5px solid rgba(255,196,0,.65);border-radius:14px;background:linear-gradient(155deg,var(--red-dark) 0%,var(--coal) 68%);margin:12px 0 10px;overflow:hidden}
+.handball-program-details summary{cursor:pointer;list-style:none;padding:13px 15px;font-family:Cairo;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;line-height:1.6}
+.handball-program-details summary::-webkit-details-marker{display:none}
+.handball-program-details summary::after{content:"\25BC";margin-inline-start:auto;color:var(--gold);font-size:.8rem;transition:transform .2s}
+.handball-program-details[open] summary::after{transform:rotate(180deg)}
+.handball-program-table{min-width:560px}
+.handball-program-table td:nth-child(2){white-space:normal;min-width:220px;text-align:right}
+.handball-program-table td:nth-child(3),.handball-program-table td:nth-child(4){white-space:normal;min-width:120px}
+.handball-program-table tr.taraji-row td{background:#ffe08a;color:#3a2400}
+.handball-program-table tr.taraji-row td:first-child{color:var(--red-dark)}
+html[data-theme="historic"] .handball-program-details{background:linear-gradient(155deg,#0a5c2c 0%,#063d1c 68%);border-color:#fff}
+html[data-theme="historic"] .handball-program-details summary::after{color:#fff}
+html[data-theme="historic"] .handball-program-table tr.taraji-row td{background:#dff5e6;color:#063d1c}
 .refresh-row{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .refresh-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:36px;height:36px;padding:5px 13px;font-size:.9rem;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(165deg,var(--red-bright),var(--red-dark));color:#fff;font-family:Cairo;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 -3px 0 var(--gold);transition:transform .16s,filter .16s,opacity .16s}
 .refresh-btn:hover{filter:brightness(1.08)}
@@ -1811,6 +1825,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <article class="card dynamic">
       <h3>شنوّة تبدّل اليوم؟ — 14 ديسمبر 2026</h3>
       <ul>
+        <li>برنامج كرة اليد أكابر كاملًا: الوطني «أ» الخميس 17 ديسمبر 2026 في 15:00، والنخبة الجمعة 18 ديسمبر؛ والترجي يحلّ ضيفًا على نادي كرة اليد بجمال في 18:00 بقاعة جمال بحضور 770 متفرجًا محليًا.</li>
         <li>كرة القدم شبان: ستة دربيات ضد النادي الإفريقي يوم الأربعاء 16 ديسمبر 2026 في بطولة الرابطة المحترفة 1 شبان، دون حضور جمهور — أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00، وأصاغر 16 في 13:30، بين مركب الحديقة أ ومركب الحديقة ب.</li>
         <li>في مثل هذا اليوم 14 ديسمبر 2011: الترجي واجه مونتيري المكسيكي في كأس العالم للأندية باليابان في مباراة المركز الخامس، وانتهت 3–2 لمونتيري بعد تقدّم الترجي بهدف يانيك ندجينغ، وهدف ثانٍ من ركلة جزاء لخالد المولهي.</li>
         <li>الترجي ثاني أفضل أندية إفريقيا في القرن 21 بـ78 نقطة في الترتيب المتداول، خلف الأهلي المصري (108) وقبل تي بي مازيمبي (67.50)، بتصميم خاص بـ«دم وذهب» (رصد أولي بانتظار التأكيد الرسمي لمعايير الترتيب).</li>
@@ -1848,7 +1863,7 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 20:21</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 14 ديسمبر 2026، 22:06</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 14 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -1859,6 +1874,43 @@ html[data-theme="historic"] .branch-entry,html[data-theme="historic"] .branch-he
     <div class="notif-preview" id="liveNotif" aria-live="polite"></div>
   </div>
   <div id="newsList">
+    <article class="card news" data-sport="handball">
+      <div class="meta"><span class="tag sport">كرة اليد · أكابر · برنامج الجولة</span><span class="tag official">رسمي</span></div>
+      <h3>برنامج كرة اليد أكابر: النخبة الجمعة والوطني «أ» الخميس</h3>
+      <a href="images/news-handball-jemmal.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-handball-jemmal.jpg" alt="لاعبو الترجي لكرة اليد قبل مباراة" loading="lazy"></a>
+      <p class="muted">★★★★★ برنامج أكابر كرة اليد للموسم الرياضي 2026-2027 كاملًا بتصميمنا: قسم الوطني «أ»، المرحلة الأولى، الجولة السابعة إيابًا (14/14)، يوم الخميس 17 ديسمبر 2026 وكل مبارياته في 15:00؛ وقسم النخبة أكابر، المرحلة الأولى، الجولة الرابعة إيابًا (15/22)، يوم الجمعة 18 ديسمبر 2026. مباراة الترجي في النخبة عند نادي كرة اليد بجمال في 18:00 بقاعة جمال، بحضور 770 متفرجًا محليًا، وقبل مباراة بيترو أتلتيكو في كرة القدم برادس بساعتين.</p>
+      <details class="handball-program-details" open>
+        <summary><span class="tag official">النخبة</span> الجمعة 18 ديسمبر 2026 · الجولة الرابعة إيابًا (15/22)</summary>
+        <div class="academy-table-wrap"><table class="academy-table handball-program-table">
+          <thead><tr><th>التوقيت</th><th>المباراة</th><th>القاعة (الولاية)</th><th>الجمهور / الملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td><span class="time">17:00</span></td><td>الجمعية الرياضية بالحمامات × النادي الإفريقي</td><td>الحمامات (نابل)</td><td>1275 متفرجًا محليًا</td></tr>
+            <tr><td><span class="time">17:00</span></td><td>مكارم المهدية × النادي الرياضي بساقية الزيت</td><td>رشاد خوجة (المهدية)</td><td>800 متفرج محلي</td></tr>
+            <tr class="taraji-row"><td><span class="time">18:00</span></td><td>نادي كرة اليد بجمال × الترجي الرياضي التونسي</td><td>جمال (المنستير)</td><td>770 متفرجًا محليًا</td></tr>
+            <tr><td><span class="time">17:00</span></td><td>النسر الرياضي بطبلبة × نادي سبورتينغ المكنين</td><td>طبلبة (المنستير)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
+            <tr><td><span class="time">17:00</span></td><td>المنزه الرياضي × البعث الرياضي ببني خيار</td><td>الهادي خفشة (تونس)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
+            <tr><td><span class="time">17:00</span></td><td>الاتحاد الرياضي التميمي × النجم الرياضي الساحلي</td><td>منزل تميم (نابل)</td><td>1000 متفرج محلي</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <details class="handball-program-details">
+        <summary><span class="tag confirmed">الوطني «أ»</span> الخميس 17 ديسمبر 2026 · الجولة السابعة إيابًا (14/14)</summary>
+        <div class="academy-table-wrap"><table class="academy-table handball-program-table">
+          <thead><tr><th>التوقيت</th><th>المباراة</th><th>القاعة (الولاية)</th><th>الجمهور / الملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td><span class="time">15:00</span></td><td>المستقبل الرياضي بمجاز الباب × الشبيبة الرياضية بقرمبالية</td><td>مجاز الباب (باجة)</td><td>250 متفرجًا محليًا</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>الملعب النابلي × أولمبيك سليمان</td><td>بئر شلوف (نابل)</td><td>1200 متفرج محلي</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>النادي الرياضي بالمرسى × الملعب التونسي</td><td>رجاء حيدر بالمرسى (تونس)</td><td>ترخيص استثنائي / دون حضور جمهور</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>الأمل الرياضي بحمام سوسة × النادي الرياضي البنزرتي</td><td>حمام سوسة (سوسة)</td><td>1000 متفرج محلي</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>الاتحاد الرياضي بقرمدة × النادي الرياضي بهيبون</td><td>ساقية الزيت (صفاقس)</td><td>200 متفرج محلي</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>أولمبيك مدنين لكرة اليد × الهلال الرياضي بمساكن</td><td>مدنين (مدنين)</td><td>850 متفرجًا محليًا</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>النادي الرياضي الهلالي × نادي كرة اليد بقصور الساف</td><td>قصر هلال (المنستير)</td><td>650 متفرجًا محليًا</td></tr>
+            <tr><td><span class="time">15:00</span></td><td>الشبيبة الرياضية بالشيحية × الاتحاد الرياضي بصيادة</td><td>الشيحية (صفاقس)</td><td>350 متفرجًا محليًا</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <div class="foot"><span>آخر تحديث</span><span>14 ديسمبر 2026، 22:06</span></div>
+    </article>
     <article class="card news" data-sport="football" data-youth="1">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag youth">🌱 شبان</span><span class="tag official">رسمي</span></div>
       <h3>شبان كرة القدم: ستة دربيات ضد النادي الإفريقي يوم الأربعاء دون حضور جمهور</h3>

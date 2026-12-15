@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=126">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=127">
 <title>دم وذهب — تطبيق الترجي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1698,6 +1698,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
 }
 
 /* v103: لوحة المباراة الحية */
+.live-board[hidden]{display:none!important}
 .live-board{margin-top:12px;border:2px solid var(--gold);border-radius:18px;padding:14px;background:linear-gradient(145deg,#16090b,#0b0b0d 55%,#2a1d00);color:#fff;text-align:center}
 .live-board .live-kicker{color:var(--gold);font-weight:900;letter-spacing:.04em}
 .live-score{font-size:2.6rem;font-weight:900;line-height:1.15;margin:4px 0}
@@ -1885,7 +1886,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=126" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=127" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2075,7 +2076,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
         <div class="md-meta">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</div>
         <div class="md-count" id="mdHandballCount" role="timer" aria-label="العد التنازلي لمباراة كرة اليد">--</div>
         <div class="md-status" id="mdHandballStatus" aria-live="polite"></div>
-        <div class="md-result" id="mdHandballResult" aria-live="polite"></div><div class="live-board" data-live-board="handball" aria-live="polite"></div>
+        <div class="md-result" id="mdHandballResult" aria-live="polite"></div><div class="live-board" hidden data-live-board="handball" aria-live="polite"></div>
       </article>
       <article class="md-match" id="mdFootball">
         <div class="md-branch">⚽ كرة القدم · دوري أبطال إفريقيا، الجولة 3</div>
@@ -2083,7 +2084,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
         <div class="md-meta">الجمعة 18 ديسمبر 2026 · 20:00 · رادس</div>
         <div class="md-count" id="mdFootballCount" role="timer" aria-label="العد التنازلي لمباراة كرة القدم">--</div>
         <div class="md-status" id="mdFootballStatus" aria-live="polite"></div>
-        <div class="md-result" id="mdFootballResult" aria-live="polite"></div><div class="live-board" data-live-board="football" aria-live="polite"></div>
+        <div class="md-result" id="mdFootballResult" aria-live="polite"></div><div class="live-board" hidden data-live-board="football" aria-live="polite"></div>
       </article>
     </div>
     <div class="memory-grid">
@@ -2113,7 +2114,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
         <button class="btn ghost" type="button" data-live-admin="finish">🏁 نهاية المباراة</button>
         <button class="btn ghost" type="button" data-live-admin="reset">تصفير اللوحة</button>
       </div>
-      <div class="live-board" id="liveAdminPreview" aria-live="polite"></div>
+      <div class="live-board" hidden id="liveAdminPreview" aria-live="polite"></div>
       <p class="petro-my-status" id="liveAdminStatus" aria-live="polite"></p>
     </div>
     <div class="md-nav">
@@ -2837,7 +2838,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
     <button class="btn" type="button" data-branch-vote="fRound">صوّت في كرة القدم</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="live-board" data-live-board="football" aria-live="polite"></div>
+  <div class="live-board" hidden data-live-board="football" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — كرة القدم</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="football"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم فقط</span></div>
@@ -2863,7 +2864,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
     <button class="btn" type="button" data-branch-vote="hRound">صوّت في كرة اليد</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="live-board" data-live-board="handball" aria-live="polite"></div>
+  <div class="live-board" hidden data-live-board="handball" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — كرة اليد</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="handball"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة اليد فقط</span></div>
@@ -2889,7 +2890,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
     <button class="btn" type="button" data-branch-vote="vRound">صوّت في الكرة الطائرة</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
-  <div class="live-board" data-live-board="volleyball" aria-live="polite"></div>
+  <div class="live-board" hidden data-live-board="volleyball" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="volleyball"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
@@ -3987,7 +3988,7 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v126</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v127</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -8968,9 +8969,21 @@ function liveStateAgeStale(st){
    on the match day itself, written on that same Tunis day, and not
    age-stale. Volleyball has no fixed day yet, so its state must be
    from today. Anything else is ignored, however it got into Supabase. */
+/* v127: a clock that has reached its cap is a forgotten test, not a
+   match (owner screenshot 15 Dec 17:00: 0-0 at 110:00, period 1).
+   The old test state was still "running" and under the 6h age limit,
+   so age alone did not reject it; the cap now does. Future-dated
+   anchors are likewise never a real live match. */
+function liveStateCapped(branch,st){
+  if(!st||st.status==="before"||st.status==="finished")return false;
+  var cap=LIVE_CLOCK_CAP[branch];
+  return !!(cap&&liveElapsed(st,branch)>=cap);
+}
 function livePublicState(branch){
   var st=liveState[branch];
-  if(!st||liveStateAgeStale(st))return null;
+  if(!st||liveStateAgeStale(st)||liveStateCapped(branch,st))return null;
+  var anchor0=liveStateAnchor(st);
+  if(anchor0&&anchor0>Date.now()+5*60*1000)return null;
   var day=LIVE_MATCH_DAYS[branch],anchor=liveStateAnchor(st);
   if(day){
     if(sbDayKey()!==day)return null;
@@ -9004,6 +9017,7 @@ function renderLiveBoards(){
     var visible=liveIsMatchDay(branch);
     var st=visible?livePublicState(branch):null;
     $$('[data-live-board="'+branch+'"]').forEach(function(box){
+      box.hidden=!visible;
       box.style.display=visible?"":"none";
       box.innerHTML=visible?liveBoardHtml(branch,st):"";
     });
@@ -9012,11 +9026,18 @@ function renderLiveBoards(){
   if(admin)admin.hidden=!isOwnerAccount();
   var preview=$("#liveAdminPreview"),sel=$("#liveAdminBranch");
   if(preview&&sel&&isOwnerAccount()){
-    var branch=sel.value,raw=liveState[branch];
-    preview.innerHTML=liveBoardHtml(branch,raw)+
-      (raw&&!livePublicState(branch)?
-        '<div>حالة خارج يوم المباراة أو قديمة — لا تظهر للعموم</div>':"");
-  }
+    var branch=sel.value,pub=livePublicState(branch);
+    /* v127: the desk preview must not resurrect a stale/capped test
+       state as a live-looking board on the home screen. Outside the
+       match day (or with an ignored state) it shows words only: no
+       score, no clock, no events. On the match day it mirrors the
+       exact public board. */
+    preview.hidden=false;
+    preview.innerHTML=pub?liveBoardHtml(branch,pub):
+      '<div class="live-kicker">'+LIVE_CFG[branch].icon+
+      ' اللوحة الحية ★★★★★</div>'+
+      '<div>لا لوحة حية الآن — تظهر للعموم يوم المباراة فقط، وأي حالة قديمة أو بلغت حد الساعة تُتجاهل.</div>';
+  }else if(preview){preview.hidden=true;preview.innerHTML="";}
 }
 function liveNotify(title,body){
   toast(body);
@@ -9090,7 +9111,7 @@ function liveAdminAction(action){
   var player=($("#liveAdminPlayer").value||"").trim();
   var status=$("#liveAdminStatus");
   var st=liveState[branch]||liveDefaultState();
-  if(liveStateAgeStale(st))st=liveDefaultState();
+  if(liveStateAgeStale(st)||liveStateCapped(branch,st))st=liveDefaultState();
   var cfg=LIVE_CFG[branch],min=liveMinute(st,branch),text="";
   function ev(type,t){st.events.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
     type:type,text:t,ts:Date.now(),minute:min});text=t;
@@ -10674,7 +10695,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=126;
+  var DW_APP_VERSION=127;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

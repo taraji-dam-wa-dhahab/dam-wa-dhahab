@@ -1577,6 +1577,23 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
  .watch-grid{gap:8px}
  .watch-opt{min-height:86px;padding:11px}
 }
+
+/* v103: لوحة المباراة الحية */
+.live-board{margin-top:12px;border:2px solid var(--gold);border-radius:18px;padding:14px;background:linear-gradient(145deg,#16090b,#0b0b0d 55%,#2a1d00);color:#fff;text-align:center}
+.live-board .live-kicker{color:var(--gold);font-weight:900;letter-spacing:.04em}
+.live-score{font-size:2.6rem;font-weight:900;line-height:1.15;margin:4px 0}
+.live-clock{font-size:1.5rem;font-weight:900;color:#ffb3b8;font-variant-numeric:tabular-nums}
+.live-clock.paused{color:var(--gold)}
+.live-events{text-align:right;margin:10px 0 0;padding:0;list-style:none}
+.live-events li{padding:7px 10px;border-top:1px solid rgba(255,215,0,.25);font-weight:700}
+.live-admin{margin-top:14px;border:2px dashed var(--gold);border-radius:18px;padding:14px;background:#111;color:#fff}
+.live-admin .petro-actions{flex-wrap:wrap}
+.live-admin select,.live-admin input{width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid var(--gold);font:inherit}
+#goalOverlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#8f0013,#0b0b0d 70%);color:#fff;text-align:center;padding:24px}
+#goalOverlay.show{display:flex;animation:goalPop .45s ease}
+#goalOverlay .goal-word{font-size:clamp(3rem,14vw,6rem);font-weight:900;color:var(--gold);letter-spacing:.03em}
+#goalOverlay .goal-stars{color:var(--gold);font-size:1.6rem;letter-spacing:.35em}
+@keyframes goalPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1737,7 +1754,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
         <div class="md-meta">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</div>
         <div class="md-count" id="mdHandballCount" role="timer" aria-label="العد التنازلي لمباراة كرة اليد">--</div>
         <div class="md-status" id="mdHandballStatus" aria-live="polite"></div>
-        <div class="md-result" id="mdHandballResult" aria-live="polite"></div>
+        <div class="md-result" id="mdHandballResult" aria-live="polite"></div><div class="live-board" data-live-board="handball" aria-live="polite"></div>
       </article>
       <article class="md-match" id="mdFootball">
         <div class="md-branch">⚽ كرة القدم · دوري أبطال إفريقيا، الجولة 3</div>
@@ -1745,12 +1762,37 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
         <div class="md-meta">الجمعة 18 ديسمبر 2026 · 20:00 · رادس</div>
         <div class="md-count" id="mdFootballCount" role="timer" aria-label="العد التنازلي لمباراة كرة القدم">--</div>
         <div class="md-status" id="mdFootballStatus" aria-live="polite"></div>
-        <div class="md-result" id="mdFootballResult" aria-live="polite"></div>
+        <div class="md-result" id="mdFootballResult" aria-live="polite"></div><div class="live-board" data-live-board="football" aria-live="polite"></div>
       </article>
     </div>
     <div class="memory-grid">
       <div class="memory-item md-lineup" id="mdLineup" aria-live="polite"><b>📋 التشكيلة الرسمية:</b> التشكيلة الرسمية تُعلن قبل المباراة.</div>
       <div class="memory-item" id="mdMotm" aria-live="polite"><b>⭐ رجل المباراة:</b> التصويت يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس.</div>
+    </div>
+    <div class="live-admin" id="liveAdmin" hidden>
+      <h3>🎛️ مكتب المباراة الحي — لصاحب التطبيق فقط</h3>
+      <p class="petro-lead">اختر الفرع، اكتب اسم اللاعب عند الحاجة، واضغط الحدث. يصل فورًا لكل المتابعين مع إشعار.</p>
+      <select id="liveAdminBranch" aria-label="فرع المباراة الحية">
+        <option value="football">⚽ كرة القدم — الترجي × بيترو</option>
+        <option value="handball">🤾 كرة اليد — جمال × الترجي</option>
+        <option value="volleyball">🏐 الكرة الطائرة — الترجي</option>
+      </select>
+      <input id="liveAdminPlayer" type="text" maxlength="80" placeholder="اسم اللاعب أو نص الحدث (اختياري)">
+      <div class="petro-actions">
+        <button class="btn yellow" type="button" data-live-admin="start">▶️ انطلاق</button>
+        <button class="btn ghost" type="button" data-live-admin="pause">⏸️ وقت مستقطع / إيقاف الساعة</button>
+        <button class="btn ghost" type="button" data-live-admin="resume">▶️ استئناف</button>
+        <button class="btn ghost" type="button" data-live-admin="period2">الشوط / الشوط التالي</button>
+        <button class="btn yellow" type="button" data-live-admin="goal-taraji">⚽ هدف / نقطة للترجي</button>
+        <button class="btn ghost" type="button" data-live-admin="goal-opp">هدف / نقطة للمنافس</button>
+        <button class="btn ghost" type="button" data-live-admin="yellow">🟨 إنذار</button>
+        <button class="btn ghost" type="button" data-live-admin="red">🟥 طرد / إيقاف</button>
+        <button class="btn ghost" type="button" data-live-admin="sub">🔁 تغيير</button>
+        <button class="btn ghost" type="button" data-live-admin="set-end">🏐 نهاية شوط طائرة</button>
+        <button class="btn ghost" type="button" data-live-admin="finish">🏁 نهاية المباراة</button>
+        <button class="btn ghost" type="button" data-live-admin="reset">تصفير اللوحة</button>
+      </div>
+      <p class="petro-my-status" id="liveAdminStatus" aria-live="polite"></p>
     </div>
     <div class="md-nav">
       <button class="btn yellow" type="button" data-md-go="predict-football">تكهّن في بيترو 🎯</button>
@@ -2424,6 +2466,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <button class="btn" type="button" data-branch-vote="fRound">صوّت في كرة القدم</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
+  <div class="live-board" data-live-board="football" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — كرة القدم</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="football"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة القدم فقط</span></div>
@@ -2449,6 +2492,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <button class="btn" type="button" data-branch-vote="hRound">صوّت في كرة اليد</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
+  <div class="live-board" data-live-board="handball" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — كرة اليد</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="handball"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">كرة اليد فقط</span></div>
@@ -2474,6 +2518,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <button class="btn" type="button" data-branch-vote="vRound">صوّت في الكرة الطائرة</button>
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
+  <div class="live-board" data-live-board="volleyball" aria-live="polite"></div>
   <div class="section-title"><h2>أخبار الترجي — الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="volleyball"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
@@ -3441,7 +3486,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v102</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v103</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -8223,8 +8268,207 @@ renderSuggestions();
 initPetroFeatures();
 initPetroExtras();
 
+
+/* ===== v103: لوحة المباراة الحية للفروع الثلاثة =====
+   Owner-operated live desk: the owner account writes one JSON state
+   per match into votes (category live:<matchId>); every visitor reads
+   only the owner's row, polls every 15s, ticks the clock locally each
+   second, vibrates + shows GOOOALLL on a Taraji goal, and notifies on
+   every new event incl. half-time/set-end and full-time scores. */
+var LIVE_CFG={
+  football:{id:"football-2026-12-18-petro",icon:"⚽",home:"الترجي",away:"بيترو أتلتيكو",taraji:"home"},
+  handball:{id:"handball-2026-12-18-jemmal",icon:"🤾",home:"نادي كرة اليد بجمال",away:"الترجي",taraji:"away"},
+  volleyball:{id:"volleyball-next",icon:"🏐",home:"الترجي",away:"المنافس",taraji:"home"}
+};
+var liveState={football:null,handball:null,volleyball:null};
+var liveSeen={};
+try{liveSeen=JSON.parse(localStorage.getItem("dw-live-seen")||"{}")}catch(e){}
+function liveElapsed(st){
+  if(!st)return 0;
+  var base=st.elapsedBase||0;
+  if(st.running&&st.startedAt)base+=Math.floor((Date.now()-st.startedAt)/1000);
+  return Math.max(0,base);
+}
+function liveClockText(st){
+  var sec=liveElapsed(st),m=Math.floor(sec/60),s=sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function liveMinute(st){return Math.floor(liveElapsed(st)/60)+1}
+function liveScoreText(branch,st){
+  var cfg=LIVE_CFG[branch];
+  if(!st)return cfg.home+" × "+cfg.away;
+  if(branch==="volleyball")
+    return cfg.home+" "+(st.setsHome||0)+"–"+(st.setsAway||0)+" "+cfg.away+
+      " · الشوط "+(st.period||1)+": "+(st.pointsHome||0)+"–"+(st.pointsAway||0);
+  return cfg.home+" "+(st.scoreHome||0)+"–"+(st.scoreAway||0)+" "+cfg.away;
+}
+function liveStatusText(branch,st){
+  if(!st||st.status==="before")return "⏳ اللوحة الحية تفتح عند انطلاق المباراة";
+  if(st.status==="finished")return "🏁 نهاية المباراة — النتيجة النهائية";
+  if(st.status==="halftime")return branch==="volleyball"?"⏸️ بين الأشواط":"⏸️ نهاية الشوط — استراحة";
+  if(!st.running)return "⏸️ وقت مستقطع — الساعة واقفة";
+  return "🔴 مباشرة — "+(branch==="volleyball"?"الشوط ":"الشوط ")+(st.period||1);
+}
+function renderLiveBoards(){
+  Object.keys(LIVE_CFG).forEach(function(branch){
+    var st=liveState[branch];
+    $$('[data-live-board="'+branch+'"]').forEach(function(box){
+      var events=(st&&st.events?st.events.slice().reverse():[]);
+      box.innerHTML='<div class="live-kicker">'+LIVE_CFG[branch].icon+
+        ' المباراة مباشرة ★★★★★</div>'+
+        '<div class="live-score">'+esc(liveScoreText(branch,st))+'</div>'+
+        '<div class="live-clock'+(st&&!st.running&&st.status==="live"?" paused":"")+'">'+
+        (st&&st.status!=="before"?liveClockText(st):"--:--")+'</div>'+
+        '<div>'+esc(liveStatusText(branch,st))+'</div>'+
+        (events.length?'<ul class="live-events">'+events.map(function(ev){
+          return "<li>"+esc(ev.text)+"</li>"}).join("")+"</ul>":"");
+    });
+  });
+  var admin=$("#liveAdmin");
+  if(admin)admin.hidden=!isOwnerAccount();
+}
+function liveNotify(title,body){
+  toast(body);
+  try{
+    if(window.Notification&&Notification.permission==="granted"){
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+        navigator.serviceWorker.ready.then(function(reg){
+          reg.showNotification(title,{body:body,icon:"icons/icon-192.png",
+            badge:"icons/icon-192.png",tag:"dw-live",renotify:true});
+        }).catch(function(){try{new Notification(title,{body:body})}catch(e){}});
+      else new Notification(title,{body:body});
+    }
+  }catch(e){}
+}
+function liveCelebrate(text){
+  var ov=$("#goalOverlay"),tx=$("#goalOverlayText");
+  if(tx)tx.textContent=text;
+  if(ov){ov.classList.add("show");
+    setTimeout(function(){ov.classList.remove("show")},6000);}
+  try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,400])}catch(e){}
+}
+function liveHandleNewEvents(branch,st){
+  if(!st||!st.events||!st.events.length)return;
+  var last=st.events[st.events.length-1];
+  if(liveSeen[branch]===last.id)return;
+  var first=!liveSeen[branch];
+  liveSeen[branch]=last.id;
+  try{localStorage.setItem("dw-live-seen",JSON.stringify(liveSeen))}catch(e){}
+  if(first)return;
+  if(last.type==="goal-taraji")liveCelebrate(last.text);
+  else if(last.type==="goal-opp"||last.type==="halftime"||last.type==="fulltime"||last.type==="set-end")
+    {try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}}
+  liveNotify("دم وذهب · مباشرة "+LIVE_CFG[branch].icon,last.text);
+}
+function loadLiveStates(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=like.live:*&limit=100")
+   .then(function(rows){
+     (rows||[]).forEach(function(r){
+       var prof=sbProfiles[r.user_id];
+       if(!prof||!sbIsOwnerUsername(prof.username))return;
+       Object.keys(LIVE_CFG).forEach(function(branch){
+         if(r.category==="live:"+LIVE_CFG[branch].id){
+           try{liveState[branch]=JSON.parse(r.choice)}catch(e){}
+         }
+       });
+     });
+     Object.keys(LIVE_CFG).forEach(function(branch){
+       liveHandleNewEvents(branch,liveState[branch])});
+     renderLiveBoards();
+   }).catch(function(){renderLiveBoards()});
+}
+function liveDefaultState(){
+  return {status:"before",period:1,running:false,startedAt:null,elapsedBase:0,
+    scoreHome:0,scoreAway:0,setsHome:0,setsAway:0,pointsHome:0,pointsAway:0,
+    events:[],updatedAt:Date.now()};
+}
+function liveSave(branch,st){
+  st.updatedAt=Date.now();
+  liveState[branch]=st;renderLiveBoards();
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:"live:"+LIVE_CFG[branch].id,
+        choice:JSON.stringify(st),period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function liveAdminAction(action){
+  if(!isOwnerAccount())return;
+  var branch=$("#liveAdminBranch").value;
+  var player=($("#liveAdminPlayer").value||"").trim();
+  var status=$("#liveAdminStatus");
+  var st=liveState[branch]||liveDefaultState();
+  var cfg=LIVE_CFG[branch],min=liveMinute(st),text="";
+  function ev(type,t){st.events.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
+    type:type,text:t,ts:Date.now()});text=t;}
+  if(action==="reset"){st=liveDefaultState();ev("info","صُفّرت اللوحة الحية");}
+  else if(action==="start"){st.status="live";st.running=true;st.startedAt=Date.now();
+    ev("start","▶️ انطلقت المباراة: "+cfg.home+" × "+cfg.away);}
+  else if(action==="pause"){st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;
+    ev("timeout","⏸️ وقت مستقطع في الدقيقة "+min+" — الساعة واقفة · "+liveScoreText(branch,st));}
+  else if(action==="resume"){st.status="live";st.running=true;st.startedAt=Date.now();
+    ev("resume","▶️ استُؤنف اللعب في الدقيقة "+min+" · "+liveScoreText(branch,st));}
+  else if(action==="period2"){
+    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="halftime";
+    ev("halftime",(branch==="volleyball"?"🏐 نهاية الشوط "+(st.period||1):"⏸️ نهاية الشوط "+(st.period||1))+
+      " — النتيجة: "+liveScoreText(branch,st));
+    st.period=(st.period||1)+1;
+    if(branch!=="volleyball"&&st.period===2)st.elapsedBase=(branch==="handball"?30:45)*60;
+  }
+  else if(action==="goal-taraji"||action==="goal-opp"){
+    var taraji=action==="goal-taraji";
+    if(branch==="volleyball"){
+      if((cfg.taraji==="home")===taraji)st.pointsHome=(st.pointsHome||0)+1;
+      else st.pointsAway=(st.pointsAway||0)+1;
+      ev(taraji?"goal-taraji":"goal-opp",(taraji?"🏐 نقطة للترجي":"🏐 نقطة للمنافس")+
+        (player?" — "+player:"")+" · "+liveScoreText(branch,st));
+    }else{
+      if((cfg.taraji==="home")===taraji)st.scoreHome=(st.scoreHome||0)+1;
+      else st.scoreAway=(st.scoreAway||0)+1;
+      ev(taraji?"goal-taraji":"goal-opp",
+        (taraji?"⚽ GOOOALLL هدف للترجي":"⚽ هدف للمنافس")+
+        (player?" — "+player:"")+" في الدقيقة "+min+" · "+liveScoreText(branch,st));
+    }
+  }
+  else if(action==="yellow")ev("yellow","🟨 إنذار في الدقيقة "+min+(player?" للاعب "+player:""));
+  else if(action==="red")ev("red",(branch==="handball"?"🟥 إيقاف":"🟥 طرد")+" في الدقيقة "+min+(player?" للاعب "+player:""));
+  else if(action==="sub")ev("sub","🔁 تغيير في الدقيقة "+min+(player?" — "+player:""));
+  else if(action==="set-end"){
+    if((st.pointsHome||0)>(st.pointsAway||0))st.setsHome=(st.setsHome||0)+1;
+    else if((st.pointsAway||0)>(st.pointsHome||0))st.setsAway=(st.setsAway||0)+1;
+    ev("set-end","🏐 نهاية الشوط "+(st.period||1)+" — النتيجة: "+liveScoreText(branch,st));
+    st.period=(st.period||1)+1;st.pointsHome=0;st.pointsAway=0;
+    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="halftime";
+  }
+  else if(action==="finish"){
+    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="finished";
+    ev("fulltime","🏁 نهاية المباراة — النتيجة النهائية: "+liveScoreText(branch,st));
+  }
+  if(status)status.textContent="جارٍ إرسال الحدث لكل المتابعين...";
+  liveSave(branch,st).then(function(){
+    if(status)status.textContent="✅ وصل: "+text;
+    $("#liveAdminPlayer").value="";
+  }).catch(function(){
+    if(status)status.textContent="تعذّر الإرسال — تحقق من الإنترنت وحاول مجددًا.";
+  });
+}
+function initLiveBoards(){
+  var close=$("#goalOverlayClose");
+  if(close)close.addEventListener("click",function(){
+    $("#goalOverlay").classList.remove("show")});
+  $$("[data-live-admin]").forEach(function(btn){
+    btn.addEventListener("click",function(){liveAdminAction(btn.dataset.liveAdmin)});
+  });
+  renderLiveBoards();
+  loadLiveStates();
+  setInterval(loadLiveStates,15000);
+  setInterval(renderLiveBoards,1000);
+}
+
 initNewsRatings();
 initV98();
+initLiveBoards();
 
 updateFanLevel();
 renderChallenge();
@@ -9056,5 +9300,11 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
 (function(){try{var sp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(sp&&sp.hide){sp.hide({fadeOutDuration:0});}}catch(e){}})();
 </script>
 <div style="text-align:center;padding:18px" class="small muted">للتواصل معنا: <a href="mailto:Ziedmeddeb86@gmail.com">Ziedmeddeb86@gmail.com</a></div>
+<div id="goalOverlay" role="alert" aria-live="assertive">
+  <div class="goal-stars">★★★★★</div>
+  <div class="goal-word">GOOOALLL</div>
+  <div id="goalOverlayText" style="font-size:1.3rem;font-weight:900"></div>
+  <button class="btn yellow" type="button" id="goalOverlayClose" style="margin-top:18px">يا مكشّخ ★</button>
+</div>
 </body>
 </html>

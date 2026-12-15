@@ -25,7 +25,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=149" fetchpriority="low">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=150" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -34,8 +34,8 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=150">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=150">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=150">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2022,7 +2022,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=149") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=150") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2181,6 +2181,21 @@ html[data-theme="historic"] .mkashkh-clear{color:#8f0f1d!important;border-color:
 .mkashkh-frame-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,196,0,.35),inset 0 -4px 0 var(--gold)}
 .mkashkh-frame-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:420px){.mkashkh-frames{gap:7px}.mkashkh-frame-btn{font-size:.86rem;padding:8px 4px}}
+
+/* ===== v150: ريلز دم وذهب ★ ===== */
+.reels-player-wrap{max-width:390px;margin:14px auto 10px;border-radius:24px;overflow:hidden;
+  border:2.5px solid rgba(255,196,0,.82);background:#120306;
+  box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.08)}
+.reels-video{display:block;width:100%;aspect-ratio:9/16;max-height:min(72vh,693px);
+  object-fit:cover;background:#120306}
+.reels-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;
+  font-weight:900}
+.reels-meta span{border:1.5px solid var(--gold);border-radius:999px;padding:5px 14px;
+  background:var(--surface2)}
+.reels-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.reels-actions .btn{width:100%}
+@media (max-width:420px){.reels-actions{grid-template-columns:1fr}
+  .reels-player-wrap{max-width:min(100%,360px)}}
 /* ===== v146: خبر اليوم ★ ===== */
 .news-day{border:2px solid var(--gold);position:relative;overflow:hidden;scroll-margin-top:190px}
 .news-day::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;pointer-events:none;
@@ -2224,7 +2239,7 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=149" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=150" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2763,6 +2778,30 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
       <div class="petro-share-row"><button class="btn ghost" id="mkashkhShareText" type="button">شارك «صورة مكشّخ» ★</button></div>
     </div>
     </div>
+  </section>
+
+
+  <section class="petro-extra reels-card" id="reelsCard" aria-labelledby="reelsTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="reelsTitle">ريلز دم وذهب ★</h2>
+    <p class="petro-lead">فيديوهاتنا القصيرة يا مكشّخ، بصور التطبيق وتصميمنا دم وذهب والنجوم. أول ريلز: غدًا والجمعة الترجي في الموعد — طائرة غدًا بالمنزه، والجمعة بيترو برادس في الطريق إلى النجمة الخامسة.</p>
+    <div class="reels-player-wrap">
+      <video class="reels-video" id="reelVideo20261215" controls playsinline preload="metadata"
+        poster="images/reel-2026-12-15.jpg?v=150" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
+        <source src="videos/reel-2026-12-15.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو داخل التطبيق يا مكشّخ.
+      </video>
+    </div>
+    <div class="reels-meta" aria-label="معلومات الريلز">
+      <span>🎬 غدًا والجمعة الترجي في الموعد</span>
+      <span>⏱️ 18 ثانية</span>
+      <span>★★★★☆</span>
+    </div>
+    <div class="reels-actions">
+      <button class="btn yellow" id="reelPlayPause" type="button" aria-controls="reelVideo20261215">▶ شغّل الريلز ★</button>
+      <button class="btn ghost" id="shareReels" type="button">شارك ريلز دم وذهب ★</button>
+    </div>
+    <p class="petro-my-status" id="reelsStatus" aria-live="polite">اضغط تشغيل وشوف الريلز داخل التطبيق يا مكشّخ ★</p>
   </section>
 
   <section class="petro-extra crowd-card" id="crowdCard" aria-labelledby="crowdTitle">
@@ -4639,7 +4678,7 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v149</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v150</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -12345,6 +12384,62 @@ function initFanCard(){
   });
 }
 
+
+/* ===== v150: ريلز دم وذهب ★ =====
+   Our own short videos inside the app. Native controls stay visible,
+   playback never autoplays, and leaving the home screen pauses it. */
+function initReels(){
+  var video=$("#reelVideo20261215"),toggle=$("#reelPlayPause"),
+      status=$("#reelsStatus"),share=$("#shareReels");
+  if(!video)return;
+  function sync(){
+    if(toggle)toggle.textContent=video.paused?"▶ شغّل الريلز ★":"⏸ أوقف الريلز";
+  }
+  if(toggle)toggle.addEventListener("click",function(){
+    if(video.paused){
+      var played=video.play();
+      if(played&&played.catch)played.catch(function(){
+        if(status)status.textContent="تعذّر تشغيل الريلز الآن يا مكشّخ — جرّب زر التشغيل في المشغّل.";
+        sync();
+      });
+    }else video.pause();
+  });
+  video.addEventListener("play",function(){
+    sync();
+    if(status)status.textContent="الريلز يشتغل توّا يا مكشّخ ★★★★☆";
+  });
+  video.addEventListener("pause",function(){
+    sync();
+    if(!video.ended&&status)
+      status.textContent="وقفت الريلز — اضغط تشغيل لتكمل يا مكشّخ ★";
+  });
+  video.addEventListener("ended",function(){
+    sync();
+    if(status)status.textContent="كمل الريلز يا مكشّخ ★ شاركه مع المكشّخين وخليهم يشوفوه في دم وذهب.";
+  });
+  video.addEventListener("error",function(){
+    sync();
+    if(status)status.textContent="تعذّر تحميل الريلز الآن يا مكشّخ — تحقق من الاتصال وحاول مجددًا.";
+  },true);
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden&&!video.paused)video.pause();
+  });
+  document.querySelectorAll("nav button[data-nav]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(btn.getAttribute("data-nav")!=="home"&&!video.paused)video.pause();
+    });
+  });
+  if(share)share.addEventListener("click",function(){
+    shareOrCopy("🎬 ريلز دم وذهب ★★★★☆\n"+
+      "غدًا والجمعة الترجي في الموعد يا مكشّخين: طائرة الترجي غدًا الأربعاء 16:00 بقصر الرياضة بالمنزه، وشوف الريلز داخل تطبيق دم وذهب من هنا "+APP_PUBLIC_URL+"?go=reels وتلقى فيه أخبار الفروع الأربعة وقراءة بيترو وتيفو الهاتف وفلاش رادس وصورة مكشّخ.\n"+
+      "والجمعة الترجي × بيترو أتلتيكو 20:00 برادس في الطريق إلى النجمة الخامسة.\n"+
+      "سجّل وكن من أول 100 مكشّخ ★\n"+
+      "#الترجي #دم_وذهب #المكشخين #الطريق_إلى_النجمة_الخامسة",
+      "ريلز دم وذهب — غدًا والجمعة الترجي في الموعد");
+  });
+  sync();
+}
+
 function deepLinkTarget(go){
   var map={
     news:{nav:"news",selector:"#newsBlock",label:"أخبار الترجي ★"},
@@ -12359,6 +12454,7 @@ function deepLinkTarget(go){
     flash:{nav:"home",selector:"#flashCard",label:"فلاش رادس ★"},
     photo:{nav:"home",selector:"#mkashkhCard",label:"صورة مكشّخ ★"},
     wave:{nav:"home",selector:"#waveCard",label:"موجة المدرجات ★"},
+    reels:{nav:"home",selector:"#reelsCard",label:"ريلز دم وذهب ★"},
     newsday:{nav:"news",selector:"#newsDayCard",label:"خبر اليوم ★"},
     card:{nav:"more",selector:"#mkcardCard",label:"بطاقة مكشّخ ★"},
     firstgoal:{nav:"home",selector:"#firstGoalBox",label:"دقيقة أول هدف ★"},
@@ -12421,6 +12517,7 @@ function initV113(){
   initFlash();
   initWave();
   initMkashkhPhoto();
+  initReels();
   initNewsDay();
   initFanCard();
   applyDeepLink();
@@ -13076,7 +13173,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=149;
+  var DW_APP_VERSION=150;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

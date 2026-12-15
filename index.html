@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=125">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=126">
 <title>دم وذهب — تطبيق الترجي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1841,6 +1841,39 @@ html:not([data-theme="historic"]) #screen-home .live-board{background:linear-gra
 html:not([data-theme="historic"]) #screen-home h2,html:not([data-theme="historic"]) #screen-home h3,
 html:not([data-theme="historic"]) #screen-home p,html:not([data-theme="historic"]) #screen-home li,
 html:not([data-theme="historic"]) header h1,html:not([data-theme="historic"]) .fifth-top{text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 12px rgba(0,0,0,.85)}
+
+/* v126: in-app update notice. Fixed above quick dock/bottom nav; home order,
+   bottom nav and historic layout untouched (historic only recolours banner). */
+.dw-update-banner{position:fixed;bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,18px);width:min(560px,calc(100% - 20px));z-index:65;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px;border:2px solid var(--gold);background:radial-gradient(circle at 88% 0,rgba(255,196,0,.28),transparent 46%),linear-gradient(150deg,rgba(140,8,20,.97),rgba(10,10,13,.97) 72%);color:#fff;box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 -3px 0 var(--gold);opacity:0;pointer-events:none;transition:transform .24s ease,opacity .24s ease}
+.dw-update-banner.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.dw-update-banner[hidden]{display:none!important}
+.dw-update-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00;border:2px solid var(--red);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.dw-update-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dw-update-text{flex:1 1 auto;min-width:0}
+.dw-update-text b{display:block;font-family:Cairo,sans-serif;font-size:1.08rem;line-height:1.35;color:var(--gold-light);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.dw-update-text p{margin-top:2px;font-size:.86rem;font-weight:700;line-height:1.55;color:#fff}
+.dw-update-status{display:block;margin-top:3px;font-size:.8rem;font-weight:800;line-height:1.5;color:var(--gold-light)}
+.dw-update-status:empty{display:none}
+.dw-update-status.error{color:#ffb3b8}
+.dw-update-actions{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.dw-update-install{min-height:46px;padding:9px 16px;border:0;border-radius:999px;background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00;font-family:Cairo,sans-serif;font-weight:900;font-size:.95rem;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 var(--red);white-space:nowrap}
+.dw-update-install:active{transform:scale(.97)}
+.dw-update-install[disabled]{opacity:.75;cursor:wait}
+.dw-update-later{min-height:34px;padding:5px 12px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:.8rem;white-space:nowrap}
+html[data-theme="historic"] .dw-update-banner{border-color:#fff;background:radial-gradient(circle at 88% 0,rgba(255,255,255,.22),transparent 46%),linear-gradient(150deg,rgba(18,138,62,.97),rgba(6,61,28,.97) 72%);box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 -3px 0 #fff}
+html[data-theme="historic"] .dw-update-text b,html[data-theme="historic"] .dw-update-status{color:#fff}
+html[data-theme="historic"] .dw-update-icon{background:#fff;color:#063d1c;border-color:#128a3e}
+html[data-theme="historic"] .dw-update-install{background:#fff;color:#063d1c;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 #128a3e}
+@media(max-width:420px){.dw-update-banner{gap:9px;padding:11px}.dw-update-icon{width:40px;height:40px}.dw-update-text b{font-size:1rem}.dw-update-text p{font-size:.8rem}.dw-update-install{padding:8px 12px;font-size:.88rem}}
+
+/* v126: owner asked for a clear register icon beside download in the
+   floating quick dock. It is first, download second (adjacent in RTL);
+   visitors see it, updateAuthUI hides it after login. */
+.quick-dock .quick-register{flex:1.3 1 0;font-size:.92rem;border:2px solid var(--red);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 var(--red)}
+.quick-dock .quick-register svg{width:23px;height:23px;stroke-width:2.4}
+.quick-dock .quick-download{flex:1.15 1 0;font-size:.88rem}
+html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 #128a3e}
+@media(max-width:420px){.quick-dock .quick-register{font-size:.72rem}.quick-dock .quick-register svg{width:17px;height:17px}.quick-dock .quick-download{font-size:.68rem}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -1852,7 +1885,7 @@ html:not([data-theme="historic"]) header h1,html:not([data-theme="historic"]) .f
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=125" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=126" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -1895,6 +1928,18 @@ html:not([data-theme="historic"]) header h1,html:not([data-theme="historic"]) .f
 <div class="pull-refresh" id="pullRefresh" aria-hidden="true">
   <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
   <span id="pullRefreshLabel">اسحب للتحديث</span>
+</div>
+<div class="dw-update-banner" id="dwUpdateBanner" role="alert" aria-live="polite" hidden>
+  <span class="dw-update-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg></span>
+  <div class="dw-update-text">
+    <b>تحديث جديد ★</b>
+    <p>نسخة جديدة من دم وذهب جاهزة. اضغط «ثبّت الآن» وسيُثبّتها التطبيق من الداخل ويعيد فتح نفسه.</p>
+    <span class="dw-update-status" id="dwUpdateStatus" role="status" aria-live="polite"></span>
+  </div>
+  <div class="dw-update-actions">
+    <button class="dw-update-install" id="dwUpdateInstallBtn" type="button">ثبّت الآن ★</button>
+    <button class="dw-update-later" id="dwUpdateLaterBtn" type="button">لاحقًا</button>
+  </div>
 </div>
 <a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>
 <div class="app">
@@ -3942,7 +3987,7 @@ html:not([data-theme="historic"]) header h1,html:not([data-theme="historic"]) .f
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v125</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v126</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4056,7 +4101,7 @@ html:not([data-theme="historic"]) header h1,html:not([data-theme="historic"]) .f
 
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
-  <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل</button>
+  <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك مجانًا" aria-haspopup="dialog" title="تسجيل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg>تسجيل ★</button>
   <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
   <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickYouth" type="button" aria-label="أخبار شبان الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4-3-7-7.5-7 0 4.5 3 7 7.5 7z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6.5-7 6z"/></svg>شبان</button>
@@ -10468,13 +10513,16 @@ function dwUpdateServiceWorker(){
     return reg.update().then(function(){return reg});
   }).then(function(reg){
     if(!reg||(!reg.installing&&!reg.waiting))return null;
-    /* The worker calls skipWaiting + clients.claim; wait briefly for it
-       to take control so the reload below uses the newest worker. */
+    /* v126: the new worker waits until the user installs it from inside
+       (banner button or this refresh button), then takes control. */
+    if(reg.waiting){
+      try{reg.waiting.postMessage({type:"DW_SKIP_WAITING"})}catch(e){}
+    }
     return new Promise(function(resolve){
       var done=false;
       function finish(){if(!done){done=true;resolve()}}
       navigator.serviceWorker.addEventListener("controllerchange",finish);
-      setTimeout(finish,1500);
+      setTimeout(finish,2500);
     });
   }).catch(function(){return null});
 }
@@ -10618,20 +10666,188 @@ sbInit();
 })();
 </script>
 <script>
-if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener("load", function () {
-    var dwReloadedForUpdate=false;
-    navigator.serviceWorker.addEventListener("controllerchange",function(){
-      if(dwReloadedForUpdate)return; dwReloadedForUpdate=true;
-      try{if(sessionStorage.getItem("dw-sw-reloaded"))return;
-          sessionStorage.setItem("dw-sw-reloaded","1");}catch(e){}
-      location.reload();
-    });
-    navigator.serviceWorker.register("sw.js").then(function (reg) {
-      if (reg && reg.update) reg.update();
-    }).catch(function () {});
+/* ===== v126: in-app update notice + install from inside =====
+   Owner asked: every new version is installed from inside the app, or the
+   user is clearly told. A new service worker now WAITS; this banner says
+   «تحديث جديد ★» and «ثبّت الآن» activates it and reloads in place,
+   preserving screen/scroll. A sw.js version poll also catches a newer
+   cache when no waiting worker is visible yet (e.g. cached old page).
+   If instant install fails, the banner stays and says so clearly. */
+(function(){
+  var DW_APP_VERSION=126;
+  var banner=document.getElementById("dwUpdateBanner"),
+      installBtn=document.getElementById("dwUpdateInstallBtn"),
+      laterBtn=document.getElementById("dwUpdateLaterBtn"),
+      statusEl=document.getElementById("dwUpdateStatus");
+  if(!banner||!installBtn)return;
+  var registration=null,pendingVersion=0,installing=false,reloading=false,
+      lastCheckAt=0,checkTimer=null;
+  var hasSW=("serviceWorker" in navigator)&&/^https?:$/.test(location.protocol);
+
+  function setStatus(msg,isError){
+    if(!statusEl)return;
+    statusEl.textContent=msg||"";
+    statusEl.className="dw-update-status"+(isError?" error":"");
+  }
+  function dismissedKey(){return pendingVersion?("v"+pendingVersion):"waiting"}
+  function wasDismissed(){
+    try{return sessionStorage.getItem("dw-update-dismissed")===dismissedKey()}
+    catch(e){return false}
+  }
+  function showUpdate(version){
+    if(version&&version>DW_APP_VERSION)pendingVersion=version;
+    if(wasDismissed())return;
+    if(banner.hidden){
+      banner.hidden=false;
+      /* next frame so the slide-in transition runs */
+      requestAnimationFrame(function(){banner.classList.add("show")});
+    }else banner.classList.add("show");
+  }
+  function hideUpdate(){
+    banner.classList.remove("show");
+    setTimeout(function(){if(!banner.classList.contains("show"))banner.hidden=true},260);
+  }
+  if(laterBtn)laterBtn.addEventListener("click",function(){
+    try{sessionStorage.setItem("dw-update-dismissed",dismissedKey())}catch(e){}
+    hideUpdate();
   });
-}
+
+  function rememberState(){
+    var active=document.querySelector(".screen.active");
+    try{sessionStorage.setItem("dw-refresh-state",JSON.stringify({
+      at:Date.now(),
+      screen:active?active.id.replace("screen-",""):"home",
+      scrollY:window.scrollY||window.pageYOffset||0
+    }))}catch(e){}
+  }
+  function reloadFresh(){
+    if(reloading)return; reloading=true;
+    rememberState();
+    var url;
+    try{
+      url=new URL(location.href);
+      url.searchParams.set("dw_refresh",String(Date.now()));
+      location.replace(url.toString());
+    }catch(e){location.reload()}
+  }
+  function failInstall(){
+    installing=false;
+    installBtn.disabled=false;
+    installBtn.textContent="ثبّت الآن ★";
+    setStatus("تعذّر تثبيت التحديث الآن — تحقق من الاتصال ثم اضغط «ثبّت الآن» من جديد، أو أغلق التطبيق وافتحه.",true);
+  }
+  function fallbackReload(){
+    /* No waiting worker to activate: fetch the newest page bypassing
+       cache, then reload into it from inside. */
+    var url;
+    try{
+      url=new URL(location.href);
+      url.searchParams.set("dw_refresh",String(Date.now()));
+    }catch(e){failInstall();return}
+    fetch(url.toString(),{method:"GET",cache:"no-store",credentials:"same-origin",
+      headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}})
+      .then(function(res){
+        if(!res||!res.ok)throw new Error("update fetch failed");
+        return res.text();
+      })
+      .then(function(){reloadFresh()})
+      .catch(failInstall);
+  }
+  function waitForWaiting(reg,timeoutMs){
+    return new Promise(function(resolve){
+      var started=Date.now();
+      (function poll(){
+        if(reg.waiting)return resolve(reg.waiting);
+        if(Date.now()-started>=timeoutMs)return resolve(null);
+        setTimeout(poll,250);
+      })();
+    });
+  }
+  function installUpdate(){
+    if(installing||reloading)return;
+    installing=true;
+    installBtn.disabled=true;
+    installBtn.textContent="جارٍ التثبيت…";
+    setStatus("جارٍ تثبيت التحديث من الداخل…");
+    if(!hasSW){fallbackReload();return}
+    var regPromise=registration?Promise.resolve(registration)
+      :navigator.serviceWorker.getRegistration();
+    regPromise.then(function(reg){
+      if(!reg){fallbackReload();return null}
+      registration=reg;
+      var updatePromise=reg.update?reg.update().catch(function(){}):Promise.resolve();
+      return updatePromise.then(function(){return waitForWaiting(reg,4000)});
+    }).then(function(waiting){
+      if(!waiting){fallbackReload();return}
+      var done=false;
+      function finish(){
+        if(done)return; done=true;
+        setStatus("تم تثبيت التحديث ★ جارٍ إعادة فتح التطبيق…");
+        reloadFresh();
+      }
+      navigator.serviceWorker.addEventListener("controllerchange",finish);
+      try{waiting.postMessage({type:"DW_SKIP_WAITING"})}catch(e){}
+      /* If controllerchange already fired or is delayed, the fresh
+         network-first reload still lands on the newest version. */
+      setTimeout(finish,4000);
+    }).catch(failInstall);
+  }
+  installBtn.addEventListener("click",installUpdate);
+
+  function watchRegistration(reg){
+    if(!reg)return;
+    registration=reg;
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpdate(0);
+    reg.addEventListener("updatefound",function(){
+      var worker=reg.installing;
+      if(!worker)return;
+      worker.addEventListener("statechange",function(){
+        if(worker.state==="installed"&&navigator.serviceWorker.controller)
+          showUpdate(0);
+      });
+    });
+  }
+  function checkVersionPoll(){
+    /* Compare the live sw.js cache version with this page's version. */
+    return fetch("sw.js?dw_check="+Date.now(),{cache:"no-store",credentials:"same-origin"})
+      .then(function(res){return res&&res.ok?res.text():""})
+      .then(function(text){
+        var m=/dam-wa-dhahab-v(\d+)/.exec(text||"");
+        if(m&&+m[1]>DW_APP_VERSION)showUpdate(+m[1]);
+      }).catch(function(){});
+  }
+  function checkForUpdate(force){
+    var now=Date.now();
+    if(!force&&now-lastCheckAt<5*60*1000)return;
+    lastCheckAt=now;
+    if(hasSW&&registration&&registration.update)
+      registration.update().catch(function(){});
+    checkVersionPoll();
+  }
+  if(hasSW){
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      if(installing){reloadFresh();return}
+      /* Activated from another tab: tell the user, let them open it. */
+      if(!banner.hidden){
+        setStatus("تم تثبيت التحديث ★ اضغط «ثبّت الآن» لفتح النسخة الجديدة.");
+      }
+    });
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").then(function(reg){
+        watchRegistration(reg);
+        checkForUpdate(true);
+      }).catch(function(){checkForUpdate(true)});
+    });
+  }else{
+    window.addEventListener("load",function(){checkForUpdate(true)});
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="visible")checkForUpdate(false);
+  });
+  window.addEventListener("online",function(){checkForUpdate(true)});
+  checkTimer=setInterval(function(){checkForUpdate(false)},15*60*1000);
+  window.dwCheckForUpdate=function(){checkForUpdate(true)};
+})();
 
 /* standings tabs */
 document.querySelectorAll("[data-standings-tab]").forEach(function(btn){

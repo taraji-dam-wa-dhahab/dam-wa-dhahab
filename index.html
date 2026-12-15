@@ -854,10 +854,20 @@ html[data-theme="historic"] .quick-dock svg{stroke:#fff}
 html[data-theme="historic"] .quick-dock .quick-register{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c}
 html[data-theme="historic"] .quick-dock .quick-register svg{stroke:#063d1c}
 @media(max-width:420px){.quick-dock{gap:3px;padding:5px}.quick-dock button{font-size:.62rem;gap:1px;padding:8px 0}.quick-dock svg{width:14px;height:14px}}
-/* ===== v112: أيقونة أرقام الترجي ★ ===== */
-.quick-dock .quick-numbers{background:linear-gradient(160deg,var(--gold-light),var(--gold) 55%,var(--red));color:#2a1c00;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),0 4px 14px rgba(255,196,0,.35)}
-.quick-dock .quick-numbers svg{stroke:#7a0a14}
+/* ===== v119: أرقام الترجي قسم سفلي كبير، والإعدادات أيقونة علوية ===== */
 .numbers-flash{outline:3px solid var(--gold);outline-offset:3px;transition:outline-color .3s}
+.settings-top-btn{position:relative;z-index:1;flex:0 0 auto;height:44px;border-radius:999px;padding:0 13px;gap:6px;font:inherit;font-weight:900;font-size:.82rem;white-space:nowrap;border:2px solid var(--gold);background:linear-gradient(160deg,#171114,#3d050c);color:var(--gold-light);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px rgba(11,11,13,.4),inset 0 -4px 0 rgba(125,7,16,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.settings-top-btn:active{transform:scale(.96)}
+.settings-top-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.settings-top-btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:var(--gold);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.settings-top-btn[aria-current="page"]{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#5c0008;border-color:var(--red)}
+.settings-top-btn[aria-current="page"] svg{stroke:#7a0a14}
+html[data-theme="historic"] .settings-top-btn{background:#fff;border-color:#137a3a;color:#063d1c}
+html[data-theme="historic"] .settings-top-btn svg{stroke:#063d1c}
+html[data-theme="historic"] .settings-top-btn[aria-current="page"]{background:linear-gradient(160deg,#128a3e,#063d1c);color:#fff;border-color:#fff}
+html[data-theme="historic"] .settings-top-btn[aria-current="page"] svg{stroke:#fff}
+@media(max-width:640px){.settings-top-btn{margin-inline-start:auto}}
+@media(max-width:420px){.settings-top-btn{height:42px;padding:0 10px;font-size:.76rem}.settings-top-btn svg{width:18px;height:18px}}
 footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8px}
 .footer-shield{width:42px;height:49px;margin:0 auto 8px}
 @media(max-width:480px){
@@ -1198,7 +1208,7 @@ nav button:nth-child(3) svg{background:linear-gradient(160deg,#3a3a42,#14090b 75
 nav button:nth-child(4) svg{background:linear-gradient(160deg,#e02635,#5c4300 130%)}
 nav button:nth-child(5) svg{background:linear-gradient(160deg,#ffd84d,#b3001b 135%);stroke:#2a1c00}
 nav button:nth-child(6) svg{background:linear-gradient(160deg,#8f0f1d,#14090b 80%)}
-nav button:nth-child(7) svg{background:linear-gradient(160deg,#3a3a42,#8f0f1d 130%)}
+nav button:nth-child(7) svg{background:linear-gradient(160deg,var(--gold-light),var(--gold) 55%,var(--red) 135%);stroke:#7a0a14;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 12px rgba(0,0,0,.25),0 5px 14px rgba(255,196,0,.35)}
 nav button[aria-current="page"] svg{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 12px rgba(0,0,0,.25),0 0 0 2px var(--gold),0 6px 14px rgba(0,0,0,.4)}
 html[data-theme="historic"] nav button svg{background:linear-gradient(160deg,#128a3e,#064d20 75%);stroke:#fff}
 html[data-theme="historic"] nav button:nth-child(2) svg{background:linear-gradient(160deg,#ffffff,#cfe6d6 80%);stroke:#064d20}
@@ -1813,6 +1823,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
       <p class="sub"><span>الترجي فقط — قدم · يد · طائرة · سباحة</span><span class="year-pill">1919</span></p>
     </div>
     <span class="badge-demo">أخبار محدّثة في 15 ديسمبر 2026 · نشرة صباح 15 ديسمبر</span>
+    <button class="settings-top-btn" id="settingsTopBtn" type="button" aria-label="الإعدادات" title="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>الإعدادات</span></button>
   </div>
   <div class="refresh-row">
     <button class="refresh-btn" id="refreshAppBtn" type="button" aria-label="تحديث التطبيق وجلب أحدث نسخة وبيانات">
@@ -3847,7 +3858,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v118</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v119</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -3965,7 +3976,6 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
   <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickYouth" type="button" aria-label="أخبار شبان الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4-3-7-7.5-7 0 4.5 3 7 7.5 7z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6.5-7 6z"/></svg>شبان</button>
-  <button class="quick-numbers" id="quickNumbers" type="button" aria-label="أرقام الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m19 3 .7 1.6L21.5 5l-1.8.5L19 7l-.7-1.5L16.5 5l1.8-.4z"/></svg>أرقام ★</button>
   <button id="quickSongs" type="button" aria-label="إذاعة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>إذاعة</button>
   <button id="quickRate" type="button" aria-label="تقييم الجمهور للأخبار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>تقييم</button>
   <button id="quickShare" type="button" aria-label="مشاركة التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.2 10.8 6.6-4M8.2 13.2l6.6 4"/></svg>مشاركة</button>
@@ -3996,7 +4006,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   <button type="button" data-nav="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>الروزنامة</button>
   <button type="button" data-nav="vote"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>تكهن وتصويت</button>
   <button type="button" data-nav="treasury"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>الخزينة</button>
-  <button type="button" data-nav="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>الإعدادات</button>
+  <button type="button" data-nav="numbers" aria-label="أرقام الترجي"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m19 3 .7 1.6L21.5 5l-1.8.5L19 7l-.7-1.5L16.5 5l1.8-.4z"/></svg>أرقام الترجي</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -6112,11 +6122,40 @@ $$("nav button").forEach(function(btn){
   btn.addEventListener("click",function(){
     $$("nav button").forEach(function(b){b.removeAttribute("aria-current")});
     btn.setAttribute("aria-current","page");
+    var settingsBtn=$("#settingsTopBtn");
+    if(settingsBtn)settingsBtn.removeAttribute("aria-current");
     $$(".screen").forEach(function(s){s.classList.remove("active")});
-    $("#screen-"+btn.dataset.nav).classList.add("active");
-    window.scrollTo({top:0,behavior:"smooth"});
+    /* v119: «أرقام الترجي» قسم سفلي كبير يفتح شاشة المباريات وينزل لقسم الأرقام */
+    var screenName=btn.dataset.nav==="numbers"?"matches":btn.dataset.nav;
+    $("#screen-"+screenName).classList.add("active");
+    if(btn.dataset.nav==="numbers"){
+      toast("أرقام الترجي ★ الحصاد ولاعبينا والأفضل وتقييم الرموز");
+      setTimeout(function(){
+        var target=document.querySelector("#tarajiNumbers");
+        if(target){
+          var header=document.querySelector("header");
+          var offset=(header?header.offsetHeight:0)+8;
+          var y=target.getBoundingClientRect().top+window.scrollY-offset;
+          window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
+        }
+        ["#harvestCard","#tarajiDataCard","#symbolVoteCard"].forEach(function(sel){
+          var card=document.querySelector(sel);
+          if(card){card.classList.add("numbers-flash");setTimeout(function(){card.classList.remove("numbers-flash")},2400);}
+        });
+      },80);
+    }else{
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
     if(btn.dataset.nav==="treasury"&&!countersDone){countersDone=true;animateCounters()}
   });
+});
+/* v119: الإعدادات أيقونة علوية عند الترويسة تفتح شاشتها نفسها */
+var settingsTopBtn=$("#settingsTopBtn");
+if(settingsTopBtn)settingsTopBtn.addEventListener("click",function(){
+  $$("nav button").forEach(function(b){b.removeAttribute("aria-current")});
+  settingsTopBtn.setAttribute("aria-current","page");
+  $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-more")});
+  window.scrollTo({top:0,behavior:"smooth"});
 });
 function animateCounters(){
   $$("[data-count]").forEach(function(el){
@@ -6371,26 +6410,7 @@ if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
   },80);
 });
 
-/* ---------- v112: أيقونة أرقام الترجي ★ ---------- */
-var quickNumbersBtn=$("#quickNumbers");
-if(quickNumbersBtn)quickNumbersBtn.addEventListener("click",function(){
-  var matchesBtn=$('nav button[data-nav="matches"]');
-  if(matchesBtn)matchesBtn.click();
-  toast("أرقام الترجي ★ الحصاد ولاعبينا والأفضل وتقييم الرموز");
-  setTimeout(function(){
-    var target=document.querySelector("#tarajiNumbers");
-    if(target){
-      var header=document.querySelector("header");
-      var offset=(header?header.offsetHeight:0)+8;
-      var y=target.getBoundingClientRect().top+window.scrollY-offset;
-      window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
-    }
-    ["#harvestCard","#tarajiDataCard","#symbolVoteCard"].forEach(function(sel){
-      var card=document.querySelector(sel);
-      if(card){card.classList.add("numbers-flash");setTimeout(function(){card.classList.remove("numbers-flash")},2400);}
-    });
-  },380);
-});
+/* v119: أرقام الترجي صارت قسمًا سفليًا كبيرًا (انظر معالج التنقل الرئيسي) */
 
 /* ---------- أغاني المكشّخين: تشغيل مباشر داخل التطبيق، ومفضلة محلية ---------- */
 var songs=[

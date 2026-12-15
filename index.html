@@ -3486,7 +3486,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v103</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v104</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -8309,10 +8309,20 @@ function liveStatusText(branch,st){
   if(!st.running)return "⏸️ وقت مستقطع — الساعة واقفة";
   return "🔴 مباشرة — "+(branch==="volleyball"?"الشوط ":"الشوط ")+(st.period||1);
 }
+var LIVE_MATCH_DAYS={football:"2026-12-18",handball:"2026-12-18",volleyball:null};
+function liveIsMatchDay(branch){
+  var day=LIVE_MATCH_DAYS[branch];
+  if(day)return sbDayKey()===day;
+  var st=liveState[branch];
+  return !!(st&&(st.status==="live"||st.status==="halftime"||st.status==="finished"));
+}
 function renderLiveBoards(){
   Object.keys(LIVE_CFG).forEach(function(branch){
     var st=liveState[branch];
+    var visible=liveIsMatchDay(branch)||isOwnerAccount();
     $$('[data-live-board="'+branch+'"]').forEach(function(box){
+      box.style.display=visible?"":"none";
+      if(!visible)return;
       var events=(st&&st.events?st.events.slice().reverse():[]);
       box.innerHTML='<div class="live-kicker">'+LIVE_CFG[branch].icon+
         ' المباراة مباشرة ★★★★★</div>'+

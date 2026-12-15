@@ -25,7 +25,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=148" fetchpriority="low">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=149" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -34,8 +34,8 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=148">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=148">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=148">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=149">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2022,7 +2022,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=148") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=149") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2167,6 +2167,20 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 .mkashkh-guest .btn{width:100%}
 .mkashkh-clear{width:100%;border-color:rgba(255,90,90,.8)!important;color:#ffb3b3!important}
 html[data-theme="historic"] .mkashkh-clear{color:#8f0f1d!important;border-color:#c8101d!important}
+/* ===== v149: ثلاثة أطر لصورة مكشّخ يختار منها المسجل ===== */
+.mkashkh-frame-label{font-weight:900;margin:2px 0 0}
+.mkashkh-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mkashkh-frame-btn{appearance:none;border:2px solid var(--line);border-radius:16px;padding:9px 6px;
+  background:var(--surface2);color:inherit;font:inherit;font-weight:900;cursor:pointer;text-align:center;
+  display:grid;gap:7px;justify-items:center;line-height:1.35}
+.mkashkh-frame-btn .mkashkh-swatch{width:100%;height:42px;border-radius:11px;border:2px solid rgba(255,196,0,.8);
+  display:grid;place-items:center;font-size:1rem;letter-spacing:2px}
+.mkashkh-frame-btn[data-frame="blood"] .mkashkh-swatch{background:linear-gradient(145deg,#a30014,#3d0a10 58%,#0b0b0d);color:#ffc400}
+.mkashkh-frame-btn[data-frame="night"] .mkashkh-swatch{background:linear-gradient(145deg,#050505,#241a05);color:#ffc400;border-color:#ffc400}
+.mkashkh-frame-btn[data-frame="historic"] .mkashkh-swatch{background:linear-gradient(145deg,#ffffff,#dff0e3);color:#0b6e2f;border-color:#0b6e2f}
+.mkashkh-frame-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,196,0,.35),inset 0 -4px 0 var(--gold)}
+.mkashkh-frame-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:420px){.mkashkh-frames{gap:7px}.mkashkh-frame-btn{font-size:.86rem;padding:8px 4px}}
 /* ===== v146: خبر اليوم ★ ===== */
 .news-day{border:2px solid var(--gold);position:relative;overflow:hidden;scroll-margin-top:190px}
 .news-day::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;pointer-events:none;
@@ -2210,7 +2224,7 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=148" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=149" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2720,12 +2734,18 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
   <section class="petro-extra mkashkh-card" id="mkashkhCard" aria-labelledby="mkashkhTitle">
     <div class="petro-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="mkashkhTitle">صورة مكشّخ ★</h2>
-    <p class="petro-lead">للمسجلين فقط يا مكشّخ: اختر صورتك من هاتفك، ونركّب عليها إطار دم وذهب والنجوم الأربع والخامسة مفرّغة والأيقونة الرسمية وعبارة «الطريق إلى النجمة الخامسة». صورتك محمية: تبقى على هاتفك، ما تطلع حتى لخادم، وما تتحفظش بعد إغلاق البطاقة.</p>
+    <p class="petro-lead">للمسجلين فقط يا مكشّخ: اختر صورتك من هاتفك، واختر إطارك من ثلاثة أطر — دم وذهب، أسود وذهبي بالنجوم، أو أبيض وأخضر 1919 التاريخي — مع النجوم الأربع والخامسة مفرّغة والأيقونة الرسمية وعبارة «الطريق إلى النجمة الخامسة». صورتك محمية: تبقى على هاتفك، ما تطلع حتى لخادم، وما تتحفظش بعد إغلاق البطاقة.</p>
     <div class="mkashkh-guest" id="mkashkhGuest">
       <button class="btn yellow cheer-btn" id="mkashkhRegister" type="button">سجّل حسابك واعمل صورتك ★</button>
       <p class="petro-my-status">أنت زائر يا مكشّخ — سجّل حسابك مجانًا لتختار صورتك وتركّب الإطار وتحمّل وتشارك. صورتك تبقى على هاتفك وما تتحفظش عندنا.</p>
     </div>
     <div id="mkashkhMember" hidden>
+    <p class="mkashkh-frame-label" id="mkashkhFrameLabel">اختر إطار صورتك ★</p>
+    <div class="mkashkh-frames" id="mkashkhFrames" role="group" aria-labelledby="mkashkhFrameLabel">
+      <button class="mkashkh-frame-btn" type="button" data-frame="blood" aria-pressed="true"><span class="mkashkh-swatch" aria-hidden="true">★★★★☆</span><span>دم وذهب</span></button>
+      <button class="mkashkh-frame-btn" type="button" data-frame="night" aria-pressed="false"><span class="mkashkh-swatch" aria-hidden="true">★★★★☆</span><span>أسود وذهبي</span></button>
+      <button class="mkashkh-frame-btn" type="button" data-frame="historic" aria-pressed="false"><span class="mkashkh-swatch" aria-hidden="true">★★★★☆</span><span>أبيض وأخضر 1919</span></button>
+    </div>
     <canvas class="mkashkh-preview" id="mkashkhCanvas" width="1080" height="1350" role="img" aria-label="معاينة صورة مكشّخ بإطار دم وذهب"></canvas>
     <div class="mkashkh-controls">
       <input type="file" id="mkashkhFile" accept="image/*" hidden>
@@ -4619,7 +4639,7 @@ html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v148</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v149</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -11646,7 +11666,40 @@ function initWave(){
    تُقرأ وتُركَّب على الهاتف نفسه فقط، لا تُرفع لأي خادم ولا
    تُحفظ في أي تخزين، وتُحذف من المعاينة فورًا بزر الحذف أو
    عند تسجيل الخروج أو مغادرة الرئيسية أو إغلاق التطبيق. ===== */
-var mkashkhState={img:null,logo:null,zoom:1,panX:0,panY:0,ready:false,objectUrl:null};
+var mkashkhState={img:null,logo:null,zoom:1,panX:0,panY:0,ready:false,objectUrl:null,frame:"blood"};
+var MKASHKH_FRAMES={
+  blood:{label:"دم وذهب",bg:["#a30014","#3d0a10","#0b0b0d"],diagonal:"#ffc400",diagonalAlpha:.14,
+    stripes:["#c8101d","#ffc400"],border:"#ffc400",inner:"rgba(255,226,122,.55)",stars:"#ffc400",
+    title:"#ffffff",placeholder:["#7a0010","#171114"],placeholderStars:"#ffe27a",
+    placeholderTitle:"#ffffff",placeholderText:"#ffe9a8",photoBorder:"#ffc400",
+    nameBg:"rgba(122,0,16,.88)",nameBorder:"#ffc400",nameText:"#ffe27a",logoBorder:"#ffc400",
+    footer:"#ffe27a",link:"#ffffff",bottomStars:"#ffc400",canvasBg:"#7a0010"},
+  night:{label:"أسود وذهبي بالنجوم",bg:["#050505","#171106","#000000"],diagonal:"#ffc400",diagonalAlpha:.2,
+    stripes:["#050505","#ffc400"],border:"#ffc400",inner:"rgba(255,196,0,.45)",stars:"#ffc400",
+    title:"#ffe27a",placeholder:["#111111","#241a05"],placeholderStars:"#ffc400",
+    placeholderTitle:"#ffffff",placeholderText:"#ffe9a8",photoBorder:"#ffc400",
+    nameBg:"rgba(5,5,5,.9)",nameBorder:"#ffc400",nameText:"#ffe27a",logoBorder:"#ffc400",
+    footer:"#ffc400",link:"#ffffff",bottomStars:"#ffc400",canvasBg:"#050505"},
+  historic:{label:"أبيض وأخضر 1919 التاريخي",bg:["#ffffff","#eef7f0","#cfe8d6"],diagonal:"#0b6e2f",diagonalAlpha:.13,
+    stripes:["#0b6e2f","#ffffff"],border:"#0b6e2f",inner:"rgba(11,110,47,.45)",stars:"#0b6e2f",
+    title:"#075c28",placeholder:["#ffffff","#dff0e3"],placeholderStars:"#0b6e2f",
+    placeholderTitle:"#075c28",placeholderText:"#245c36",photoBorder:"#0b6e2f",
+    nameBg:"rgba(11,110,47,.94)",nameBorder:"#ffffff",nameText:"#ffffff",logoBorder:"#0b6e2f",
+    footer:"#075c28",link:"#173d24",bottomStars:"#0b6e2f",canvasBg:"#eef7f0"}
+};
+function mkashkhFrame(){return MKASHKH_FRAMES[mkashkhState.frame]||MKASHKH_FRAMES.blood}
+function renderMkashkhFrameChoice(){
+  var frame=mkashkhFrame();
+  $$("#mkashkhFrames .mkashkh-frame-btn").forEach(function(btn){
+    btn.setAttribute("aria-pressed",btn.getAttribute("data-frame")===mkashkhState.frame?"true":"false");
+  });
+  var canvas=$("#mkashkhCanvas");
+  if(canvas){
+    canvas.setAttribute("aria-label","معاينة صورة مكشّخ بإطار "+frame.label);
+    canvas.style.background=frame.canvasBg;
+    canvas.style.borderColor=frame.border;
+  }
+}
 function mkashkhIsMember(){
   return (typeof account!=="undefined"&&!!account);
 }
@@ -11682,6 +11735,7 @@ function renderMkashkhPhoto(){
     if(mkashkhState.img)mkashkhClearPhoto();
     return;
   }
+  renderMkashkhFrameChoice();
   drawMkashkhPhoto();
 }
 function mkashkhAuthSync(){renderMkashkhPhoto()}
@@ -11692,23 +11746,23 @@ function mkashkhRoundRect(ctx,x,y,w,h,r){
 }
 function drawMkashkhPhoto(){
   var canvas=$("#mkashkhCanvas");if(!canvas)return;
-  var ctx=canvas.getContext("2d"),W=1080,H=1350;
+  var ctx=canvas.getContext("2d"),W=1080,H=1350,frame=mkashkhFrame();
   var grad=ctx.createLinearGradient(0,0,W,H);
-  grad.addColorStop(0,"#a30014");grad.addColorStop(.45,"#3d0a10");
-  grad.addColorStop(1,"#0b0b0d");
+  grad.addColorStop(0,frame.bg[0]);grad.addColorStop(.45,frame.bg[1]);
+  grad.addColorStop(1,frame.bg[2]);
   ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.globalAlpha=.14;ctx.strokeStyle="#ffc400";ctx.lineWidth=5;
+  ctx.save();ctx.globalAlpha=frame.diagonalAlpha;ctx.strokeStyle=frame.diagonal;ctx.lineWidth=5;
   for(var d=-H;d<W+H;d+=150){ctx.beginPath();ctx.moveTo(d,H);ctx.lineTo(d+H,0);ctx.stroke()}
   ctx.restore();
   for(var x=0;x<W;x+=96){
-    ctx.fillStyle=(x/96)%2?"#ffc400":"#c8101d";ctx.fillRect(x,0,48,26);
+    ctx.fillStyle=(x/96)%2?frame.stripes[1]:frame.stripes[0];ctx.fillRect(x,0,48,26);
   }
-  ctx.strokeStyle="#ffc400";ctx.lineWidth=10;ctx.strokeRect(30,30,W-60,H-60);
-  ctx.strokeStyle="rgba(255,226,122,.55)";ctx.lineWidth=3;ctx.strokeRect(52,52,W-104,H-104);
+  ctx.strokeStyle=frame.border;ctx.lineWidth=10;ctx.strokeRect(30,30,W-60,H-60);
+  ctx.strokeStyle=frame.inner;ctx.lineWidth=3;ctx.strokeRect(52,52,W-104,H-104);
   ctx.textAlign="center";ctx.direction="rtl";
-  ctx.fillStyle="#ffc400";ctx.font="900 66px Cairo, Arial";
+  ctx.fillStyle=frame.stars;ctx.font="900 66px Cairo, Arial";
   ctx.fillText("★★★★☆",W/2,138);
-  ctx.fillStyle="#ffffff";ctx.font="900 78px Cairo, Arial";
+  ctx.fillStyle=frame.title;ctx.font="900 78px Cairo, Arial";
   ctx.fillText("صورة مكشّخ",W/2,222);
   var px=90,py=258,pw=W-180,ph=790;
   ctx.save();mkashkhRoundRect(ctx,px,py,pw,ph,38);ctx.clip();
@@ -11722,43 +11776,43 @@ function drawMkashkhPhoto(){
     ctx.drawImage(img,px+(pw-dw)/2+mkashkhState.panX,py+(ph-dh)/2+mkashkhState.panY,dw,dh);
   }else{
     var pg=ctx.createLinearGradient(px,py,px,py+ph);
-    pg.addColorStop(0,"#7a0010");pg.addColorStop(1,"#171114");
+    pg.addColorStop(0,frame.placeholder[0]);pg.addColorStop(1,frame.placeholder[1]);
     ctx.fillStyle=pg;ctx.fillRect(px,py,pw,ph);
-    ctx.fillStyle="#ffe27a";ctx.font="900 92px Cairo, Arial";
+    ctx.fillStyle=frame.placeholderStars;ctx.font="900 92px Cairo, Arial";
     ctx.fillText("★★★★☆",W/2,py+330);
-    ctx.fillStyle="#ffffff";ctx.font="900 58px Cairo, Arial";
+    ctx.fillStyle=frame.placeholderTitle;ctx.font="900 58px Cairo, Arial";
     ctx.fillText("اختر صورتك يا مكشّخ",W/2,py+445);
-    ctx.fillStyle="#ffe9a8";ctx.font="700 40px Cairo, Arial";
-    ctx.fillText("وهنا تولّي صورتك بإطار دم وذهب",W/2,py+515);
+    ctx.fillStyle=frame.placeholderText;ctx.font="700 40px Cairo, Arial";
+    ctx.fillText("وهنا تولّي صورتك بإطار "+frame.label,W/2,py+515);
   }
   ctx.restore();
-  ctx.strokeStyle="#ffc400";ctx.lineWidth=7;
+  ctx.strokeStyle=frame.photoBorder;ctx.lineWidth=7;
   mkashkhRoundRect(ctx,px,py,pw,ph,38);ctx.stroke();
   var nameEl=$("#mkashkhName"),name=nameEl?nameEl.value.trim():"";
   if(name){
     ctx.font="900 46px Cairo, Arial";
     var tw=Math.min(pw-60,ctx.measureText(name).width+72);
-    ctx.fillStyle="rgba(122,0,16,.88)";
+    ctx.fillStyle=frame.nameBg;
     mkashkhRoundRect(ctx,W/2-tw/2,py+ph-92,tw,68,34);ctx.fill();
-    ctx.strokeStyle="#ffc400";ctx.lineWidth=3;
+    ctx.strokeStyle=frame.nameBorder;ctx.lineWidth=3;
     mkashkhRoundRect(ctx,W/2-tw/2,py+ph-92,tw,68,34);ctx.stroke();
-    ctx.fillStyle="#ffe27a";ctx.fillText(name,W/2,py+ph-46);
+    ctx.fillStyle=frame.nameText;ctx.fillText(name,W/2,py+ph-46);
   }
   if(mkashkhState.logo){
     var lx=px+pw-6,ly=py+ph-6,lr=104;
     ctx.save();ctx.beginPath();ctx.arc(lx,ly,lr,0,Math.PI*2);ctx.clip();
     ctx.drawImage(mkashkhState.logo,lx-lr,ly-lr,lr*2,lr*2);ctx.restore();
-    ctx.strokeStyle="#ffc400";ctx.lineWidth=8;
+    ctx.strokeStyle=frame.logoBorder;ctx.lineWidth=8;
     ctx.beginPath();ctx.arc(lx,ly,lr,0,Math.PI*2);ctx.stroke();
   }
-  ctx.fillStyle="#ffe27a";ctx.font="900 54px Cairo, Arial";
+  ctx.fillStyle=frame.footer;ctx.font="900 54px Cairo, Arial";
   ctx.fillText("دم وذهب — الطريق إلى النجمة الخامسة",W/2,1158);
-  ctx.fillStyle="#ffffff";ctx.direction="ltr";
+  ctx.fillStyle=frame.link;ctx.direction="ltr";
   var link=APP_PUBLIC_URL+"?go=photo",ls=36;
   ctx.font="800 "+ls+"px Arial";
   while(ctx.measureText(link).width>920&&ls>20){ls-=2;ctx.font="800 "+ls+"px Arial"}
   ctx.fillText(link,W/2,1236);
-  ctx.direction="rtl";ctx.fillStyle="#ffc400";ctx.font="900 40px Cairo, Arial";
+  ctx.direction="rtl";ctx.fillStyle=frame.bottomStars;ctx.font="900 40px Cairo, Arial";
   ctx.fillText("★★★★☆",W/2,1300);
 }
 function mkashkhSetReady(on){
@@ -11774,10 +11828,22 @@ function initMkashkhPhoto(){
   logo.onload=function(){mkashkhState.logo=logo;drawMkashkhPhoto()};
   logo.src="images/logo-official.jpg";
   renderMkashkhPhoto();
+  $$("#mkashkhFrames .mkashkh-frame-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(!mkashkhIsMember()){renderMkashkhPhoto();return}
+      var key=btn.getAttribute("data-frame");
+      if(!MKASHKH_FRAMES[key])return;
+      mkashkhState.frame=key;
+      renderMkashkhFrameChoice();
+      drawMkashkhPhoto();
+      var status=$("#mkashkhStatus");
+      if(status)status.textContent="اخترت إطار "+mkashkhFrame().label+" يا مكشّخ ★ المعاينة والتحميل والمشاركة بالإطار هذا، وصورتك تبقى محمية على هاتفك.";
+    });
+  });
   var reg=$("#mkashkhRegister");
   if(reg)reg.addEventListener("click",function(){
     openAuth("register",
-      "سجّل حسابك لتعمل «صورة مكشّخ» بإطار دم وذهب. صورتك تبقى على هاتفك، ما تطلع حتى لخادم، وما تتحفظش بعد إغلاق البطاقة.",reg);
+      "سجّل حسابك لتعمل «صورة مكشّخ» وتختار إطارك من ثلاثة أطر. صورتك تبقى على هاتفك، ما تطلع حتى لخادم، وما تتحفظش بعد إغلاق البطاقة.",reg);
   });
   var clearBtn=$("#mkashkhClear");
   if(clearBtn)clearBtn.addEventListener("click",function(){
@@ -11880,12 +11946,12 @@ function initMkashkhPhoto(){
   $("#mkashkhShare").addEventListener("click",function(){
     if(!mkashkhIsMember()||!mkashkhState.ready)return;
     shareCanvasPng(canvas,"dam-wa-dhahab-mkashkh.png",
-      "📸 صورة مكشّخ في دم وذهب ★★★★☆ ركّبت إطار دم وذهب على صورتي. اعمل صورتك أنت أيضًا من هنا: "+
+      "📸 صورة مكشّخ في دم وذهب ★★★★☆ ركّبت إطار "+mkashkhFrame().label+" على صورتي. اعمل صورتك أنت أيضًا من هنا: "+
       APP_PUBLIC_URL+"?go=photo الطريق إلى النجمة الخامسة ★",
       "صورة مكشّخ — دم وذهب");
   });
   $("#mkashkhShareText").addEventListener("click",function(){
-    shareOrCopy("📸 صورة مكشّخ في دم وذهب ★★★★☆ للمسجلين: اختر صورتك من هاتفك وركّب عليها إطار دم وذهب والنجوم والأيقونة الرسمية، وحمّلها أو شاركها. صورتك محمية وتبقى على هاتفك. اعمل صورتك من هنا: "+
+    shareOrCopy("📸 صورة مكشّخ في دم وذهب ★★★★☆ للمسجلين: اختر صورتك من هاتفك واختر إطارك من ثلاثة أطر — دم وذهب، أسود وذهبي بالنجوم، أو أبيض وأخضر 1919 التاريخي — مع النجوم والأيقونة الرسمية، وحمّلها أو شاركها. صورتك محمية وتبقى على هاتفك. اعمل صورتك من هنا: "+
       APP_PUBLIC_URL+"?go=photo الطريق إلى النجمة الخامسة ★",
       "صورة مكشّخ — دم وذهب");
   });
@@ -13010,7 +13076,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=148;
+  var DW_APP_VERSION=149;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

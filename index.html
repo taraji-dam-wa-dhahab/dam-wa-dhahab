@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=131">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=132">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=131">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=131">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=132">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=132">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=131">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=132">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1413,6 +1413,17 @@ html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] 
 .harvest-note{color:rgba(255,255,255,.85);margin:0 0 14px}
 .harvest-card .btn{width:100%}
 @media (max-width:560px){.harvest-grid{grid-template-columns:repeat(2,1fr)}.harvest-bar-row{grid-template-columns:96px 1fr 54px}}
+/* ===== v132: قراءة في الفريق المنافس قبل رادس ★ ===== */
+.opp-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:0 0 14px}
+.opp-side{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,196,0,.55);border-radius:16px;padding:12px 10px;text-align:center}
+.opp-side.ours{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.opp-side h3{margin:0 0 4px;color:var(--gold-light);font-size:1.08rem}
+.opp-side .opp-big{font-size:2rem;font-weight:900;line-height:1.15;color:#fff}
+.opp-side p{margin:4px 0 0;color:rgba(255,255,255,.88);font-weight:700;line-height:1.7;font-size:.92rem}
+.opp-vs{align-self:center;font-weight:900;color:var(--gold);font-size:1.3rem}
+.opp-cols{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.opp-note{color:rgba(255,255,255,.85);font-weight:700;line-height:1.8;margin:12px 0 0;text-align:center}
+@media(max-width:560px){.opp-cols{grid-template-columns:1fr}.opp-side .opp-big{font-size:1.6rem}}
 
 /* ===== v111: أرقام الترجي بطريقتنا ★ ===== */
 .data-card{background:linear-gradient(160deg,var(--black),var(--red-dark) 75%);color:#fff;border:2px solid var(--gold);position:relative;overflow:hidden}
@@ -1924,7 +1935,7 @@ html[data-theme="historic"] .apk-update-status{color:#063d1c}
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=131" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=132" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2179,6 +2190,33 @@ html[data-theme="historic"] .apk-update-status{color:#063d1c}
       </div>
       <p class="md-note">بصراحة يا مكشّخ: التنبيهات توصلك كي يكون التطبيق مفتوحًا أو عند فتحه. دون خادم دفع لا نضمن وصولها والتطبيق مغلق تمامًا، أما كل تنبيه يوصلك مرة واحدة برك، دون تكرار.</p>
     </div>
+  </section>
+  <section class="petro-extra" id="opponentReadCard" aria-labelledby="opponentReadTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="opponentReadTitle">قراءة في الفريق المنافس: بيترو أتلتيكو قبل رادس ★</h2>
+    <p class="petro-lead">الجمعة 18 ديسمبر 2026 في رادس: الترجي متصدر المجموعة بـ6 نقاط، وبيترو أتلتيكو ثانيًا بـ4 نقاط. الفوز يوسّع الفارق إلى 5 نقاط ويقرّبنا من التأهل.</p>
+    <div class="opp-compare" aria-label="مقارنة الترجي وبيترو أتلتيكو في دوري أبطال إفريقيا">
+      <div class="opp-side ours"><h3>★★★★★ الترجي</h3><div class="opp-big">6 نقاط</div><p>مباراتان · فوزان<br>سجّل 6 · قبل 1<br>رادس في البطولة: 5 انتصارات من 5</p></div>
+      <div class="opp-vs" aria-hidden="true">×</div>
+      <div class="opp-side"><h3>بيترو أتلتيكو</h3><div class="opp-big">4 نقاط</div><p>مباراتان · فوز وتعادل<br>سجّل 2 · قبل 1<br>دون هزيمة في دوريه: 14 مباراة</p></div>
+    </div>
+    <div class="harvest-grid" aria-label="أرقام بيترو أتلتيكو قبل رادس">
+      <div class="harvest-stat"><b>10–4–0</b><span>في الدوري الأنغولي: فوز · تعادل · هزيمة</span></div>
+      <div class="harvest-stat"><b>25–4</b><span>أهدافه له · عليه في 14 مباراة دوري</span></div>
+      <div class="harvest-stat"><b>34</b><span>نقطة · صدارة الدوري الأنغولي</span></div>
+      <div class="harvest-stat"><b>2</b><span>هدفا تياغو أزولاو · كل أهدافه في المجموعة</span></div>
+    </div>
+    <div class="memory-grid">
+      <div class="memory-item"><b>⚽ مشواره في المجموعة:</b> تعادل سلبي في الافتتاح، ثم فوز 2–1 على ويليت بهدفي تياغو أزولاو في الدقيقتين 14 و55، وردّ بعد 7 دقائق فقط من هدف التعادل. وآخر مباراة له في الدوري فاز فيها 4–0 يوم 13 ديسمبر.</div>
+      <div class="memory-item"><b>🎯 رجل الخطر:</b> تياغو أزولاو، صاحب هدفيه الوحيدين في المجموعة، يتحرك داخل المنطقة ويُنهي العرضيات؛ وصنع هدفيه أنطونيو هوسي وبيدرو أباريسيو. عزل أزولاو وقطع العرضيات عنه أول مفاتيح الترجي.</div>
+    </div>
+    <div class="opp-cols">
+      <div class="memory-item"><b>💪 نقاط قوته:</b> دفاع صلب قبل 4 أهداف فقط في 14 مباراة دوري، فريق لا ينهار بعد قبول هدف، ويلعب غالبًا 4–3–3 بضغط منظم وردّ سريع.</div>
+      <div class="memory-item"><b>🔍 نقاط ضعفه:</b> هجومه الإفريقي محدود ومرتبط بأزولاو وحده، وافتتح المجموعة بتعادل سلبي؛ ولم يفز على الترجي في آخر 4 مواجهات: فوز للترجي و3 تعادلات، وآخرها 2–0 للترجي في رادس.</div>
+    </div>
+    <div class="memory-item" style="margin-top:9px"><b>★★★★★ مفاتيح الترجي في رادس:</b> ضغط مبكر مع الجمهور، تنويع الحلول بين البلايلي صاحب الهدفين إفريقيًا والجبالي صاحب الهدفين وريبيرو، ومراقبة أباريسيو وهوسي حتى لا تصل الكرة لأزولاو. رادس حصننا: 5 انتصارات من 5 في البطولة.</div>
+    <p class="opp-note"><span class="tag">مؤكد</span> آخر تحديث: 15 ديسمبر 2026 · الطريق إلى النجمة الخامسة ★★★★★</p>
+    <div class="petro-actions"><button type="button" class="btn yellow" id="opponentShare">شارك القراءة ★</button></div>
   </section>
   <section class="card home-winner" id="homeWinnerCard" hidden aria-live="polite" aria-label="فائز التكهن">
     <div class="home-winner-stars" aria-hidden="true">★★★★★</div>
@@ -4028,7 +4066,7 @@ html[data-theme="historic"] .apk-update-status{color:#063d1c}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v131</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v132</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -10728,7 +10766,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=131;
+  var DW_APP_VERSION=132;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -11106,6 +11144,14 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   if(!btn)return;
   btn.addEventListener("click",function(){
     shareOrCopy("حصاد الترجي بعد 10 جولات ★★★★★ الترجي ثانيًا بـ21 نقطة (6 فوز و3 تعادل وهزيمة، 13 هدفًا له و8 عليه)، ورادس حصنه: 5 انتصارات من 5 بـ15 نقطة كاملة، مقابل 6 نقاط خارج الديار. تابع دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?go=numbers وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","حصاد الترجي بعد 10 جولات ★");
+  });
+})();
+/* ===== v132: مشاركة قراءة الفريق المنافس قبل رادس ★ ===== */
+(function(){
+  var btn=document.getElementById("opponentShare");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    shareOrCopy("قراءة في الفريق المنافس قبل رادس ★★★★★ الترجي متصدر المجموعة بـ6 نقاط وسجّل 6 أهداف، وبيترو أتلتيكو بـ4 نقاط وسجّل هدفين فقط، كلاهما لتياغو أزولاو. بيترو دون هزيمة في دوريه (10 فوز و4 تعادلات، 25 هدفًا له و4 عليه)، أما رادس فحصن الترجي: 5 انتصارات من 5. اقرأ القراءة كاملة في دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","قراءة في الفريق المنافس ★ دم وذهب");
   });
 })();
 </script>

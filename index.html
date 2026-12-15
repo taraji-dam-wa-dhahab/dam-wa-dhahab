@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=139">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=140">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2004,7 +2004,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=139") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=140") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2052,6 +2052,34 @@ html:not([data-theme="historic"]) #h2hCard .memory-item{
 }
 html:not([data-theme="historic"]) #h2hCard .memory-item b{color:#a30014}
 html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0 1px 8px rgba(92,0,12,.95)}
+
+/* ===== v140: تيفو الهاتف ★ ===== */
+.tifo-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tifo-half{border-radius:18px;padding:20px 10px;text-align:center;font-family:Cairo;font-weight:900;font-size:1.5rem;border:2.5px solid rgba(255,255,255,.75)}
+.tifo-half.red{background:radial-gradient(circle at 50% 0,rgba(255,120,120,.55),transparent 60%),linear-gradient(160deg,#e01225,#8f0013);color:#ffe27a}
+.tifo-half.gold{background:radial-gradient(circle at 50% 0,rgba(255,255,255,.6),transparent 60%),linear-gradient(160deg,#ffd94d,#f0a500);color:#7a0010}
+.tifo-half small{display:block;font-size:.85rem;font-weight:850;margin-top:4px}
+.tifo-counts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:900;margin:10px 0}
+.tifo-counts span{border:1.5px solid rgba(255,196,0,.6);border-radius:999px;padding:5px 14px;background:rgba(0,0,0,.42);color:#fff}
+.tifo-counts b{color:var(--gold-light)}
+#tifoOverlay{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tifoOverlay.open{display:block}
+#tifoOverlay.red{background:radial-gradient(circle at 50% 18%,rgba(255,140,140,.5),transparent 55%),linear-gradient(165deg,#e01225 0%,#b3001b 55%,#7a0010 100%);color:#ffe27a}
+#tifoOverlay.gold{background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.65),transparent 55%),linear-gradient(165deg,#ffe27a 0%,#ffc400 55%,#e69500 100%);color:#7a0010}
+#tifoOverlay.pulse{animation:tifoPulse 1.6s ease-in-out infinite}
+@keyframes tifoPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+#tifoOverlay .tifo-stars-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;font-size:2rem;line-height:1}
+#tifoOverlay .tifo-stars-bg i{position:absolute;font-style:normal}
+#tifoOverlay .tifo-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;pointer-events:none}
+#tifoOverlay .tifo-logo{width:min(46vw,220px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid currentColor;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#tifoOverlay .tifo-big{font-family:Cairo;font-weight:900;font-size:clamp(2.4rem,11vw,4.6rem);line-height:1.15;text-shadow:0 3px 14px rgba(0,0,0,.28)}
+#tifoOverlay .tifo-stars{font-size:clamp(1.8rem,8vw,3rem);letter-spacing:8px;font-weight:900}
+#tifoOverlay .tifo-sub{font-weight:900;font-size:clamp(1.05rem,4.6vw,1.5rem)}
+#tifoOverlay .tifo-hint{font-weight:850;opacity:.92}
+#tifoOverlay .tifo-bar{position:absolute;inset:auto 0 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
+#tifoOverlay .tifo-bar button{font-family:Cairo;font-weight:900;font-size:1rem;border-radius:999px;padding:11px 20px;border:2.5px solid currentColor;background:rgba(0,0,0,.28);color:inherit;cursor:pointer}
+#tifoOverlay.gold .tifo-bar button{background:rgba(255,255,255,.35)}
+@media (prefers-reduced-motion:reduce){#tifoOverlay.pulse{animation:none}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -2063,7 +2091,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=139" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=140" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2461,6 +2489,42 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     <p class="watch-total" id="watchTotal" aria-live="polite">لا اختيارات بعد — كن أول مكشّخ يقول وين الفرجة.</p>
     <div class="petro-share-row"><button class="btn ghost" id="shareWatch" type="button">شارك «وين الفرجة نهار بيترو؟» ★</button></div>
   </section>
+
+
+  <section class="petro-extra tifo-card" id="tifoCard" aria-labelledby="tifoTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="tifoTitle">تيفو الهاتف ★</h2>
+    <p class="petro-lead">نهار الجمعة قبل انطلاق الترجي × بيترو أتلتيكو في 20:00 برادس، ارفع هاتفك وخلّي شاشتك حمراء أو ذهبية نابضة بالنجوم مع المكشّخين. اضغط الشاشة لتبديل اللون، وصوّر التيفو وانشره.</p>
+    <div class="tifo-preview" aria-hidden="true">
+      <div class="tifo-half red">★★★★☆<small>أحمر الدم</small></div>
+      <div class="tifo-half gold">★★★★☆<small>ذهبي</small></div>
+    </div>
+    <div class="tifo-counts" aria-live="polite">
+      <span>المشاركون في التيفو: <b id="tifoTotal">0</b></span>
+      <span>🔴 أحمر: <b id="tifoRed">0</b></span>
+      <span>🟡 ذهبي: <b id="tifoGold">0</b></span>
+    </div>
+    <button class="btn yellow cheer-btn" id="tifoOpen" type="button">ارفع التيفو ★</button>
+    <p class="petro-my-status" id="tifoStatus" aria-live="polite">جرّب تيفوك توّا، والرفعة الكبيرة نهار الجمعة قبل 20:00 بتوقيت تونس.</p>
+    <div class="petro-share-row"><button class="btn ghost" id="shareTifo" type="button">شارك تيفو الهاتف ★</button></div>
+  </section>
+  <div id="tifoOverlay" class="red pulse" role="dialog" aria-modal="true" aria-label="تيفو الهاتف: اضغط الشاشة لتبديل اللون بين الأحمر والذهبي" hidden>
+    <div class="tifo-stars-bg" aria-hidden="true"></div>
+    <div class="tifo-center">
+      <img class="tifo-logo" src="images/logo-official.jpg" alt="">
+      <div class="tifo-big">دم وذهب</div>
+      <div class="tifo-stars" aria-hidden="true">★★★★☆</div>
+      <div class="tifo-sub">الطريق إلى النجمة الخامسة</div>
+      <div class="tifo-hint" id="tifoHint">اضغط الشاشة لتبديل اللون ★</div>
+      <div class="tifo-hint" id="tifoOverlayCount"></div>
+    </div>
+    <div class="tifo-bar">
+      <button type="button" id="tifoToRed">🔴 أحمر</button>
+      <button type="button" id="tifoToGold">🟡 ذهبي</button>
+      <button type="button" id="tifoPulseBtn" aria-pressed="true">إيقاف النبض</button>
+      <button type="button" id="tifoClose">إغلاق ✕</button>
+    </div>
+  </div>
 
   <section class="petro-extra crowd-card" id="crowdCard" aria-labelledby="crowdTitle">
     <div class="crowd-stars" aria-hidden="true">★★★★★</div>
@@ -4309,7 +4373,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v139</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v140</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -9140,6 +9204,18 @@ function flushGuestDrafts(){
       });
     });
   }
+  if(drafts.tifo&&(drafts.tifo.colour==="red"||
+     drafts.tifo.colour==="gold")&&typeof sbSaveTifo==="function"){
+    chain=chain.then(function(){
+      return sbSaveTifo(drafts.tifo.colour).then(function(){
+        clearGuestDraft("tifo");sentAny=true;
+        toast("دخل لون تيفوك في العدّاد باسمك ★");
+        return sbLoadTifo().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال لون تيفوك الآن — يبقى محفوظًا لدخولك القادم.");
+      });
+    });
+  }
   return chain.then(function(){
     guestDraftBusy=false;
     if(sentAny&&typeof renderPetroExtras==="function")renderPetroExtras();
@@ -10588,7 +10664,7 @@ function sbSaveFirstGoal(choice){
       prefer:"resolution=merge-duplicates,return=representation"});
   });
 }
-function crowdAuthSync(){renderCrowd()}
+function crowdAuthSync(){renderCrowd();if(typeof renderTifo==="function")renderTifo()}
 function initCrowd(){
   var btn=$("#cheerBtn");
   if(btn)btn.addEventListener("click",function(){
@@ -10671,6 +10747,202 @@ function initCrowd(){
       sbLoadCrowd().catch(function(){});
   },15000);
 }
+
+/* ===== v140: تيفو الهاتف ★ =====
+   Full-screen red/gold pulsing tifo before Petro kickoff (Fri 18 Dec
+   2026 20:00 Tunis). Tap toggles colour. Participants are real rows
+   in Supabase votes: category "tifo:petro-2026-12-18", choice
+   "red"|"gold", period "all", one row per account (upsert), counter
+   starts at zero. Guests can raise the tifo; their colour is a local
+   draft counted only after registration/login. */
+var TIFO_KICKOFF=new Date("2026-12-18T20:00:00+01:00").getTime();
+var TIFO_CLOSE=new Date("2026-12-18T23:00:00+01:00").getTime();
+var tifoState={rows:[],loaded:false,error:false,colour:"red",
+  pulse:true,saveTimer:0,wakeLock:null,enteredFullscreen:false};
+function tifoMyRow(){
+  if(!account)return null;
+  return tifoState.rows.filter(function(r){
+    return r.user_id===account.id})[0]||null;
+}
+function renderTifo(){
+  var card=$("#tifoCard");if(!card)return;
+  var red=tifoState.rows.filter(function(r){return r.choice==="red"}).length;
+  var gold=tifoState.rows.filter(function(r){return r.choice==="gold"}).length;
+  var total=red+gold;
+  $("#tifoTotal").textContent=String(total);
+  $("#tifoRed").textContent=String(red);
+  $("#tifoGold").textContent=String(gold);
+  var oc=$("#tifoOverlayCount");
+  if(oc)oc.textContent=total?
+    total+" مكشّخ رافعين التيفو معاك ★":"كن أول مكشّخ يرفع التيفو ★";
+  var now=Date.now(),btn=$("#tifoOpen"),status=$("#tifoStatus");
+  var mine=tifoMyRow();
+  var draft=loadGuestDrafts().tifo;
+  if(now>=TIFO_CLOSE){
+    if(btn)btn.disabled=true;
+    if(status)status.textContent="🏁 انتهى تيفو نهار بيترو — "+
+      total+" مكشّخ رفعوا هواتفهم دم وذهب ★";
+  }else{
+    if(btn)btn.disabled=false;
+    if(status)status.textContent=
+      now>=TIFO_KICKOFF-3600000&&now<TIFO_KICKOFF?
+      "🟢 التيفو مرفوع توّا يا مكشّخ — ارفع هاتفك قبل الانطلاق في 20:00 ★":
+      mine?"لونك في التيفو: "+(mine.choice==="gold"?"ذهبي 🟡":"أحمر 🔴")+
+        " — اضغط «ارفع التيفو» وبدّل وقت ما تحب ★":
+      (!account&&draft&&draft.colour)?
+      "لونك محفوظ كزائر — سجّل ليدخل في عدّاد التيفو باسمك ★":
+      "جرّب تيفوك توّا، والرفعة الكبيرة نهار الجمعة قبل 20:00 بتوقيت تونس.";
+  }
+}
+function sbLoadTifo(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+    "&category=eq.tifo:petro-2026-12-18&period=eq.all&limit=10000")
+  .then(function(rows){
+    tifoState.rows=(rows||[]).filter(function(r){
+      return r.category==="tifo:petro-2026-12-18"&&
+        (r.choice==="red"||r.choice==="gold")});
+    tifoState.loaded=true;tifoState.error=false;
+    var mine=tifoMyRow();
+    if(mine)tifoState.colour=mine.choice;
+    renderTifo();
+    return tifoState;
+  }).catch(function(err){
+    tifoState.error=true;renderTifo();throw err;
+  });
+}
+function sbSaveTifo(colour){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:"tifo:petro-2026-12-18",
+            choice:colour,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function tifoApplyColour(colour,save){
+  tifoState.colour=colour;
+  var ov=$("#tifoOverlay");
+  if(ov){ov.classList.toggle("red",colour==="red");
+    ov.classList.toggle("gold",colour==="gold");}
+  try{localStorage.setItem("dw-tifo-colour",colour)}catch(e){}
+  if(!save)return;
+  if(!account){
+    saveGuestDraft("tifo",{colour:colour});
+    renderTifo();
+    return;
+  }
+  /* optimistic local row so the counter moves with the tap */
+  var mine=tifoMyRow();
+  if(mine)mine.choice=colour;
+  else tifoState.rows.push({user_id:account.id,
+    category:"tifo:petro-2026-12-18",choice:colour,period:"all"});
+  renderTifo();
+  clearTimeout(tifoState.saveTimer);
+  tifoState.saveTimer=setTimeout(function(){
+    sbSaveTifo(tifoState.colour).then(function(){
+      return sbLoadTifo().catch(function(){});
+    }).catch(function(err){
+      toast(sbArabicError(err,"تعذّر حفظ لون تيفوك — حاول مجددًا."));
+      sbLoadTifo().catch(function(){});
+    });
+  },700);
+}
+function tifoOpenOverlay(){
+  var ov=$("#tifoOverlay");if(!ov)return;
+  if(Date.now()>=TIFO_CLOSE){
+    toast("انتهى تيفو نهار بيترو يا مكشّخ ★");renderTifo();return;
+  }
+  var mine=tifoMyRow(),draft=loadGuestDrafts().tifo,saved=null;
+  try{saved=localStorage.getItem("dw-tifo-colour")}catch(e){}
+  tifoApplyColour(mine?mine.choice:
+    (draft&&draft.colour)||saved||tifoState.colour,false);
+  ov.hidden=false;ov.classList.add("open");
+  document.body.style.overflow="hidden";
+  try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}
+  try{
+    if(document.documentElement.requestFullscreen){
+      var fp=document.documentElement.requestFullscreen();
+      if(fp&&fp.then)fp.then(function(){
+        tifoState.enteredFullscreen=true}).catch(function(){});
+    }
+  }catch(e){}
+  try{
+    if(navigator.wakeLock&&navigator.wakeLock.request){
+      navigator.wakeLock.request("screen").then(function(lock){
+        tifoState.wakeLock=lock}).catch(function(){});
+    }
+  }catch(e){}
+  tifoApplyColour(tifoState.colour,true);
+  if(!account)
+    toast("تيفوك مرفوع ★ سجّل ليدخل لونك في العدّاد باسمك");
+  var close=$("#tifoClose");if(close)close.focus();
+}
+function tifoCloseOverlay(){
+  var ov=$("#tifoOverlay");if(!ov)return;
+  ov.classList.remove("open");ov.hidden=true;
+  document.body.style.overflow="";
+  try{
+    if(tifoState.wakeLock){tifoState.wakeLock.release();
+      tifoState.wakeLock=null}
+  }catch(e){}
+  try{
+    if(tifoState.enteredFullscreen&&document.fullscreenElement)
+      document.exitFullscreen();
+    tifoState.enteredFullscreen=false;
+  }catch(e){}
+  renderTifo();
+}
+function initTifo(){
+  var card=$("#tifoCard");if(!card)return;
+  var bg=$("#tifoOverlay .tifo-stars-bg");
+  if(bg&&!bg.children.length){
+    var spots=[[6,8],[88,6],[14,30],[92,34],[4,58],[90,62],[18,84],
+      [84,88],[50,4],[38,92],[66,14],[28,16]];
+    spots.forEach(function(xy){
+      var i=document.createElement("i");i.textContent="★";
+      i.style.left=xy[0]+"%";i.style.top=xy[1]+"%";bg.appendChild(i);
+    });
+  }
+  var open=$("#tifoOpen");
+  if(open)open.addEventListener("click",tifoOpenOverlay);
+  var ov=$("#tifoOverlay");
+  if(ov)ov.addEventListener("click",function(ev){
+    if(ev.target.closest(".tifo-bar"))return;
+    tifoApplyColour(tifoState.colour==="red"?"gold":"red",true);
+    try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}
+  });
+  var toRed=$("#tifoToRed"),toGold=$("#tifoToGold"),
+      pulseBtn=$("#tifoPulseBtn"),close=$("#tifoClose");
+  if(toRed)toRed.addEventListener("click",function(){
+    tifoApplyColour("red",true)});
+  if(toGold)toGold.addEventListener("click",function(){
+    tifoApplyColour("gold",true)});
+  if(pulseBtn)pulseBtn.addEventListener("click",function(){
+    tifoState.pulse=!tifoState.pulse;
+    if(ov)ov.classList.toggle("pulse",tifoState.pulse);
+    pulseBtn.setAttribute("aria-pressed",String(tifoState.pulse));
+    pulseBtn.textContent=tifoState.pulse?"إيقاف النبض":"تشغيل النبض";
+  });
+  if(close)close.addEventListener("click",tifoCloseOverlay);
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&ov&&ov.classList.contains("open"))
+      tifoCloseOverlay();
+  });
+  var share=$("#shareTifo");
+  if(share)share.addEventListener("click",function(){
+    shareOrCopy("📱 تيفو الهاتف نهار بيترو في دم وذهب ★★★★☆ نهار الجمعة قبل انطلاق الترجي × بيترو أتلتيكو في 20:00 برادس، ارفع هاتفك وخلّي شاشتك حمراء أو ذهبية نابضة بالنجوم مع المكشّخين. ارفع تيفوك من هنا: "+
+      APP_PUBLIC_URL+"?go=tifo الطريق إلى النجمة الخامسة ★",
+      "تيفو الهاتف نهار بيترو — دم وذهب");
+  });
+  renderTifo();
+  sbLoadTifo().catch(function(){});
+  setInterval(function(){
+    renderTifo();
+    var now=Date.now();
+    if(now>=TIFO_KICKOFF-3600000&&now<TIFO_CLOSE)
+      sbLoadTifo().catch(function(){});
+  },30000);
+}
 function deepLinkTarget(go){
   var map={
     news:{nav:"news",selector:"#newsBlock",label:"أخبار الترجي ★"},
@@ -10681,6 +10953,7 @@ function deepLinkTarget(go){
     live:{nav:"home",selector:"#matchDayCard",label:"مركز نهار الماتش والمباشرة ★"},
     memory:{nav:"home",selector:"#memoryDayCard",label:"كيما اليوم ★"},
     cheer:{nav:"home",selector:"#crowdCard",label:"صوت المدرجات ★"},
+    tifo:{nav:"home",selector:"#tifoCard",label:"تيفو الهاتف ★"},
     firstgoal:{nav:"home",selector:"#firstGoalBox",label:"دقيقة أول هدف ★"},
     home:{nav:"home",selector:"#visitorIntroCard",label:"دم وذهب ★"}
   };
@@ -10736,6 +11009,7 @@ function initV113(){
   var challengeImg=$("#missingPlayerShareImage");
   if(challengeImg)challengeImg.addEventListener("click",shareChallengeImage);
   initCrowd();
+  initTifo();
   applyDeepLink();
 }
 
@@ -11389,7 +11663,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=139;
+  var DW_APP_VERSION=140;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

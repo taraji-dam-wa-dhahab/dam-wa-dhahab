@@ -1438,6 +1438,66 @@ img{max-width:100%}
   .refresh-btn span{display:none}
   .refresh-btn{width:40px;justify-content:center;padding-inline:0}
 }
+
+/* أيقونة النشرة الصباحية في الأعلى: ذهبية بميكروفون أحمر، مميزة عن الإذاعة */
+.nashra-top-btn{position:relative;z-index:1;flex:0 0 auto;height:44px;border-radius:999px;padding:0 12px;gap:6px;font:inherit;font-weight:900;font-size:.82rem;white-space:nowrap;border:2px solid var(--red);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#5c0008;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 14px 34px rgba(11,11,13,.45),inset 0 -4px 0 rgba(125,7,16,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nashra-top-btn:active{transform:scale(.96)}
+.nashra-top-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nashra-top-btn svg{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:var(--red-dark);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nashra-top-btn .nashra-top-stars{color:var(--red);font-size:.72rem;letter-spacing:.08em}
+html[data-theme="historic"] .nashra-top-btn{background:linear-gradient(160deg,#fff,#cfe6d6);border-color:#137a3a;color:#063d1c}
+html[data-theme="historic"] .nashra-top-btn svg{stroke:#063d1c}
+html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
+/* رسالتي للترجي قبل بيترو + وين الفرجة */
+.petro-wall,.watch-card{position:relative;overflow:hidden;margin:14px 0 16px;border:2.5px solid var(--gold);border-radius:24px;background:radial-gradient(circle at 88% 0,rgba(255,196,0,.30),transparent 46%),linear-gradient(150deg,var(--red-dark) 0%,var(--coal) 64%);color:var(--on-dark);box-shadow:0 18px 40px rgba(11,11,13,.42),inset 0 -5px 0 var(--red)}
+.petro-wall::before,.watch-card::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.petro-stars{color:var(--gold);letter-spacing:.3em;text-align:center;font-size:1rem;margin-top:4px}
+.petro-wall h2,.watch-card h2{font-family:Cairo;font-weight:900;text-align:center;margin:4px 0 6px;font-size:1.45rem;line-height:1.35}
+.petro-lead{text-align:center;color:#f4e7c3;font-weight:700;margin:0 auto 14px;max-width:520px;line-height:1.7}
+.petro-form{display:grid;gap:9px}
+.petro-form textarea{width:100%;box-sizing:border-box;min-height:74px;resize:vertical;padding:12px 14px;border:1.5px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.45);color:#fff;font-weight:700;line-height:1.7}
+.petro-form textarea::placeholder{color:#c9bfa5}
+.petro-form-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.petro-count{color:var(--gold-light);font-weight:800;font-size:.85rem}
+.petro-form-row .btn{margin-inline-start:auto}
+.petro-msg{min-height:1.4em;margin:0;color:var(--gold-light);font-weight:800}
+.petro-list{display:grid;gap:10px;margin-top:14px}
+.petro-empty{text-align:center;color:#f4e7c3;font-weight:800;border:1.5px dashed rgba(255,196,0,.65);border-radius:16px;padding:16px 12px;margin:0;line-height:1.8}
+.petro-item{border:1.5px solid rgba(255,196,0,.55);border-radius:17px;background:rgba(0,0,0,.42);padding:12px 14px}
+.petro-item.top{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 8px 22px rgba(0,0,0,.35)}
+.petro-item-text{margin:0;font-weight:800;line-height:1.75;font-size:1.02rem;overflow-wrap:break-word}
+.petro-item-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.petro-by{color:var(--gold-light);font-weight:800;font-size:.88rem}
+.petro-by .petro-handle{color:#e8dcc0;direction:ltr;unicode-bidi:embed}
+.petro-top-badge{border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#3d0006;border-radius:999px;padding:1px 10px;font-family:Cairo;font-weight:900;font-size:.78rem}
+.petro-heart{margin-inline-start:auto;border:1.5px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 14px;font-weight:900;cursor:pointer;min-height:38px}
+.petro-heart:active{transform:scale(.96)}
+.petro-heart.voted{background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;cursor:default}
+.petro-heart[disabled]{opacity:.75}
+.watch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.watch-opt{position:relative;overflow:hidden;text-align:start;border:2px solid rgba(255,196,0,.6);border-radius:18px;background:rgba(0,0,0,.42);color:#fff;padding:13px 14px;cursor:pointer;font-weight:900;min-height:92px}
+.watch-opt:active{transform:scale(.98)}
+.watch-opt .watch-emoji{font-size:1.45rem;display:block;margin-bottom:3px}
+.watch-opt .watch-label{font-family:Cairo;font-size:1.05rem;display:block}
+.watch-opt .watch-num{display:block;margin-top:5px;color:var(--gold-light);font-size:.88rem}
+.watch-opt .watch-bar{display:block;height:7px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:8px;overflow:hidden}
+.watch-opt .watch-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--red-bright) 0 14px,var(--gold) 14px 28px);transition:width .45s ease}
+.watch-opt.selected{border-color:var(--gold);background:linear-gradient(155deg,rgba(200,16,29,.85),rgba(20,9,11,.9));box-shadow:inset 0 0 0 1.5px var(--gold),0 10px 24px rgba(0,0,0,.4)}
+.watch-opt.selected::after{content:"اختيارك ★";position:absolute;top:9px;inset-inline-end:10px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#3d0006;border-radius:999px;padding:0 9px;font-size:.72rem;font-family:Cairo}
+.watch-opt[disabled]{opacity:.7;cursor:wait}
+.watch-total{text-align:center;color:#f4e7c3;font-weight:800;margin:12px 0 0}
+@media(max-width:480px){
+ .refresh-row{gap:6px}
+ .refresh-btn{width:38px;justify-content:center;padding-inline:0}
+ .refresh-btn span{display:none}
+ .song-float{height:42px;padding-inline:8px;font-size:.72rem;gap:5px}
+ .nashra-top-btn{height:42px;padding-inline:9px;font-size:.76rem;gap:4px}
+ .nashra-top-btn svg{width:17px;height:17px}
+ .petro-wall,.watch-card{padding:20px 14px 16px}
+ .petro-wall h2,.watch-card h2{font-size:1.28rem}
+ .watch-grid{gap:8px}
+ .watch-opt{min-height:86px;padding:11px}
+}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1512,6 +1572,9 @@ img{max-width:100%}
     <button class="song-float" id="songFloat" type="button" aria-label="تشغيل الإذاعة الصوتية" aria-pressed="false" title="إذاعة صوتية">
       <span class="song-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="songFloatLabel"><span class="taraji-word"><span class="w-gold">إذاعة</span><span class="w-red">صوتية</span></span></span>
     </button>
+    <button class="nashra-top-btn" id="nashraTopBtn" type="button" aria-label="النشرة الصباحية الصوتية: تشغيل أو إيقاف" title="النشرة الصباحية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><span>نشرة</span><span class="nashra-top-stars" aria-hidden="true">★★</span>
+    </button>
     <div class="header-account" id="headerAccount" hidden aria-live="polite">
       <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
       <div class="header-account-text">
@@ -1572,6 +1635,36 @@ img{max-width:100%}
       <button class="btn ghost" id="guestLoginBtn" type="button">عندي حساب — دخول</button>
     </div>
     <p class="guest-register-note">التصفح كزائر يبقى ممكنًا، أما التكهن والتصويت فيتطلبان حسابًا حتى يظهر اسم الفائز صحيحًا.</p>
+  </section>
+
+  <section class="card petro-wall" id="petroWall" aria-labelledby="petroWallTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="petroWallTitle">رسالتي للترجي قبل بيترو ★</h2>
+    <p class="petro-lead">اكتب رسالتك القصيرة للترجي قبل موعد بيترو أتلتيكو نهار الجمعة في رادس، وخلي المكشّخين يعملولها قلوب. أكثر رسالة قلوب تتصدّر الحائط. الطريق إلى النجمة الخامسة.</p>
+    <div class="petro-form">
+      <label class="small" for="petroMessageText" style="font-weight:900;color:var(--gold-light)">رسالتك للترجي (للمسجلين فقط)</label>
+      <textarea id="petroMessageText" maxlength="140" rows="3" placeholder="مثال: يا ترجي، رادس يستنى فيك نهار الجمعة…"></textarea>
+      <div class="petro-form-row">
+        <span class="petro-count" id="petroMessageCount">0 / 140 حرفًا</span>
+        <button class="btn yellow" id="petroMessageSubmit" type="button">انشر رسالتي ★</button>
+      </div>
+      <p class="petro-msg" id="petroMessageMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="petro-list" id="petroMessageList" aria-live="polite">
+      <p class="petro-empty">الحائط يستنى في أول رسالة… سجّل واكتب كلمتك للترجي قبل بيترو ★</p>
+    </div>
+  </section>
+  <section class="card watch-card" id="watchCard" aria-labelledby="watchCardTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="watchCardTitle">وين الفرجة نهار بيترو؟ ★</h2>
+    <p class="petro-lead">الترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس. وين باش تتفرّج يا مكشّخ؟ اختر بلاصتك، وتنجم تبدّل اختيارك وقت ما تحب.</p>
+    <div class="watch-grid" role="group" aria-label="وين باش تتفرج على مباراة الترجي وبيترو">
+      <button class="watch-opt" type="button" data-watch-choice="stadium" aria-pressed="false"><span class="watch-emoji" aria-hidden="true">🏟️</span><span class="watch-label">في الستاد</span><span class="watch-num" data-watch-num>0 مكشّخ · 0%</span><span class="watch-bar" aria-hidden="true"><i data-watch-bar></i></span></button>
+      <button class="watch-opt" type="button" data-watch-choice="cafe" aria-pressed="false"><span class="watch-emoji" aria-hidden="true">☕</span><span class="watch-label">في قهوة</span><span class="watch-num" data-watch-num>0 مكشّخ · 0%</span><span class="watch-bar" aria-hidden="true"><i data-watch-bar></i></span></button>
+      <button class="watch-opt" type="button" data-watch-choice="home" aria-pressed="false"><span class="watch-emoji" aria-hidden="true">🏠</span><span class="watch-label">في الدار</span><span class="watch-num" data-watch-num>0 مكشّخ · 0%</span><span class="watch-bar" aria-hidden="true"><i data-watch-bar></i></span></button>
+      <button class="watch-opt" type="button" data-watch-choice="other" aria-pressed="false"><span class="watch-emoji" aria-hidden="true">✨</span><span class="watch-label">أخرى</span><span class="watch-num" data-watch-num>0 مكشّخ · 0%</span><span class="watch-bar" aria-hidden="true"><i data-watch-bar></i></span></button>
+    </div>
+    <p class="watch-total" id="watchTotal" aria-live="polite">لا اختيارات بعد — كن أول مكشّخ يقول وين الفرجة.</p>
   </section>
   <div class="switch-row">
     <div style="flex:1">
@@ -3101,7 +3194,7 @@ img{max-width:100%}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v90</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v91</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4078,6 +4171,175 @@ function sbLoadLeaderboards(){
     refreshSettledPredictionSummaries();
   });
 }
+
+/* ===== رسالتي للترجي قبل بيترو + وين الفرجة =====
+   No new tables: messages live in suggestions as JSON
+   {type:"petro-message",text:"..."}, hearts in votes as
+   category "petro-heart:<id>" choice "heart" period "all", and the
+   watch choice in votes as category "watch:petro-2026-12-18"
+   choice stadium/cafe/home/other period "all". All counts are real
+   rows and start from zero; one heart / one watch choice per account
+   (upsert on user_id+category+period). */
+var petroMessages=[];
+var petroHeartBusy={};
+var watchState={counts:{stadium:0,cafe:0,home:0,other:0},mine:null,busy:false};
+var WATCH_CHOICES=["stadium","cafe","home","other"];
+function petroSortMessages(list){
+  return list.slice().sort(function(a,b){
+    return (b.hearts-a.hearts)||
+      (String(b.created_at||"")<String(a.created_at||"")?-1:
+       String(b.created_at||"")>String(a.created_at||"")?1:0);
+  });
+}
+function watchPercent(count,total){
+  return total?Math.round(count*100/total):0;
+}
+function petroAuthor(row){
+  var pr=sbProfiles[row.user_id];
+  if(pr)return {name:pr.display_name||"مكشّخ",username:pr.username||""};
+  if(account&&row.user_id===account.id)
+    return {name:account.name||"مكشّخ",username:account.username||""};
+  return {name:"مكشّخ",username:""};
+}
+function renderPetroMessages(){
+  var box=$("#petroMessageList");
+  if(!box)return;
+  if(!petroMessages.length){
+    box.innerHTML='<p class="petro-empty">الحائط يستنى في أول رسالة… سجّل واكتب كلمتك للترجي قبل بيترو ★</p>';
+    return;
+  }
+  var rows=petroSortMessages(petroMessages);
+  box.innerHTML=rows.map(function(m,i){
+    var top=i===0&&m.hearts>0;
+    return '<article class="petro-item'+(top?" top":"")+'">'+
+      '<p class="petro-item-text">'+esc(m.text)+'</p>'+
+      '<div class="petro-item-foot">'+
+      (top?'<span class="petro-top-badge">الأكثر قلوبًا ★</span>':"")+
+      '<span class="petro-by">'+esc(m.by)+
+      (m.username?' <span class="petro-handle">@'+esc(m.username)+'</span>':"")+
+      '</span>'+
+      '<button type="button" class="petro-heart'+(m.voted?" voted":"")+'" '+
+      'data-petro-heart="'+esc(String(m.id))+'" aria-pressed="'+(!!m.voted)+'" '+
+      'aria-label="قلب لرسالة '+esc(m.by)+'" '+
+      ((m.voted||petroHeartBusy[m.id])?"disabled":"")+'>❤️ '+m.hearts+'</button>'+
+      '</div></article>';
+  }).join("");
+}
+function renderWatch(){
+  var total=WATCH_CHOICES.reduce(function(sum,k){
+    return sum+(watchState.counts[k]||0)},0);
+  $$("[data-watch-choice]").forEach(function(btn){
+    var key=btn.dataset.watchChoice;
+    var count=watchState.counts[key]||0;
+    var pct=watchPercent(count,total);
+    btn.classList.toggle("selected",watchState.mine===key);
+    btn.setAttribute("aria-pressed",String(watchState.mine===key));
+    btn.disabled=!!watchState.busy;
+    var num=btn.querySelector("[data-watch-num]");
+    if(num)num.textContent=count+" مكشّخ · "+pct+"%";
+    var bar=btn.querySelector("[data-watch-bar]");
+    if(bar)bar.style.width=pct+"%";
+  });
+  var totalEl=$("#watchTotal");
+  if(totalEl)totalEl.textContent=total?
+    "المجموع: "+total+" مكشّخ قالوا وين الفرجة نهار بيترو ★":
+    "لا اختيارات بعد — كن أول مكشّخ يقول وين الفرجة.";
+}
+function petroAuthSync(){
+  if(!account){
+    petroMessages.forEach(function(m){m.voted=false});
+    watchState.mine=null;
+  }
+  renderPetroMessages();
+  renderWatch();
+}
+function initPetroFeatures(){
+  var text=$("#petroMessageText"),count=$("#petroMessageCount");
+  var submit=$("#petroMessageSubmit"),msg=$("#petroMessageMsg");
+  if(text&&count)text.addEventListener("input",function(){
+    count.textContent=text.value.length+" / 140 حرفًا";
+  });
+  if(submit)submit.addEventListener("click",function(){
+    if(!requireAccount("نشر رسالتك للترجي",submit))return;
+    var value=(text?text.value:"").trim();
+    if(value.length<2){
+      if(msg)msg.textContent="اكتب رسالة قصيرة للترجي أولًا يا مكشّخ.";
+      if(text)text.focus();
+      return;
+    }
+    if(value.length>140)value=value.slice(0,140);
+    submit.disabled=true;
+    if(msg)msg.textContent="جارٍ نشر رسالتك…";
+    sbEnsureFresh().then(function(){
+      return sbFetch("/rest/v1/suggestions",{method:"POST",
+        body:{user_id:account.id,
+              text:JSON.stringify({type:"petro-message",text:value})},
+        prefer:"return=representation"});
+    }).then(function(){
+      if(text)text.value="";
+      if(count)count.textContent="0 / 140 حرفًا";
+      if(msg)msg.textContent="وصلت رسالتك للترجي يا "+account.name+" ★";
+      toast("نُشرت رسالتك على حائط بيترو ★");
+      return sbLoadSuggestions();
+    }).catch(function(err){
+      if(msg)msg.textContent=sbArabicError(err,
+        "تعذّر نشر رسالتك — تحقق من الاتصال وحاول مجددًا.");
+    }).then(function(){submit.disabled=false});
+  });
+  var list=$("#petroMessageList");
+  if(list)list.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-petro-heart]"):null;
+    if(!btn)return;
+    var id=btn.dataset.petroHeart;
+    var m=null;
+    petroMessages.forEach(function(x){if(String(x.id)===String(id))m=x});
+    if(!m||m.voted||petroHeartBusy[id])return;
+    if(!requireAccount("إعطاء قلب لرسالة مكشّخ",btn))return;
+    petroHeartBusy[id]=true;renderPetroMessages();
+    sbEnsureFresh().then(function(){
+      return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+        method:"POST",
+        body:{user_id:account.id,category:"petro-heart:"+id,
+              choice:"heart",period:"all"},
+        prefer:"resolution=merge-duplicates,return=representation"});
+    }).then(function(){
+      m.voted=true;m.hearts=(m.hearts||0)+1;
+      toast("وصل قلبك ❤️ لرسالة "+m.by);
+      sbLoadSuggestions().catch(function(){});
+    }).catch(function(err){
+      toast(sbArabicError(err,"تعذّر تسجيل قلبك — حاول مجددًا."));
+    }).then(function(){
+      delete petroHeartBusy[id];renderPetroMessages();
+    });
+  });
+  $$("[data-watch-choice]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var choice=btn.dataset.watchChoice;
+      if(watchState.busy||watchState.mine===choice)return;
+      if(!requireAccount("اختيار وين الفرجة نهار بيترو",btn))return;
+      watchState.busy=true;renderWatch();
+      sbEnsureFresh().then(function(){
+        return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+          method:"POST",
+          body:{user_id:account.id,category:"watch:petro-2026-12-18",
+                choice:choice,period:"all"},
+          prefer:"resolution=merge-duplicates,return=representation"});
+      }).then(function(){
+        if(watchState.mine&&watchState.counts[watchState.mine]>0)
+          watchState.counts[watchState.mine]--;
+        watchState.counts[choice]=(watchState.counts[choice]||0)+1;
+        watchState.mine=choice;
+        toast("تسجّلت بلاصتك نهار بيترو ★ — تنجم تبدّلها وقت ما تحب");
+        sbLoadSuggestions().catch(function(){});
+      }).catch(function(err){
+        toast(sbArabicError(err,"تعذّر تسجيل اختيارك — حاول مجددًا."));
+      }).then(function(){watchState.busy=false;renderWatch()});
+    });
+  });
+  renderPetroMessages();
+  renderWatch();
+}
+
 function sbParseSuggestion(row){
   var title=row.text,cat="اقتراح",text="";
   try{
@@ -4089,24 +4351,58 @@ function sbParseSuggestion(row){
           by:pr?pr.display_name:"مكشّخ",voted:false,user_id:row.user_id};
 }
 function sbLoadSuggestions(){
-  return Promise.all([
-    sbLoadProfiles(),
-    sbFetch("/rest/v1/suggestions?select=id,user_id,text,created_at&order=created_at.desc&limit=200"),
-    sbFetch("/rest/v1/votes?select=user_id,category&category=like.suggestion:*&limit=10000")
-      .catch(function(){return []})
-  ]).then(function(res){
+  return sbLoadProfiles().then(function(){
+    return Promise.all([
+      sbFetch("/rest/v1/suggestions?select=id,user_id,text,created_at&order=created_at.desc&limit=200"),
+      sbFetch("/rest/v1/votes?select=user_id,category&category=like.suggestion:*&limit=10000")
+        .catch(function(){return []}),
+      sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=like.petro-heart:*&limit=10000")
+        .catch(function(){return []}),
+      sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=eq.watch:petro-2026-12-18&limit=10000")
+        .catch(function(){return []})
+    ]);
+  }).then(function(res){
     var counts={},mine={};
-    (res[2]||[]).forEach(function(v){
+    (res[1]||[]).forEach(function(v){
       counts[v.category]=(counts[v.category]||0)+1;
       if(account&&v.user_id===account.id)mine[v.category]=true;
     });
-    suggestions=(res[1]||[]).map(function(row){
+    var heartCounts={},heartMine={};
+    (res[2]||[]).forEach(function(v){
+      if(v.period!=="all"||v.choice!=="heart")return;
+      heartCounts[v.category]=(heartCounts[v.category]||0)+1;
+      if(account&&v.user_id===account.id)heartMine[v.category]=true;
+    });
+    watchState.counts={stadium:0,cafe:0,home:0,other:0};
+    watchState.mine=null;
+    (res[3]||[]).forEach(function(v){
+      if(v.period!=="all"||WATCH_CHOICES.indexOf(v.choice)<0)return;
+      watchState.counts[v.choice]++;
+      if(account&&v.user_id===account.id)watchState.mine=v.choice;
+    });
+    suggestions=[];
+    petroMessages=[];
+    (res[0]||[]).forEach(function(row){
+      var parsed=null;
+      try{parsed=JSON.parse(row.text)}catch(e){}
+      if(parsed&&parsed.type==="petro-message"){
+        var author=petroAuthor(row);
+        petroMessages.push({id:row.id,user_id:row.user_id,
+          text:String(parsed.text||"").slice(0,140),
+          by:author.name,username:author.username,
+          created_at:row.created_at||"",
+          hearts:heartCounts["petro-heart:"+row.id]||0,
+          voted:!!heartMine["petro-heart:"+row.id]});
+        return;
+      }
       var sug=sbParseSuggestion(row);
       sug.votes=counts["suggestion:"+row.id]||0;
       sug.voted=!!mine["suggestion:"+row.id];
-      return sug;
+      suggestions.push(sug);
     });
     renderSuggestions();
+    renderPetroMessages();
+    renderWatch();
   });
 }
 
@@ -4788,6 +5084,7 @@ function updateAuthUI(){
   if(typeof syncPoints==="function")syncPoints();
   if(typeof lineupAuthSync==="function")lineupAuthSync();
   if(typeof syncOwnerStats==="function")syncOwnerStats();
+  if(typeof petroAuthSync==="function")petroAuthSync();
 }
 $("#openRegister").addEventListener("click",function(){openAuth("register","",this)});
 var first100Btn=$("#first100Register");
@@ -5226,6 +5523,18 @@ syncSongUI();
 })();
 var quickSongsBtn=$("#quickSongs");
 if(quickSongsBtn)quickSongsBtn.addEventListener("click",function(){toggleRadio()});
+function goToNashra(){
+  var homeBtn=$('nav button[data-nav="home"]');
+  if(homeBtn)homeBtn.click();
+  setTimeout(function(){
+    var card=$("#homeNashra");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+    var playBtn=$("#audioBtn");
+    if(playBtn)playBtn.click();
+  },380);
+}
+var nashraTopBtn=$("#nashraTopBtn");
+if(nashraTopBtn)nashraTopBtn.addEventListener("click",goToNashra);
 var quickNashraBtn=$("#quickNashra");
 if(quickNashraBtn)quickNashraBtn.addEventListener("click",function(){
   var homeBtn=$('nav button[data-nav="home"]');
@@ -6501,6 +6810,7 @@ $("#submitSuggestion").addEventListener("click",function(){
   }).then(function(){btn.disabled=false});
 });
 renderSuggestions();
+initPetroFeatures();
 
 initNewsRatings();
 

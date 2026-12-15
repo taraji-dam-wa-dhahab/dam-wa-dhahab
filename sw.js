@@ -1,5 +1,5 @@
-// دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
-const CACHE = "dam-wa-dhahab-v142";
+// دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
+const CACHE = "dam-wa-dhahab-v143";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./privacy.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
@@ -21,6 +21,13 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => {
+        /* v143: navigation preload starts the network fetch in parallel
+           with service-worker startup instead of after it. */
+        if (self.registration.navigationPreload) {
+          return self.registration.navigationPreload.enable().catch(() => {});
+        }
+      })
       .then(() => self.clients.claim())
   );
 });
@@ -43,17 +50,36 @@ self.addEventListener("fetch", (event) => {
       /\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname)) return;
 
   if (isPageRequest(req, url)) {
-    // network-first للصفحة: أحدث نسخة دائمًا، والتخزين احتياطي دون إنترنت فقط
+    /* v143: cache-first for the page itself. Network-first made every
+       cold open wait for the full page download before first paint,
+       which showed as a brief black screen (native splash already gone,
+       WebView still blank). Now the cached page paints instantly and the
+       network copy refreshes the cache in the background; a newer
+       version still surfaces through the in-app «تحديث جديد» banner. */
+    const network = (async () => {
+      let res = null;
+      try { res = await event.preloadResponse; } catch (e) { res = null; }
+      if (!res || !res.ok) {
+        res = await fetch(req.url, { cache: "no-store", credentials: "same-origin" });
+      }
+      if (res && res.ok) {
+        const copy = res.clone();
+        const cache = await caches.open(CACHE);
+        await cache.put("./index.html", copy);
+      }
+      return res;
+    })();
+    event.waitUntil(network.catch(() => {}));
+    /* An explicit in-app update/refresh (dw_refresh) must land on the
+       newest page, so it stays network-first with cache fallback. */
+    if (url.searchParams.has("dw_refresh")) {
+      event.respondWith(network.catch(() =>
+        caches.match("./index.html", { ignoreSearch: true })));
+      return;
+    }
     event.respondWith(
-      fetch(req.url,{cache:"no-store",credentials:"same-origin"})
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match("./index.html", { ignoreSearch: true }))
+      caches.match("./index.html", { ignoreSearch: true })
+        .then((cached) => cached || network)
     );
     return;
   }

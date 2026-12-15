@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#7d0710">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#B3001B">
-<style>/* v142: first paint is blood-red/opening art, never a black screen */html{background:#7d0710}body{margin:0;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat}html[data-theme="historic"] body{background:#f3f2ef}</style>
+<style>/* v143: first paint is blood-red/opening art, never a black screen; color-scheme light stops dark-mode WebView painting a black canvas before first paint */html{background:#7d0710;color-scheme:light}body{margin:0;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat}html[data-theme="historic"] body{background:#f3f2ef}</style>
 <script>try{if(localStorage.getItem("dw-theme")==="historic")document.documentElement.setAttribute("data-theme","historic")}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=142">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=143" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -19,8 +19,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=143">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=143">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,11 +28,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=143">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --red:#c8101d; --red-bright:#e51b26; --red-dark:#7d0710; --red-soft:#fde3e5;
@@ -2006,7 +2007,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=142") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=143") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2117,9 +2118,9 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=142" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=143" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
-  <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="sync" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
+  <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
   <div class="dw-intro-content">
     <p class="dw-intro-title">الطريق إلى النجمة الخامسة</p>
@@ -2146,7 +2147,19 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
   var seen=false; try{seen=sessionStorage.getItem("dw-intro-seen")==="1"}catch(e){}
   var reduce=false; try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   var lite=false; try{lite=localStorage.getItem("dw-lite")==="1"}catch(e){}
-  if(seen||reduce||lite||document.body.classList.contains("lite")){ hide(); return; }
+  /* v143: hide the native splash only once the opening art is in the DOM,
+     so there is no black WebView gap between splash and intro. */
+  try{requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var sp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;
+    if(sp&&sp.hide)sp.hide({fadeOutDuration:0});
+  })});}catch(e){}
+  if(seen||reduce||lite||document.body.classList.contains("lite")){
+    /* v143: remove at once — fading the intro out revealed the dark app
+       background as a brief black screen. */
+    done=true; if(el.parentNode)el.parentNode.removeChild(el);
+    try{document.dispatchEvent(new CustomEvent("dw-intro-finished"));}catch(e){}
+    return;
+  }
   var enterBtn=document.getElementById("dwIntroEnter");
   if(enterBtn)enterBtn.addEventListener("click",function(event){event.stopPropagation();hide();});
   el.addEventListener("click",hide);
@@ -4432,7 +4445,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v142</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v143</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -11972,7 +11985,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=142;
+  var DW_APP_VERSION=143;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

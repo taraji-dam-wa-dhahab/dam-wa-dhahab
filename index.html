@@ -767,15 +767,15 @@ html[data-theme="historic"] .song-float .song-eq i{background:#fff}
 nav{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(700px,100%);z-index:50;
   background:linear-gradient(180deg,#17171c,var(--black));color:#fff;
-  display:grid;grid-template-columns:repeat(6,1fr);
-  padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:grid;grid-template-columns:repeat(7,1fr);
+  padding:8px 3px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   border-top:3px solid var(--gold);box-shadow:0 -3px 0 var(--red),0 -14px 34px rgba(11,11,13,.32);
 }
-nav button{background:none;border:0;color:#c9c1b1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.74rem;line-height:1.15;font-weight:800;padding:6px 1px;border-radius:13px;min-height:59px;position:relative}
+nav button{background:none;border:0;color:#c9c1b1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;line-height:1.12;font-weight:800;padding:6px 0;border-radius:13px;min-height:62px;position:relative;min-width:0}
 nav button svg{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--gold);background:rgba(255,196,0,.13);box-shadow:inset 0 0 0 1.5px rgba(255,196,0,.55)}
 nav button[aria-current="page"]::after{content:"";position:absolute;bottom:4px;width:22px;height:3px;border-radius:3px;background:var(--red)}
-@media(max-width:420px){nav button{font-size:.69rem}nav button svg{width:21px;height:21px}}
+@media(max-width:420px){nav button{font-size:.64rem;padding-inline:0}}
 .toast{
   position:fixed;bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;
   transform:translate(-50%,20px);background:var(--black);color:#fff;border:1.5px solid var(--gold);
@@ -805,7 +805,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8
  .section-title h2{flex:1 1 170px;min-width:0}
  .section-title .hint{flex:1 1 130px;min-width:0}
  .section-title::after{order:3;flex-basis:100%}
-  nav button{font-size:.76rem;line-height:1.25}
+  nav button{font-size:.64rem;line-height:1.12}
  .head-row{gap:7px;flex-wrap:nowrap}
  .head-row>div{min-width:0;flex:1 1 auto;overflow:hidden}
  .crest{width:30px;height:35px}.head-row h1{font-size:1.18rem;line-height:1.1}
@@ -1132,12 +1132,13 @@ html[data-theme="historic"] .hero-fans .hero-sub{color:#bfe6cc}
 @media(max-width:420px){.hero-fans{aspect-ratio:4/3}.hero-fans .hero-title{font-size:1.45rem}.branch-banner{aspect-ratio:16/7}}
 
 /* ---------- أيقونات مربعة مدوّرة لامعة ---------- */
-nav button svg{width:36px;height:36px;padding:7px;border-radius:12px;color:#fff;stroke:#fff;background:linear-gradient(160deg,#e02635,#8f0f1d 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.28),0 5px 12px rgba(0,0,0,.35)}
+nav button svg{width:33px;height:33px;padding:6px;border-radius:12px;color:#fff;stroke:#fff;background:linear-gradient(160deg,#e02635,#8f0f1d 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.28),0 5px 12px rgba(0,0,0,.35)}
 nav button:nth-child(2) svg{background:linear-gradient(160deg,#ffc400,#c98a00 75%);stroke:#2a1c00}
 nav button:nth-child(3) svg{background:linear-gradient(160deg,#3a3a42,#14090b 75%)}
 nav button:nth-child(4) svg{background:linear-gradient(160deg,#e02635,#5c4300 130%)}
 nav button:nth-child(5) svg{background:linear-gradient(160deg,#ffd84d,#b3001b 135%);stroke:#2a1c00}
 nav button:nth-child(6) svg{background:linear-gradient(160deg,#8f0f1d,#14090b 80%)}
+nav button:nth-child(7) svg{background:linear-gradient(160deg,#3a3a42,#8f0f1d 130%)}
 nav button[aria-current="page"] svg{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 12px rgba(0,0,0,.25),0 0 0 2px var(--gold),0 6px 14px rgba(0,0,0,.4)}
 html[data-theme="historic"] nav button svg{background:linear-gradient(160deg,#128a3e,#064d20 75%);stroke:#fff}
 html[data-theme="historic"] nav button:nth-child(2) svg{background:linear-gradient(160deg,#ffffff,#cfe6d6 80%);stroke:#064d20}
@@ -1145,6 +1146,7 @@ html[data-theme="historic"] nav button:nth-child(3) svg{background:linear-gradie
 html[data-theme="historic"] nav button:nth-child(4) svg{background:linear-gradient(160deg,#128a3e,#ffffff 150%)}
 html[data-theme="historic"] nav button:nth-child(5) svg{background:linear-gradient(160deg,#ffffff,#128a3e 140%);stroke:#064d20}
 html[data-theme="historic"] nav button:nth-child(6) svg{background:linear-gradient(160deg,#064d20,#04290f 85%)}
+html[data-theme="historic"] nav button:nth-child(7) svg{background:linear-gradient(160deg,#ffffff,#128a3e 150%);stroke:#064d20}
 html[data-theme="historic"] nav button[aria-current="page"] svg{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 12px rgba(0,0,0,.25),0 0 0 2px #ffffff,0 6px 14px rgba(0,0,0,.35)}
 #screen-more .section-title::before{width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,#e02635,#8f0f1d 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.28),0 5px 12px rgba(125,7,16,.30)}
 html[data-theme="historic"] #screen-more .section-title::before{background:linear-gradient(160deg,#128a3e,#064d20 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.28),0 5px 12px rgba(6,61,28,.30)}
@@ -1529,6 +1531,40 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
 .memory-item{border:1.5px solid rgba(255,196,0,.5);border-radius:15px;background:rgba(0,0,0,.42);padding:11px 13px;font-weight:800;line-height:1.8}
 .memory-item b{color:var(--gold-light)}
 @media(max-width:480px){.petro-extra{padding:19px 13px 15px}.petro-extra h2{font-size:1.24rem}.motm-grid{grid-template-columns:1fr}}
+/* v98: مركز نهار الماتش + إشعارات ذكية + حفظ الأخبار */
+.chip[data-filter="saved"]{border-color:var(--gold);box-shadow:inset 0 -4px 0 var(--red)}
+.chip[data-filter="saved"]::before{content:"★";width:auto;height:auto;background:none;border:none;color:var(--star-title);font-size:.95rem;line-height:1}
+.chip[data-filter="saved"][aria-pressed="true"]{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#2a1c00;border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
+.news-save-row{display:flex;justify-content:flex-start;margin-top:12px}
+.news-save-btn{border:1.5px solid var(--gold);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font-weight:900;cursor:pointer;min-height:40px;font-family:Cairo}
+.news-save-btn.saved{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#3d0006;box-shadow:inset 0 -3px 0 var(--red)}
+.news-save-btn:active{transform:scale(.97)}
+.matchday-card{scroll-margin-top:190px}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.md-match{border:1.5px solid rgba(255,196,0,.55);border-radius:18px;background:rgba(0,0,0,.42);padding:14px 12px;text-align:center}
+.md-match.live{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold),0 10px 24px rgba(0,0,0,.4)}
+.md-branch{color:var(--gold-light);font-weight:900;font-size:.88rem}
+.md-teams{font-family:Cairo;font-weight:900;font-size:1.12rem;line-height:1.5;margin:4px 0}
+.md-meta{color:#f4e7c3;font-weight:700;font-size:.88rem;line-height:1.7}
+.md-count{font-family:Cairo;font-weight:900;font-size:1.3rem;color:#fff;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.md-count b{color:var(--gold)}
+.md-status{font-weight:900;color:var(--gold-light);line-height:1.75}
+.md-result{font-weight:900;line-height:1.8;margin-top:6px}
+.md-lineup{margin-top:12px}
+.md-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.md-nav .btn{flex:1 1 140px}
+.md-notif{margin-top:16px;border-top:1.5px dashed rgba(255,196,0,.6);padding-top:14px}
+.md-notif h3{font-family:Cairo;font-weight:900;text-align:center;margin:0 0 6px;font-size:1.15rem}
+.md-notif .notif-prefs{display:grid;gap:4px;margin-top:10px}
+.md-notif .notif-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;font-weight:800}
+.md-note{text-align:center;color:#f4e7c3;font-weight:700;line-height:1.8;font-size:.9rem;margin:10px 0 0}
+@media(max-width:560px){.md-grid{grid-template-columns:1fr}}
+html[data-theme="historic"] .md-match{background:rgba(255,255,255,.75);border-color:#137a3a;color:#063d1c}
+html[data-theme="historic"] .md-branch,html[data-theme="historic"] .md-status{color:#0a5c2c}
+html[data-theme="historic"] .md-meta,html[data-theme="historic"] .md-note{color:#063d1c}
+html[data-theme="historic"] .md-count{color:#063d1c}
+html[data-theme="historic"] .md-count b{color:#b3001b}
+
 @media(max-width:480px){
  .refresh-row{gap:6px}
  .refresh-btn{width:38px;justify-content:center;padding-inline:0}
@@ -1689,6 +1725,58 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <span class="hc-time"><b id="heroCdDays">--</b> يوم <span id="heroCdClock">--:--:--</span></span>
     <div class="nm-chips"><span>الترجي: 6 نقاط · صدارة المجموعة</span><span>بيترو: 4 نقاط</span><span>الحضور: 29 ألفًا · مؤكد</span></div>
   </div>
+
+  <section class="petro-extra matchday-card" id="matchDayCard" aria-labelledby="matchDayTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="matchDayTitle">مركز نهار الماتش ★</h2>
+    <p class="petro-lead">الجمعة 18 ديسمبر 2026 — ليلة الترجي المزدوجة: كرة اليد في جمال 18:00، وكرة القدم ضد بيترو أتلتيكو في رادس 20:00. كل شيء في بلاصة واحدة يا مكشّخ.</p>
+    <div class="md-grid">
+      <article class="md-match" id="mdHandball">
+        <div class="md-branch">🤾 كرة اليد · بطولة النخبة، الجولة 15</div>
+        <div class="md-teams">نادي كرة اليد بجمال × الترجي</div>
+        <div class="md-meta">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال</div>
+        <div class="md-count" id="mdHandballCount" role="timer" aria-label="العد التنازلي لمباراة كرة اليد">--</div>
+        <div class="md-status" id="mdHandballStatus" aria-live="polite"></div>
+        <div class="md-result" id="mdHandballResult" aria-live="polite"></div>
+      </article>
+      <article class="md-match" id="mdFootball">
+        <div class="md-branch">⚽ كرة القدم · دوري أبطال إفريقيا، الجولة 3</div>
+        <div class="md-teams">الترجي × بيترو أتلتيكو</div>
+        <div class="md-meta">الجمعة 18 ديسمبر 2026 · 20:00 · رادس</div>
+        <div class="md-count" id="mdFootballCount" role="timer" aria-label="العد التنازلي لمباراة كرة القدم">--</div>
+        <div class="md-status" id="mdFootballStatus" aria-live="polite"></div>
+        <div class="md-result" id="mdFootballResult" aria-live="polite"></div>
+      </article>
+    </div>
+    <div class="memory-grid">
+      <div class="memory-item md-lineup" id="mdLineup" aria-live="polite"><b>📋 التشكيلة الرسمية:</b> التشكيلة الرسمية تُعلن قبل المباراة.</div>
+      <div class="memory-item" id="mdMotm" aria-live="polite"><b>⭐ رجل المباراة:</b> التصويت يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس.</div>
+    </div>
+    <div class="md-nav">
+      <button class="btn yellow" type="button" data-md-go="predict-football">تكهّن في بيترو 🎯</button>
+      <button class="btn ghost" type="button" data-md-go="predict-handball">تكهّن في اليد 🤾</button>
+      <button class="btn ghost" type="button" data-md-go="petroWall">رسالتي للترجي 💌</button>
+      <button class="btn ghost" type="button" data-md-go="watchCard">وين الفرجة؟ 📍</button>
+      <button class="btn ghost" type="button" data-md-go="motmCard">رجل المباراة ⭐</button>
+      <button class="btn ghost" type="button" data-md-go="matchMemoryCard">ذاكرة الماتش ★</button>
+    </div>
+    <div class="md-notif" id="mdNotif">
+      <h3>🔔 تنبيهات نهار الماتش</h3>
+      <p class="petro-lead" style="margin-bottom:8px">فعّل التنبيهات وخلي دم وذهب يذكّرك قبل اليد وقبل بيترو وعند النتيجة وفتح رجل المباراة.</p>
+      <div class="petro-actions" style="margin-top:0">
+        <button class="btn yellow" id="mdNotifEnable" type="button">فعّل تنبيهات نهار الماتش 🔔</button>
+      </div>
+      <p class="petro-my-status" id="mdNotifStatus" aria-live="polite"></p>
+      <div class="notif-prefs">
+        <div class="notif-pref"><b>قبل مباراة اليد (17:30)</b><button class="switch" type="button" role="switch" data-md-notif-pref="beforeHandball" aria-checked="true" aria-label="تنبيه قبل مباراة اليد"></button></div>
+        <div class="notif-pref"><b>قبل مباراة بيترو (19:30)</b><button class="switch" type="button" role="switch" data-md-notif-pref="beforePetro" aria-checked="true" aria-label="تنبيه قبل مباراة بيترو"></button></div>
+        <div class="notif-pref"><b>النتيجة الرسمية وفائز التكهن</b><button class="switch" type="button" role="switch" data-md-notif-pref="result" aria-checked="true" aria-label="تنبيه النتيجة الرسمية"></button></div>
+        <div class="notif-pref"><b>فتح تصويت رجل المباراة (22:00)</b><button class="switch" type="button" role="switch" data-md-notif-pref="motm" aria-checked="true" aria-label="تنبيه فتح تصويت رجل المباراة"></button></div>
+        <div class="notif-pref"><b>النشرة الصباحية</b><button class="switch" type="button" role="switch" data-md-notif-pref="nashra" aria-checked="true" aria-label="تنبيه النشرة الصباحية"></button></div>
+      </div>
+      <p class="md-note">بصراحة يا مكشّخ: التنبيهات توصلك كي يكون التطبيق مفتوحًا أو عند فتحه. دون خادم دفع لا نضمن وصولها والتطبيق مغلق تمامًا، أما كل تنبيه يوصلك مرة واحدة برك، دون تكرار.</p>
+    </div>
+  </section>
   <section class="card home-winner" id="homeWinnerCard" hidden aria-live="polite" aria-label="فائز التكهن">
     <div class="home-winner-stars" aria-hidden="true">★★★★★</div>
     <h2>🏆 فائز التكهن</h2>
@@ -1718,7 +1806,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <h2 id="petroWallTitle">رسالتي للترجي قبل بيترو ★</h2>
     <p class="petro-lead">اكتب رسالتك القصيرة للترجي قبل موعد بيترو أتلتيكو نهار الجمعة في رادس، وخلي المكشّخين يعملولها قلوب. أكثر رسالة قلوب تتصدّر الحائط. الطريق إلى النجمة الخامسة.</p>
     <div class="petro-form">
-      <label class="small" for="petroMessageText" style="font-weight:900;color:var(--gold-light)">رسالتك للترجي (للمسجلين فقط)</label>
+      <label class="small" for="petroMessageText" style="font-weight:900;color:var(--gold-light)">رسالتك للترجي (جهّزها توّا، والتسجيل عند النشر)</label>
       <textarea id="petroMessageText" maxlength="140" rows="3" placeholder="مثال: يا ترجي، رادس يستنى فيك نهار الجمعة…"></textarea>
       <div class="petro-form-row">
         <span class="petro-count" id="petroMessageCount">0 / 140 حرفًا</span>
@@ -1848,12 +1936,15 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
       </ul>
     </article>
   </div>
+  <div id="newsHomeAnchor" hidden></div>
+  <div id="newsBlock">
   <div class="filters" role="group" aria-label="تصفية حسب الفرع">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
     <button type="button" class="chip" data-filter="football" aria-pressed="false">كرة القدم</button>
     <button type="button" class="chip" data-filter="handball" aria-pressed="false">كرة اليد</button>
     <button type="button" class="chip" data-filter="volleyball" aria-pressed="false">الكرة الطائرة</button>
     <button type="button" class="chip" data-filter="youth" aria-pressed="false">شبان</button>
+    <button type="button" class="chip" data-filter="saved" aria-pressed="false">المحفوظة ★</button>
   </div>
 
   <div class="section-title"><h2>آخر أخبار الترجي</h2><span class="hint">محدّثة في 15 ديسمبر 2026 · بوسم التحقق ووقت التحديث</span></div>
@@ -2069,6 +2160,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     </article>
     <p class="empty" id="newsEmpty">لا توجد أخبار مطابقة لبحثك أو للفرع المختار.</p>
   </div>
+  </div>
   <section class="card fifth-road" aria-labelledby="fifthRoadTitle">
     <span class="fifth-eyebrow">★ دوري أبطال إفريقيا ★</span>
     <h2 id="fifthRoadTitle">الطريق إلى النجمة الخامسة</h2>
@@ -2211,6 +2303,14 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <span class="shield-stars hero-shield-wrap" aria-hidden="true"><span class="ss-top">★★★</span><img class="hero-shield" src="icons/icon-512.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="512" height="512"><span class="ss-bottom">★★★★</span></span>
     <figcaption><span class="stars" aria-hidden="true">★★★★★</span><div class="hero-title">دم وذهب</div><div class="hero-sub">دائمًا مع الترجي</div><div class="hero-fifth"><span class="fifth-stars" aria-hidden="true">★★★★★</span>الطريق إلى النجمة الخامسة</div></figcaption>
   </figure>
+</section>
+
+<!-- ============ الأخبار ============ -->
+<section class="screen" id="screen-news" aria-label="أخبار الترجي">
+  <div class="section-title" style="margin-top:4px"><h2>أخبار الترجي ★</h2><span class="hint">قدم · يد · طائرة · شبان · المحفوظة</span></div>
+  <p class="small muted" style="margin:0 0 6px">كل أخبار الترجي في قسمها الرسمي: ابحث من الأعلى، صفِّ حسب الفرع أو الشبان أو المحفوظة، قيّم كل خبر واحفظ ما يعجبك. الطريق إلى النجمة الخامسة ★</p>
+  <div id="newsScreenSlot"></div>
+  <button class="btn ghost" id="newsBackHome" type="button" style="width:100%;margin-top:6px">رجوع للرئيسية</button>
 </section>
 
 <!-- ============ خريطة الجمهور ومنافسة الولايات ============ -->
@@ -3279,11 +3379,13 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <p class="notif-status" id="notifStatus" aria-live="polite"></p>
     <div class="notif-prefs">
       <div class="notif-pref"><b>خبر مهم</b><button class="switch" type="button" role="switch" data-notif-pref="important" aria-checked="true" aria-label="إشعار الخبر المهم"></button></div>
-      <div class="notif-pref"><b>قبل المباريات</b><button class="switch" type="button" role="switch" data-notif-pref="beforeMatch" aria-checked="true" aria-label="إشعار قبل المباريات"></button></div>
+      <div class="notif-pref"><b>قبل مباراة اليد</b><button class="switch" type="button" role="switch" data-notif-pref="beforeHandball" aria-checked="true" aria-label="إشعار قبل مباراة اليد"></button></div>
+      <div class="notif-pref"><b>قبل مباراة بيترو</b><button class="switch" type="button" role="switch" data-notif-pref="beforePetro" aria-checked="true" aria-label="إشعار قبل مباراة بيترو"></button></div>
+      <div class="notif-pref"><b>فتح تصويت رجل المباراة</b><button class="switch" type="button" role="switch" data-notif-pref="motm" aria-checked="true" aria-label="إشعار فتح تصويت رجل المباراة"></button></div>
       <div class="notif-pref"><b>نتيجة المباراة</b><button class="switch" type="button" role="switch" data-notif-pref="result" aria-checked="true" aria-label="إشعار نتيجة المباراة"></button></div>
       <div class="notif-pref"><b>النشرة اليومية</b><button class="switch" type="button" role="switch" data-notif-pref="nashra" aria-checked="true" aria-label="إشعار النشرة اليومية"></button></div>
     </div>
-    <p class="notif-note">الإشعارات تعمل عند تفعيلها من هذا الجهاز، وتصلك بحسب اختياراتك أعلاه. على آيفون، ثبّت التطبيق على الشاشة الرئيسية أولًا ثم فعّلها من داخله.</p>
+    <p class="notif-note">الإشعارات تعمل عند تفعيلها من هذا الجهاز وتصلك بحسب اختياراتك أعلاه، كي يكون التطبيق مفتوحًا أو عند فتحه؛ دون خادم دفع لا نضمن وصولها والتطبيق مغلق تمامًا. على آيفون، ثبّت التطبيق على الشاشة الرئيسية أولًا ثم فعّلها من داخله.</p>
   </div>
 
 
@@ -3325,7 +3427,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v97</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v98</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -3468,6 +3570,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
 
 <nav aria-label="التنقل الرئيسي">
   <button type="button" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
+  <button type="button" data-nav="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>الأخبار</button>
   <button type="button" data-nav="matches"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3 2.2-1.15 3.5h-3.7L9 9.4z"/><path d="M12 3v4.2M20.6 9.3 15 9.4M17.6 18.2l-3.75-3.3M6.4 18.2l3.75-3.3M3.4 9.3 9 9.4"/></svg>المباريات</button>
   <button type="button" data-nav="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>الروزنامة</button>
   <button type="button" data-nav="vote"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>تكهن وتصويت</button>
@@ -3889,7 +3992,11 @@ function sbAfterLogin(fallback){
     }
     if(account.city&&$("#fanCity")&&!$("#fanCity").value)$("#fanCity").value=account.city;
     updateAuthUI();
-    return sbLoadUserData().then(function(){return account});
+    return sbLoadUserData().then(function(){
+      if(typeof flushGuestDrafts==="function")
+        return flushGuestDrafts().then(function(){return account});
+      return account;
+    });
   });
 }
 function sbVotePeriod(key){
@@ -4361,8 +4468,10 @@ function renderWatch(){
     var key=btn.dataset.watchChoice;
     var count=watchState.counts[key]||0;
     var pct=watchPercent(count,total);
-    btn.classList.toggle("selected",watchState.mine===key);
-    btn.setAttribute("aria-pressed",String(watchState.mine===key));
+    var mineShown=watchState.mine||
+      (!account&&typeof guestDraftWatch==="function"?guestDraftWatch():null);
+    btn.classList.toggle("selected",mineShown===key);
+    btn.setAttribute("aria-pressed",String(mineShown===key));
     btn.disabled=!!watchState.busy;
     var num=btn.querySelector("[data-watch-num]");
     if(num)num.textContent=count+" مكشّخ · "+pct+"%";
@@ -4389,7 +4498,6 @@ function initPetroFeatures(){
     count.textContent=text.value.length+" / 140 حرفًا";
   });
   if(submit)submit.addEventListener("click",function(){
-    if(!requireAccount("نشر رسالتك للترجي",submit))return;
     var value=(text?text.value:"").trim();
     if(value.length<2){
       if(msg)msg.textContent="اكتب رسالة قصيرة للترجي أولًا يا مكشّخ.";
@@ -4397,6 +4505,14 @@ function initPetroFeatures(){
       return;
     }
     if(value.length>140)value=value.slice(0,140);
+    if(!account){
+      if(typeof saveGuestDraft==="function")
+        saveGuestDraft("message",{text:value});
+      if(msg)msg.textContent="حفظنا رسالتك كمسودة — سجّل حسابك وتُنشر تلقائيًا باسمك.";
+      openAuth("register","حفظنا رسالتك للترجي كمسودة يا مكشّخ — سجّل حسابك وتُنشر تلقائيًا مرة واحدة باسمك.",submit);
+      toast("حُفظت رسالتك كمسودة — سجّل لتُنشر باسمك");
+      return;
+    }
     submit.disabled=true;
     if(msg)msg.textContent="جارٍ نشر رسالتك…";
     sbEnsureFresh().then(function(){
@@ -4445,7 +4561,14 @@ function initPetroFeatures(){
     btn.addEventListener("click",function(){
       var choice=btn.dataset.watchChoice;
       if(watchState.busy||watchState.mine===choice)return;
-      if(!requireAccount("اختيار وين الفرجة نهار بيترو",btn))return;
+      if(!account){
+        if(typeof saveGuestDraft==="function")
+          saveGuestDraft("watch",{choice:choice});
+        renderWatch();
+        openAuth("register","حفظنا اختيارك وين الفرجة كمسودة يا مكشّخ — سجّل حسابك ويُرسل تلقائيًا مرة واحدة باسمك.",btn);
+        toast("حُفظ اختيارك كمسودة — سجّل ليُرسل باسمك");
+        return;
+      }
       watchState.busy=true;renderWatch();
       sbEnsureFresh().then(function(){
         return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
@@ -4973,6 +5096,7 @@ function renderPetroExtras(){
   renderFanLineup();
   renderMotm();
   renderMatchMemory();
+  if(typeof renderMatchCenter==="function")renderMatchCenter();
 }
 function petroExtrasAuthSync(){
   if(!account)motmState.mine=null;
@@ -5582,14 +5706,22 @@ function animateCounters(){
 /* news filter + search */
 var activeFilter="all";
 function applyNews(){
-  var q=$("#search").value.trim(),visible=0;
+  var q=normAr($("#search").value),visible=0;
   $$("#newsList .news").forEach(function(card){
-    var okSport=activeFilter==="all"||(activeFilter==="youth"?card.dataset.youth==="1":card.dataset.sport===activeFilter);
-    var okQ=!q||card.textContent.indexOf(q)>-1;
+    var okSport=activeFilter==="all"||
+      (activeFilter==="youth"?card.dataset.youth==="1":
+       activeFilter==="saved"?(typeof isNewsSaved==="function"&&isNewsSaved(card)):
+       card.dataset.sport===activeFilter);
+    var okQ=!q||normAr(card.textContent).indexOf(q)>-1;
     card.style.display=(okSport&&okQ)?"":"none";
     if(okSport&&okQ)visible++;
   });
-  $("#newsEmpty").style.display=visible?"none":"block";
+  var empty=$("#newsEmpty");
+  empty.style.display=visible?"none":"block";
+  if(!visible)empty.textContent=
+    activeFilter==="saved"&&!(typeof savedNewsCount==="function"&&savedNewsCount())?
+      "لا أخبار محفوظة بعد يا مكشّخ — اضغط «احفظ الخبر ★» تحت أي خبر يعجبك وتلقاه هنا، والبحث يشمل المحفوظة أيضًا.":
+      "لا توجد أخبار مطابقة لبحثك أو للفرع المختار.";
 }
 $$(".chip[data-filter]").forEach(function(chip){
   chip.addEventListener("click",function(){
@@ -5791,6 +5923,7 @@ var quickYouthBtn=$("#quickYouth");
 if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
   /* أخبار الشبان تظهر فعلًا: نفعّل الرئيسية دون صعود ناعم ينافس النزول،
      ثم نصفّي الأخبار على الشبان فقط وننزل إليها تحت الترويسة اللاصقة */
+  if(typeof moveNewsBlock==="function")moveNewsBlock(false);
   $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-home")});
   $$("nav button").forEach(function(b){
     if(b.dataset.nav==="home")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
@@ -6446,12 +6579,18 @@ function confirmBranch(branch,btn){
     toast("قُفل تكهن "+branches[branch].label+" عند انطلاق المباراة — يظهر اسم الفائز تلقائيًا بعد النتيجة الرسمية");
     return;
   }
-  if(!requireAccount("تأكيد التكهن",btn))return;
   var b=branches[branch];
   if(branch==="football")
     b.prediction={home:b.home,away:b.away,scorer:selectedScorer};
   else
     b.prediction={choice:b.choice};
+  if(!account){
+    if(typeof saveGuestDraft==="function")
+      saveGuestDraft("prediction",{branch:branch,payload:b.prediction});
+    openAuth("register","حفظنا تكهنك كمسودة يا مكشّخ — سجّل حسابك ويُرسل تكهنك تلقائيًا مرة واحدة باسمك.",btn);
+    toast("حُفظ تكهنك كمسودة — سجّل ليُرسل باسمك");
+    return;
+  }
   lockControls(branch,true);
   showActions(branch,"confirmed");
   markChallenge("predict");
@@ -6924,8 +7063,15 @@ function renderLineupPreview(){
 }
 function lineupAuthSync(){renderLineupPreview();renderLineupLb()}
 $("#saveLineup").addEventListener("click",function(){
-  if(!requireAccount("حفظ التشكيلة",this))return;
   if(!lineupComplete(this,"الحفظ"))return;
+  if(!account){
+    if(typeof saveGuestDraft==="function")
+      saveGuestDraft("lineup",{formation:lineup.formation,
+        picks:lineup.picks.slice(),captain:lineup.captain});
+    openAuth("register","حفظنا تشكيلتك كمسودة يا مكشّخ — سجّل حسابك وتُحفظ تلقائيًا مرة واحدة باسمك وتدخل تشكيلة الجمهور.",this);
+    toast("حُفظت تشكيلتك كمسودة — سجّل لتُحفظ باسمك");
+    return;
+  }
   lineup.saved=true;renderLineupPreview();
   if(typeof saveFanLineupVote==="function")saveFanLineupVote();
   toast("حُفظت تشكيلتك باسم "+account.name+" — بالتوفيق يا مكشّخ");
@@ -7492,11 +7638,579 @@ $("#submitSuggestion").addEventListener("click",function(){
     toast(sbArabicError(err,"تعذّر إرسال اقتراحك — حاول مجددًا."));
   }).then(function(){btn.disabled=false});
 });
+
+/* ===== v98: مركز نهار الماتش + إشعارات ذكية + تسجيل أسهل بالمسودات
+   + حفظ الأخبار. No new tables and no push server: match-day alerts
+   are local Notification / service-worker showNotification checks
+   while the app is open or when it is opened, deduplicated in
+   localStorage. Guest drafts live in localStorage "dw-guest-draft"
+   and are sent once after registration/login through the existing
+   predictions / suggestions / votes paths. Saved news ids (stable
+   title hash, same as news ratings) live in "dw-saved-news". */
+/* Official football XI for Petro: enter ONLY when officially
+   announced, e.g. {formation:"4-3-3",xi:[11 names],bench:[names]}.
+   Never invent a lineup: keep null until then. */
+var OFFICIAL_LINEUP_PETRO=null;
+var MATCHDAY={
+  handball:{branch:"handball",kickoff:new Date("2026-12-18T18:00:00+01:00").getTime(),
+    durationMin:90,countId:"#mdHandballCount",statusId:"#mdHandballStatus",
+    resultId:"#mdHandballResult",cardId:"#mdHandball"},
+  football:{branch:"football",kickoff:new Date("2026-12-18T20:00:00+01:00").getTime(),
+    durationMin:130,countId:"#mdFootballCount",statusId:"#mdFootballStatus",
+    resultId:"#mdFootballResult",cardId:"#mdFootball"}
+};
+function matchDayState(nowMs,kickoff,durationMin,result){
+  if(result)return "finished";
+  if(nowMs<kickoff)return "before";
+  if(nowMs<kickoff+durationMin*60000)return "live";
+  return "waiting";
+}
+function matchCountdownText(nowMs,kickoff){
+  var diff=kickoff-nowMs;
+  if(diff<=0)return "انطلق الموعد ★";
+  var total=Math.floor(diff/1000);
+  var d=Math.floor(total/86400),h=Math.floor(total%86400/3600),
+      m=Math.floor(total%3600/60),sec=total%60;
+  function pad(n){return (n<10?"0":"")+n}
+  return (d?("<b>"+d+"</b> يوم "):"")+pad(h)+":"+pad(m)+":"+pad(sec);
+}
+function matchWinnerText(branch){
+  var win=predictionWinners[branch];
+  if(win&&win.match.result&&win.entries&&win.entries.length)
+    return "🏆 فائز التكهن: "+
+      win.entries.map(function(e){return e.name}).join(" · ")+
+      " ("+win.maxPoints+" نقطة)";
+  return "";
+}
+var mdLineupHtmlCache="",mdMotmHtmlCache="";
+function renderMatchCenter(){
+  if(!$("#matchDayCard"))return;
+  var now=Date.now();
+  Object.keys(MATCHDAY).forEach(function(key){
+    var cfg=MATCHDAY[key];
+    var match=predictionMatchById(
+      key==="football"?"football-2026-12-18-petro":"handball-2026-12-18-jemmal");
+    var result=match&&match.result?match.result:null;
+    var state=matchDayState(now,cfg.kickoff,cfg.durationMin,result);
+    var count=$(cfg.countId),status=$(cfg.statusId),
+        resultEl=$(cfg.resultId),card=$(cfg.cardId);
+    if(card)card.classList.toggle("live",state==="live");
+    if(count)count.innerHTML=state==="before"?
+      matchCountdownText(now,cfg.kickoff):
+      state==="live"?"🔴 جارية الآن":"🏁 انتهى العدّ";
+    if(status)status.textContent=
+      state==="before"?"⏳ قبل المباراة — التكهن مفتوح حتى الانطلاق":
+      state==="live"?"🔴 المباراة جارية الآن بحسب الوقت — النتيجة الرسمية تظهر عند تأكدها":
+      state==="waiting"?"🏁 انتهى وقت المباراة — بانتظار النتيجة الرسمية":
+      "✅ حُسمت بالنتيجة الرسمية";
+    if(resultEl){
+      var winner=matchWinnerText(cfg.branch);
+      resultEl.innerHTML=result?
+        esc(predictionResultText(cfg.branch,result))+
+        (winner?"<br>"+esc(winner):""):
+        (state==="finished"?"":winner?esc(winner):"");
+    }
+  });
+  var lineupEl=$("#mdLineup");
+  if(lineupEl){
+    var lineupHtml;
+    if(OFFICIAL_LINEUP_PETRO&&OFFICIAL_LINEUP_PETRO.xi&&
+       OFFICIAL_LINEUP_PETRO.xi.length){
+      lineupHtml="<b>📋 التشكيلة الرسمية للترجي ضد بيترو"+
+        (OFFICIAL_LINEUP_PETRO.formation?
+          " ("+esc(OFFICIAL_LINEUP_PETRO.formation)+")":"")+":</b> "+
+        OFFICIAL_LINEUP_PETRO.xi.map(esc).join("، ")+
+        (OFFICIAL_LINEUP_PETRO.bench&&OFFICIAL_LINEUP_PETRO.bench.length?
+          "<br><b>الاحتياطيون:</b> "+
+          OFFICIAL_LINEUP_PETRO.bench.map(esc).join("، "):"");
+    }else{
+      lineupHtml="<b>📋 التشكيلة الرسمية:</b> التشكيلة الرسمية تُعلن قبل المباراة.";
+    }
+    if(lineupHtml!==mdLineupHtmlCache){
+      mdLineupHtmlCache=lineupHtml;lineupEl.innerHTML=lineupHtml;
+    }
+  }
+  var motmEl=$("#mdMotm");
+  if(motmEl){
+    var motmStateNow=motmWindowState(now),motmHtml;
+    if(motmStateNow==="before")
+      motmHtml="<b>⭐ رجل المباراة:</b> التصويت يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس.";
+    else if(motmStateNow==="open")
+      motmHtml="<b>⭐ رجل المباراة:</b> 🟢 التصويت مفتوح الآن حتى 23:00 — "+
+        motmState.total+" صوتًا حتى الآن.";
+    else{
+      var w=motmWinnerEntries();
+      motmHtml="<b>⭐ رجل المباراة:</b> "+
+        (w.names.length?"🏆 "+esc(w.names.join(" · "))+
+          " ("+w.max+" صوت)":"أُغلق التصويت دون أصوات.");
+    }
+    if(motmHtml!==mdMotmHtmlCache){
+      mdMotmHtmlCache=motmHtml;motmEl.innerHTML=motmHtml;
+    }
+  }
+}
+function goMatchDaySection(target){
+  function showScreen(name){
+    $$(".screen").forEach(function(s){
+      s.classList.toggle("active",s.id==="screen-"+name)});
+    $$("nav button").forEach(function(b){
+      if(b.dataset.nav===name)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+  }
+  if(target==="predict-football"||target==="predict-handball"){
+    showScreen("vote");
+    var branch=target==="predict-football"?"football":"handball";
+    setTimeout(function(){
+      var card=branchCard(branch);
+      if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    },80);
+    return;
+  }
+  if(typeof moveNewsBlock==="function")moveNewsBlock(false);
+  showScreen("home");
+  setTimeout(function(){
+    var el=document.getElementById(target);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  },80);
+}
+
+/* --- smart local notifications (no push server, no secrets) --- */
+var NOTIF_PREFS_KEY="dw-notif-prefs",NOTIF_SENT_KEY="dw-notif-sent";
+var NOTIF_DEFAULTS={important:true,beforeHandball:true,beforePetro:true,
+  result:true,motm:true,nashra:true};
+function loadNotifPrefs(){
+  var prefs={},stored={};
+  try{stored=JSON.parse(localStorage.getItem(NOTIF_PREFS_KEY)||"{}")}catch(e){}
+  Object.keys(NOTIF_DEFAULTS).forEach(function(k){
+    prefs[k]=stored[k]!==false});
+  return prefs;
+}
+function saveNotifPrefs(prefs){
+  try{localStorage.setItem(NOTIF_PREFS_KEY,JSON.stringify(prefs))}catch(e){}
+}
+function loadNotifSent(){
+  try{return JSON.parse(localStorage.getItem(NOTIF_SENT_KEY)||"{}")}
+  catch(e){return {}}
+}
+function tunisDayKeyFromMs(ms){
+  var d=new Date(ms+60*60*1000);
+  return d.getUTCFullYear()+"-"+
+    String(d.getUTCMonth()+1).padStart(2,"0")+"-"+
+    String(d.getUTCDate()).padStart(2,"0");
+}
+function matchNotifDue(nowMs,prefs,sent,results){
+  prefs=prefs||{};sent=sent||{};results=results||{};
+  var due=[];
+  function add(key,pref,title,body){
+    if(prefs[pref]&&!sent[key])
+      due.push({key:key,pref:pref,title:title,body:body});
+  }
+  var handballKick=MATCHDAY.handball.kickoff,
+      footballKick=MATCHDAY.football.kickoff;
+  if(nowMs>=handballKick-30*60000&&nowMs<handballKick)
+    add("before-handball-2026-12-18","beforeHandball",
+      "دم وذهب · كرة اليد 🤾",
+      "بعد قليل: نادي كرة اليد بجمال × الترجي في 18:00. تكهّن قبل الانطلاق يا مكشّخ ★");
+  if(nowMs>=footballKick-30*60000&&nowMs<footballKick)
+    add("before-petro-2026-12-18","beforePetro",
+      "دم وذهب · ليلة بيترو ⚽",
+      "بعد قليل: الترجي × بيترو أتلتيكو في 20:00 برادس. الطريق إلى النجمة الخامسة ★");
+  if(nowMs>=MOTM_OPEN&&nowMs<MOTM_CLOSE)
+    add("motm-open-2026-12-18","motm",
+      "دم وذهب · رجل المباراة ⭐",
+      "فتح تصويت رجل مباراة بيترو حتى 23:00 — صوّت للاعب الترجي يا مكشّخ.");
+  ["football","handball"].forEach(function(branch){
+    var result=results[branch];
+    if(result)
+      add("result-"+branch+"-"+JSON.stringify(result),"result",
+        "دم وذهب · النتيجة الرسمية 🏆",
+        predictionResultText(branch,result)+
+        " — فائز التكهن ظاهر في التطبيق.");
+  });
+  var tunis=new Date(nowMs+60*60*1000);
+  var tunisMinutes=tunis.getUTCHours()*60+tunis.getUTCMinutes();
+  if(tunisMinutes>=8*60+40)
+    add("nashra-"+tunisDayKeyFromMs(nowMs),"nashra",
+      "دم وذهب · النشرة الصباحية 🎙️",
+      "نشرة دم وذهب الصباحية في الصفحة الرئيسية — اسمعها يا مكشّخ ★");
+  return due;
+}
+function showMatchNotif(title,body,tag){
+  var opts={body:body,icon:"icons/icon-192.png",
+    badge:"icons/icon-192.png",dir:"rtl",lang:"ar",tag:tag};
+  if("serviceWorker" in navigator&&navigator.serviceWorker.ready){
+    return navigator.serviceWorker.ready.then(function(reg){
+      return reg.showNotification(title,opts);
+    }).catch(function(){
+      try{new Notification(title,opts)}catch(e){}
+    });
+  }
+  try{new Notification(title,opts)}catch(e){}
+  return Promise.resolve();
+}
+function checkMatchNotifs(){
+  if(!("Notification" in window)||Notification.permission!=="granted")
+    return [];
+  var prefs=loadNotifPrefs(),sent=loadNotifSent();
+  var fm=predictionMatchById("football-2026-12-18-petro");
+  var hm=predictionMatchById("handball-2026-12-18-jemmal");
+  var due=matchNotifDue(Date.now(),prefs,sent,{
+    football:fm&&fm.result?fm.result:null,
+    handball:hm&&hm.result?hm.result:null});
+  due.forEach(function(item){
+    /* claim first: the same alert can never fire twice */
+    sent[item.key]=new Date().toISOString();
+    try{localStorage.setItem(NOTIF_SENT_KEY,JSON.stringify(sent))}catch(e){}
+    showMatchNotif(item.title,item.body,"dam-wa-dhahab-"+item.key);
+  });
+  return due;
+}
+function syncNotifSwitches(){
+  var prefs=loadNotifPrefs();
+  $$("[data-md-notif-pref],[data-notif-pref]").forEach(function(sw){
+    var key=sw.getAttribute("data-md-notif-pref")||
+      sw.getAttribute("data-notif-pref");
+    if(key in NOTIF_DEFAULTS)
+      sw.setAttribute("aria-checked",prefs[key]?"true":"false");
+  });
+  var status=$("#mdNotifStatus"),btn=$("#mdNotifEnable");
+  if(status){
+    if(!("Notification" in window))
+      status.textContent="هذا المتصفح لا يدعم الإشعارات. جرّب تثبيت التطبيق على الشاشة الرئيسية.";
+    else if(Notification.permission==="granted")
+      status.textContent="✅ تنبيهات نهار الماتش مفعّلة على هذا الجهاز.";
+    else if(Notification.permission==="denied")
+      status.textContent="التنبيهات محظورة من إعدادات المتصفح أو الهاتف — فعّلها من الإعدادات ثم عد إلى هنا.";
+    else
+      status.textContent="التنبيهات غير مفعّلة بعد — اضغط الزر واسمح بها يا مكشّخ.";
+  }
+  if(btn&&"Notification" in window&&Notification.permission==="granted")
+    btn.textContent="✅ التنبيهات مفعّلة";
+}
+function initMatchNotifs(){
+  $$("[data-md-notif-pref]").forEach(function(sw){
+    sw.addEventListener("click",function(){
+      var key=sw.getAttribute("data-md-notif-pref");
+      var prefs=loadNotifPrefs();
+      prefs[key]=!prefs[key];
+      saveNotifPrefs(prefs);
+      syncNotifSwitches();
+      toast(prefs[key]?"فُعّل هذا التنبيه 🔔":"أُوقف هذا التنبيه");
+      checkMatchNotifs();
+    });
+  });
+  /* keep match-day switches in sync with the settings switches */
+  $$("[data-notif-pref]").forEach(function(sw){
+    sw.addEventListener("click",function(){
+      setTimeout(syncNotifSwitches,0);
+    });
+  });
+  var btn=$("#mdNotifEnable");
+  if(btn)btn.addEventListener("click",function(){
+    if(!("Notification" in window)){syncNotifSwitches();return}
+    if(Notification.permission==="granted"){
+      syncNotifSwitches();checkMatchNotifs();
+      toast("تنبيهات نهار الماتش مفعّلة على هذا الجهاز 🔔");
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      syncNotifSwitches();
+      if(perm==="granted"){
+        showMatchNotif("دم وذهب 🔔",
+          "أهلًا بيك يا مكشّخ — تنبيهات نهار الماتش مفعّلة على هذا الجهاز.",
+          "dam-wa-dhahab-welcome");
+        checkMatchNotifs();
+      }else{
+        toast("لم تُفعّل التنبيهات — تنجم تفعّلها من إعدادات المتصفح أو الهاتف.");
+      }
+    });
+  });
+  syncNotifSwitches();
+  checkMatchNotifs();
+  setInterval(checkMatchNotifs,30000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)checkMatchNotifs();
+  });
+}
+
+/* --- guest drafts: prepare first, registration at save --- */
+var GUEST_DRAFT_KEY="dw-guest-draft";
+var guestDraftBusy=false;
+function loadGuestDrafts(){
+  try{
+    var d=JSON.parse(localStorage.getItem(GUEST_DRAFT_KEY)||"{}");
+    return d&&typeof d==="object"?d:{};
+  }catch(e){return {}}
+}
+function saveGuestDraft(kind,data){
+  var drafts=loadGuestDrafts();
+  drafts[kind]=Object.assign({},data,{at:new Date().toISOString()});
+  try{localStorage.setItem(GUEST_DRAFT_KEY,JSON.stringify(drafts))}catch(e){}
+  return drafts;
+}
+function clearGuestDraft(kind){
+  var drafts=loadGuestDrafts();
+  delete drafts[kind];
+  try{
+    if(Object.keys(drafts).length)
+      localStorage.setItem(GUEST_DRAFT_KEY,JSON.stringify(drafts));
+    else localStorage.removeItem(GUEST_DRAFT_KEY);
+  }catch(e){}
+}
+function guestDraftWatch(){
+  var drafts=loadGuestDrafts();
+  return drafts.watch&&WATCH_CHOICES.indexOf(drafts.watch.choice)>-1?
+    drafts.watch.choice:null;
+}
+function restoreGuestDrafts(){
+  if(account)return;
+  var drafts=loadGuestDrafts();
+  if(drafts.message&&drafts.message.text){
+    var text=$("#petroMessageText"),count=$("#petroMessageCount");
+    if(text&&!text.value){
+      text.value=String(drafts.message.text).slice(0,140);
+      if(count)count.textContent=text.value.length+" / 140 حرفًا";
+    }
+  }
+  if(drafts.prediction&&drafts.prediction.payload&&
+     branches[drafts.prediction.branch]){
+    var branch=drafts.prediction.branch,p=drafts.prediction.payload;
+    branches[branch].prediction=p;
+    if(branch==="football"){
+      if(typeof p.home==="number")branches.football.home=p.home;
+      if(typeof p.away==="number")branches.football.away=p.away;
+      if(p.scorer){
+        selectedScorer=p.scorer;
+        var chosen=$("#scorerChosen");
+        if(chosen)chosen.textContent=p.scorer;
+        renderScorerList();
+      }
+      $("#predHomeF").textContent=branches.football.home;
+      $("#predAwayF").textContent=branches.football.away;
+    }else if(p.choice){
+      branches[branch].choice=p.choice;
+      var attr=branch==="handball"?"data-handball-choice":"data-volley-choice";
+      $$("["+attr+"]").forEach(function(x){
+        x.setAttribute("aria-pressed",
+          String(x.getAttribute(attr)===p.choice))});
+    }
+  }
+  if(drafts.lineup&&formations[drafts.lineup.formation]&&
+     Array.isArray(drafts.lineup.picks)&&
+     drafts.lineup.picks.length===11&&drafts.lineup.picks.every(Boolean)){
+    lineup.formation=drafts.lineup.formation;
+    lineup.picks=drafts.lineup.picks.slice();
+    lineup.captain=drafts.lineup.captain||null;
+    lineup.saved=false;
+    $$("[data-formation]").forEach(function(c){
+      c.setAttribute("aria-pressed",
+        String(c.dataset.formation===lineup.formation))});
+    renderPitch();
+  }
+  renderWatch();
+}
+function flushGuestDrafts(){
+  if(!account||guestDraftBusy)return Promise.resolve(false);
+  var drafts=loadGuestDrafts();
+  if(!Object.keys(drafts).length)return Promise.resolve(false);
+  guestDraftBusy=true;
+  var sentAny=false;
+  var chain=Promise.resolve();
+  if(drafts.prediction&&branches[drafts.prediction.branch]){
+    chain=chain.then(function(){
+      var branch=drafts.prediction.branch;
+      if(predictionLocked(branch)){
+        clearGuestDraft("prediction");
+        toast("انطلقت المباراة وقُفل التكهن — مسودة تكهنك لم تُرسل بعد القفل.");
+        return;
+      }
+      branches[branch].prediction=drafts.prediction.payload;
+      return sbSavePrediction(branch).then(function(){
+        clearGuestDraft("prediction");sentAny=true;
+        lockControls(branch,true);
+        showActions(branch,"confirmed");
+        setSummary(branch,'<span class="big">تكهنك في '+
+          branches[branch].label+' محفوظ ✓</span><br>'+
+          predictionText(branch)+
+          '<br><span class="small">أُرسل تلقائيًا من مسودتك بعد التسجيل. يمكنك تعديله قبل انطلاق المباراة.</span>');
+        toast("أُرسل تكهنك من المسودة باسمك ★");
+        return sbLoadLeaderboards().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال مسودة تكهنك الآن — تبقى محفوظة وتُرسل عند دخولك القادم.");
+      });
+    });
+  }
+  if(drafts.message&&drafts.message.text){
+    chain=chain.then(function(){
+      return sbEnsureFresh().then(function(){
+        return sbFetch("/rest/v1/suggestions",{method:"POST",
+          body:{user_id:account.id,
+                text:JSON.stringify({type:"petro-message",
+                  text:String(drafts.message.text).slice(0,140)})},
+          prefer:"return=representation"});
+      }).then(function(){
+        clearGuestDraft("message");sentAny=true;
+        var text=$("#petroMessageText"),count=$("#petroMessageCount");
+        if(text&&text.value.trim()===String(drafts.message.text).trim()){
+          text.value="";
+          if(count)count.textContent="0 / 140 حرفًا";
+        }
+        toast("نُشرت رسالتك للترجي من المسودة باسمك 💌");
+        return sbLoadSuggestions().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر نشر مسودة رسالتك الآن — تبقى محفوظة وتُنشر عند دخولك القادم.");
+      });
+    });
+  }
+  if(drafts.watch&&WATCH_CHOICES.indexOf(drafts.watch.choice)>-1){
+    chain=chain.then(function(){
+      var choice=drafts.watch.choice;
+      return sbEnsureFresh().then(function(){
+        return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+          method:"POST",
+          body:{user_id:account.id,category:"watch:petro-2026-12-18",
+                choice:choice,period:"all"},
+          prefer:"resolution=merge-duplicates,return=representation"});
+      }).then(function(){
+        clearGuestDraft("watch");sentAny=true;
+        toast("تسجّلت بلاصتك وين الفرجة من المسودة 📍");
+        return sbLoadSuggestions().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال مسودة وين الفرجة الآن — تبقى محفوظة لدخولك القادم.");
+      });
+    });
+  }
+  if(drafts.lineup&&formations[drafts.lineup.formation]&&
+     Array.isArray(drafts.lineup.picks)&&
+     drafts.lineup.picks.length===11&&drafts.lineup.picks.every(Boolean)&&
+     drafts.lineup.captain){
+    chain=chain.then(function(){
+      lineup.formation=drafts.lineup.formation;
+      lineup.picks=drafts.lineup.picks.slice();
+      lineup.captain=drafts.lineup.captain;
+      lineup.saved=true;
+      renderPitch();renderLineupPreview();
+      clearGuestDraft("lineup");sentAny=true;
+      if(typeof saveFanLineupVote==="function")saveFanLineupVote();
+      toast("حُفظت تشكيلتك من المسودة باسمك ودخلت تشكيلة الجمهور ★");
+    });
+  }
+  return chain.then(function(){
+    guestDraftBusy=false;
+    if(sentAny&&typeof renderPetroExtras==="function")renderPetroExtras();
+    return sentAny;
+  }).catch(function(){
+    guestDraftBusy=false;
+    return sentAny;
+  });
+}
+
+/* --- saved news (local, stable title hash) --- */
+var SAVED_NEWS_KEY="dw-saved-news";
+function loadSavedNews(){
+  try{
+    var list=JSON.parse(localStorage.getItem(SAVED_NEWS_KEY)||"[]");
+    return Array.isArray(list)?list:[];
+  }catch(e){return []}
+}
+function isNewsSaved(card){
+  return loadSavedNews().indexOf(newsRateId(card))>-1;
+}
+function savedNewsCount(){
+  var ids={};
+  $$("#newsList .news").forEach(function(card){ids[newsRateId(card)]=true});
+  return loadSavedNews().filter(function(id){return ids[id]}).length;
+}
+function renderSavedNewsButtons(){
+  var saved=loadSavedNews();
+  $$(".news-save-btn").forEach(function(btn){
+    var on=saved.indexOf(btn.dataset.newsSave)>-1;
+    btn.classList.toggle("saved",on);
+    btn.setAttribute("aria-pressed",String(on));
+    btn.textContent=on?"محفوظة ★ — اضغط للإلغاء":"احفظ الخبر ★";
+  });
+}
+function toggleSavedNews(id){
+  var saved=loadSavedNews(),at=saved.indexOf(id);
+  if(at>-1)saved.splice(at,1);else saved.push(id);
+  try{localStorage.setItem(SAVED_NEWS_KEY,JSON.stringify(saved))}catch(e){}
+  renderSavedNewsButtons();
+  if(typeof applyNews==="function")applyNews();
+  return at<0;
+}
+function initSavedNews(){
+  $$(".card.news").forEach(function(card){
+    if(card.querySelector(".news-save-btn"))return;
+    var id=newsRateId(card);
+    var row=document.createElement("div");
+    row.className="news-save-row";
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="news-save-btn";
+    btn.dataset.newsSave=id;
+    btn.setAttribute("aria-pressed","false");
+    btn.setAttribute("aria-label","حفظ هذا الخبر في المحفوظة");
+    btn.textContent="احفظ الخبر ★";
+    btn.addEventListener("click",function(){
+      var nowSaved=toggleSavedNews(id);
+      toast(nowSaved?
+        "حُفظ الخبر في «المحفوظة ★» — تلقاه في مرشّح المحفوظة والبحث":
+        "أُلغي حفظ الخبر");
+    });
+    row.appendChild(btn);
+    var rate=card.querySelector(".news-rate");
+    if(rate)card.insertBefore(row,rate);else card.appendChild(row);
+  });
+  renderSavedNewsButtons();
+}
+
+/* --- official news section: the SAME news block moves between the
+   home screen and the news screen, so filters/search/ratings/saved
+   stay one list with no duplicate ids and nothing diverges. --- */
+function moveNewsBlock(toNews){
+  var block=$("#newsBlock"),slot=$("#newsScreenSlot"),
+      anchor=$("#newsHomeAnchor");
+  if(!block||!slot||!anchor)return false;
+  if(toNews){
+    if(block.parentNode!==slot)slot.appendChild(block);
+  }else if(anchor.parentNode&&block.parentNode!==anchor.parentNode){
+    anchor.parentNode.insertBefore(block,anchor.nextSibling);
+  }
+  return true;
+}
+function initNewsNav(){
+  $$("nav button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(btn.dataset.nav==="news")moveNewsBlock(true);
+      else if(btn.dataset.nav==="home")moveNewsBlock(false);
+    });
+  });
+  var back=$("#newsBackHome");
+  if(back)back.addEventListener("click",function(){
+    var homeBtn=$('nav button[data-nav="home"]');
+    if(homeBtn)homeBtn.click();
+  });
+}
+function initV98(){
+  initSavedNews();
+  initNewsNav();
+  restoreGuestDrafts();
+  $$("[data-md-go]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      goMatchDaySection(btn.dataset.mdGo);
+    });
+  });
+  initMatchNotifs();
+  renderMatchCenter();
+  setInterval(renderMatchCenter,1000);
+}
+
 renderSuggestions();
 initPetroFeatures();
 initPetroExtras();
 
 initNewsRatings();
+initV98();
 
 updateFanLevel();
 renderChallenge();
@@ -8165,7 +8879,7 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
 <script>
 (function(){
   var PREFS_KEY="dw-notif-prefs", VISIT_KEY="dw-last-visit";
-  var defaults={important:true,beforeMatch:true,result:true,nashra:true};
+  var defaults={important:true,beforeHandball:true,beforePetro:true,result:true,motm:true,nashra:true};
   function loadPrefs(){try{var p=JSON.parse(localStorage.getItem(PREFS_KEY)||"{}");var o={};for(var k in defaults)o[k]=p[k]!==false;return o}catch(e){return Object.assign({},defaults)}}
   var prefs=loadPrefs();
   var statusEl=document.getElementById("notifStatus");

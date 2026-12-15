@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=122">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=123">
 <title>دم وذهب — تطبيق الترجي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1760,6 +1760,39 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
 .first-goal-dist{display:grid;gap:7px;margin-top:12px}
 .first-goal-dist-row{display:grid;grid-template-columns:105px 1fr 82px;gap:9px;align-items:center;font-weight:800}
 @media(max-width:420px){.crowd-grid{grid-template-columns:1fr 1fr 1fr}.crowd-stat{padding:8px 4px}.first-goal-dist-row{grid-template-columns:88px 1fr 72px}}
+
+/* v123: lion wallpaper visible on HOME too — home cards/header were opaque red gradients
+   covering it (owner screenshot 15 Dec 2026). Same layout/order; only translucency +
+   less red. Historic 1919 untouched (all rules scoped html:not historic). */
+html:not([data-theme="historic"]) #dwAppBg .dw-app-bg-shade{background:linear-gradient(180deg,rgba(5,3,4,.18),rgba(5,3,4,.30) 55%,rgba(5,3,4,.46))}
+html:not([data-theme="historic"]) header{background:rgba(8,8,10,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html:not([data-theme="historic"]) header::before{opacity:.38}
+html:not([data-theme="historic"]) .fifth-top{background:linear-gradient(90deg,rgba(140,0,18,.62),rgba(16,8,10,.66),rgba(140,0,18,.62))}
+html:not([data-theme="historic"]) .header-account{background:linear-gradient(135deg,rgba(140,0,18,.68),rgba(16,8,10,.70))}
+html:not([data-theme="historic"]) .top-match-countdown{background:linear-gradient(160deg,rgba(20,14,17,.66),rgba(52,4,10,.66) 58%,rgba(96,6,14,.68))}
+html:not([data-theme="historic"]) .search input{background:rgba(18,18,22,.78)}
+html:not([data-theme="historic"]) .settings-top-btn{background:linear-gradient(160deg,rgba(20,14,17,.80),rgba(52,4,10,.80))}
+html:not([data-theme="historic"]) .song-float{background:linear-gradient(160deg,rgba(20,14,17,.82),rgba(52,4,10,.82) 58%,rgba(96,6,14,.85))}
+html:not([data-theme="historic"]) .refresh-btn{background:linear-gradient(165deg,rgba(200,16,29,.88),rgba(110,6,14,.88))}
+html:not([data-theme="historic"]) #screen-home .card{background:rgba(14,13,17,.60);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+html:not([data-theme="historic"]) #screen-home .home-main-title,
+html:not([data-theme="historic"]) #screen-home .visitor-intro,
+html:not([data-theme="historic"]) #screen-home .memory-day-card,
+html:not([data-theme="historic"]) #screen-home .next-match,
+html:not([data-theme="historic"]) #screen-home .branches-head,
+html:not([data-theme="historic"]) #screen-home .guest-register-card,
+html:not([data-theme="historic"]) #screen-home .academy-card,
+html:not([data-theme="historic"]) #screen-home .first100-card,
+html:not([data-theme="historic"]) #screen-home .petro-extra,
+html:not([data-theme="historic"]) #screen-home .dynamic,
+html:not([data-theme="historic"]) #screen-home .predict{background:radial-gradient(circle at 88% 0,rgba(255,196,0,.20),transparent 44%),linear-gradient(150deg,rgba(96,8,16,.58),rgba(10,10,13,.66) 72%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+html:not([data-theme="historic"]) #screen-home .branch-entry .be-body{background:linear-gradient(90deg,rgba(11,11,13,.72),rgba(110,8,16,.38))}
+html:not([data-theme="historic"]) #screen-home .visitor-lines li{background:rgba(0,0,0,.30)}
+html:not([data-theme="historic"]) #screen-home .live-board{background:linear-gradient(145deg,rgba(20,8,10,.66),rgba(11,11,13,.68) 55%,rgba(38,26,0,.66))}
+html:not([data-theme="historic"]) #screen-home h2,html:not([data-theme="historic"]) #screen-home h3,
+html:not([data-theme="historic"]) #screen-home .petro-lead,html:not([data-theme="historic"]) #screen-home .memory-day-body,
+html:not([data-theme="historic"]) #screen-home .guest-register-lead,html:not([data-theme="historic"]) #screen-home .academy-lead,
+html:not([data-theme="historic"]) #screen-home .first100-lead{text-shadow:0 1px 9px rgba(0,0,0,.75)}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -1771,7 +1804,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=122" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=123" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -3861,7 +3894,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v122</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v123</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>

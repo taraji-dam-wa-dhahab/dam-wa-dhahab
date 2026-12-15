@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=137">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=139">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=137">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=137">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=137">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=139">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1960,6 +1960,98 @@ html[data-theme="historic"] .tomorrow-row p,html[data-theme="historic"] .friday-
 html[data-theme="historic"] .tomorrow-row .tr-when,html[data-theme="historic"] .friday-item .fi-time b{color:#b3001b}
 html[data-theme="historic"] .friday-strip{background:linear-gradient(155deg,rgba(6,61,28,.95),rgba(4,41,15,.95) 72%);border-color:#fff}
 @media(max-width:560px){.friday-grid{grid-template-columns:1fr}.friday-item .fi-time{font-size:1.18rem}}
+/* ===== v138: الترجي × بيترو آخر النتائج والمواجهات ★ ===== */
+.h2h-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.h2h-col{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,196,0,.55);border-radius:16px;padding:12px 11px}
+.h2h-col.ours{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.h2h-col h3{margin:0 0 9px;color:var(--gold-light);font-size:1.05rem;text-align:center}
+.h2h-rows{display:grid;gap:7px}
+.h2h-row{display:flex;align-items:center;gap:8px;font-weight:750;line-height:1.55;color:#fff;font-size:.92rem}
+.h2h-row .h2h-when{flex:0 0 auto;color:var(--gold);font-weight:900;font-size:.8rem;min-width:64px}
+.h2h-row .h2h-match{flex:1}
+.h2h-row .h2h-score{flex:0 0 auto;font-family:Cairo;font-weight:900;background:rgba(255,196,0,.16);border:1px solid rgba(255,196,0,.6);border-radius:9px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.h2h-row .h2h-res{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.78rem;color:#fff}
+.h2h-res.w{background:#1d8a3e}.h2h-res.d{background:#6b6b72}
+.h2h-sum{margin:10px 0 0;text-align:center;font-weight:850;color:#f4e7c3;line-height:1.7}
+.h2h-big{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:0 0 10px}
+.h2h-big .n{font-family:Cairo;font-size:2.3rem;font-weight:900;line-height:1.1;color:#fff}
+.h2h-big .lbl{font-weight:850;color:var(--gold-light);line-height:1.6}
+.h2h-big .mid .n{color:var(--gold)}
+.h2h-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1.5px solid rgba(255,196,0,.65);margin:0 0 14px}
+.h2h-bar i{display:block}
+.h2h-bar .b-est{background:linear-gradient(90deg,var(--red),#e63950)}
+.h2h-bar .b-draw{background:#8a8a92}
+.h2h-bar .b-pet{background:linear-gradient(90deg,#274b9f,#3f6fd8)}
+.h2h-meets{display:grid;gap:7px}
+.h2h-meet{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.38);border:1px solid rgba(255,196,0,.45);border-radius:13px;padding:9px 11px;font-weight:750;color:#fff;line-height:1.6}
+.h2h-meet .h2h-when{flex:0 0 auto;color:var(--gold);font-weight:900;font-size:.82rem;min-width:96px}
+.h2h-meet .h2h-match{flex:1}
+.h2h-meet .h2h-score{flex:0 0 auto;font-family:Cairo;font-weight:900;font-size:1.05rem;background:rgba(255,196,0,.16);border:1px solid rgba(255,196,0,.6);border-radius:9px;padding:1px 10px;font-variant-numeric:tabular-nums}
+html[data-theme="historic"] .h2h-col,html[data-theme="historic"] .h2h-meet{background:rgba(255,255,255,.78)}
+html[data-theme="historic"] .h2h-col h3,html[data-theme="historic"] .h2h-big .lbl{color:#0a5c2c}
+html[data-theme="historic"] .h2h-row,html[data-theme="historic"] .h2h-meet,html[data-theme="historic"] .h2h-big .n{color:#063d1c}
+html[data-theme="historic"] .h2h-sum{color:#0a5c2c}
+html[data-theme="historic"] .h2h-row .h2h-when,html[data-theme="historic"] .h2h-meet .h2h-when{color:#b3001b}
+@media(max-width:620px){.h2h-cols{grid-template-columns:1fr}.h2h-meet .h2h-when{min-width:78px}.h2h-big .n{font-size:1.9rem}}
+
+/* ===== v139: ألوان وخلفية جديدة لبطاقة المواجهات ★ =====
+   Owner asked to change the colours/background: bright blood-red and gold
+   rays over the lion wallpaper, ivory panels with dark text (instead of the
+   near-black card with black inner boxes). Historic 1919 untouched. */
+html:not([data-theme="historic"]) #screen-home #h2hCard{
+  border-color:#ffe27a;
+  background:
+    repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
+    radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
+    linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
+    url("images/app-bg.jpg?v=139") center 16%/cover no-repeat;
+  box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
+}
+html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
+html:not([data-theme="historic"]) #h2hCard::after{
+  content:"";position:absolute;inset:8% auto auto 50%;width:min(430px,88%);aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:.13;
+  background:url("images/logo-official.jpg") center/cover no-repeat;
+}
+html:not([data-theme="historic"]) #h2hCard>*{position:relative;z-index:1}
+html:not([data-theme="historic"]) #h2hCard .petro-stars{color:#ffe27a;text-shadow:0 2px 10px rgba(92,0,12,.9)}
+html:not([data-theme="historic"]) #h2hCard h2{color:#fff;text-shadow:0 2px 4px rgba(92,0,12,.95),0 4px 18px rgba(92,0,12,.85)}
+html:not([data-theme="historic"]) #h2hCard .petro-lead{color:#fff3cf;text-shadow:0 1px 3px rgba(92,0,12,.95),0 2px 12px rgba(92,0,12,.9)}
+html:not([data-theme="historic"]) #h2hCard .h2h-col{
+  background:linear-gradient(160deg,rgba(255,250,232,.97),rgba(255,232,178,.95));
+  border:2px solid #173a75;color:#241105;box-shadow:0 10px 24px rgba(92,0,12,.34);
+}
+html:not([data-theme="historic"]) #h2hCard .h2h-col.ours{border-color:#fff;box-shadow:0 0 0 2.5px var(--red),0 12px 26px rgba(92,0,12,.4)}
+html:not([data-theme="historic"]) #h2hCard .h2h-col h3{color:#173a75;text-shadow:none}
+html:not([data-theme="historic"]) #h2hCard .h2h-col.ours h3{color:#a30014}
+html:not([data-theme="historic"]) #h2hCard .h2h-row{color:#241105}
+html:not([data-theme="historic"]) #h2hCard .h2h-row .h2h-when{color:#173a75}
+html:not([data-theme="historic"]) #h2hCard .h2h-col.ours .h2h-when{color:#a30014}
+html:not([data-theme="historic"]) #h2hCard .h2h-score{background:linear-gradient(160deg,#ffe27a,#ffc400);border-color:#a30014;color:#3d0006}
+html:not([data-theme="historic"]) #h2hCard .h2h-sum{color:#5c000c}
+html:not([data-theme="historic"]) #h2hCard .h2h-big{
+  background:linear-gradient(160deg,rgba(255,250,232,.97),rgba(255,232,178,.95));
+  border:2px solid #ffe27a;border-radius:18px;padding:12px 10px 10px;
+  box-shadow:0 10px 24px rgba(92,0,12,.34);
+}
+html:not([data-theme="historic"]) #h2hCard .h2h-big .n{color:#a30014;text-shadow:none}
+html:not([data-theme="historic"]) #h2hCard .h2h-big .mid .n{color:#8a5a00}
+html:not([data-theme="historic"]) #h2hCard .h2h-big>div:last-child .n{color:#173a75}
+html:not([data-theme="historic"]) #h2hCard .h2h-big .lbl{color:#3d2400}
+html:not([data-theme="historic"]) #h2hCard .h2h-bar{border-color:#fff3cf;box-shadow:0 6px 16px rgba(92,0,12,.35)}
+html:not([data-theme="historic"]) #h2hCard .h2h-bar .b-draw{background:#d8c9a3}
+html:not([data-theme="historic"]) #h2hCard .h2h-meet{
+  background:linear-gradient(160deg,rgba(255,250,232,.96),rgba(255,238,196,.94));
+  border:1.5px solid rgba(255,226,122,.95);color:#241105;
+  box-shadow:0 7px 18px rgba(92,0,12,.28);
+}
+html:not([data-theme="historic"]) #h2hCard .h2h-meet .h2h-when{color:#a30014}
+html:not([data-theme="historic"]) #h2hCard .memory-item{
+  background:linear-gradient(160deg,rgba(255,250,232,.97),rgba(255,232,178,.95));
+  border:2px solid #ffe27a;color:#241105;box-shadow:0 10px 24px rgba(92,0,12,.34);
+}
+html:not([data-theme="historic"]) #h2hCard .memory-item b{color:#a30014}
+html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0 1px 8px rgba(92,0,12,.95)}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -1971,7 +2063,7 @@ html[data-theme="historic"] .friday-strip{background:linear-gradient(155deg,rgba
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=137" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=139" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2275,6 +2367,44 @@ html[data-theme="historic"] .friday-strip{background:linear-gradient(155deg,rgba
     <div class="memory-item" style="margin-top:9px"><b>★★★★★ مفاتيح الترجي في رادس:</b> ضغط مبكر مع الجمهور، تنويع الحلول بين البلايلي صاحب الهدفين إفريقيًا والجبالي صاحب الهدفين وريبيرو، ومراقبة أباريسيو وهوسي حتى لا تصل الكرة لأزولاو. رادس حصننا: 5 انتصارات من 5 في البطولة.</div>
     <p class="opp-note"><span class="tag">مؤكد</span> آخر تحديث: 15 ديسمبر 2026 · الطريق إلى النجمة الخامسة ★★★★★</p>
     <div class="petro-actions"><button type="button" class="btn yellow" id="opponentShare">شارك القراءة ★</button></div>
+  </section>
+  <section class="petro-extra" id="h2hCard" aria-labelledby="h2hTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="h2hTitle">الترجي × بيترو: آخر النتائج والمواجهات ★</h2>
+    <p class="petro-lead">قبل صدام الجمعة 18 ديسمبر 2026 في رادس: الفريقان دون هزيمة في آخر 5 مباريات، أما التاريخ فيميل للترجي، وبيترو لم يفز عليه منذ 1997.</p>
+    <div class="h2h-cols">
+      <div class="h2h-col ours"><h3>★★★★★ آخر 5 للترجي</h3><div class="h2h-rows">
+<div class="h2h-row"><span class="h2h-when">13 ديسمبر</span><span class="h2h-match">الملعب التونسي × الترجي · بطولة</span><span class="h2h-score">1–1</span><span class="h2h-res d" aria-label="تعادل">ت</span></div>
+<div class="h2h-row"><span class="h2h-when">9 ديسمبر</span><span class="h2h-match">الترجي × أمل حمام سوسة · بطولة</span><span class="h2h-score">1–0</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">6 ديسمبر</span><span class="h2h-match">نواذيبو × الترجي · دوري الأبطال</span><span class="h2h-score">1–3</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">28 نوفمبر</span><span class="h2h-match">الترجي × ويليت · دوري الأبطال</span><span class="h2h-score">3–0</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">22 نوفمبر</span><span class="h2h-match">النادي الإفريقي × الترجي · بطولة</span><span class="h2h-score">0–0</span><span class="h2h-res d" aria-label="تعادل">ت</span></div>
+      </div><p class="h2h-sum">3 فوز وتعادلان · سجّل 8 وقبل 2</p></div>
+      <div class="h2h-col"><h3>آخر 5 لبيترو أتلتيكو</h3><div class="h2h-rows">
+<div class="h2h-row"><span class="h2h-when">13 ديسمبر</span><span class="h2h-match">إف سي لواندا × بيترو · دوري أنغولي</span><span class="h2h-score">0–4</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">9 ديسمبر</span><span class="h2h-match">ساغرادا إسبيرانسا × بيترو · دوري أنغولي</span><span class="h2h-score">1–3</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">6 ديسمبر</span><span class="h2h-match">ويليت × بيترو · دوري الأبطال</span><span class="h2h-score">1–2</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+<div class="h2h-row"><span class="h2h-when">29 نوفمبر</span><span class="h2h-match">بيترو × نواذيبو · دوري الأبطال</span><span class="h2h-score">0–0</span><span class="h2h-res d" aria-label="تعادل">ت</span></div>
+<div class="h2h-row"><span class="h2h-when">25 نوفمبر</span><span class="h2h-match">بيترو × سبورتينغ كابيندا · دوري أنغولي</span><span class="h2h-score">3–1</span><span class="h2h-res w" aria-label="فوز">ف</span></div>
+      </div><p class="h2h-sum">4 فوز وتعادل · سجّل 12 وقبل 3</p></div>
+    </div>
+    <div class="h2h-big" aria-label="المواجهات المباشرة: 6 مواجهات قارية منذ 1997، فوزان للترجي و3 تعادلات وفوز لبيترو">
+      <div><div class="n">2</div><div class="lbl">فوز الترجي ★</div></div>
+      <div class="mid"><div class="n">3</div><div class="lbl">تعادلات · 6 مواجهات قارية منذ 1997</div></div>
+      <div><div class="n">1</div><div class="lbl">فوز بيترو</div></div>
+    </div>
+    <div class="h2h-bar" aria-hidden="true"><i class="b-est" style="width:33.4%"></i><i class="b-draw" style="width:50%"></i><i class="b-pet" style="width:16.6%"></i></div>
+    <div class="h2h-meets" aria-label="آخر لقاءات الترجي وبيترو أتلتيكو">
+<div class="h2h-meet"><span class="h2h-when">14 فيفري 2026</span><span class="h2h-match">الترجي × بيترو أتلتيكو · دوري الأبطال · رادس</span><span class="h2h-score">2–0</span></div>
+<div class="h2h-meet"><span class="h2h-when">29 نوفمبر 2025</span><span class="h2h-match">بيترو أتلتيكو × الترجي · دوري الأبطال · لواندا</span><span class="h2h-score">1–1</span></div>
+<div class="h2h-meet"><span class="h2h-when">19 ديسمبر 2023</span><span class="h2h-match">بيترو أتلتيكو × الترجي · دوري الأبطال · لواندا</span><span class="h2h-score">0–0</span></div>
+<div class="h2h-meet"><span class="h2h-when">9 ديسمبر 2023</span><span class="h2h-match">الترجي × بيترو أتلتيكو · دوري الأبطال · رادس</span><span class="h2h-score">0–0</span></div>
+<div class="h2h-meet"><span class="h2h-when">29 نوفمبر 1997</span><span class="h2h-match">الترجي × بيترو أتلتيكو · إياب نهائي كأس الكاف · المنزه — توّج الترجي باللقب بمجموع 2–1</span><span class="h2h-score">2–0</span></div>
+<div class="h2h-meet"><span class="h2h-when">16 نوفمبر 1997</span><span class="h2h-match">بيترو أتلتيكو × الترجي · ذهاب نهائي كأس الكاف · لواندا</span><span class="h2h-score">1–0</span></div>
+    </div>
+    <div class="memory-item" style="margin-top:11px"><b>★★★★★ قراءة سريعة:</b> آخر 4 مواجهات دون هزيمة للترجي (فوز و3 تعادلات)، وفوزه الوحيد لبيترو كان ذهاب نهائي 1997 في لواندا قبل أن يحسم الترجي اللقب في المنزه. مواجهات حذرة قليلة الأهداف: 3 أهداف للترجي وهدف لبيترو في آخر 4 لقاءات.</div>
+    <p class="opp-note"><span class="tag">مؤكد</span> آخر تحديث: 15 ديسمبر 2026 · الطريق إلى النجمة الخامسة ★★★★★</p>
+    <div class="petro-actions"><button type="button" class="btn yellow" id="h2hShare">شارك المواجهات ★</button></div>
   </section>
   <section class="card home-winner" id="homeWinnerCard" hidden aria-live="polite" aria-label="فائز التكهن">
     <div class="home-winner-stars" aria-hidden="true">★★★★★</div>
@@ -4179,7 +4309,7 @@ html[data-theme="historic"] .friday-strip{background:linear-gradient(155deg,rgba
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v137</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v139</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -11259,7 +11389,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=137;
+  var DW_APP_VERSION=139;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -11645,6 +11775,14 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   if(!btn)return;
   btn.addEventListener("click",function(){
     shareOrCopy("قراءة في الفريق المنافس قبل رادس ★★★★★ الترجي متصدر المجموعة بـ6 نقاط وسجّل 6 أهداف، وبيترو أتلتيكو بـ4 نقاط وسجّل هدفين فقط، كلاهما لتياغو أزولاو. بيترو دون هزيمة في دوريه (10 فوز و4 تعادلات، 25 هدفًا له و4 عليه)، أما رادس فحصن الترجي: 5 انتصارات من 5. اقرأ القراءة كاملة في دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","قراءة في الفريق المنافس ★ دم وذهب");
+  });
+})();
+/* ===== v138: مشاركة آخر النتائج والمواجهات ★ ===== */
+(function(){
+  var btn=document.getElementById("h2hShare");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    shareOrCopy("الترجي × بيترو: آخر النتائج والمواجهات ★★★★★ الفريقان دون هزيمة في آخر 5 مباريات، أما التاريخ فيميل للترجي: 6 مواجهات قارية منذ 1997، فوزان للترجي و3 تعادلات وفوز وحيد لبيترو كان في 1997، وآخر لقاء فاز فيه الترجي 2–0 في رادس. شوف التفاصيل في دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","الترجي × بيترو: المواجهات ★ دم وذهب");
   });
 })();
 </script>

@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#B3001B">
+<style>/* v142: first paint is blood-red/opening art, never a black screen */html{background:#7d0710}body{margin:0;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat}html[data-theme="historic"] body{background:#f3f2ef}</style>
 <script>try{if(localStorage.getItem("dw-theme")==="historic")document.documentElement.setAttribute("data-theme","historic")}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=140">
+<link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=142">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -17,8 +19,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=140">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=142">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,10 +72,10 @@ html:not([data-theme="historic"]){
   --rumor-bg:#3d0d12; --red-soft:#3d0d12; --gold-soft:#3a2c05;
   --shadow:0 14px 36px rgba(0,0,0,.48); --shadow-lift:0 20px 46px rgba(0,0,0,.58);
 }
-html:not([data-theme="historic"]) body{background:#070708}
+html:not([data-theme="historic"]) body{background:#7d0710}
 /* v122: lion wallpaper as a real fixed <img> layer (body::before CSS background did not
    paint on the owner's Android WebView). Light overlay keeps lion/stars clearly visible. */
-#dwAppBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#070708}
+#dwAppBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#7d0710}
 #dwAppBg img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 #dwAppBg .dw-app-bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,4,.26),rgba(5,3,4,.40) 55%,rgba(5,3,4,.56))}
 html[data-theme="historic"] #dwAppBg{display:none}
@@ -1529,8 +1531,8 @@ html[data-theme="historic"] .fifth-stars-row .dream{text-shadow:0 0 22px rgba(25
   .fifth-fact{padding:10px 8px}.fifth-fact b{font-size:1.12rem}.fifth-countdown{gap:7px}}
 
 /* ---------- مقدمة النجمة الخامسة: ثانية واحدة ثم الرئيسية ---------- */
-#dw-intro{position:fixed;inset:0;z-index:999;background:#14090B;color:#fff;cursor:pointer;transition:opacity .25s ease;overflow:hidden}
-#dw-intro::before{content:"";position:absolute;inset:-40px;background:url("images/opening-bg.jpg") center/cover no-repeat;filter:blur(28px) brightness(.5);transform:scale(1.08)}
+#dw-intro{position:fixed;inset:0;z-index:999;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat;color:#fff;cursor:pointer;transition:opacity .25s ease;overflow:hidden}
+#dw-intro::before{content:"";position:absolute;inset:-40px;background:url("images/opening-bg.jpg") center/cover no-repeat;filter:blur(18px) brightness(.95) saturate(1.12);transform:scale(1.08)}
 #dw-intro.dw-intro-hide{opacity:0;pointer-events:none}
 #dw-intro .dw-intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;animation:dwShieldIn .6s ease both}
 #dw-intro .dw-intro-shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,transparent,rgba(10,4,6,.78) 52%,rgba(10,4,6,.95));pointer-events:none}
@@ -1541,7 +1543,7 @@ html[data-theme="historic"] .fifth-stars-row .dream{text-shadow:0 0 22px rgba(25
 #dw-intro .dw-intro-actions button{border:1.5px solid #ffc400;border-radius:999px;background:linear-gradient(145deg,#e60023,#7a0714);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:16px;padding:13px 28px;cursor:pointer;box-shadow:0 6px 24px rgba(230,0,35,.45),0 0 0 1px rgba(255,196,0,.25)}
 #dw-intro .dw-intro-note{font-size:13px;color:#f4e7c3;margin:0;text-align:center;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 @keyframes dwStarGlow{0%{opacity:.25;transform:scale(.8)}55%{opacity:1;transform:scale(1.35);text-shadow:0 0 18px rgba(255,196,0,.95)}100%{opacity:1;transform:scale(1);text-shadow:0 0 10px rgba(255,196,0,.6)}}
-@keyframes dwShieldIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes dwShieldIn{from{opacity:1;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#dw-intro{display:none!important}}
 body.lite #dw-intro{display:none!important}
 
@@ -2004,7 +2006,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=140") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=142") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2080,8 +2082,32 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 #tifoOverlay .tifo-bar button{font-family:Cairo;font-weight:900;font-size:1rem;border-radius:999px;padding:11px 20px;border:2.5px solid currentColor;background:rgba(0,0,0,.28);color:inherit;cursor:pointer}
 #tifoOverlay.gold .tifo-bar button{background:rgba(255,255,255,.35)}
 @media (prefers-reduced-motion:reduce){#tifoOverlay.pulse{animation:none}}
+
+/* ===== v141: فلاش رادس ★ ===== */
+.flash-preview{border-radius:18px;padding:22px 12px;text-align:center;margin:12px 0;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.75),transparent 58%),linear-gradient(160deg,#ffe27a,#ffc400 55%,#e69500);
+  color:#7a0010;border:2.5px solid rgba(255,255,255,.8);box-shadow:0 12px 30px rgba(255,196,0,.28)}
+.flash-preview .flash-preview-stars{font-size:1.9rem;font-weight:900;letter-spacing:7px;line-height:1.2}
+.flash-preview b{display:block;font-family:Cairo;font-size:1.55rem;font-weight:900;margin-top:4px}
+.flash-preview small{display:block;font-weight:850;margin-top:2px}
+#flashOverlay{position:fixed;inset:0;z-index:10000;display:none;overflow:hidden;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;color:#7a0010;
+  background:radial-gradient(circle at 50% 16%,rgba(255,255,255,.85),transparent 55%),linear-gradient(165deg,#ffe27a 0%,#ffc400 55%,#e69500 100%)}
+#flashOverlay.open{display:block;animation:flashRadesPulse .9s ease-in-out infinite}
+@keyframes flashRadesPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+#flashOverlay .flash-stars-bg{position:absolute;inset:0;pointer-events:none;opacity:.55;font-size:2.1rem;line-height:1}
+#flashOverlay .flash-stars-bg i{position:absolute;font-style:normal;animation:flashStarTwinkle 1.1s ease-in-out infinite alternate}
+@keyframes flashStarTwinkle{from{transform:scale(.8) rotate(-8deg);opacity:.55}to{transform:scale(1.25) rotate(8deg);opacity:1}}
+#flashOverlay .flash-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;pointer-events:none}
+#flashOverlay .flash-logo{width:min(42vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #7a0010;box-shadow:0 18px 44px rgba(122,0,16,.35)}
+#flashOverlay .flash-big{font-family:Cairo;font-weight:900;font-size:clamp(2.5rem,12vw,5rem);line-height:1.15;text-shadow:0 3px 14px rgba(255,255,255,.55)}
+#flashOverlay .flash-stars{font-size:clamp(1.8rem,8vw,3rem);letter-spacing:8px;font-weight:900}
+#flashOverlay .flash-text{font-weight:900;font-size:clamp(1.05rem,4.8vw,1.55rem);max-width:640px}
+#flashOverlay .flash-hint{font-weight:850;opacity:.92}
+#flashOverlay .flash-bar{position:absolute;inset:auto 0 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
+#flashOverlay .flash-bar button{font-family:Cairo;font-weight:900;font-size:1rem;border-radius:999px;padding:11px 22px;border:2.5px solid #7a0010;background:rgba(255,255,255,.42);color:#7a0010;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#flashOverlay.open,#flashOverlay .flash-stars-bg i{animation:none}}
 </style>
-<meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -2091,9 +2117,9 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=140" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=142" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
-  <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
+  <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="sync" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
   <div class="dw-intro-content">
     <p class="dw-intro-title">الطريق إلى النجمة الخامسة</p>
@@ -2523,6 +2549,39 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
       <button type="button" id="tifoToGold">🟡 ذهبي</button>
       <button type="button" id="tifoPulseBtn" aria-pressed="true">إيقاف النبض</button>
       <button type="button" id="tifoClose">إغلاق ✕</button>
+    </div>
+  </div>
+
+  <section class="petro-extra flash-card" id="flashCard" aria-labelledby="flashTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="flashTitle">فلاش رادس ★</h2>
+    <p class="petro-lead">عند كل هدف للترجي ضد بيترو أتلتيكو نهار الجمعة في رادس، تولّي شاشتك ذهبية نابضة بالنجوم وحدها من اللوحة الحية، دون ما تضغط حتى شي. جرّب الفلاش توّا وخلي هاتفك جاهزًا لليلة الهدف.</p>
+    <div class="flash-preview" aria-hidden="true">
+      <div class="flash-preview-stars">★★★★☆</div>
+      <b>فلاش رادس ★</b>
+      <small>ذهبي نابض عند كل هدف للترجي</small>
+    </div>
+    <div class="tifo-counts" aria-live="polite">
+      <span>فلاشات المكشّخين: <b id="flashTotal">0</b></span>
+      <span>فلاشاتي: <b id="flashMine">0</b></span>
+      <span>مكشّخ مشارك: <b id="flashFans">0</b></span>
+    </div>
+    <button class="btn yellow cheer-btn" id="flashTry" type="button">جرّب فلاش رادس الآن ★</button>
+    <p class="petro-my-status" id="flashStatus" aria-live="polite">جرّب الفلاش توّا، ونهار الجمعة يولع وحده عند كل هدف للترجي ضد بيترو.</p>
+    <div class="petro-share-row"><button class="btn ghost" id="shareFlash" type="button">شارك فلاش رادس ★</button></div>
+  </section>
+  <div id="flashOverlay" role="alertdialog" aria-modal="true" aria-label="فلاش رادس الذهبي بالنجوم" hidden>
+    <div class="flash-stars-bg" aria-hidden="true"></div>
+    <div class="flash-center">
+      <img class="flash-logo" src="images/logo-official.jpg" alt="">
+      <div class="flash-big" id="flashOverlayTitle">فلاش رادس ★</div>
+      <div class="flash-stars" aria-hidden="true">★★★★☆</div>
+      <div class="flash-text" id="flashOverlayText">هكا يولع فلاش رادس عند هدف الترجي ★</div>
+      <div class="flash-hint" id="flashOverlayCount"></div>
+      <div class="flash-hint">اضغط الشاشة للإغلاق ★</div>
+    </div>
+    <div class="flash-bar">
+      <button type="button" id="flashClose">إغلاق ✕</button>
     </div>
   </div>
 
@@ -4373,7 +4432,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v140</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v142</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -9216,6 +9275,20 @@ function flushGuestDrafts(){
       });
     });
   }
+  if(drafts.flash&&Number(drafts.flash.count)>0&&
+     typeof sbSaveGuestFlashes==="function"){
+    chain=chain.then(function(){
+      var count=Math.min(1000,Math.floor(Number(drafts.flash.count)||0));
+      if(!count)return;
+      return sbSaveGuestFlashes(count).then(function(){
+        clearGuestDraft("flash");sentAny=true;
+        toast("دخلت فلاشاتك في عدّاد فلاش رادس باسمك ★");
+        return sbLoadFlash().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال فلاشاتك الآن — تبقى محفوظة لدخولك القادم.");
+      });
+    });
+  }
   return chain.then(function(){
     guestDraftBusy=false;
     if(sentAny&&typeof renderPetroExtras==="function")renderPetroExtras();
@@ -9510,6 +9583,10 @@ function liveCelebrate(text){
   try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,400])}catch(e){}
 }
 function liveHandleNewEvents(branch,st){
+  /* v141: فلاش رادس reads the same public filtered football state;
+     a Taraji goal event lights the golden flash, nothing invented. */
+  if(branch==="football"&&typeof flashRadesScanEvents==="function")
+    flashRadesScanEvents(branch,st);
   if(!st||!st.events||!st.events.length)return;
   var last=st.events[st.events.length-1];
   if(liveSeen[branch]===last.id)return;
@@ -10664,7 +10741,7 @@ function sbSaveFirstGoal(choice){
       prefer:"resolution=merge-duplicates,return=representation"});
   });
 }
-function crowdAuthSync(){renderCrowd();if(typeof renderTifo==="function")renderTifo()}
+function crowdAuthSync(){renderCrowd();if(typeof renderTifo==="function")renderTifo();if(typeof renderFlash==="function")renderFlash()}
 function initCrowd(){
   var btn=$("#cheerBtn");
   if(btn)btn.addEventListener("click",function(){
@@ -10943,6 +11020,236 @@ function initTifo(){
       sbLoadTifo().catch(function(){});
   },30000);
 }
+/* ===== v141: فلاش رادس ★ =====
+   Golden pulsing full-screen flash with stars at every Taraji goal
+   against Petro (Fri 18 Dec 2026, Rades). It is driven only by a
+   real "goal-taraji" event in the public filtered live football
+   state (livePublicState via liveHandleNewEvents) — no invented
+   score or goal. "جرّب الآن" shows the same flash as a trial and
+   says so. Counter is real rows in Supabase votes: category
+   "flash:petro-2026-12-18:<unique|goal-event-id>", choice "flash",
+   period "all", starting at zero; a goal flash is one deterministic
+   row per account per goal event (upsert), a trial is one row per
+   press (1s throttle). Guests flash too; their count is a local
+   draft counted only after registration/login. Seen goal event ids
+   are kept locally so a goal never flashes or counts twice, and a
+   first-ever opening after a goal baselines silently instead of
+   flashing an old goal as if it were live. */
+var FLASH_KICKOFF=new Date("2026-12-18T20:00:00+01:00").getTime();
+var FLASH_CLOSE=new Date("2026-12-18T23:30:00+01:00").getTime();
+var flashState={rows:[],loaded:false,error:false,optimistic:0,
+  lastTryAt:0,timer:0,seenReady:false,seenIds:[]};
+try{
+  var flashSeenSaved=JSON.parse(
+    localStorage.getItem("dw-flash-rades-seen")||"null");
+  if(flashSeenSaved&&flashSeenSaved.baseline){
+    flashState.seenReady=true;
+    flashState.seenIds=Array.isArray(flashSeenSaved.ids)?
+      flashSeenSaved.ids.slice(-100):[];
+  }
+}catch(e){}
+function flashSaveSeen(){
+  try{localStorage.setItem("dw-flash-rades-seen",JSON.stringify(
+    {baseline:true,ids:flashState.seenIds.slice(-100)}))}catch(e){}
+}
+function guestFlashCount(){
+  var d=loadGuestDrafts().flash;
+  return Math.max(0,Math.floor(Number(d&&d.count)||0));
+}
+function renderFlash(){
+  var card=$("#flashCard");if(!card)return;
+  var rows=flashState.rows;
+  var total=rows.length+flashState.optimistic;
+  var mine=account?rows.filter(function(r){
+    return r.user_id===account.id}).length+flashState.optimistic:
+    guestFlashCount();
+  var fans={};rows.forEach(function(r){fans[r.user_id]=1});
+  var unknown=flashState.error&&!flashState.loaded;
+  $("#flashTotal").textContent=unknown?"—":String(total);
+  $("#flashMine").textContent=String(mine);
+  $("#flashFans").textContent=unknown?"—":String(Object.keys(fans).length);
+  var oc=$("#flashOverlayCount");
+  if(oc)oc.textContent=unknown?"":
+    total?total+" فلاش ذهبي من المكشّخين ★":
+    "كن أول مكشّخ يولّع فلاش رادس ★";
+  var now=Date.now(),status=$("#flashStatus");
+  if(status){
+    if(unknown)
+      status.textContent="تعذّر جلب عدّاد فلاش رادس الآن، فلا نعرض رقمًا غير مؤكد. جرّب الفلاش وحاول مجددًا بعد لحظات.";
+    else if(now<FLASH_KICKOFF)
+      status.textContent="⚡ جرّب فلاش رادس توّا يا مكشّخ، ونهار الجمعة يولع وحده عند كل هدف للترجي ضد بيترو في رادس."+
+        (!account&&guestFlashCount()?
+          " فلاشاتك كزائر محفوظة وتدخل العدّاد بعد التسجيل.":"");
+    else if(now<FLASH_CLOSE)
+      status.textContent="🟢 فلاش رادس مفعّل توّا — عند هدف الترجي تولّي شاشتك ذهبية نابضة بالنجوم وحدها."+
+        (!account&&guestFlashCount()?
+          " فلاشاتك كزائر محفوظة وتدخل العدّاد بعد التسجيل.":"");
+    else
+      status.textContent="🏁 انتهى نهار بيترو — "+total+
+        " فلاش ذهبي ولّع هواتف المكشّخين، والتجربة باقية للذكرى ★";
+  }
+}
+function sbLoadFlash(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+    "&category=like.flash%3Apetro-2026-12-18%3A%25&period=eq.all&limit=10000")
+  .then(function(rows){
+    flashState.rows=(rows||[]).filter(function(r){
+      return String(r.category||"").indexOf(
+        "flash:petro-2026-12-18:")===0&&r.choice==="flash"});
+    flashState.loaded=true;flashState.error=false;
+    flashState.optimistic=0;
+    renderFlash();
+    return flashState;
+  }).catch(function(err){
+    flashState.error=true;renderFlash();throw err;
+  });
+}
+function sbSaveFlash(category,upsert){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes"+
+      (upsert?"?on_conflict=user_id,category,period":""),{
+      method:"POST",
+      body:{user_id:account.id,category:category,
+            choice:"flash",period:"all"},
+      prefer:upsert?"resolution=merge-duplicates,return=representation":
+                    "return=representation"});
+  });
+}
+function sbSaveGuestFlashes(count){
+  var rows=[];
+  for(var i=0;i<count;i++){
+    rows.push({user_id:account.id,
+      category:"flash:petro-2026-12-18:guest-"+Date.now().toString(36)+
+        "-"+i+"-"+Math.random().toString(36).slice(2,8),
+      choice:"flash",period:"all"});
+  }
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes",{method:"POST",body:rows,
+      prefer:"return=minimal"});
+  });
+}
+function flashRadesRecord(kind,eventId){
+  if(!account){
+    var count=Math.min(1000,guestFlashCount()+1);
+    saveGuestDraft("flash",{count:count});
+    renderFlash();
+    if(count===1&&kind==="try")
+      toast("ولّع فلاشك كزائر ★ سجّل ليدخل في العدّاد باسمك");
+    return;
+  }
+  var category=kind==="goal"?
+    "flash:petro-2026-12-18:goal-"+
+      String(eventId||"").replace(/[^A-Za-z0-9_-]/g,"-").slice(0,80):
+    "flash:petro-2026-12-18:try-"+Date.now().toString(36)+"-"+
+      Math.random().toString(36).slice(2,10);
+  flashState.optimistic++;renderFlash();
+  sbSaveFlash(category,kind==="goal").then(function(){
+    return sbLoadFlash().catch(function(){});
+  }).catch(function(err){
+    flashState.optimistic=Math.max(0,flashState.optimistic-1);
+    renderFlash();
+    toast(sbArabicError(err,"تعذّر تسجيل فلاشك — حاول مجددًا."));
+  });
+}
+function flashRadesClose(){
+  var ov=$("#flashOverlay");if(!ov)return;
+  clearTimeout(flashState.timer);
+  ov.classList.remove("open");ov.hidden=true;
+}
+function flashRadesShow(title,text,manual){
+  var ov=$("#flashOverlay");if(!ov)return;
+  var t=$("#flashOverlayTitle"),x=$("#flashOverlayText");
+  if(t)t.textContent=title;
+  if(x)x.textContent=text;
+  ov.hidden=false;ov.classList.add("open");
+  renderFlash();
+  try{if(navigator.vibrate)
+    navigator.vibrate(manual?[70,50,120]:[250,120,250,120,400])}catch(e){}
+  clearTimeout(flashState.timer);
+  flashState.timer=setTimeout(flashRadesClose,manual?3800:5200);
+  if(manual){
+    var close=$("#flashClose");if(close)close.focus();
+  }
+}
+function flashRadesGoal(ev){
+  flashRadesShow("GOOOALLL ★",
+    (ev&&ev.text)||"هدف للترجي ضد بيترو — فلاش رادس ولّع ★",false);
+  flashRadesRecord("goal",ev&&ev.id);
+}
+function flashRadesScanEvents(branch,st){
+  if(branch!=="football")return;
+  if(!st||!Array.isArray(st.events)){
+    /* App open before kickoff: baseline is empty, so the first real
+       goal event later still flashes. */
+    if(Date.now()<FLASH_KICKOFF&&!flashState.seenReady){
+      flashState.seenReady=true;flashState.seenIds=[];flashSaveSeen();
+    }
+    return;
+  }
+  var ids=st.events.map(function(ev){return ev&&ev.id})
+    .filter(function(id){return !!id});
+  if(!flashState.seenReady){
+    /* First-ever state seen already contains events (maybe a goal):
+       baseline silently, never flash an old goal as live. */
+    flashState.seenReady=true;
+    flashState.seenIds=ids.slice(-100);
+    flashSaveSeen();
+    return;
+  }
+  var freshGoals=[];
+  st.events.forEach(function(ev){
+    if(!ev||!ev.id||flashState.seenIds.indexOf(ev.id)>-1)return;
+    flashState.seenIds.push(ev.id);
+    if(ev.type==="goal-taraji")freshGoals.push(ev);
+  });
+  flashState.seenIds=flashState.seenIds.slice(-100);
+  flashSaveSeen();
+  freshGoals.forEach(flashRadesGoal);
+}
+function initFlash(){
+  var card=$("#flashCard");if(!card)return;
+  var bg=$("#flashOverlay .flash-stars-bg");
+  if(bg&&!bg.children.length){
+    var spots=[[6,8],[88,6],[14,30],[92,34],[4,58],[90,62],[18,84],
+      [84,88],[50,4],[38,92],[66,14],[28,16]];
+    spots.forEach(function(xy,i){
+      var star=document.createElement("i");star.textContent="★";
+      star.style.left=xy[0]+"%";star.style.top=xy[1]+"%";
+      star.style.animationDelay=(i*0.13)+"s";
+      bg.appendChild(star);
+    });
+  }
+  var tryBtn=$("#flashTry");
+  if(tryBtn)tryBtn.addEventListener("click",function(){
+    var now=Date.now();
+    flashRadesShow("فلاش رادس ★",
+      "هكا يولع فلاش رادس عند هدف الترجي ضد بيترو ★★★★☆",true);
+    if(now-flashState.lastTryAt<1000)return;
+    flashState.lastTryAt=now;
+    flashRadesRecord("try");
+  });
+  var ov=$("#flashOverlay");
+  if(ov)ov.addEventListener("click",flashRadesClose);
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&ov&&ov.classList.contains("open"))
+      flashRadesClose();
+  });
+  var share=$("#shareFlash");
+  if(share)share.addEventListener("click",function(){
+    shareOrCopy("⚡ فلاش رادس نهار بيترو في دم وذهب ★★★★☆ عند كل هدف للترجي ضد بيترو أتلتيكو نهار الجمعة في رادس، تولّي شاشتك ذهبية نابضة بالنجوم وحدها. جرّب فلاش رادس من هنا: "+
+      APP_PUBLIC_URL+"?go=flash الطريق إلى النجمة الخامسة ★",
+      "فلاش رادس نهار بيترو — دم وذهب");
+  });
+  renderFlash();
+  sbLoadFlash().catch(function(){});
+  setInterval(function(){
+    renderFlash();
+    var now=Date.now();
+    if(now>=FLASH_KICKOFF-3600000&&now<FLASH_CLOSE)
+      sbLoadFlash().catch(function(){});
+  },30000);
+}
+
 function deepLinkTarget(go){
   var map={
     news:{nav:"news",selector:"#newsBlock",label:"أخبار الترجي ★"},
@@ -10954,6 +11261,7 @@ function deepLinkTarget(go){
     memory:{nav:"home",selector:"#memoryDayCard",label:"كيما اليوم ★"},
     cheer:{nav:"home",selector:"#crowdCard",label:"صوت المدرجات ★"},
     tifo:{nav:"home",selector:"#tifoCard",label:"تيفو الهاتف ★"},
+    flash:{nav:"home",selector:"#flashCard",label:"فلاش رادس ★"},
     firstgoal:{nav:"home",selector:"#firstGoalBox",label:"دقيقة أول هدف ★"},
     home:{nav:"home",selector:"#visitorIntroCard",label:"دم وذهب ★"}
   };
@@ -11010,6 +11318,7 @@ function initV113(){
   if(challengeImg)challengeImg.addEventListener("click",shareChallengeImage);
   initCrowd();
   initTifo();
+  initFlash();
   applyDeepLink();
 }
 
@@ -11663,7 +11972,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=140;
+  var DW_APP_VERSION=142;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

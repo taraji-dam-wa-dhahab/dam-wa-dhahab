@@ -1,5 +1,5 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
-const CACHE = "dam-wa-dhahab-v128";
+const CACHE = "dam-wa-dhahab-v129";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./privacy.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // البث والروابط الخارجية من الشبكة مباشرة
   // v126: sw.js نفسه من الشبكة مباشرة دائمًا، حتى يرى فحص النسخة أحدث كاش فورًا ولا يرجع بنسخة مخزنة قديمة
-  if (url.pathname.endsWith("/sw.js")) return;
+  if (url.pathname.endsWith("/sw.js") || url.pathname.endsWith("/apk-version.json")) return; // v129: فحص نسخة APK من الشبكة دائمًا
   // الصوت والفيديو وطلبات النطاق (Range) من الشبكة مباشرة: اعتراضها وتخزينها يكسر التشغيل في بعض المتصفحات
   if (req.headers.has("range") || req.destination === "audio" || req.destination === "video" ||
       /\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname)) return;

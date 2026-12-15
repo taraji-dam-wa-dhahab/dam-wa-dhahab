@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=128">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=129">
 <title>دم وذهب — تطبيق الترجي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1883,6 +1883,18 @@ html[data-theme="historic"] .quick-dock .quick-register{border-color:#128a3e;box
 .quick-dock .quick-register.is-registered{background:linear-gradient(160deg,#1d9e57,#0a5c2c);color:#fff;border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 var(--gold)}
 .quick-dock .quick-register.is-registered svg{stroke:#fff}
 html[data-theme="historic"] .quick-dock .quick-register.is-registered{background:linear-gradient(160deg,#128a3e,#063d1c);color:#fff;border-color:#fff}
+
+/* v129: تحديث APK من داخل التطبيق — زر واضح في ورقة التحميل
+   والإعدادات، وشارة على أيقونة التحميل عند وجود نسخة أحدث. */
+.apk-update-btn{position:relative}
+.apk-update-status{min-height:1.5em;margin:9px 0 0;text-align:center;font-weight:900;line-height:1.7;color:var(--gold)}
+.download-card .apk-update-status{grid-column:1/-1}
+#screen-more .apk-update-status{color:inherit}
+.apk-update-badge{position:absolute;top:2px;inset-inline-end:2px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--gold);color:#5c0008;border:2px solid #fff;font-size:.68rem;font-weight:900;line-height:15px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.apk-update-badge.show{display:inline-flex}
+.quick-dock .quick-download{position:relative}
+html[data-theme="historic"] .apk-update-badge{background:#fff;color:#063d1c;border-color:#128a3e}
+html[data-theme="historic"] .apk-update-status{color:#063d1c}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -1894,7 +1906,7 @@ html[data-theme="historic"] .quick-dock .quick-register.is-registered{background
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=128" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=129" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -3983,6 +3995,8 @@ html[data-theme="historic"] .quick-dock .quick-register.is-registered{background
   <div class="section-title"><h2>عن التطبيق</h2></div>
   <div class="card">
     <p class="small muted" style="margin:0 0 12px">دم وذهب — الترجي فقط: كرة قدم ويد وطائرة وأكاديمية. الطريق إلى النجمة الخامسة ★</p>
+    <button class="btn yellow apk-update-btn" type="button" data-apk-update-btn style="width:100%;margin-bottom:6px"><span data-apk-update-label>تحديث التطبيق ★</span></button>
+    <p class="apk-update-status" data-apk-update-status aria-live="polite" style="margin:0 0 12px"></p>
     <a class="btn ghost" href="privacy.html" style="width:100%;margin-bottom:10px">سياسة الخصوصية</a>
     <a class="btn ghost" href="mailto:Ziedmeddeb86@gmail.com" style="width:100%">للتواصل: Ziedmeddeb86@gmail.com</a>
   </div>
@@ -3996,7 +4010,7 @@ html[data-theme="historic"] .quick-dock .quick-register.is-registered{background
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v128</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v129</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4111,7 +4125,7 @@ html[data-theme="historic"] .quick-dock .quick-register.is-registered{background
 
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك مجانًا" aria-haspopup="dialog" title="تسجيل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg><span id="quickRegisterLabel">تسجيل ★</span></button>
-  <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
+  <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><span class="apk-update-badge" id="apkUpdateBadge" aria-hidden="true">!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
   <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickYouth" type="button" aria-label="أخبار شبان الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4-3-7-7.5-7 0 4.5 3 7 7.5 7z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6.5-7 6z"/></svg>شبان</button>
   <button id="quickSongs" type="button" aria-label="إذاعة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>إذاعة</button>
@@ -4128,8 +4142,9 @@ html[data-theme="historic"] .quick-dock .quick-register.is-registered{background
     <p class="download-lead">ثبّت التطبيق على هاتفك بضغطة واحدة، وخلّي أخبار الترجي ديما قريبة منك. الطريق إلى النجمة الخامسة.</p>
     <div class="download-actions">
       <button class="btn wide" type="button" data-dw-install><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>ثبّت التطبيق على هاتفك</button>
-      <a class="btn yellow wide" href="https://github.com/taraji-dam-wa-dhahab/dam-wa-dhahab/releases/latest/download/dam-wa-dhahab.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>تحميل APK للأندرويد</a>
-      <p class="download-note">إن ظهر تنبيه «مصادر غير معروفة» اسمح بالتثبيت لهذا الملف.</p>
+      <button class="btn yellow wide apk-update-btn" type="button" data-apk-update-btn><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><span data-apk-update-label>تحديث التطبيق ★</span></button>
+      <p class="apk-update-status" data-apk-update-status aria-live="polite"></p>
+      <p class="download-note">الزر يفحص آخر نسخة APK ويحمّلها من داخل التطبيق لتثبّتها فوق القديمة دون حذفها. إن ظهر تنبيه «مصادر غير معروفة» اسمح بالتثبيت لهذا الملف.</p>
       <button class="btn ghost" type="button" data-dw-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>انسخ رابط التطبيق</button>
     </div>
     <div class="download-help" data-dw-install-help hidden></div>
@@ -10738,7 +10753,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=128;
+  var DW_APP_VERSION=129;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -11129,5 +11144,135 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   <div id="goalOverlayText" style="font-size:1.3rem;font-weight:900"></div>
   <button class="btn yellow" type="button" id="goalOverlayClose" style="margin-top:18px">يا مكشّخ ★</button>
 </div>
+
+<script>
+/* ===== v129: تحديث APK من داخل التطبيق ★ =====
+   Owner asked: installing the APK update happens from inside the app.
+   The «تحديث التطبيق ★» button (download sheet + settings) checks the
+   latest published APK in apk-version.json (same origin, no-store;
+   GitHub latest-release API as fallback), tells the user when a newer
+   version than the installed one exists (badge on the download icon +
+   status text), and downloads the APK from inside the app so Android
+   installs it over the old one. To publish a new APK: upload it as a
+   GitHub release asset and bump versionName/versionCode/apkUrl in
+   apk-version.json — no app code change needed. PWA install from the
+   link is untouched. Installed version: Capacitor App plugin when the
+   native shell provides it, else the last version this device
+   downloaded from here (dw-apk-installed); unknown stays unknown and
+   the button simply offers the latest download. */
+(function(){
+"use strict";
+var FALLBACK={versionName:"1.0.2",versionCode:3,apkUrl:"https://github.com/taraji-dam-wa-dhahab/dam-wa-dhahab/releases/latest/download/dam-wa-dhahab.apk"};
+var btns=[].slice.call(document.querySelectorAll("[data-apk-update-btn]"));
+var statuses=[].slice.call(document.querySelectorAll("[data-apk-update-status]"));
+var badge=document.getElementById("apkUpdateBadge");
+if(!btns.length)return;
+var latest=null,installed=null,busy=false,checked=false;
+function readStored(){
+  try{var v=JSON.parse(localStorage.getItem("dw-apk-installed")||"null");
+    if(v&&(v.versionName||v.versionCode))return v;}catch(e){}
+  return null;
+}
+function nativeInfo(){
+  try{
+    var app=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+    if(app&&app.getInfo)return app.getInfo().then(function(info){
+      if(!info||!info.version)return null;
+      return {versionName:String(info.version),versionCode:parseInt(info.build,10)||null,native:true};
+    }).catch(function(){return null});
+  }catch(e){}
+  return Promise.resolve(null);
+}
+function cmp(a,b){ /* >0 when a is newer than b */
+  if(!a||!b)return 0;
+  if(a.versionCode&&b.versionCode)return a.versionCode-b.versionCode;
+  var pa=String(a.versionName||"0").split("."),pb=String(b.versionName||"0").split(".");
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){
+    var d=(parseInt(pa[i],10)||0)-(parseInt(pb[i],10)||0);
+    if(d)return d;
+  }
+  return 0;
+}
+function validApkUrl(u){return typeof u==="string"&&/^https:\/\//.test(u)&&/\.apk($|\?)/i.test(u)}
+function fetchLatest(){
+  return fetch("apk-version.json?ts="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+    .then(function(j){
+      if(!j||!j.versionName||!validApkUrl(j.apkUrl))throw new Error("bad apk-version.json");
+      return {versionName:String(j.versionName),versionCode:parseInt(j.versionCode,10)||null,apkUrl:j.apkUrl,notes:j.notes||""};
+    })
+    .catch(function(){
+      return fetch("https://api.github.com/repos/taraji-dam-wa-dhahab/dam-wa-dhahab/releases/latest",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}})
+        .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+        .then(function(rel){
+          var asset=(rel.assets||[]).filter(function(a){return /\.apk$/i.test(a.name||"")})[0];
+          if(!asset||!validApkUrl(asset.browser_download_url))throw new Error("no apk asset");
+          return {versionName:String(rel.tag_name||"").replace(/^v/i,""),versionCode:null,apkUrl:asset.browser_download_url,notes:""};
+        });
+    });
+}
+function setStatus(msg){statuses.forEach(function(el){el.textContent=msg})}
+function render(){
+  var newer=latest&&installed&&cmp(latest,installed)>0;
+  btns.forEach(function(btn){
+    var label=btn.querySelector("[data-apk-update-label]");
+    if(label)label.textContent=newer?("ثبّت تحديث APK "+latest.versionName+" ★"):"تحديث التطبيق ★";
+    btn.disabled=busy;
+  });
+  if(badge)badge.classList.toggle("show",!!newer);
+  return newer;
+}
+function describe(){
+  if(!latest)return;
+  if(installed&&cmp(latest,installed)>0)
+    setStatus("توجد نسخة أحدث ★ المثبتة عندك "+installed.versionName+"، والجديدة "+latest.versionName+(latest.notes?" — "+latest.notes:"")+". اضغط الزر لتحميلها وتثبيتها فوق القديمة.");
+  else if(installed&&installed.native)
+    setStatus("عندك آخر نسخة APK ★ ("+installed.versionName+")");
+  else if(installed)
+    setStatus("آخر نسخة APK منشورة: "+latest.versionName+" ★ حمّلتها من هنا من قبل؛ اضغط الزر لإعادة تحميلها وتثبيتها فوق القديمة إن لم تثبّتها بعد.");
+  else
+    setStatus("آخر نسخة APK منشورة: "+latest.versionName+" ★ اضغط الزر لتحميلها من داخل التطبيق وتثبيتها فوق القديمة.");
+}
+function check(auto){
+  if(busy)return Promise.resolve(false);
+  busy=true;render();
+  if(!auto)setStatus("جارٍ فحص آخر نسخة APK… ★");
+  return Promise.all([fetchLatest().catch(function(){return null}),nativeInfo()])
+    .then(function(res){
+      latest=res[0]||FALLBACK;
+      installed=res[1]||readStored();
+      checked=true;busy=false;
+      var newer=render();describe();
+      if(auto&&newer&&typeof toast==="function")
+        toast("تحديث APK جديد "+latest.versionName+" ★ من أيقونة التحميل أو الإعدادات");
+      return newer;
+    });
+}
+function startDownload(){
+  if(!latest)latest=FALLBACK;
+  try{localStorage.setItem("dw-apk-installed",JSON.stringify({versionName:latest.versionName,versionCode:latest.versionCode,at:Date.now()}))}catch(e){}
+  if(typeof sbRecordEvent==="function"){try{sbRecordEvent("download")}catch(e){}}
+  var a=document.createElement("a");
+  a.href=latest.apkUrl;a.download="dam-wa-dhahab.apk";a.rel="noopener";
+  document.body.appendChild(a);a.click();a.remove();
+  installed={versionName:latest.versionName,versionCode:latest.versionCode};
+  render();
+  setStatus("بدأ تحميل نسخة "+latest.versionName+" ★ افتح الملف بعد اكتماله وثبّته فوق القديمة دون حذف التطبيق. إن ظهر تنبيه «مصادر غير معروفة» اسمح بالتثبيت لهذا الملف.");
+  if(typeof toast==="function")toast("بدأ تحميل تحديث التطبيق ★");
+}
+btns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(busy)return;
+    check(false).then(function(newer){
+      if(installed&&latest&&cmp(latest,installed)<=0&&installed.native){describe();return}
+      startDownload();
+    });
+  });
+});
+/* Quiet check on open so a newer APK is announced (badge + toast)
+   only when it is really newer than the installed one. */
+setTimeout(function(){check(true)},2500);
+})();
+</script>
 </body>
 </html>

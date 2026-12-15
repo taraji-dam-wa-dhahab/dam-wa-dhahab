@@ -1,6 +1,6 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من الشبكة أولًا حتى تصل التحديثات فورًا
-const CACHE = "dam-wa-dhahab-v113";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./privacy.html", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = "dam-wa-dhahab-v115";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./privacy.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

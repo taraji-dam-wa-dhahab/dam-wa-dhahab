@@ -814,6 +814,10 @@ html[data-theme="historic"] .quick-dock svg{stroke:#fff}
 html[data-theme="historic"] .quick-dock .quick-register{background:linear-gradient(160deg,#fff,#cfe6d6);color:#063d1c}
 html[data-theme="historic"] .quick-dock .quick-register svg{stroke:#063d1c}
 @media(max-width:420px){.quick-dock{gap:3px;padding:5px}.quick-dock button{font-size:.62rem;gap:1px;padding:8px 0}.quick-dock svg{width:14px;height:14px}}
+/* ===== v112: أيقونة أرقام الترجي ★ ===== */
+.quick-dock .quick-numbers{background:linear-gradient(160deg,var(--gold-light),var(--gold) 55%,var(--red));color:#2a1c00;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),0 4px 14px rgba(255,196,0,.35)}
+.quick-dock .quick-numbers svg{stroke:#7a0a14}
+.numbers-flash{outline:3px solid var(--gold);outline-offset:3px;transition:outline-color .3s}
 footer{color:var(--muted);font-size:.83rem;text-align:center;padding:30px 10px 8px}
 .footer-shield{width:42px;height:49px;margin:0 auto 8px}
 @media(max-width:480px){
@@ -2818,6 +2822,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   </div>
 
 
+  <div class="section-title" id="tarajiNumbers"><h2>أرقام الترجي ★</h2><span class="hint">الحصاد · لاعبينا · الأفضل · من يلعب أين · تقييم الرموز</span></div>
   <div class="section-title"><h2>حصاد الترجي بعد 10 جولات ★</h2><span class="hint">مؤكد · آخر تحديث 15 ديسمبر 2026</span></div>
   <div class="card harvest-card" id="harvestCard">
     <div class="harvest-head"><h3>★★★★★ رادس حصن الترجي</h3></div>
@@ -2842,7 +2847,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   </div>
 
 
-  <div class="section-title"><h2>أرقام الترجي بطريقتنا ★</h2><span class="hint">أرقام مؤكدة فقط · آخر تحديث 15 ديسمبر 2026</span></div>
+  <div class="section-title"><h2>بطاقات لاعبينا والأفضل ★</h2><span class="hint">أرقام مؤكدة فقط · آخر تحديث 15 ديسمبر 2026</span></div>
   <div class="card data-card" id="tarajiDataCard">
     <h3>★★★★★ بطاقات لاعبينا</h3>
     <p class="data-sub">نعرض ما تأكد فقط، وما لم يتوفر برقم موثق لا نخترعه. دون تنقيط رقمي لأي لاعب.</p>
@@ -3702,7 +3707,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v111</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v112</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -3820,6 +3825,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
   <button id="quickAcademy" type="button" aria-label="أخبار أكاديمية الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/></svg>أكاديمية</button>
   <button id="quickYouth" type="button" aria-label="أخبار شبان الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4-3-7-7.5-7 0 4.5 3 7 7.5 7z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6.5-7 6z"/></svg>شبان</button>
+  <button class="quick-numbers" id="quickNumbers" type="button" aria-label="أرقام الترجي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m19 3 .7 1.6L21.5 5l-1.8.5L19 7l-.7-1.5L16.5 5l1.8-.4z"/></svg>أرقام ★</button>
   <button id="quickSongs" type="button" aria-label="إذاعة صوتية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>إذاعة</button>
   <button id="quickRate" type="button" aria-label="تقييم الجمهور للأخبار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>تقييم</button>
   <button id="quickShare" type="button" aria-label="مشاركة التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.2 10.8 6.6-4M8.2 13.2l6.6 4"/></svg>مشاركة</button>
@@ -6219,6 +6225,27 @@ if(quickYouthBtn)quickYouthBtn.addEventListener("click",function(){
     }
     if(first){first.classList.add("youth-flash");setTimeout(function(){first.classList.remove("youth-flash")},2200);}
   },80);
+});
+
+/* ---------- v112: أيقونة أرقام الترجي ★ ---------- */
+var quickNumbersBtn=$("#quickNumbers");
+if(quickNumbersBtn)quickNumbersBtn.addEventListener("click",function(){
+  var matchesBtn=$('nav button[data-nav="matches"]');
+  if(matchesBtn)matchesBtn.click();
+  toast("أرقام الترجي ★ الحصاد ولاعبينا والأفضل وتقييم الرموز");
+  setTimeout(function(){
+    var target=document.querySelector("#tarajiNumbers");
+    if(target){
+      var header=document.querySelector("header");
+      var offset=(header?header.offsetHeight:0)+8;
+      var y=target.getBoundingClientRect().top+window.scrollY-offset;
+      window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
+    }
+    ["#harvestCard","#tarajiDataCard","#symbolVoteCard"].forEach(function(sel){
+      var card=document.querySelector(sel);
+      if(card){card.classList.add("numbers-flash");setTimeout(function(){card.classList.remove("numbers-flash")},2400);}
+    });
+  },380);
 });
 
 /* ---------- أغاني المكشّخين: تشغيل مباشر داخل التطبيق، ومفضلة محلية ---------- */

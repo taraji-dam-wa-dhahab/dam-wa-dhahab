@@ -335,6 +335,22 @@ html[data-theme="historic"] .chip[data-filter="youth"][aria-pressed="true"]{back
 .opt.wrong{background:var(--rumor-bg);border-color:var(--red);color:var(--red-dark)}
 @media(prefers-color-scheme:dark){.opt.correct{color:var(--gold-light)}.opt.wrong{color:#ffb3b8}}
 .streak{background:var(--black);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;font-weight:900;font-size:.85rem}
+.missing-pitch{background:linear-gradient(160deg,var(--coal),var(--red-dark));border:2px solid var(--gold);border-radius:18px;padding:16px 10px;margin:14px 0;position:relative;overflow:hidden}
+.missing-pitch::before{content:"★★★★☆";position:absolute;top:8px;inset-inline-end:14px;color:var(--gold);letter-spacing:3px}
+.missing-row{display:flex;justify-content:center;gap:7px;margin:9px 0;flex-wrap:wrap}
+.missing-player{background:rgba(255,255,255,.08);border:1px solid rgba(255,196,0,.55);color:#fff;border-radius:12px;padding:7px 8px;text-align:center;min-width:68px;flex:1 1 68px;max-width:118px}
+.missing-player b{display:block;font-size:.86rem;line-height:1.35}
+.missing-player small{color:var(--gold);font-weight:800}
+.missing-player.unknown{background:var(--gold);color:#211500;border-color:#fff;box-shadow:0 0 0 3px var(--red)}
+.missing-player.unknown b{font-size:1.35rem}
+.missing-player.unknown small{color:var(--red-dark)}
+.missing-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.missing-stat{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.missing-stat b{display:block;font-family:Cairo;font-size:1.25rem;color:var(--red)}
+.missing-rank{margin-top:12px}
+.missing-rank-row{display:flex;gap:9px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:800}
+.missing-rank-row .pts{margin-inline-start:auto;color:var(--gold-dark)}
+@media(max-width:420px){.missing-player{min-width:58px;padding:6px 4px}.missing-player b{font-size:.76rem}.missing-stats{grid-template-columns:1fr 1fr 1fr}}
 
 /* ---------- fan / share / lineup identity cards ---------- */
 .fan-preview,.share-preview,.lineup-preview{
@@ -3312,6 +3328,52 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
   </div>
 
 
+
+  <div class="section-title"><h2>من ينقص التشكيلة؟ ★</h2><span class="hint">تحدي الذاكرة · كرة القدم فقط</span></div>
+  <div class="quiz" id="missingPlayerCard">
+    <div class="row"><span class="tag sport">كرة القدم</span><span class="spacer"></span><span class="streak" id="missingPlayerPoints">الإجابة الصحيحة: +10 نقاط ★</span></div>
+    <p class="q">تشكيلة الترجي في إياب نهائي دوري أبطال إفريقيا 2018 برادس، ليلة الفوز 3–0 والتتويج بالنجمة الثالثة. لاعب واحد مخفي… من ينقص التشكيلة؟</p>
+    <div class="missing-pitch" aria-label="تشكيلة الترجي الأساسية في المباراة">
+      <div class="missing-row"><div class="missing-player"><b>طه ياسين الخنيسي</b><small>مهاجم</small></div></div>
+      <div class="missing-row">
+        <div class="missing-player"><b>يوسف البلايلي</b><small>جناح أيسر</small></div>
+        <div class="missing-player"><b>سعد بقير</b><small>وسط هجومي</small></div>
+        <div class="missing-player"><b>أنيس البدري</b><small>جناح أيمن</small></div>
+      </div>
+      <div class="missing-row">
+        <div class="missing-player"><b>غيلان الشعلالي</b><small>وسط</small></div>
+        <div class="missing-player"><b>فوسيني كوليبالي</b><small>وسط</small></div>
+      </div>
+      <div class="missing-row">
+        <div class="missing-player unknown" id="missingPlayerSlot"><b>؟</b><small>ظهير أيسر</small></div>
+        <div class="missing-player"><b>خليل شمام ©</b><small>قلب دفاع</small></div>
+        <div class="missing-player"><b>محمد علي اليعقوبي</b><small>قلب دفاع</small></div>
+        <div class="missing-player"><b>سامح الدربالي</b><small>ظهير أيمن</small></div>
+      </div>
+      <div class="missing-row"><div class="missing-player"><b>معز بن شريفية</b><small>حارس مرمى</small></div></div>
+    </div>
+    <div class="opts" id="missingPlayerOpts" role="group" aria-label="اختيارات اللاعب الناقص">
+      <button type="button" class="opt" data-missing-choice="حسين الربيع">حسين الربيع</button>
+      <button type="button" class="opt" data-missing-choice="أيمن بن محمد">أيمن بن محمد</button>
+      <button type="button" class="opt" data-missing-choice="إيهاب المباركي">إيهاب المباركي</button>
+      <button type="button" class="opt" data-missing-choice="علي المشاني">علي المشاني</button>
+    </div>
+    <p class="small" id="missingPlayerMsg" style="margin-top:12px;font-weight:800" aria-live="polite">اختر الاسم الصحيح: إجابة واحدة، و10 نقاط إن أصبت ★</p>
+    <div class="missing-stats" aria-label="إحصائيات التحدي الحقيقية">
+      <div class="missing-stat"><b id="missingPlayerTotal">0</b><span class="small muted">مشارك اليوم</span></div>
+      <div class="missing-stat"><b id="missingPlayerCorrectPct">0%</b><span class="small muted">أصابوا</span></div>
+      <div class="missing-stat"><b id="missingPlayerMyPoints">0</b><span class="small muted">نقاطي في التحدي</span></div>
+    </div>
+    <div class="missing-rank">
+      <div class="row"><b class="display">ترتيب تحدي من ينقص التشكيلة؟ ★</b><span class="spacer"></span><span class="small muted">يبدأ من الصفر</span></div>
+      <div id="missingPlayerRanking"><p class="small muted">لا مشاركين مسجلين بعد — كن أول من يصيب ويتصدر ★</p></div>
+    </div>
+    <div class="feature-actions">
+      <button type="button" class="btn yellow" id="missingPlayerShare">شارك التحدي ★</button>
+      <button type="button" class="btn ghost" id="missingPlayerRegister" hidden>سجّل لحفظ نقاطي ★</button>
+    </div>
+  </div>
+
   <div class="section-title"><h2>اعرف اللاعب</h2><span class="hint">لعبة تلميحات متدرجة · كرة القدم فقط</span></div>
   <div class="card feature-card" id="guessPlayer">
     <div class="row"><span class="spacer"></span><span class="streak" id="guessScore">نقاط اللعبة: 0</span></div>
@@ -3516,7 +3578,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v108</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v109</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4174,6 +4236,7 @@ function sbLoadProfiles(){
        sbFirst100.ranks[r.id]=i+1;
      });
      renderFirst100();
+     if(typeof renderMissingPlayer==="function")renderMissingPlayer();
      return sbProfiles;
    }).catch(function(err){
      sbFirst100={loaded:false,error:true,total:null,ranks:{}};
@@ -5377,7 +5440,7 @@ function initNewsRatings(){
   renderNewsRatings();
 }
 function sbLoadPublicData(){
-  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras()])
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras(),sbLoadMissingPlayer()])
    .then(function(results){
      var failed=results.some(function(r){return r.status==="rejected"});
      if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
@@ -5386,7 +5449,7 @@ function sbLoadPublicData(){
 function sbLoadUserData(){
   return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
     sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),
-    sbLoadPetroExtras()]);
+    sbLoadPetroExtras(),sbLoadMissingPlayer()]);
 }
 
 /* ===== owner-only statistics =====
@@ -8085,6 +8148,22 @@ function restoreGuestDrafts(){
           String(x.getAttribute(attr)===p.choice))});
     }
   }
+  if(drafts.missingPlayer&&
+     MISSING_PLAYER.choices.indexOf(drafts.missingPlayer.choice)>-1){
+    chain=chain.then(function(){
+      var choice=drafts.missingPlayer.choice;
+      return sbSaveMissingPlayer(choice).then(function(){
+        clearGuestDraft("missingPlayer");sentAny=true;
+        MISSING_PLAYER.myChoice=choice;
+        toast(choice===MISSING_PLAYER.answer?
+          "حُفظت نقاطك العشر في تحدي من ينقص التشكيلة باسمك ★":
+          "حُفظت مشاركتك في تحدي من ينقص التشكيلة باسمك ★");
+        return sbLoadMissingPlayer().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال مسودة تحدي من ينقص التشكيلة الآن — تبقى محفوظة لدخولك القادم.");
+      });
+    });
+  }
   if(drafts.lineup&&formations[drafts.lineup.formation]&&
      Array.isArray(drafts.lineup.picks)&&
      drafts.lineup.picks.length===11&&drafts.lineup.picks.every(Boolean)){
@@ -8290,6 +8369,7 @@ function initV98(){
     });
   });
   initMatchNotifs();
+  initMissingPlayer();
   renderMatchCenter();
   setInterval(renderMatchCenter,1000);
 }
@@ -8507,6 +8587,182 @@ function initLiveBoards(){
 }
 
 initNewsRatings();
+/* ===== v109: تحدي من ينقص التشكيلة؟ ★ =====
+   Historic XI verified internally from two independent match reports
+   (CAF Champions League final second leg, Rades, 9 Nov 2018,
+   Esperance 3-0 Al Ahly). No source names in the public UI, and the
+   design is ours (blood & gold + stars), not copied from anyone.
+   Answers live in Supabase votes:
+     category challenge:missing-player:<Tunis date>, period all,
+     choice = player name, upsert on user_id+category+period.
+   Correct = 10 points. Guests play and see the result; their answer
+   is kept as a guest draft and sent automatically after registration. */
+var MISSING_PLAYER={
+  answer:"أيمن بن محمد",
+  choices:["حسين الربيع","أيمن بن محمد","إيهاب المباركي","علي المشاني"],
+  points:10,
+  rows:[],loaded:false,error:false,myChoice:null,busy:false
+};
+function missingPlayerDate(){
+  var p=sbTunisDateParts(new Date());
+  return p.year+"-"+String(p.month).padStart(2,"0")+"-"+String(p.day).padStart(2,"0");
+}
+function missingPlayerCategory(){
+  return "challenge:missing-player:"+missingPlayerDate();
+}
+function missingPlayerDraftChoice(){
+  var d=loadGuestDrafts().missingPlayer;
+  return d&&MISSING_PLAYER.choices.indexOf(d.choice)>-1?d.choice:null;
+}
+function renderMissingPlayer(){
+  var card=$("#missingPlayerCard");if(!card)return;
+  var my=MISSING_PLAYER.myChoice||
+    (!account?missingPlayerDraftChoice():null);
+  var answered=!!my,correct=my===MISSING_PLAYER.answer;
+  $$("#missingPlayerOpts .opt").forEach(function(btn){
+    var choice=btn.dataset.missingChoice;
+    btn.disabled=answered||MISSING_PLAYER.busy;
+    btn.classList.toggle("correct",answered&&choice===MISSING_PLAYER.answer);
+    btn.classList.toggle("wrong",answered&&choice===my&&!correct);
+    btn.setAttribute("aria-pressed",String(choice===my));
+  });
+  var slot=$("#missingPlayerSlot");
+  if(slot&&answered){
+    slot.classList.remove("unknown");
+    slot.innerHTML="<b>"+esc(MISSING_PLAYER.answer)+"</b><small>ظهير أيسر ★</small>";
+  }
+  var today=MISSING_PLAYER.rows.filter(function(r){
+    return r.category===missingPlayerCategory()});
+  var correctToday=today.filter(function(r){
+    return r.choice===MISSING_PLAYER.answer}).length;
+  $("#missingPlayerTotal").textContent=String(today.length);
+  $("#missingPlayerCorrectPct").textContent=
+    (today.length?Math.round(correctToday*100/today.length):0)+"%";
+  var myPoints=0;
+  if(account){
+    myPoints=MISSING_PLAYER.rows.filter(function(r){
+      return r.user_id===account.id&&r.choice===MISSING_PLAYER.answer
+    }).length*MISSING_PLAYER.points;
+  }else if(correct){
+    myPoints=MISSING_PLAYER.points;
+  }
+  $("#missingPlayerMyPoints").textContent=String(myPoints);
+  var msg=$("#missingPlayerMsg");
+  if(answered){
+    msg.textContent=correct?
+      "صحيح يا مكشّخ ★ اللاعب الناقص هو أيمن بن محمد، الظهير الأيسر في ليلة النجمة الثالثة. +10 نقاط"+
+        (account?" محفوظة باسمك.":" — سجّل لحفظ نقاطك في الترتيب."):
+      "ليست الإجابة الصحيحة يا مكشّخ — اللاعب الناقص هو أيمن بن محمد، الظهير الأيسر في ليلة النجمة الثالثة."+
+        (account?"":" سجّل وشارك في التحدي القادم لحفظ نقاطك.");
+  }else if(MISSING_PLAYER.error){
+    msg.textContent="اختر الاسم الصحيح: إجابة واحدة، و10 نقاط إن أصبت ★ تعذّر جلب أعداد المشاركين الآن، فلا نعرض رقمًا غير مؤكد.";
+  }
+  var reg=$("#missingPlayerRegister");
+  if(reg)reg.hidden=!!account||!answered;
+  /* ranking: real registered answers only, from zero */
+  var byUser={};
+  MISSING_PLAYER.rows.forEach(function(r){
+    if(!byUser[r.user_id])byUser[r.user_id]={uid:r.user_id,points:0,played:0};
+    byUser[r.user_id].played++;
+    if(r.choice===MISSING_PLAYER.answer)
+      byUser[r.user_id].points+=MISSING_PLAYER.points;
+  });
+  var ranking=Object.keys(byUser).map(function(uid){return byUser[uid]})
+    .sort(function(a,b){return b.points-a.points||b.played-a.played})
+    .slice(0,5);
+  var box=$("#missingPlayerRanking");
+  if(!ranking.length){
+    box.innerHTML='<p class="small muted">لا مشاركين مسجلين بعد — كن أول من يصيب ويتصدر ★</p>';
+  }else{
+    box.innerHTML=ranking.map(function(e,i){
+      var prof=sbProfiles[e.uid]||{};
+      var name=prof.display_name||"مكشّخ";
+      var user=prof.username?" @"+prof.username:"";
+      var me=account&&account.id===e.uid?" (أنت)":"";
+      return '<div class="missing-rank-row"><span>'+(i+1)+'. ★</span><span>'+
+        esc(name)+esc(user)+me+'</span><span class="pts">'+e.points+' نقطة</span></div>';
+    }).join("");
+  }
+}
+function sbLoadMissingPlayer(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+    "&category=like.challenge%3Amissing-player%3A%25&period=eq.all&limit=10000")
+   .then(function(rows){
+     MISSING_PLAYER.rows=(rows||[]).filter(function(r){
+       return String(r.category||"").indexOf("challenge:missing-player:")===0});
+     MISSING_PLAYER.loaded=true;MISSING_PLAYER.error=false;
+     MISSING_PLAYER.myChoice=null;
+     if(account){
+       MISSING_PLAYER.rows.forEach(function(r){
+         if(r.user_id===account.id&&
+            r.category===missingPlayerCategory())
+           MISSING_PLAYER.myChoice=r.choice;
+       });
+     }
+     renderMissingPlayer();
+     return MISSING_PLAYER.rows;
+   }).catch(function(err){
+     MISSING_PLAYER.error=true;renderMissingPlayer();throw err;
+   });
+}
+function sbSaveMissingPlayer(choice){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:missingPlayerCategory(),
+            choice:choice,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function initMissingPlayer(){
+  $$("#missingPlayerOpts .opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(MISSING_PLAYER.busy||MISSING_PLAYER.myChoice||
+         (!account&&missingPlayerDraftChoice()))return;
+      var choice=btn.dataset.missingChoice;
+      if(MISSING_PLAYER.choices.indexOf(choice)<0)return;
+      if(!account){
+        saveGuestDraft("missingPlayer",{choice:choice,
+          category:missingPlayerCategory()});
+        renderMissingPlayer();
+        toast(choice===MISSING_PLAYER.answer?
+          "أصبت يا مكشّخ ★ سجّل لحفظ نقاطك العشر في الترتيب":
+          "سُجّلت إجابتك كمسودة — سجّل لحفظ مشاركتك");
+        return;
+      }
+      MISSING_PLAYER.busy=true;renderMissingPlayer();
+      sbSaveMissingPlayer(choice).then(function(){
+        MISSING_PLAYER.myChoice=choice;
+        toast(choice===MISSING_PLAYER.answer?
+          "صحيح يا مكشّخ ★ +10 نقاط محفوظة باسمك":
+          "سُجّلت إجابتك باسمك يا مكشّخ");
+        return sbLoadMissingPlayer().catch(function(){});
+      }).catch(function(err){
+        toast(sbArabicError(err,"تعذّر حفظ إجابتك — حاول مجددًا."));
+      }).then(function(){
+        MISSING_PLAYER.busy=false;renderMissingPlayer();
+      });
+    });
+  });
+  var share=$("#missingPlayerShare");
+  if(share)share.addEventListener("click",function(){
+    var my=MISSING_PLAYER.myChoice||
+      (!account?missingPlayerDraftChoice():null);
+    var result=my?(my===MISSING_PLAYER.answer?
+      "أصبت في تحدي من ينقص التشكيلة؟ وحصلت على 10 نقاط ★":
+      "لعبت تحدي من ينقص التشكيلة؟ في دم وذهب ★"):
+      "تحدي جديد في دم وذهب: من ينقص التشكيلة؟ ★";
+    shareOrCopy(result+" تشكيلة الترجي في ليلة النجمة الثالثة 2018 ولاعب مخفي… تعرف شكون؟ العب هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ ★★★★☆ الطريق إلى النجمة الخامسة",
+      "من ينقص التشكيلة؟ ★ دم وذهب");
+  });
+  var reg=$("#missingPlayerRegister");
+  if(reg)reg.addEventListener("click",function(){
+    openAuth("register","سجّل لحفظ نقاطك في تحدي من ينقص التشكيلة؟ ★ إجابتك محفوظة كمسودة وتُرسل باسمك بعد التسجيل.",reg);
+  });
+  renderMissingPlayer();
+  sbLoadMissingPlayer().catch(function(){});
+}
+
 initV98();
 initLiveBoards();
 
@@ -8961,7 +9217,7 @@ function dwSetRefreshState(state,message){
 }
 function dwRefreshLiveData(){
   var tasks=[sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),
-    sbLoadNewsRatings(),sbLoadProfiles(),sbLoadPetroExtras()];
+    sbLoadNewsRatings(),sbLoadProfiles(),sbLoadPetroExtras(),sbLoadMissingPlayer()];
   if(account)tasks.push(sbLoadMyPredictions());
   if(isOwnerAccount()){
     var stats=syncOwnerStats();

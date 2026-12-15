@@ -1317,6 +1317,57 @@ html[data-theme="historic"] .standings-panel[data-standings-panel="football"] ta
 html[data-theme="historic"] .standings-panel[data-standings-panel="handball"] table.standings tr.taraji{background:repeating-linear-gradient(115deg,rgba(6,77,32,.20) 0 24px,rgba(255,255,255,.55) 24px 40px)}
 html[data-theme="historic"] .standings-panel[data-standings-panel="volleyball"] table.standings tr.taraji{background:repeating-linear-gradient(0deg,rgba(255,255,255,.75) 0 7px,rgba(11,110,47,.15) 7px 14px)}
 
+
+/* ===== v110: حصاد الترجي بعد 10 جولات ★ ===== */
+.harvest-card{background:linear-gradient(160deg,var(--black) 0%,var(--red-dark) 62%,var(--red) 130%);color:#fff;border:2px solid var(--gold);overflow:hidden;position:relative}
+.harvest-card::before{content:"★★★★★";position:absolute;top:8px;inset-inline-end:14px;color:var(--gold);letter-spacing:4px;font-size:.95rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.harvest-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.harvest-head h3{margin:0;font-size:1.35rem;color:var(--gold-light)}
+.harvest-sub{color:rgba(255,255,255,.85);margin:0 0 14px}
+.harvest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.harvest-stat{background:rgba(0,0,0,.38);border:1px solid rgba(255,196,0,.55);border-radius:14px;padding:10px 6px;text-align:center}
+.harvest-stat b{display:block;font-size:1.9rem;line-height:1.1;color:var(--gold-light)}
+.harvest-stat span{font-size:.82rem;color:rgba(255,255,255,.88);font-weight:700}
+.harvest-bars{display:grid;gap:10px;margin-bottom:14px}
+.harvest-bar-row{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;font-weight:800}
+.harvest-track{height:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,196,0,.5);border-radius:999px;overflow:hidden}
+.harvest-fill{height:100%;border-radius:999px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,var(--gold-light) 18px 36px)}
+.harvest-fill.away{background:repeating-linear-gradient(90deg,var(--red) 0 18px,#ff5a4e 18px 36px)}
+.harvest-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-weight:800}
+.harvest-form .dot{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--gold);background:rgba(0,0,0,.4);color:var(--gold-light);font-size:.9rem}
+.harvest-form .dot.win{background:var(--gold);color:var(--black)}
+.harvest-note{color:rgba(255,255,255,.85);margin:0 0 14px}
+.harvest-card .btn{width:100%}
+@media (max-width:560px){.harvest-grid{grid-template-columns:repeat(2,1fr)}.harvest-bar-row{grid-template-columns:96px 1fr 54px}}
+
+/* ===== v111: أرقام الترجي بطريقتنا ★ ===== */
+.data-card{background:linear-gradient(160deg,var(--black),var(--red-dark) 75%);color:#fff;border:2px solid var(--gold);position:relative;overflow:hidden}
+.data-card::before{content:"★★★★★";position:absolute;top:8px;inset-inline-end:14px;color:var(--gold);letter-spacing:4px}
+.data-card h3{color:var(--gold-light);margin:0 0 6px}
+.data-sub{color:rgba(255,255,255,.88);margin:0 0 14px}
+.player-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.player-card{background:rgba(0,0,0,.38);border:1px solid rgba(255,196,0,.55);border-radius:14px;padding:12px}
+.player-card b{display:block;color:var(--gold-light);font-size:1.05rem}
+.player-card .pos{color:var(--gold);font-weight:800;font-size:.82rem}
+.player-card p{margin:6px 0 0;color:rgba(255,255,255,.92);font-weight:700;line-height:1.7}
+.leaders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.leader-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,196,0,.5);border-radius:14px;padding:12px}
+.leader-box h4{margin:0 0 8px;color:var(--gold-light)}
+.leader-box ol{margin:0;padding-inline-start:20px;line-height:1.9;font-weight:700}
+.pos-rows{display:grid;gap:9px;margin-bottom:14px}
+.pos-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-weight:800}
+.pos-track{height:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,196,0,.5);border-radius:999px;overflow:hidden}
+.pos-fill{height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--gold) 16px 32px)}
+.symbol-grid{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.symbol-btn{flex:1 1 64px;min-height:56px;border-radius:14px;border:2px solid var(--gold);background:rgba(0,0,0,.4);color:#fff;font:inherit;font-weight:900;font-size:1.2rem;cursor:pointer}
+.symbol-btn[aria-pressed="true"]{background:var(--gold);color:var(--black)}
+.symbol-btn:disabled{opacity:.6;cursor:wait}
+.symbol-results{display:grid;gap:8px;margin:12px 0}
+.symbol-row{display:grid;grid-template-columns:44px 1fr 86px;gap:10px;align-items:center;font-weight:800}
+.data-card select{width:100%;min-height:52px;border-radius:12px;padding:10px;font:inherit;font-weight:800}
+.data-note{color:rgba(255,255,255,.85);font-weight:700;line-height:1.8}
+@media(max-width:620px){.player-grid,.leaders-grid{grid-template-columns:1fr}.pos-row{grid-template-columns:88px 1fr 38px}}
+
 /* ---------- نجوم التقييم ---------- */
 .rating-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .rating-avg{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;font-size:2.4rem;font-weight:900;line-height:1;color:var(--star-title)}
@@ -1948,6 +1999,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <div class="petro-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="fanLineupTitle">تشكيلة الجمهور ضد بيترو ★</h2>
     <p class="petro-lead">الأكثر اختيارًا عند المكشّخين في كل مركز، من تشكيلات محفوظة حقيقية. احفظ تشكيلتك من قسم «اختر تشكيلتك المفضلة» ليتحسب صوتك.</p>
+    <p class="petro-lead">⚠️ الغيابات المؤكدة قبل بيترو: غير معلنة رسميًا حتى آخر تحديث، فلا نخمّن أسماء. 🌍 قاعدة الأجانب في البطولة: 4 لاعبين أجانب على الميدان كحد أقصى، فانتبه لها في تشكيلتك.</p>
     <p class="petro-my-status" id="fanLineupSummary" aria-live="polite"></p>
     <details>
       <summary>تشكيلة الجمهور كاملة</summary>
@@ -2765,6 +2817,78 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted standings-note"><span class="tag">مؤكد</span> آخر تحديث: 13 ديسمبر 2026</p>
   </div>
 
+
+  <div class="section-title"><h2>حصاد الترجي بعد 10 جولات ★</h2><span class="hint">مؤكد · آخر تحديث 15 ديسمبر 2026</span></div>
+  <div class="card harvest-card" id="harvestCard">
+    <div class="harvest-head"><h3>★★★★★ رادس حصن الترجي</h3></div>
+    <p class="harvest-sub">الترجي ثانيًا بـ21 نقطة، متساويًا في النقاط مع اتحاد بن قردان ومتأخرًا عنه بفارق الأهداف فقط (+5 مقابل +8)، وبسلسلة 8 مباريات دون هزيمة في البطولة.</p>
+    <div class="harvest-grid">
+      <div class="harvest-stat"><b>21</b><span>نقطة · المركز 2</span></div>
+      <div class="harvest-stat"><b>6–3–1</b><span>فوز · تعادل · هزيمة</span></div>
+      <div class="harvest-stat"><b>13–8</b><span>أهداف له · عليه</span></div>
+      <div class="harvest-stat"><b>5</b><span>شباك نظيفة</span></div>
+    </div>
+    <div class="harvest-bars" aria-label="قوة الترجي في رادس مقابل خارج الديار">
+      <div class="harvest-bar-row"><span>🏟️ رادس</span><div class="harvest-track"><div class="harvest-fill" style="width:100%"></div></div><span>15/15 ★</span></div>
+      <div class="harvest-bar-row"><span>✈️ خارج الديار</span><div class="harvest-track"><div class="harvest-fill away" style="width:40%"></div></div><span>6/15</span></div>
+    </div>
+    <p class="harvest-note">في رادس كصاحب أرض: 5 انتصارات من 5 مباريات. خارج الديار: فوز و3 تعادلات وهزيمة واحدة.</p>
+    <div class="harvest-form" aria-label="آخر خمس نتائج في البطولة: تعادل، فوز، تعادل، فوز، تعادل">
+      <span>آخر 5:</span><span class="dot">ت</span><span class="dot win">ف</span><span class="dot">ت</span><span class="dot win">ف</span><span class="dot">ت</span>
+      <span class="small">آخرها تعادل 1–1 بهدف ريبيرو في الدقيقة 82</span>
+    </div>
+    <button type="button" class="btn yellow" id="harvestShare">شارك الحصاد ★</button>
+    <p class="small" style="margin:12px 0 0;color:rgba(255,255,255,.8)"><span class="tag">مؤكد</span> آخر تحديث: 15 ديسمبر 2026 · الطريق إلى النجمة الخامسة ★★★★★</p>
+  </div>
+
+
+  <div class="section-title"><h2>أرقام الترجي بطريقتنا ★</h2><span class="hint">أرقام مؤكدة فقط · آخر تحديث 15 ديسمبر 2026</span></div>
+  <div class="card data-card" id="tarajiDataCard">
+    <h3>★★★★★ بطاقات لاعبينا</h3>
+    <p class="data-sub">نعرض ما تأكد فقط، وما لم يتوفر برقم موثق لا نخترعه. دون تنقيط رقمي لأي لاعب.</p>
+    <div class="player-grid">
+      <div class="player-card"><b>حازم المستوري</b><span class="pos">مهاجم ★</span><p>8 مباريات في البطولة · 4 أهداف<br>هداف الترجي في البطولة حتى الآن</p></div>
+      <div class="player-card"><b>يوسف البلايلي</b><span class="pos">هجوم ★</span><p>البطولة: 10 مباريات · هدف · تمريرتان حاسمتان · 541 دقيقة<br>إفريقيًا: مباراتان · هدفان · 170 دقيقة</p></div>
+      <div class="player-card"><b>لوكاس ريبيرو</b><span class="pos">هجوم ★</span><p>هدف التعادل ضد الملعب التونسي في الدقيقة 82<br>وهدف افتتاح الفوز إفريقيًا على ويليت</p></div>
+      <div class="player-card"><b>معز الحاج علي</b><span class="pos">وسط ★</span><p>هدفان في البطولة حتى الآن</p></div>
+      <div class="player-card"><b>شهاب الجبالي</b><span class="pos">وسط ★</span><p>هدفان إفريقيًا: ضد ويليت وضد نواذيبو</p></div>
+      <div class="player-card"><b>بشير بن سعيد</b><span class="pos">حراسة المرمى ★</span><p>دفاع الترجي: 5 شباك نظيفة في 10 جولات<br>8 أهداف مقبولة فقط</p></div>
+    </div>
+    <h3>الأفضل في كل صنف ★</h3>
+    <div class="leaders-grid">
+      <div class="leader-box"><h4>⚽ هدافونا في البطولة</h4><ol><li>حازم المستوري — 4</li><li>معز الحاج علي — 2</li><li>يوسف البلايلي — 1</li><li>لوكاس ريبيرو — 1</li></ol></div>
+      <div class="leader-box"><h4>🎯 صناعة الأهداف</h4><ol><li>يوسف البلايلي — تمريرتان حاسمتان في البطولة</li><li>عماد فراج — تمريرتان حاسمتان</li></ol></div>
+      <div class="leader-box"><h4>🛡️ دفاعنا</h4><ol><li>5 شباك نظيفة</li><li>8 أهداف مقبولة في 10 جولات</li><li>رادس: 5 انتصارات من 5</li></ol></div>
+    </div>
+    <h3>من يلعب أين؟ ★</h3>
+    <p class="data-sub">توزيع قائمة الفريق الأول الـ34 حسب الخط، دون دقائق غير موثقة:</p>
+    <div class="pos-rows" aria-label="توزيع لاعبي الترجي حسب الخط">
+      <div class="pos-row"><span>🧤 حراسة</span><div class="pos-track"><div class="pos-fill" style="width:25%"></div></div><span>3</span></div>
+      <div class="pos-row"><span>🛡️ دفاع</span><div class="pos-track"><div class="pos-fill" style="width:100%"></div></div><span>12</span></div>
+      <div class="pos-row"><span>⚙️ وسط</span><div class="pos-track"><div class="pos-fill" style="width:75%"></div></div><span>9</span></div>
+      <div class="pos-row"><span>⚽ هجوم</span><div class="pos-track"><div class="pos-fill" style="width:83%"></div></div><span>10</span></div>
+    </div>
+    <p class="data-note">آخر تشكيلة أساسية معروفة عندنا: بن سعيد؛ بن علي، الجلاصي، الصحراوي، بوزيان؛ كاستيو، كوناتي، الجبالي؛ البلايلي، المستوري، ريبيرو.</p>
+    <button type="button" class="btn yellow" id="tarajiDataShare" style="width:100%">شارك أرقام الترجي ★</button>
+  </div>
+
+  <div class="section-title"><h2>تقييم الجمهور بالرموز ★</h2><span class="hint">بعد المباراة · دون أرقام</span></div>
+  <div class="card data-card" id="symbolVoteCard">
+    <h3>★★★★★ كيف رأيت لاعبنا؟</h3>
+    <p class="data-sub">آخر مباراة: الملعب التونسي 1–1 الترجي، 13 ديسمبر 2026، وهدفنا ريبيرو في الدقيقة 82. اختر لاعبًا ثم رمزك: ++ ممتاز، + جيد، = عادي، - دون المأمول. صوت واحد لكل لاعب، وتنجم تبدّله.</p>
+    <label for="symbolPlayer" style="font-weight:900;color:var(--gold-light)">لاعب الترجي</label>
+    <select id="symbolPlayer" aria-label="اختر لاعب الترجي لتقييمه بالرمز"></select>
+    <div class="symbol-grid" role="group" aria-label="رموز تقييم الجمهور">
+      <button type="button" class="symbol-btn" data-symbol="++" aria-pressed="false">++</button>
+      <button type="button" class="symbol-btn" data-symbol="+" aria-pressed="false">+</button>
+      <button type="button" class="symbol-btn" data-symbol="=" aria-pressed="false">=</button>
+      <button type="button" class="symbol-btn" data-symbol="-" aria-pressed="false">-</button>
+    </div>
+    <p class="data-note" id="symbolVoteMsg" aria-live="polite">الأصوات تبدأ من الصفر، والزائر يختار ثم يسجّل لحفظ صوته.</p>
+    <div class="symbol-results" id="symbolResults" aria-live="polite"></div>
+    <button type="button" class="btn yellow" id="symbolShare" style="width:100%">شارك تقييم الجمهور بالرموز ★</button>
+  </div>
+
   <div class="section-title"><h2>شاهد اليد والطائرة</h2><span class="hint">البث داخل التطبيق · رسمي أو مأذون فقط</span></div>
   <div class="card">
     <p class="muted" style="margin-bottom:14px">على بطاقة كل مباراة كرة يد أو كرة طائرة يظهر زر <b>«شاهد مباشرة»</b> أثناء المباراة و<b>«شاهد الإعادة»</b> بعدها، ويفتح الزر مشغّلًا <b>داخل التطبيق نفسه</b> مع عنوان المباراة وتغطيتها النصية — دون أن تغادر التطبيق. فإذا لم يُؤكَّد البث بعد، تعرض البطاقة «لا إعادة مؤكدة داخل التطبيق بعد» للمباريات المنتهية، و«البث الرسمي يُعلن قبل المباراة» للقادمة، بدل أي بث غير مؤكد.</p>
@@ -3578,7 +3702,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v109</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v111</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -8164,6 +8288,19 @@ function restoreGuestDrafts(){
       });
     });
   }
+  if(drafts.symbolVote&&drafts.symbolVote.player&&
+     ["++","+","=","-"].indexOf(drafts.symbolVote.symbol)>-1){
+    chain=chain.then(function(){
+      return sbSaveSymbolVote(drafts.symbolVote.player,drafts.symbolVote.symbol)
+       .then(function(){
+         clearGuestDraft("symbolVote");sentAny=true;
+         toast("حُفظ تقييمك بالرمز باسمك ★");
+         return sbLoadSymbolVotes().catch(function(){});
+       }).catch(function(){
+         toast("تعذّر إرسال مسودة تقييمك بالرمز الآن — تبقى محفوظة لدخولك القادم.");
+       });
+    });
+  }
   if(drafts.lineup&&formations[drafts.lineup.formation]&&
      Array.isArray(drafts.lineup.picks)&&
      drafts.lineup.picks.length===11&&drafts.lineup.picks.every(Boolean)){
@@ -8762,6 +8899,137 @@ function initMissingPlayer(){
   renderMissingPlayer();
   sbLoadMissingPlayer().catch(function(){});
 }
+
+
+/* ===== v111: أرقام الترجي بطريقتنا + تقييم الجمهور بالرموز ★ =====
+   Symbol votes only (++ + = -), never numeric player ratings.
+   Supabase votes: category symbol:football-2026-12-13-stade-tunisien:<player>,
+   period all, choice = symbol, upsert. Counts/percentages are real, from zero.
+   Guests choose first; the choice is a guest draft sent after registration. */
+var SYMBOL_VOTE={
+  match:"football-2026-12-13-stade-tunisien",
+  symbols:["++","+","=","-"],
+  players:["بشير بن سعيد","محمد بن علي","حمزة الجلاصي","مروان الصحراوي","إلياس بوزيان",
+    "خيسوس كاستيو","عبد الرحمان كوناتي","شهاب الجبالي","يوسف البلايلي",
+    "حازم المستوري","لوكاس ريبيرو"],
+  rows:[],loaded:false,error:false,busy:false
+};
+function symbolCategory(player){
+  return "symbol:"+SYMBOL_VOTE.match+":"+player;
+}
+function symbolDraft(){
+  var d=loadGuestDrafts().symbolVote;
+  return d&&SYMBOL_VOTE.players.indexOf(d.player)>-1&&
+    SYMBOL_VOTE.symbols.indexOf(d.symbol)>-1?d:null;
+}
+function symbolMyChoice(player){
+  if(account){
+    var mine=null;
+    SYMBOL_VOTE.rows.forEach(function(r){
+      if(r.user_id===account.id&&r.category===symbolCategory(player))
+        mine=r.choice;
+    });
+    return mine;
+  }
+  var d=symbolDraft();
+  return d&&d.player===player?d.symbol:null;
+}
+function renderSymbolVote(){
+  var sel=$("#symbolPlayer");if(!sel)return;
+  if(!sel.options.length){
+    SYMBOL_VOTE.players.forEach(function(name){
+      var o=document.createElement("option");
+      o.value=name;o.textContent=name;sel.appendChild(o);
+    });
+  }
+  var player=sel.value||SYMBOL_VOTE.players[0];
+  var mine=symbolMyChoice(player);
+  $$("[data-symbol]").forEach(function(btn){
+    btn.disabled=SYMBOL_VOTE.busy;
+    btn.setAttribute("aria-pressed",String(btn.dataset.symbol===mine));
+  });
+  var rows=SYMBOL_VOTE.rows.filter(function(r){
+    return r.category===symbolCategory(player)});
+  var total=rows.length;
+  $("#symbolResults").innerHTML=SYMBOL_VOTE.symbols.map(function(sym){
+    var n=rows.filter(function(r){return r.choice===sym}).length;
+    var pct=total?Math.round(n*100/total):0;
+    return '<div class="symbol-row"><span>'+sym+'</span>'+
+      '<div class="pos-track"><div class="pos-fill" style="width:'+pct+'%"></div></div>'+
+      '<span>'+n+' صوت · '+pct+'%</span></div>';
+  }).join("");
+  var msg=$("#symbolVoteMsg");
+  if(SYMBOL_VOTE.error){
+    msg.textContent="تعذّر جلب أصوات الجمهور الآن، فلا نعرض رقمًا غير مؤكد. اختر رمزك وسنحفظه.";
+  }else if(mine){
+    msg.textContent="رمزك لـ"+player+": "+mine+" ★ مجموع المصوتين له: "+total+
+      (account?". تنجم تبدّل رمزك وقت ما تحب.":" — سجّل لحفظ صوتك باسمك.");
+  }else{
+    msg.textContent="مجموع المصوتين لـ"+player+": "+total+" — اختر رمزك يا مكشّخ.";
+  }
+}
+function sbLoadSymbolVotes(){
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+    "&category=like.symbol%3A"+SYMBOL_VOTE.match+"%3A%25&period=eq.all&limit=10000")
+   .then(function(rows){
+     SYMBOL_VOTE.rows=(rows||[]).filter(function(r){
+       return String(r.category||"").indexOf("symbol:"+SYMBOL_VOTE.match+":")===0});
+     SYMBOL_VOTE.loaded=true;SYMBOL_VOTE.error=false;
+     renderSymbolVote();
+     return SYMBOL_VOTE.rows;
+   }).catch(function(err){
+     SYMBOL_VOTE.error=true;renderSymbolVote();throw err;
+   });
+}
+function sbSaveSymbolVote(player,symbol){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:symbolCategory(player),
+            choice:symbol,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function initSymbolVote(){
+  var sel=$("#symbolPlayer");if(!sel)return;
+  renderSymbolVote();
+  sel.addEventListener("change",renderSymbolVote);
+  $$("[data-symbol]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(SYMBOL_VOTE.busy)return;
+      var player=sel.value,symbol=btn.dataset.symbol;
+      if(SYMBOL_VOTE.players.indexOf(player)<0||
+         SYMBOL_VOTE.symbols.indexOf(symbol)<0)return;
+      if(!account){
+        saveGuestDraft("symbolVote",{player:player,symbol:symbol});
+        renderSymbolVote();
+        toast("حُفظ رمزك كمسودة — سجّل لحفظ صوتك باسمك ★");
+        return;
+      }
+      SYMBOL_VOTE.busy=true;renderSymbolVote();
+      sbSaveSymbolVote(player,symbol).then(function(){
+        toast("حُفظ رمزك "+symbol+" لـ"+player+" باسمك ★");
+        return sbLoadSymbolVotes().catch(function(){});
+      }).catch(function(err){
+        toast(sbArabicError(err,"تعذّر حفظ رمزك — حاول مجددًا."));
+      }).then(function(){
+        SYMBOL_VOTE.busy=false;renderSymbolVote();
+      });
+    });
+  });
+  var share=$("#symbolShare");
+  if(share)share.addEventListener("click",function(){
+    shareOrCopy("تقييم الجمهور بالرموز في دم وذهب ★★★★☆ بعد تعادل الترجي 1–1 وهدف ريبيرو في الدقيقة 82، قيّم لاعبنا بـ++ أو + أو = أو - دون أرقام. صوّت هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ الطريق إلى النجمة الخامسة.",
+      "تقييم الجمهور بالرموز ★ دم وذهب");
+  });
+  var dataShare=$("#tarajiDataShare");
+  if(dataShare)dataShare.addEventListener("click",function(){
+    shareOrCopy("أرقام الترجي بطريقتنا في دم وذهب ★★★★★ المستوري هدافنا في البطولة بـ4 أهداف، البلايلي هدف وتمريران حاسمتان في البطولة وهدفان إفريقيًا، ودفاعنا 5 شباك نظيفة و8 أهداف مقبولة في 10 جولات. شوف بطاقات لاعبينا هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ الطريق إلى النجمة الخامسة.",
+      "أرقام الترجي بطريقتنا ★ دم وذهب");
+  });
+  sbLoadSymbolVotes().catch(function(){});
+}
+initSymbolVote();
 
 initV98();
 initLiveBoards();
@@ -9588,6 +9856,15 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   });
   document.querySelectorAll("[data-dw-copy]").forEach(function(btn){
     btn.addEventListener("click",function(){copyLink()});
+  });
+})();
+
+/* ===== v110: مشاركة حصاد الترجي بعد 10 جولات ★ ===== */
+(function(){
+  var btn=document.getElementById("harvestShare");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    shareOrCopy("حصاد الترجي بعد 10 جولات ★★★★★ الترجي ثانيًا بـ21 نقطة (6 فوز و3 تعادل وهزيمة، 13 هدفًا له و8 عليه)، ورادس حصنه: 5 انتصارات من 5 بـ15 نقطة كاملة، مقابل 6 نقاط خارج الديار. تابع دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","حصاد الترجي بعد 10 جولات ★");
   });
 })();
 </script>

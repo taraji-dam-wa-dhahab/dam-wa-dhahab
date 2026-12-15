@@ -5,12 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#B3001B">
-<style>/* v143: first paint is blood-red/opening art, never a black screen; color-scheme light stops dark-mode WebView painting a black canvas before first paint */html{background:#7d0710;color-scheme:light}body{margin:0;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat}html[data-theme="historic"] body{background:#f3f2ef}</style>
+<style>/* v143: first paint is blood-red/opening art, never a black screen; color-scheme light stops dark-mode WebView painting a black canvas before first paint */html{background:#7d0710;color-scheme:light}body{margin:0;background:#7d0710 url("images/opening-bg.jpg") center/cover no-repeat}html[data-theme="historic"] body{background:#f3f2ef}
+/* ===== v147: بطاقة مكشّخ ★ في الإعدادات ===== */
+.mkcard{border:2px solid var(--gold);position:relative;overflow:hidden;scroll-margin-top:190px}
+.mkcard::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.mkcard-stars{color:var(--gold-dark);font-weight:900;letter-spacing:6px;text-align:center;margin-top:4px}
+html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
+.mkcard-lead{text-align:center;color:var(--muted);font-weight:700;margin:0 0 4px}
+.mkcard-preview{width:100%;max-width:420px;height:auto;display:block;margin:12px auto;border-radius:20px;
+  border:2.5px solid rgba(255,196,0,.75);box-shadow:0 14px 34px rgba(0,0,0,.4);background:#7a0010}
+.mkcard-status{text-align:center;font-weight:850;min-height:1.7em}
+.mkcard-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mkcard-register{width:100%;margin-top:10px}
+.mkcard-share-text{width:100%;margin-top:10px}
+@media (max-width:420px){.mkcard-btn-row{grid-template-columns:1fr}}
+</style>
 <script>try{if(localStorage.getItem("dw-theme")==="historic")document.documentElement.setAttribute("data-theme","historic")}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=145" fetchpriority="low">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=147" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -19,8 +34,8 @@
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=145">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=145">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=147">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=147">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +43,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=145">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=147">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2007,7 +2022,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=145") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=147") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2146,6 +2161,39 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 .mkashkh-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mkashkh-privacy{font-weight:850;text-align:center;opacity:.95}
 @media (max-width:420px){.mkashkh-btn-row{grid-template-columns:1fr}}
+/* ===== v146: خبر اليوم ★ ===== */
+.news-day{border:2px solid var(--gold);position:relative;overflow:hidden;scroll-margin-top:190px}
+.news-day::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.news-day-stars{color:var(--gold-dark);font-weight:900;letter-spacing:6px;text-align:center;margin-top:4px}
+html[data-theme="historic"] .news-day-stars{color:#0b6e2f}
+.news-day h2{font-family:Cairo;font-weight:900;text-align:center;margin:2px 0 4px}
+.news-day-lead{text-align:center;color:var(--muted);font-weight:700;margin:0 0 12px}
+.news-day-counts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:900;margin:10px 0}
+.news-day-counts span{border:1.5px solid var(--gold);border-radius:999px;padding:5px 14px;background:var(--surface2)}
+.news-day-counts b{color:var(--red)}
+html[data-theme="historic"] .news-day-counts b{color:#0b6e2f}
+.news-day-list{display:grid;gap:10px;margin:12px 0}
+.news-day-row{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--surface2)}
+.news-day-row.leader{border-color:var(--gold);box-shadow:inset 0 -4px 0 var(--red)}
+.news-day-row.mine{outline:2px solid var(--red);outline-offset:1px}
+html[data-theme="historic"] .news-day-row.mine{outline-color:#0b6e2f}
+.news-day-row-top{display:flex;gap:9px;align-items:flex-start}
+.news-day-rank{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-family:Cairo;font-weight:900;background:var(--black);color:var(--gold);border:1.5px solid var(--gold)}
+.news-day-row.leader .news-day-rank{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#241a00}
+.news-day-title{font-weight:900;line-height:1.55;flex:1}
+.news-day-meta{color:var(--muted);font-size:.85rem;font-weight:800;margin-top:2px}
+.news-day-votes{flex:0 0 auto;text-align:center;font-weight:900}
+.news-day-votes b{display:block;font-family:Cairo;font-size:1.3rem;color:var(--red);line-height:1.1}
+html[data-theme="historic"] .news-day-votes b{color:#0b6e2f}
+.news-day-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0}
+.news-day-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--red),var(--gold));transition:width .45s ease}
+.news-day-row .btn{width:100%}
+.news-day-status{text-align:center;font-weight:850;min-height:1.7em}
+.news-day-share{width:100%;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.news-day-bar i{transition:none}}
 </style>
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2156,7 +2204,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=145" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=147" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2848,6 +2896,18 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     </div>
     <p class="small" id="liveMsg" aria-live="polite" style="margin-top:10px;font-weight:700">الأخبار تُنشر عند صدور جديد موثّق، وكل خبر بوسم تحققه ووقت تحديثه.</p>
   </div>
+  <section class="card news-day" id="newsDayCard" aria-labelledby="newsDayTitle">
+    <div class="news-day-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="newsDayTitle">خبر اليوم ★</h2>
+    <p class="news-day-lead" id="newsDayLead">صوّت لأفضل خبر من أخبار اليوم يا مكشّخ، والترتيب يتحرك بأصوات الجمهور.</p>
+    <div class="news-day-counts" aria-live="polite">
+      <span>مجموع الأصوات <b id="newsDayTotal">—</b></span>
+      <span>المتصدّر <b id="newsDayLeader">—</b></span>
+    </div>
+    <div class="news-day-list" id="newsDayList" aria-live="polite"></div>
+    <p class="news-day-status" id="newsDayStatus" aria-live="polite">نحسب أصوات الجمهور الحقيقية الآن…</p>
+    <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
+  </section>
   <div id="newsList">
     <article class="card news" data-sport="volleyball">
       <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag confirmed">مؤكد</span></div>
@@ -4458,6 +4518,21 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
 <section class="screen" id="screen-more" aria-label="إعدادات التطبيق">
   <div class="section-title" style="margin-top:4px"><h2>إعدادات التطبيق ★</h2><span class="hint">الألوان والإشعارات وسهولة القراءة فقط</span></div>
 
+  <div class="section-title" style="margin-top:4px"><h2>بطاقة مكشّخ ★</h2><span class="hint">اسمك وشارتك في صورة واحدة</span></div>
+  <section class="card mkcard" id="mkcardCard" aria-labelledby="mkcardTitle">
+    <div class="mkcard-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="mkcardTitle" style="text-align:center;margin:2px 0 4px">بطاقة مكشّخ ★</h2>
+    <p class="mkcard-lead">بطاقتك في دم وذهب: اسمك واسم مستخدمك وشارة أول 100 إن كنت منهم، بالنجوم الأربع والخامسة مفرّغة وعبارة «الطريق إلى النجمة الخامسة». حمّلها أو شاركها صورة واحدة.</p>
+    <canvas class="mkcard-preview" id="mkcardCanvas" width="1080" height="1350" role="img" aria-label="معاينة بطاقة مكشّخ بالاسم واسم المستخدم وشارة أول 100"></canvas>
+    <p class="mkcard-status" id="mkcardStatus" aria-live="polite">نجهّز بطاقتك يا مكشّخ…</p>
+    <button class="btn yellow mkcard-register" id="mkcardRegister" type="button" hidden>سجّل حسابك واعمل بطاقتك ★</button>
+    <div class="mkcard-btn-row">
+      <button class="btn yellow" id="mkcardDownload" type="button" disabled>حمّل بطاقتي ★</button>
+      <button class="btn ghost" id="mkcardShare" type="button" disabled>شارك بطاقتي ★</button>
+    </div>
+    <button class="btn ghost mkcard-share-text" id="mkcardShareText" type="button">شارك «بطاقة مكشّخ» ★</button>
+  </section>
+
   <div class="section-title" style="margin-top:4px"><h2>ألوان التطبيق</h2><span class="hint">اختر ألوانك، تُحفظ على جهازك</span></div>
   <div class="card">
     <div class="theme-grid" role="group" aria-label="اختيار ألوان التطبيق">
@@ -4531,7 +4606,7 @@ html:not([data-theme="historic"]) #h2hCard .opp-note{color:#fff3cf;text-shadow:0
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v145</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v147</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -5138,6 +5213,7 @@ function renderFirst100Badges(){
      var el=$(sel);
      if(el){el.textContent=text;el.hidden=!text}
    });
+  if(typeof renderFanCard==="function")renderFanCard();
 }
 function renderFirst100(){
   var count=$("#first100Count"),status=$("#first100Status"),
@@ -6395,7 +6471,7 @@ function initNewsRatings(){
   renderNewsRatings();
 }
 function sbLoadPublicData(){
-  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd(),sbLoadStarChallenge()])
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd(),sbLoadStarChallenge(),sbLoadNewsDay()])
    .then(function(results){
      var failed=results.some(function(r){return r.status==="rejected"});
      if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
@@ -6404,7 +6480,7 @@ function sbLoadPublicData(){
 function sbLoadUserData(){
   return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
     sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),
-    sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd(),sbLoadStarChallenge()]);
+    sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd(),sbLoadStarChallenge(),sbLoadNewsDay()]);
 }
 
 /* ===== owner-only statistics =====
@@ -7040,6 +7116,7 @@ function updateAuthUI(){
   if(typeof petroAuthSync==="function")petroAuthSync();
   if(typeof petroExtrasAuthSync==="function")petroExtrasAuthSync();
   if(typeof crowdAuthSync==="function")crowdAuthSync();
+  if(typeof fanCardAuthSync==="function")fanCardAuthSync();
 }
 $("#openRegister").addEventListener("click",function(){openAuth("register","",this)});
 var first100Btn=$("#first100Register");
@@ -9389,6 +9466,27 @@ function flushGuestDrafts(){
     });
   }
 
+  if(drafts.newsDay&&drafts.newsDay.choice&&
+     typeof sbSaveNewsDay==="function"){
+    chain=chain.then(function(){
+      var info=newsDayCandidates();
+      var valid=info.day===drafts.newsDay.day&&info.list.some(function(c){
+        return c.id===drafts.newsDay.choice});
+      if(!valid){
+        clearGuestDraft("newsDay");
+        toast("انتهى تصويت خبر ذلك اليوم — صوّت لخبر اليوم الجديد يا مكشّخ ★");
+        return;
+      }
+      return sbSaveNewsDay(drafts.newsDay.choice,drafts.newsDay.day)
+       .then(function(){
+         clearGuestDraft("newsDay");sentAny=true;
+         toast("دخل صوتك في خبر اليوم باسمك ★");
+         return sbLoadNewsDay().catch(function(){});
+       }).catch(function(){
+         toast("تعذّر إرسال صوتك في خبر اليوم الآن — يبقى محفوظًا لدخولك القادم.");
+       });
+    });
+  }
   if(drafts.wave&&Number(drafts.wave.count)>0&&
      typeof sbSaveGuestWaves==="function"){
     chain=chain.then(function(){
@@ -11697,6 +11795,394 @@ function initMkashkhPhoto(){
   });
 }
 
+/* ===== v146: خبر اليوم ★ =====
+   Daily fan vote for the best of today's news. Candidates are read
+   from the single #newsList block itself: items whose «آخر تحديث»
+   date is the latest news day (today in Tunis when news was updated
+   today; otherwise the latest news day, labelled with its date, so
+   the vote never invents a day with no news). One editable vote per
+   account in Supabase votes: category "newsday:<Tunis date>",
+   choice = stable news title hash (same id as news ratings),
+   period "all". Counts are real rows starting from zero. Guests
+   pick first; their choice is a local draft counted only after
+   registration/login. The card lives inside #newsBlock, so it moves
+   with the one news block between home and the news screen. */
+var NEWS_DAY_MONTHS={"جانفي":1,"فيفري":2,"مارس":3,"أفريل":4,"ماي":5,
+  "جوان":6,"جويلية":7,"أوت":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,
+  "ديسمبر":12,"يناير":1,"فبراير":2,"أبريل":4,"يونيو":6,"يوليو":7,
+  "أغسطس":8};
+var newsDayState={day:"",rows:[],loaded:false,error:false,busy:false};
+function newsDayParseDate(text){
+  var m=String(text||"").match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
+  if(!m||!NEWS_DAY_MONTHS[m[2]])return null;
+  return {key:sbFormatDayKey(+m[3],NEWS_DAY_MONTHS[m[2]],+m[1]),
+          label:m[1]+" "+m[2]+" "+m[3]};
+}
+function newsDayCandidates(){
+  var seen={},items=[];
+  $$("#newsList .card.news").forEach(function(card,i){
+    var foot=card.querySelector(".foot");
+    var date=newsDayParseDate(foot?foot.textContent:"");
+    var h=card.querySelector("h3");
+    if(!date||!h)return;
+    var id=newsRateId(card);
+    if(seen[id])return;
+    seen[id]=true;
+    var sport=card.querySelector(".tag.sport");
+    var youth=card.querySelector(".tag.youth");
+    items.push({id:id,title:h.textContent.trim(),day:date.key,
+      dateLabel:date.label,index:i,
+      sport:(sport?sport.textContent.trim():"")+
+        (youth?" · 🌱 شبان":"")});
+  });
+  if(!items.length)return {day:"",dateLabel:"",list:[]};
+  var day=items.reduce(function(max,c){
+    return c.day>max?c.day:max},"");
+  var list=items.filter(function(c){return c.day===day});
+  return {day:day,dateLabel:list[0].dateLabel,list:list};
+}
+function newsDayGuestChoice(day){
+  var d=loadGuestDrafts().newsDay;
+  return d&&d.day===day?d.choice:null;
+}
+function newsDaySummary(info){
+  var counts={},mine=null,total=0;
+  (newsDayState.rows||[]).forEach(function(r){
+    if(r.period!=="all")return;
+    if(!info.list.some(function(c){return c.id===r.choice}))return;
+    counts[r.choice]=(counts[r.choice]||0)+1;total++;
+    if(account&&r.user_id===account.id)mine=r.choice;
+  });
+  var ranked=info.list.map(function(c){
+    return Object.assign({},c,{votes:counts[c.id]||0});
+  }).sort(function(a,b){
+    return (b.votes-a.votes)||(a.index-b.index)});
+  return {counts:counts,mine:mine,total:total,ranked:ranked};
+}
+function renderNewsDay(){
+  var card=$("#newsDayCard");if(!card)return;
+  var info=newsDayCandidates();
+  var lead=$("#newsDayLead"),list=$("#newsDayList"),
+      totalEl=$("#newsDayTotal"),leaderEl=$("#newsDayLeader"),
+      status=$("#newsDayStatus");
+  if(!info.list.length){
+    if(lead)lead.textContent="لا أخبار اليوم بعد يا مكشّخ — يفتح التصويت عند نزول أول خبر.";
+    if(list)list.innerHTML="";
+    if(totalEl)totalEl.textContent="—";
+    if(leaderEl)leaderEl.textContent="—";
+    if(status)status.textContent="";
+    return;
+  }
+  var isToday=info.day===sbDayKey();
+  if(lead)lead.textContent=isToday?
+    "صوّت لأفضل خبر من أخبار اليوم ("+info.dateLabel+") يا مكشّخ، والترتيب يتحرك بأصوات الجمهور.":
+    "آخر أخبارنا بتاريخ "+info.dateLabel+" — صوّت لأفضل خبر منها يا مكشّخ، والترتيب يتحرك بأصوات الجمهور.";
+  var sum=newsDaySummary(info);
+  var guestChoice=account?null:newsDayGuestChoice(info.day);
+  var myChoice=sum.mine||guestChoice;
+  var unknown=newsDayState.error&&!newsDayState.loaded;
+  var topVotes=sum.ranked.length?sum.ranked[0].votes:0;
+  var leaders=sum.ranked.filter(function(c){
+    return topVotes>0&&c.votes===topVotes});
+  if(totalEl)totalEl.textContent=unknown?"—":String(sum.total);
+  if(leaderEl)leaderEl.textContent=unknown?"—":
+    (!leaders.length?"لا صوت بعد":
+     leaders.length>1?"صدارة مشتركة ("+leaders.length+")":
+     leaders[0].title);
+  if(list){
+    list.innerHTML=sum.ranked.map(function(c,i){
+      var pct=sum.total?Math.round(c.votes*100/sum.total):0;
+      var isLeader=topVotes>0&&c.votes===topVotes;
+      var isMine=myChoice===c.id;
+      return '<div class="news-day-row'+(isLeader?" leader":"")+
+        (isMine?" mine":"")+'">'+
+        '<div class="news-day-row-top">'+
+        '<span class="news-day-rank" aria-hidden="true">'+
+          (isLeader?"👑":String(i+1))+'</span>'+
+        '<div class="news-day-title">'+esc(c.title)+
+          '<div class="news-day-meta">'+esc(c.sport)+
+          (isLeader?" · خبر اليوم حتى الآن ★":"")+'</div></div>'+
+        '<div class="news-day-votes"><b>'+(unknown?"—":c.votes)+
+          '</b><span>'+(unknown?"":pct+"٪")+'</span></div></div>'+
+        '<div class="news-day-bar" aria-hidden="true"><i style="width:'+
+          pct+'%"></i></div>'+
+        '<button type="button" class="btn'+(isMine?" yellow":" ghost")+
+          '" data-news-day-vote="'+esc(c.id)+'"'+
+          (newsDayState.busy?" disabled":"")+
+          ' aria-pressed="'+String(isMine)+'">'+
+          (isMine?(account?"صوتك هنا ✓ — اضغط خبرًا آخر للتبديل":
+            "اخترته كزائر ✓ — سجّل ليدخل صوتك"):"صوّت لهذا الخبر ★")+
+        '</button></div>';
+    }).join("");
+  }
+  if(status){
+    if(unknown)
+      status.textContent="تعذّر جلب أصوات خبر اليوم الآن، فلا نعرض رقمًا غير مؤكد. صوّت وحاول مجددًا بعد لحظات.";
+    else if(!newsDayState.loaded)
+      status.textContent="نحسب أصوات الجمهور الحقيقية الآن…";
+    else if(sum.mine){
+      var mineItem=info.list.filter(function(c){
+        return c.id===sum.mine})[0];
+      status.textContent="صوتك لـ«"+(mineItem?mineItem.title:"")+
+        "» ★ تنجم تبدّله بضغطة على خبر آخر.";
+    }else if(guestChoice)
+      status.textContent="اخترت خبرك كزائر ★ سجّل أو ادخل ليدخل صوتك في العدّاد باسمك.";
+    else if(!sum.total)
+      status.textContent="لا صوت بعد — كن أول من يختار خبر اليوم يا مكشّخ ★";
+    else
+      status.textContent=sum.total+" صوت حتى الآن — اختر أفضل خبر عندك يا مكشّخ ★";
+  }
+}
+function sbLoadNewsDay(){
+  if(typeof newsDayState==="undefined")return Promise.resolve(null);
+  var info=newsDayCandidates();
+  if(!info.day){renderNewsDay();return Promise.resolve(null)}
+  if(newsDayState.day!==info.day){
+    newsDayState.day=info.day;newsDayState.rows=[];
+    newsDayState.loaded=false;newsDayState.error=false;
+  }
+  var category="newsday:"+info.day;
+  return sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+      "&category=eq."+encodeURIComponent(category)+
+      "&period=eq.all&limit=10000")
+   .then(function(rows){
+     newsDayState.rows=(rows||[]).filter(function(r){
+       return r.category===category&&r.period==="all"});
+     newsDayState.loaded=true;newsDayState.error=false;
+     renderNewsDay();
+     return newsDayState;
+   }).catch(function(err){
+     newsDayState.error=true;renderNewsDay();throw err;
+   });
+}
+function sbSaveNewsDay(choice,day){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:"newsday:"+day,
+            choice:choice,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function newsDayVote(choice,btn){
+  var info=newsDayCandidates();
+  var item=info.list.filter(function(c){return c.id===choice})[0];
+  if(!item||newsDayState.busy)return;
+  if(!account){
+    saveGuestDraft("newsDay",{day:info.day,choice:choice});
+    renderNewsDay();
+    openAuth("register",
+      "اخترت «"+item.title+"» خبرًا لليوم ★ سجّل حسابك ليدخل صوتك في العدّاد باسمك، وصوتك محفوظ حتى تكمل.",
+      btn);
+    toast("حُفظ اختيارك كزائر ★ سجّل ليدخل صوتك في خبر اليوم");
+    return;
+  }
+  var sum=newsDaySummary(info);
+  if(sum.mine===choice){
+    toast("هذا صوتك أصلًا يا مكشّخ ★");
+    return;
+  }
+  newsDayState.busy=true;renderNewsDay();
+  sbSaveNewsDay(choice,info.day).then(function(){
+    toast("صوّتَّ لـ«"+item.title+"» خبرًا لليوم ★");
+    return sbLoadNewsDay().catch(function(){});
+  }).catch(function(err){
+    toast(sbArabicError(err,"تعذّر تسجيل صوتك في خبر اليوم — حاول مجددًا."));
+  }).then(function(){
+    newsDayState.busy=false;renderNewsDay();
+  });
+}
+function initNewsDay(){
+  var card=$("#newsDayCard");if(!card)return;
+  var list=$("#newsDayList");
+  if(list)list.addEventListener("click",function(ev){
+    var btn=ev.target.closest?ev.target.closest("[data-news-day-vote]"):null;
+    if(btn)newsDayVote(btn.dataset.newsDayVote,btn);
+  });
+  var share=$("#shareNewsDay");
+  if(share)share.addEventListener("click",function(){
+    var info=newsDayCandidates(),sum=newsDaySummary(info);
+    var top=sum.ranked[0];
+    var text="📰 خبر اليوم في دم وذهب ★★★★☆ ";
+    if(top&&top.votes>0)
+      text+="المتصدّر حتى الآن: «"+top.title+"» بـ"+top.votes+
+        " صوت من "+sum.total+". ";
+    else
+      text+="التصويت مفتوح على أفضل خبر من أخبار الترجي اليوم. ";
+    text+="صوّت أنت أيضًا من هنا: "+APP_PUBLIC_URL+
+      "?go=newsday الطريق إلى النجمة الخامسة ★";
+    shareOrCopy(text,"خبر اليوم — دم وذهب");
+  });
+  renderNewsDay();
+  sbLoadNewsDay().catch(function(){});
+  setInterval(function(){
+    renderNewsDay();
+    sbLoadNewsDay().catch(function(){});
+  },60000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){renderNewsDay();sbLoadNewsDay().catch(function(){})}
+  });
+}
+
+
+/* ===== v147: بطاقة مكشّخ ★ في الإعدادات =====
+   Personal card in the settings screen: display name, @username,
+   the real first-100 badge with serial number when the account has
+   one (sbFirst100Rank only, never invented), the four filled stars
+   and the hollow fifth, and «الطريق إلى النجمة الخامسة». Canvas
+   preview 1080x1350, download/share as one PNG with full text and
+   the link inside it (?go=card opens settings at the card).
+   Guests see a clear register button; download/share stay locked
+   until they have an account, so no card is made with a fake name. */
+var mkcardState={logo:null};
+function mkcardData(){
+  if(!(typeof account!=="undefined"&&account))return null;
+  var name=String(account.name||account.username||"مكشّخ").trim()||"مكشّخ";
+  var username=String(account.username||"mkashkh").trim()||"mkashkh";
+  var rank=(typeof sbFirst100Rank==="function")?sbFirst100Rank(account.id):null;
+  return {name:name,username:username,rank:rank};
+}
+function drawMkashkhCard(){
+  var canvas=$("#mkcardCanvas");if(!canvas)return;
+  var ctx=canvas.getContext("2d"),W=1080,H=1350;
+  var data=mkcardData();
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#a30014");grad.addColorStop(.45,"#3d0a10");
+  grad.addColorStop(1,"#0b0b0d");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.14;ctx.strokeStyle="#ffc400";ctx.lineWidth=5;
+  for(var d=-H;d<W+H;d+=150){ctx.beginPath();ctx.moveTo(d,H);ctx.lineTo(d+H,0);ctx.stroke()}
+  ctx.restore();
+  for(var x=0;x<W;x+=96){
+    ctx.fillStyle=(x/96)%2?"#ffc400":"#c8101d";ctx.fillRect(x,0,48,26);
+  }
+  ctx.strokeStyle="#ffc400";ctx.lineWidth=10;ctx.strokeRect(30,30,W-60,H-60);
+  ctx.strokeStyle="rgba(255,226,122,.55)";ctx.lineWidth=3;ctx.strokeRect(52,52,W-104,H-104);
+  ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillStyle="#ffc400";ctx.font="900 66px Cairo, Arial";
+  ctx.fillText("★★★★☆",W/2,138);
+  ctx.fillStyle="#ffffff";ctx.font="900 80px Cairo, Arial";
+  ctx.fillText("بطاقة مكشّخ",W/2,228);
+  /* official icon in a gold circle */
+  var cx=W/2,cy=430,cr=150;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.clip();
+  if(mkcardState.logo){
+    ctx.drawImage(mkcardState.logo,cx-cr,cy-cr,cr*2,cr*2);
+  }else{
+    ctx.fillStyle="#7a0010";ctx.fillRect(cx-cr,cy-cr,cr*2,cr*2);
+    ctx.fillStyle="#ffe27a";ctx.font="900 84px Cairo, Arial";
+    ctx.fillText("★★★★☆",cx,cy+30);
+  }
+  ctx.restore();
+  ctx.strokeStyle="#ffc400";ctx.lineWidth=9;
+  ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.stroke();
+  /* name (shrinks to fit) */
+  var name=data?data.name:"يا مكشّخ";
+  var ns=96;ctx.font="900 "+ns+"px Cairo, Arial";
+  while(ctx.measureText(name).width>880&&ns>40){ns-=4;ctx.font="900 "+ns+"px Cairo, Arial"}
+  ctx.fillStyle="#ffffff";
+  ctx.fillText(name,W/2,712);
+  /* @username */
+  ctx.direction="ltr";ctx.fillStyle="#ffe27a";
+  var handle=data?("@"+data.username):"@mkashkh";
+  var hs=56;ctx.font="900 "+hs+"px Arial";
+  while(ctx.measureText(handle).width>880&&hs>28){hs-=3;ctx.font="900 "+hs+"px Arial"}
+  ctx.fillText(handle,W/2,792);
+  ctx.direction="rtl";
+  /* badge pill: real first-100 badge, else a plain fan line */
+  var badge=data?(data.rank?("★ من أول 100 مكشّخ · #"+data.rank):"مكشّخ دم وذهب ★")
+                :"سجّل واعمل بطاقتك باسمك ★";
+  ctx.font="900 48px Cairo, Arial";
+  var tw=Math.min(920,ctx.measureText(badge).width+96);
+  if(data&&data.rank){
+    var bg=ctx.createLinearGradient(W/2-tw/2,850,W/2+tw/2,930);
+    bg.addColorStop(0,"#ffe066");bg.addColorStop(.55,"#ffc400");bg.addColorStop(1,"#e0a800");
+    ctx.fillStyle=bg;
+  }else{
+    ctx.fillStyle="rgba(122,0,16,.88)";
+  }
+  mkashkhRoundRect(ctx,W/2-tw/2,850,tw,84,42);ctx.fill();
+  ctx.strokeStyle="#fff3b0";ctx.lineWidth=3;
+  mkashkhRoundRect(ctx,W/2-tw/2,850,tw,84,42);ctx.stroke();
+  ctx.fillStyle=(data&&data.rank)?"#241a00":"#ffe27a";
+  ctx.fillText(badge,W/2,906);
+  ctx.fillStyle="#ffe27a";ctx.font="900 56px Cairo, Arial";
+  ctx.fillText("دم وذهب — الطريق إلى النجمة الخامسة",W/2,1064);
+  ctx.fillStyle="#ffffff";ctx.direction="ltr";
+  var link=APP_PUBLIC_URL+"?go=card",ls=36;
+  ctx.font="800 "+ls+"px Arial";
+  while(ctx.measureText(link).width>920&&ls>20){ls-=2;ctx.font="800 "+ls+"px Arial"}
+  ctx.fillText(link,W/2,1148);
+  ctx.direction="rtl";ctx.fillStyle="#ffc400";ctx.font="900 44px Cairo, Arial";
+  ctx.fillText("★★★★☆",W/2,1246);
+}
+function renderFanCard(){
+  var canvas=$("#mkcardCanvas");if(!canvas)return;
+  drawMkashkhCard();
+  var data=mkcardData();
+  var reg=$("#mkcardRegister"),dl=$("#mkcardDownload"),
+      sh=$("#mkcardShare"),status=$("#mkcardStatus");
+  if(reg)reg.hidden=!!data;
+  if(dl)dl.disabled=!data;
+  if(sh)sh.disabled=!data;
+  if(!status)return;
+  if(!data){
+    status.textContent="أنت زائر يا مكشّخ — سجّل حسابك مجانًا لتظهر بطاقتك باسمك واسم مستخدمك، وكن من أول 100 لتحصل الشارة الذهبية.";
+  }else if(data.rank){
+    status.textContent="بطاقتك جاهزة يا "+data.name+" ★ وأنت من أول 100 مكشّخ برقم #"+data.rank+"، وشارتك الذهبية ظاهرة في بطاقتك. حمّلها أو شاركها.";
+  }else if(typeof sbFirst100!=="undefined"&&!sbFirst100.loaded&&!sbFirst100.error){
+    status.textContent="بطاقتك جاهزة يا "+data.name+" ★ نحسب شارة أول 100 الآن، وإن كنت منهم تظهر في بطاقتك. حمّلها أو شاركها.";
+  }else{
+    status.textContent="بطاقتك جاهزة يا "+data.name+" ★ حمّلها أو شاركها صورة واحدة مع المكشّخين.";
+  }
+}
+function fanCardAuthSync(){renderFanCard()}
+function mkcardShareText(){
+  var data=mkcardData();
+  if(data){
+    return "🪪 بطاقة مكشّخ في دم وذهب ★★★★☆ أنا "+data.name+
+      " (@"+data.username+")"+
+      (data.rank?("، من أول 100 مكشّخ برقم #"+data.rank+" ★"):"")+
+      ". اعمل بطاقتك أنت أيضًا من هنا: "+APP_PUBLIC_URL+
+      "?go=card الطريق إلى النجمة الخامسة ★";
+  }
+  return "🪪 بطاقة مكشّخ في دم وذهب ★★★★☆ سجّل واعمل بطاقتك باسمك واسم مستخدمك وشارة أول 100 إن كنت منهم، وحمّلها أو شاركها صورة واحدة. اعمل بطاقتك من هنا: "+
+    APP_PUBLIC_URL+"?go=card الطريق إلى النجمة الخامسة ★";
+}
+function initFanCard(){
+  var canvas=$("#mkcardCanvas");if(!canvas)return;
+  var logo=new Image();
+  logo.onload=function(){mkcardState.logo=logo;drawMkashkhCard()};
+  logo.src="images/logo-official.jpg";
+  renderFanCard();
+  var reg=$("#mkcardRegister");
+  if(reg)reg.addEventListener("click",function(){
+    openAuth("register",
+      "سجّل حسابك لتظهر بطاقتك باسمك واسم مستخدمك، وكن من أول 100 مكشّخ لتحصل الشارة الذهبية.",reg);
+  });
+  var dl=$("#mkcardDownload");
+  if(dl)dl.addEventListener("click",function(){
+    if(!mkcardData())return;
+    drawMkashkhCard();
+    var a=document.createElement("a");
+    a.download="dam-wa-dhahab-card.png";
+    a.href=canvas.toDataURL("image/png");
+    document.body.appendChild(a);a.click();a.remove();
+    toast("حُمّلت بطاقة مكشّخ يا مكشّخ ★");
+  });
+  var sh=$("#mkcardShare");
+  if(sh)sh.addEventListener("click",function(){
+    if(!mkcardData())return;
+    drawMkashkhCard();
+    shareCanvasPng(canvas,"dam-wa-dhahab-card.png",
+      mkcardShareText(),"بطاقة مكشّخ — دم وذهب");
+  });
+  var st=$("#mkcardShareText");
+  if(st)st.addEventListener("click",function(){
+    shareOrCopy(mkcardShareText(),"بطاقة مكشّخ — دم وذهب");
+  });
+}
+
 function deepLinkTarget(go){
   var map={
     news:{nav:"news",selector:"#newsBlock",label:"أخبار الترجي ★"},
@@ -11711,6 +12197,8 @@ function deepLinkTarget(go){
     flash:{nav:"home",selector:"#flashCard",label:"فلاش رادس ★"},
     photo:{nav:"home",selector:"#mkashkhCard",label:"صورة مكشّخ ★"},
     wave:{nav:"home",selector:"#waveCard",label:"موجة المدرجات ★"},
+    newsday:{nav:"news",selector:"#newsDayCard",label:"خبر اليوم ★"},
+    card:{nav:"more",selector:"#mkcardCard",label:"بطاقة مكشّخ ★"},
     firstgoal:{nav:"home",selector:"#firstGoalBox",label:"دقيقة أول هدف ★"},
     home:{nav:"home",selector:"#visitorIntroCard",label:"دم وذهب ★"}
   };
@@ -11722,7 +12210,8 @@ function applyDeepLink(){
   var target=deepLinkTarget(go);
   if(!target)return false;
   var navBtn=$('nav button[data-nav="'+target.nav+'"]');
-  if(navBtn)navBtn.click();
+  if(target.nav==="more"){var sb=$("#settingsTopBtn");if(sb)sb.click()}
+  else if(navBtn)navBtn.click();
   else if(typeof moveNewsBlock==="function")moveNewsBlock(target.nav==="news");
   setTimeout(function(){
     var el=document.querySelector(target.selector);
@@ -11770,6 +12259,8 @@ function initV113(){
   initFlash();
   initWave();
   initMkashkhPhoto();
+  initNewsDay();
+  initFanCard();
   applyDeepLink();
 }
 
@@ -12423,7 +12914,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=145;
+  var DW_APP_VERSION=147;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

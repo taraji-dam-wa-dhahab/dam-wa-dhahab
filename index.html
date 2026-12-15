@@ -1497,6 +1497,38 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
 .watch-opt.selected::after{content:"اختيارك ★";position:absolute;top:9px;inset-inline-end:10px;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#3d0006;border-radius:999px;padding:0 9px;font-size:.72rem;font-family:Cairo}
 .watch-opt[disabled]{opacity:.7;cursor:wait}
 .watch-total{text-align:center;color:#f4e7c3;font-weight:800;margin:12px 0 0}
+.petro-share-row{display:flex;justify-content:center;margin-top:12px}
+.petro-extra{position:relative;overflow:hidden;margin:14px 0 16px;border:2.5px solid var(--gold);border-radius:24px;background:radial-gradient(circle at 88% 0,rgba(255,196,0,.28),transparent 46%),linear-gradient(150deg,var(--red-dark) 0%,var(--coal) 64%);color:var(--on-dark);box-shadow:0 18px 40px rgba(11,11,13,.42),inset 0 -5px 0 var(--red);padding:20px 16px 16px}
+.petro-extra::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.petro-extra h2{font-family:Cairo;font-weight:900;text-align:center;margin:4px 0 6px;font-size:1.4rem;line-height:1.35}
+.petro-extra details{margin-top:6px}
+.petro-extra summary{cursor:pointer;font-family:Cairo;font-weight:900;font-size:1.08rem;text-align:center;color:var(--gold-light);padding:8px 4px;list-style:none}
+.petro-extra summary::-webkit-details-marker{display:none}
+.petro-extra .petro-lead{margin-bottom:10px}
+.petro-rank-list{display:grid;gap:8px;margin-top:12px}
+.petro-rank-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1.5px solid rgba(255,196,0,.5);border-radius:15px;background:rgba(0,0,0,.42);padding:10px 12px;font-weight:800}
+.petro-rank-row .rank-num{color:var(--gold);font-family:Cairo;font-weight:900}
+.petro-rank-row .rank-val{margin-inline-start:auto;color:var(--gold-light);font-weight:900}
+.petro-badge{display:inline-flex;border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-light),var(--gold));color:#3d0006;border-radius:999px;padding:1px 10px;font-family:Cairo;font-weight:900;font-size:.78rem}
+.petro-my-status{text-align:center;font-weight:900;color:var(--gold-light);line-height:1.8;margin:10px 0 0}
+.first100-strip-bar{height:16px;border-radius:99px;border:1.5px solid rgba(255,196,0,.7);background:rgba(0,0,0,.5);overflow:hidden;margin:10px 0}
+.first100-strip-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--red-bright) 0 16px,var(--gold) 16px 32px);transition:width .5s ease}
+.ticket-card{border:2px dashed var(--gold);border-radius:20px;background:linear-gradient(155deg,rgba(200,16,29,.75),rgba(11,11,13,.92) 70%);padding:18px 16px;text-align:center;margin-top:12px}
+.ticket-card .ticket-name{font-family:Cairo;font-weight:900;font-size:1.35rem;color:#fff}
+.ticket-card .ticket-line{color:#f4e7c3;font-weight:800;line-height:1.9}
+.petro-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:13px}
+.petro-actions .btn{flex:1 1 150px}
+.invite-link{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid var(--gold);border-radius:15px;background:rgba(0,0,0,.5);color:#fff;font-weight:800;direction:ltr;text-align:left}
+.motm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.motm-btn{border:1.5px solid rgba(255,196,0,.55);border-radius:15px;background:rgba(0,0,0,.42);color:#fff;padding:10px;font-weight:900;cursor:pointer;text-align:start}
+.motm-btn.selected{border-color:var(--gold);background:linear-gradient(155deg,rgba(200,16,29,.9),rgba(20,9,11,.92));box-shadow:inset 0 0 0 1.5px var(--gold)}
+.motm-btn[disabled]{opacity:.55;cursor:not-allowed}
+.motm-btn .motm-num{display:block;color:var(--gold-light);font-size:.84rem;margin-top:3px}
+.motm-search{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid var(--gold);border-radius:15px;background:rgba(0,0,0,.45);color:#fff;font-weight:700}
+.memory-grid{display:grid;gap:9px;margin-top:12px}
+.memory-item{border:1.5px solid rgba(255,196,0,.5);border-radius:15px;background:rgba(0,0,0,.42);padding:11px 13px;font-weight:800;line-height:1.8}
+.memory-item b{color:var(--gold-light)}
+@media(max-width:480px){.petro-extra{padding:19px 13px 15px}.petro-extra h2{font-size:1.24rem}.motm-grid{grid-template-columns:1fr}}
 @media(max-width:480px){
  .refresh-row{gap:6px}
  .refresh-btn{width:38px;justify-content:center;padding-inline:0}
@@ -1601,7 +1633,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <span class="refresh-status" id="refreshAppStatus" role="status" aria-live="polite">اسحب للأسفل من أعلى الصفحة أو المس تحديث</span>
   </div>
   <div class="top-match-countdown" role="timer" aria-label="العد التنازلي لمباراة الترجي وبيترو أتلتيكو">
-    <span aria-hidden="true">⚽</span><span class="tmc-match">الترجي × بيترو أتلتيكو</span><span aria-hidden="true">⏳</span><span class="tmc-time"><b id="topCdDays">--</b> يوم <span id="topCdClock">--:--:--</span></span>
+    <span aria-hidden="true">⚽</span><span class="tmc-match">الترجي × بيترو أتلتيكو</span><span aria-hidden="true">⏳</span><span class="tmc-time"><b id="topCdDays">--</b> يوم <span id="topCdClock">--:--:--</span></span><span id="topPetroCounts" aria-live="polite">💌 0 رسالة · 📍 0 قالوا وين الفرجة</span>
   </div>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1694,6 +1726,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
       </div>
       <p class="petro-msg" id="petroMessageMsg" role="status" aria-live="polite"></p>
     </div>
+    <div class="petro-share-row"><button class="btn ghost" id="sharePetroWall" type="button">شارك حائط رسائل الترجي ★</button></div>
     <div class="petro-list" id="petroMessageList" aria-live="polite">
       <p class="petro-empty">الحائط يستنى في أول رسالة… سجّل واكتب كلمتك للترجي قبل بيترو ★</p>
     </div>
@@ -1709,7 +1742,88 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
       <button class="watch-opt" type="button" data-watch-choice="other" aria-pressed="false"><span class="watch-emoji" aria-hidden="true">✨</span><span class="watch-label">أخرى</span><span class="watch-num" data-watch-num>0 مكشّخ · 0%</span><span class="watch-bar" aria-hidden="true"><i data-watch-bar></i></span></button>
     </div>
     <p class="watch-total" id="watchTotal" aria-live="polite">لا اختيارات بعد — كن أول مكشّخ يقول وين الفرجة.</p>
+    <div class="petro-share-row"><button class="btn ghost" id="shareWatch" type="button">شارك «وين الفرجة نهار بيترو؟» ★</button></div>
   </section>
+
+  <section class="petro-extra" id="first100Strip" aria-labelledby="first100StripTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="first100StripTitle">عدّاد المدرجات: نحو أول 100 ★</h2>
+    <p class="petro-lead" id="first100StripText" aria-live="polite">نحسب عدد الحسابات الحقيقي الآن…</p>
+    <div class="first100-strip-bar" role="progressbar" aria-label="تقدم نحو أول 100 مكشخ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="first100StripBar"><i id="first100StripFill"></i></div>
+    <p class="petro-my-status" id="first100StripLeft"></p>
+  </section>
+
+  <section class="petro-extra" id="doubleNightCard" aria-labelledby="doubleNightTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="doubleNightTitle">ليلة الترجي المزدوجة ★</h2>
+    <p class="petro-lead">الجمعة 18 ديسمبر 2026: كرة اليد في جمال 18:00، وكرة القدم ضد بيترو أتلتيكو 20:00. تكهّن في المباراتين وخذ شارة «ليلة الترجي المزدوجة».</p>
+    <p class="petro-my-status" id="doubleNightMine" aria-live="polite"></p>
+    <details>
+      <summary>ترتيب ليلة الترجي المزدوجة</summary>
+      <p class="petro-my-status" id="doubleNightSummary"></p>
+      <div class="petro-rank-list" id="doubleNightList"></div>
+    </details>
+  </section>
+
+  <section class="petro-extra" id="petroTicketCard" aria-labelledby="petroTicketTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="petroTicketTitle">تذكرة مكشّخ نهار بيترو ★</h2>
+    <p class="petro-lead">بطاقتك الشخصية لنهار بيترو: اسمك، وين الفرجة، وتكهنك. أكمل اختيارك وتكهنك ثم شاركها مع المكشّخين.</p>
+    <div class="ticket-card" id="petroTicketBody" aria-live="polite"></div>
+    <div class="petro-actions">
+      <button class="btn yellow" id="sharePetroTicket" type="button">شارك تذكرتي ★</button>
+      <button class="btn ghost" id="downloadPetroTicket" type="button">حمّل صورة التذكرة</button>
+    </div>
+  </section>
+
+  <section class="petro-extra" id="inviteCard" aria-labelledby="inviteTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="inviteTitle">مكشّخ يدعو مكشّخ ★</h2>
+    <p class="petro-lead">ادعُ مكشّخًا آخر برابطك الشخصي، وكل تسجيل جديد من رابطك يتحسب لك في ترتيب «سفير المدرجات».</p>
+    <div id="inviteMineBox">
+      <label class="small" for="inviteLink" style="font-weight:900;color:var(--gold-light)">رابط دعوتك الشخصي</label>
+      <input class="invite-link" id="inviteLink" type="text" readonly value="سجّل حسابك ليظهر رابط دعوتك">
+      <div class="petro-actions">
+        <button class="btn yellow" id="copyInviteLink" type="button">انسخ رابط الدعوة</button>
+        <button class="btn ghost" id="shareInvite" type="button">شارك الدعوة ★</button>
+      </div>
+    </div>
+    <details>
+      <summary>ترتيب سفير المدرجات</summary>
+      <div class="petro-rank-list" id="inviteRankList"></div>
+    </details>
+  </section>
+
+  <section class="petro-extra" id="fanLineupCard" aria-labelledby="fanLineupTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="fanLineupTitle">تشكيلة الجمهور ضد بيترو ★</h2>
+    <p class="petro-lead">الأكثر اختيارًا عند المكشّخين في كل مركز، من تشكيلات محفوظة حقيقية. احفظ تشكيلتك من قسم «اختر تشكيلتك المفضلة» ليتحسب صوتك.</p>
+    <p class="petro-my-status" id="fanLineupSummary" aria-live="polite"></p>
+    <details>
+      <summary>تشكيلة الجمهور كاملة</summary>
+      <div class="petro-rank-list" id="fanLineupList"></div>
+    </details>
+  </section>
+
+  <section class="petro-extra" id="motmCard" aria-labelledby="motmTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="motmTitle">رجل المباراة ★</h2>
+    <p class="petro-lead">صوّت للاعب الترجي رجل مباراة بيترو. التصويت يفتح الجمعة 18 ديسمبر 2026 في 22:00 ويُغلق في 23:00 بتوقيت تونس، وتنجم تبدّل صوتك أثناء الفتح.</p>
+    <p class="petro-my-status" id="motmStatus" aria-live="polite"></p>
+    <div id="motmVoteBox">
+      <input class="motm-search" id="motmSearch" type="search" placeholder="ابحث عن لاعب الترجي…" aria-label="بحث في لاعبي الترجي لرجل المباراة" autocomplete="off">
+      <div class="motm-grid" id="motmList"></div>
+    </div>
+    <div class="petro-rank-list" id="motmWinner" aria-live="polite"></div>
+  </section>
+
+  <section class="petro-extra" id="matchMemoryCard" aria-labelledby="matchMemoryTitle">
+    <div class="petro-stars" aria-hidden="true">★★★★☆</div>
+    <h2 id="matchMemoryTitle">ذاكرة الماتش ★</h2>
+    <p class="petro-lead">ليلة بيترو في صفحة واحدة: رسائل الجمهور، وين الفرجة، التكهنات، النتيجة الرسمية، فائز التكهن ورجل المباراة.</p>
+    <div class="memory-grid" id="matchMemoryBody" aria-live="polite"></div>
+  </section>
+
   <div class="switch-row">
     <div style="flex:1">
       <b>شنوّة تبدّل اليوم؟</b>
@@ -3211,7 +3325,7 @@ html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v96</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v97</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -3851,6 +3965,7 @@ function renderFirst100(){
     status.textContent="تبقّى "+left+" مكانًا فقط — سجّل حسابك الآن لتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.";
   }
   if(btn)btn.hidden=!!(typeof account!=="undefined"&&account);
+  if(typeof renderFirst100Strip==="function")renderFirst100Strip();
 }
 function sbLoadProfiles(){
   return sbFetch("/rest/v1/profiles?select=id,display_name,username,city,created_at&order=created_at.asc&limit=10000")
@@ -4146,19 +4261,17 @@ function sbLoadMyPredictions(){
 }
 function sbLoadLeaderboards(){
   var settled=predictionHasSettled();
-  var columns=settled?
-    "user_id,branch,match_id,payload,points,created_at":
-    "user_id,branch,match_id,points,created_at";
+  var columns="user_id,branch,match_id,payload,points,created_at";
   var fetchRows=sbFetch("/rest/v1/predictions?select="+columns+"&limit=10000")
    .catch(function(err){
      /* If payloads are not readable, keep the old points leaderboard
         working instead of breaking the whole screen. */
-     if(!settled)throw err;
      return sbFetch("/rest/v1/predictions?select=user_id,branch,match_id,points,created_at&limit=10000");
    });
   return Promise.all([sbLoadProfiles(),fetchRows]).then(function(res){
     var rows=res[1]||[],now=new Date();
     var weekAgo=new Date(now-7*86400000),monthAgo=new Date(now-30*86400000);
+    petroPredictionRows=rows;
     computePredictionWinners(rows);
     Object.keys(branches).forEach(function(branch){
       ["week","month","season"].forEach(function(period){
@@ -4419,7 +4532,540 @@ function sbLoadSuggestions(){
     renderSuggestions();
     renderPetroMessages();
     renderWatch();
+    if(typeof renderPetroExtras==="function")renderPetroExtras();
   });
+}
+
+
+/* ===== v97: ليلة مزدوجة + أول 100 + تذكرة + دعوات + تشكيلة جمهور
+   + رجل المباراة + ذاكرة الماتش. No new tables:
+   invite referrals in votes category "invite:<inviterUsername>"
+   choice <newUsername>; fan lineup in votes category
+   "lineup:petro-2026-12-18" choice JSON {formation,picks,captain};
+   man of the match in votes category "motm:petro-2026-12-18"
+   choice <player name>; all period "all", upsert per account.
+   Double-night / ticket / memory reuse predictions + petro messages
+   + watch votes. Every count is a real row and starts from zero. */
+var APP_PUBLIC_URL="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/";
+var petroPredictionRows=[];
+var inviteVoteRows=[];
+var fanLineupChoices=[];
+var motmState={counts:{},mine:null,busy:false,total:0};
+var MOTM_OPEN=new Date("2026-12-18T22:00:00+01:00").getTime();
+var MOTM_CLOSE=new Date("2026-12-18T23:00:00+01:00").getTime();
+var WATCH_LABELS={stadium:"🏟️ في الستاد",cafe:"☕ في قهوة",home:"🏠 في الدار",other:"✨ أخرى"};
+function first100Left(total){return Math.max(0,100-(Number(total)||0))}
+function motmWindowState(nowMs){
+  if(nowMs<MOTM_OPEN)return "before";
+  if(nowMs<MOTM_CLOSE)return "open";
+  return "after";
+}
+function inviteRankingFromVotes(rows){
+  var counts={};
+  (rows||[]).forEach(function(v){
+    if(v.period!=="all")return;
+    var cat=String(v.category||"");
+    if(cat.indexOf("invite:")!==0)return;
+    var inviter=cat.slice(7).toLowerCase();
+    if(!inviter||!v.choice)return;
+    if(String(v.choice).toLowerCase()===inviter)return;
+    counts[inviter]=(counts[inviter]||0)+1;
+  });
+  return Object.keys(counts).map(function(u){
+    return {username:u,count:counts[u]};
+  }).sort(function(a,b){
+    return (b.count-a.count)||a.username.localeCompare(b.username)});
+}
+function fanLineupSummaryFromChoices(choices){
+  var valid=(choices||[]).filter(function(c){
+    return c&&typeof formations!=="undefined"&&formations[c.formation]&&
+      Array.isArray(c.picks)&&c.picks.length===11&&c.picks.every(Boolean);
+  });
+  if(!valid.length)return {total:0,formation:null,xi:[]};
+  var formCounts={};
+  valid.forEach(function(c){formCounts[c.formation]=(formCounts[c.formation]||0)+1});
+  var formation=Object.keys(formCounts).sort(function(a,b){
+    return formCounts[b]-formCounts[a]})[0];
+  var same=valid.filter(function(c){return c.formation===formation});
+  var xi=formations[formation].map(function(slot,i){
+    var counts={};
+    same.forEach(function(c){counts[c.picks[i]]=(counts[c.picks[i]]||0)+1});
+    var top=Object.keys(counts).sort(function(a,b){
+      return (counts[b]-counts[a])||a.localeCompare(b)})[0];
+    return {position:slot[0],player:top,count:counts[top],
+            pct:same.length?Math.round(counts[top]*100/same.length):0};
+  });
+  return {total:valid.length,formation:formation,formationCount:same.length,xi:xi};
+}
+function doubleNightSummary(rows,footballResult,handballResult){
+  var byUser={};
+  (rows||[]).forEach(function(r){
+    if(r.match_id!=="football-2026-12-18-petro"&&
+       r.match_id!=="handball-2026-12-18-jemmal")return;
+    if(!byUser[r.user_id])byUser[r.user_id]={user_id:r.user_id,
+      football:null,handball:null,complete:false,points:null,firstAt:""};
+    var e=byUser[r.user_id];
+    if(r.match_id==="football-2026-12-18-petro")e.football=r;
+    else e.handball=r;
+    if(!e.firstAt||String(r.created_at||"")<e.firstAt)
+      e.firstAt=String(r.created_at||"");
+  });
+  var list=Object.keys(byUser).map(function(uid){
+    var e=byUser[uid];
+    e.complete=!!(e.football&&e.handball);
+    if(e.complete&&footballResult&&handballResult&&
+       typeof predictionScore==="function"){
+      var fs=predictionScore("football",e.football.payload,footballResult);
+      var hs=predictionScore("handball",e.handball.payload,handballResult);
+      e.points=(fs?fs.points:0)+(hs?hs.points:0);
+    }
+    return e;
+  });
+  list.sort(function(a,b){
+    if(a.points!==null&&b.points!==null&&a.points!==b.points)
+      return b.points-a.points;
+    if(a.complete!==b.complete)return a.complete?-1:1;
+    return String(a.firstAt).localeCompare(String(b.firstAt));
+  });
+  return {participants:list,
+          completed:list.filter(function(e){return e.complete}).length};
+}
+function shareOrCopy(text,title){
+  if(navigator.share){
+    navigator.share({title:title||"دم وذهب — أخبار الترجي",text:text})
+      .catch(function(){});
+  }else{
+    copyText(text,"نُسخ النص كاملًا مع الرابط — الصقه أين تحب يا مكشّخ");
+  }
+}
+function myPredictionRow(matchId){
+  var found=null;
+  petroPredictionRows.forEach(function(r){
+    if(account&&r.user_id===account.id&&r.match_id===matchId)found=r;
+  });
+  return found;
+}
+function renderTopPetroCounts(){
+  var el=$("#topPetroCounts");
+  if(!el)return;
+  var watchTotal=WATCH_CHOICES.reduce(function(sum,k){
+    return sum+(watchState.counts[k]||0)},0);
+  el.textContent="💌 "+petroMessages.length+" رسالة · 📍 "+
+    watchTotal+" قالوا وين الفرجة";
+}
+function renderFirst100Strip(){
+  var text=$("#first100StripText"),leftEl=$("#first100StripLeft"),
+      fill=$("#first100StripFill"),bar=$("#first100StripBar");
+  if(!text)return;
+  if(sbFirst100.error){
+    text.textContent="تعذّر حساب المسجلين الآن — لا نعرض رقمًا غير مؤكد.";
+    if(leftEl)leftEl.textContent="";
+    return;
+  }
+  if(!sbFirst100.loaded){
+    text.textContent="نحسب عدد الحسابات الحقيقي الآن…";
+    return;
+  }
+  var total=sbFirst100.total,shown=Math.min(total,100),
+      left=first100Left(total);
+  text.textContent=shown+" / 100 مكشّخ مسجّل في دم وذهب ★";
+  if(fill)fill.style.width=shown+"%";
+  if(bar)bar.setAttribute("aria-valuenow",String(shown));
+  if(leftEl)leftEl.textContent=total>=100?
+    "اكتملت أول 100 مكشّخ ★ الشارة الذهبية لأول 100 حساب مسجّل.":
+    "تبقّى "+left+" مكانًا فقط في أول 100 — سجّل وخذ شارتك الذهبية ★";
+}
+function renderDoubleNight(){
+  var mine=$("#doubleNightMine"),summary=$("#doubleNightSummary"),
+      list=$("#doubleNightList");
+  if(!list)return;
+  var fm=predictionMatchById("football-2026-12-18-petro");
+  var hm=predictionMatchById("handball-2026-12-18-jemmal");
+  var data=doubleNightSummary(petroPredictionRows,
+    fm&&fm.result?fm.result:null,hm&&hm.result?hm.result:null);
+  var settled=!!(fm&&fm.result&&hm&&hm.result);
+  if(summary)summary.textContent=data.completed+
+    " مكشّخ أكملوا التكهنين في ليلة الترجي المزدوجة ★"+
+    (settled?" — الترتيب بمجموع نقاط التكهنين.":
+     " — النقاط تُحسب بعد إدخال النتيجتين الرسميتين.");
+  if(mine){
+    if(!account)mine.textContent="سجّل حسابك وتكهّن في اليد والقدم لتدخل ليلة الترجي المزدوجة ★";
+    else{
+      var me=null;
+      data.participants.forEach(function(e){
+        if(e.user_id===account.id)me=e});
+      mine.innerHTML=me&&me.complete?
+        '<span class="petro-badge">★ شارة ليلة الترجي المزدوجة</span> مبروك يا مكشّخ، أكملت التكهنين'+
+        (me.points!==null?" — مجموع نقاطك "+me.points+" نقطة.":"."):
+        (me?"بقي لك تكهن واحد لتكمل ليلة الترجي المزدوجة وتأخذ الشارة ★":
+            "تكهّن في مباراة اليد ومباراة القدم لتأخذ شارة ليلة الترجي المزدوجة ★");
+    }
+  }
+  list.innerHTML=data.participants.length?
+    data.participants.slice(0,10).map(function(e,i){
+      return '<div class="petro-rank-row"><span class="rank-num">'+(i+1)+
+        '</span><span>'+esc(predictionFanName(e.user_id))+
+        sbFirst100BadgeHtml(e.user_id)+'</span>'+
+        (e.complete?'<span class="petro-badge">★ ليلة مزدوجة</span>':
+          '<span>تكهن واحد</span>')+
+        '<span class="rank-val">'+
+        (e.points!==null?e.points+" نقطة":"في الانتظار")+'</span></div>';
+    }).join(""):
+    '<p class="petro-empty">لا مشاركين بعد — كن أول مكشّخ يكمل التكهنين ★</p>';
+}
+function ticketWatchLabel(){
+  return watchState.mine?WATCH_LABELS[watchState.mine]:null;
+}
+function ticketPredictionText(){
+  var row=myPredictionRow("football-2026-12-18-petro");
+  if(row&&row.payload)return predictionPayloadText("football",row.payload);
+  return null;
+}
+function renderPetroTicket(){
+  var body=$("#petroTicketBody");
+  if(!body)return;
+  if(!account){
+    body.innerHTML='<div class="ticket-name">تذكرة مكشّخ ★</div>'+
+      '<p class="ticket-line">سجّل حسابك لتظهر تذكرتك باسمك نهار بيترو.</p>';
+    return;
+  }
+  var rank=sbFirst100Rank(account.id);
+  var watch=ticketWatchLabel(),pred=ticketPredictionText();
+  body.innerHTML='<div class="petro-stars" aria-hidden="true">★★★★☆</div>'+
+    '<div class="ticket-name">'+esc(account.name)+'</div>'+
+    '<p class="ticket-line">@'+esc(account.username)+
+    (rank?' · <span class="petro-badge">★ من أول 100 مكشّخ · #'+rank+'</span>':"")+
+    '<br>الترجي × بيترو أتلتيكو · الجمعة 18 ديسمبر 2026 · 20:00'+
+    '<br>وين الفرجة: <b>'+(watch?esc(watch):"لم تختر بعد — اختر من بطاقة «وين الفرجة»")+'</b>'+
+    '<br>تكهنك: <b>'+(pred?esc(pred):"لم تتكهّن بعد — أكمل تكهنك قبل الانطلاق")+'</b>'+
+    '<br>الطريق إلى النجمة الخامسة ★</p>';
+}
+function petroTicketShareText(){
+  var rank=account?sbFirst100Rank(account.id):null;
+  var watch=ticketWatchLabel(),pred=ticketPredictionText();
+  return "🎟️ تذكرة مكشّخ نهار بيترو ★\n"+
+    (account?account.name+" (@"+account.username+")":"مكشّخ")+
+    (rank?" · من أول 100 مكشّخ #"+rank:"")+
+    "\nالترجي × بيترو أتلتيكو · الجمعة 18 ديسمبر 2026 · 20:00 برادس"+
+    "\nوين الفرجة: "+(watch||"لم أختر بعد")+
+    "\nتكهني: "+(pred||"لم أتكهّن بعد")+
+    "\nدم وذهب — الطريق إلى النجمة الخامسة ★\n"+APP_PUBLIC_URL;
+}
+function downloadPetroTicket(){
+  if(!requireAccount("تحميل صورة تذكرتك",$("#downloadPetroTicket")))return;
+  var canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1350;
+  var ctx=canvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,1080,1350);
+  grad.addColorStop(0,"#7a0010");grad.addColorStop(.55,"#171114");
+  grad.addColorStop(1,"#0b0b0d");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle="#ffc400";ctx.lineWidth=10;
+  ctx.strokeRect(36,36,1008,1278);
+  ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillStyle="#ffc400";ctx.font="900 54px Cairo, Arial";
+  ctx.fillText("★★★★☆",540,150);
+  ctx.fillStyle="#ffffff";ctx.font="900 72px Cairo, Arial";
+  ctx.fillText("تذكرة مكشّخ نهار بيترو",540,260);
+  ctx.fillStyle="#ffe9a8";ctx.font="900 64px Cairo, Arial";
+  ctx.fillText(account.name,540,420);
+  ctx.font="800 44px Cairo, Arial";ctx.fillStyle="#ffffff";
+  var rank=sbFirst100Rank(account.id);
+  var lines=["@"+account.username+(rank?" · من أول 100 مكشّخ #"+rank:""),
+    "الترجي × بيترو أتلتيكو",
+    "الجمعة 18 ديسمبر 2026 · 20:00 برادس",
+    "وين الفرجة: "+(ticketWatchLabel()||"لم أختر بعد"),
+    "تكهني: "+(ticketPredictionText()||"لم أتكهّن بعد"),
+    "الطريق إلى النجمة الخامسة ★","دم وذهب"];
+  lines.forEach(function(line,i){ctx.fillText(line,540,540+i*105)});
+  var a=document.createElement("a");
+  a.download="dam-wa-dhahab-ticket-petro.png";
+  a.href=canvas.toDataURL("image/png");
+  document.body.appendChild(a);a.click();a.remove();
+  toast("حُمّلت صورة تذكرتك يا مكشّخ ★");
+}
+function inviteLinkFor(username){
+  return APP_PUBLIC_URL+"?invite="+encodeURIComponent(username);
+}
+function profileNameByUsername(username){
+  var found=null;
+  Object.keys(sbProfiles).forEach(function(uid){
+    var pr=sbProfiles[uid];
+    if(pr&&String(pr.username||"").toLowerCase()===username)found=pr;
+  });
+  return found?(found.display_name+" (@"+found.username+")"):"@"+username;
+}
+function renderInvite(){
+  var input=$("#inviteLink"),list=$("#inviteRankList");
+  if(input)input.value=account?inviteLinkFor(account.username):
+    "سجّل حسابك ليظهر رابط دعوتك";
+  if(!list)return;
+  var ranking=inviteRankingFromVotes(inviteVoteRows);
+  list.innerHTML=ranking.length?ranking.slice(0,10).map(function(e,i){
+    return '<div class="petro-rank-row"><span class="rank-num">'+(i+1)+
+      '</span><span>'+esc(profileNameByUsername(e.username))+'</span>'+
+      (i===0?'<span class="petro-badge">★ سفير المدرجات</span>':"")+
+      '<span class="rank-val">'+e.count+' مكشّخ جديد</span></div>';
+  }).join(""):
+    '<p class="petro-empty">لا دعوات مسجلة بعد — كن أول سفير للمدرجات ★</p>';
+}
+function captureInviteFromUrl(){
+  try{
+    var invite=new URLSearchParams(window.location.search).get("invite");
+    if(invite&&/^[A-Za-z0-9_.-]{3,30}$/.test(invite))
+      localStorage.setItem("dw-invite",invite);
+  }catch(e){}
+}
+function recordInviteAfterRegister(newUsername){
+  var inviter=null;
+  try{inviter=localStorage.getItem("dw-invite")}catch(e){}
+  if(!inviter||!account)return Promise.resolve();
+  if(inviter.toLowerCase()===String(newUsername).toLowerCase()){
+    try{localStorage.removeItem("dw-invite")}catch(e){}
+    return Promise.resolve();
+  }
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,
+            category:"invite:"+inviter.toLowerCase(),
+            choice:newUsername,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  }).then(function(){
+    try{localStorage.removeItem("dw-invite")}catch(e){}
+    toast("تسجّلت بدعوة @"+inviter+" — مرحبًا بيك في المدرجات ★");
+    return sbLoadPetroExtras().catch(function(){});
+  }).catch(function(){/* registration itself already succeeded */});
+}
+function renderFanLineup(){
+  var summary=$("#fanLineupSummary"),list=$("#fanLineupList");
+  if(!list)return;
+  var data=fanLineupSummaryFromChoices(fanLineupChoices);
+  if(summary)summary.textContent=data.total?
+    data.total+" مكشّخ حفظوا تشكيلاتهم — الخطة الأكثر اختيارًا "+
+    data.formation+" ("+data.formationCount+" تشكيلة) ★":
+    "0 تشكيلة محفوظة بعد — احفظ تشكيلتك وكن أول صوت في تشكيلة الجمهور ★";
+  list.innerHTML=data.xi.length?data.xi.map(function(row){
+    return '<div class="petro-rank-row"><span>'+esc(row.position)+
+      '</span><span><b>'+esc(row.player)+'</b></span>'+
+      '<span class="rank-val">'+row.count+' صوت · '+row.pct+'%</span></div>';
+  }).join(""):
+    '<p class="petro-empty">تشكيلة الجمهور تستنى في أول تشكيلة محفوظة ★</p>';
+}
+function saveFanLineupVote(){
+  if(!account||pickedCount()<11||!lineup.captain)return;
+  var choice=JSON.stringify({formation:lineup.formation,
+    picks:lineup.picks.slice(),captain:lineup.captain});
+  sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:"lineup:petro-2026-12-18",
+            choice:choice,period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  }).then(function(){
+    return sbLoadPetroExtras().catch(function(){});
+  }).catch(function(){
+    toast("حُفظت تشكيلتك في حسابك، وتعذّر إضافتها لتشكيلة الجمهور الآن.");
+  });
+}
+function motmPlayers(){
+  var out=[];
+  scorerGroups.slice(0,4).forEach(function(g){
+    g[1].forEach(function(n){out.push(n)});
+  });
+  return out;
+}
+function motmWinnerEntries(){
+  var max=0;
+  Object.keys(motmState.counts).forEach(function(n){
+    max=Math.max(max,motmState.counts[n])});
+  if(!max)return {max:0,names:[]};
+  return {max:max,names:Object.keys(motmState.counts).filter(function(n){
+    return motmState.counts[n]===max})};
+}
+function renderMotm(){
+  var status=$("#motmStatus"),box=$("#motmVoteBox"),
+      list=$("#motmList"),winner=$("#motmWinner");
+  if(!status||!list)return;
+  var state=motmWindowState(Date.now());
+  if(state==="before"){
+    status.textContent="🔒 التصويت مقفل الآن — يفتح الجمعة 18 ديسمبر 2026 في 22:00 بتوقيت تونس.";
+  }else if(state==="open"){
+    status.textContent="🟢 التصويت مفتوح حتى 23:00 — "+
+      motmState.total+" صوتًا حتى الآن"+
+      (motmState.mine?" · صوتك: "+motmState.mine+" (تنجم تبدّلو)":"");
+  }else{
+    status.textContent="🏁 أُغلق التصويت في 23:00 — "+motmState.total+" صوتًا.";
+  }
+  if(box)box.hidden=state==="after";
+  var q=normAr(($("#motmSearch")||{}).value||"");
+  list.innerHTML=motmPlayers().filter(function(n){
+    return !q||normAr(n).indexOf(q)>-1;
+  }).map(function(n){
+    var count=motmState.counts[n]||0;
+    var pct=motmState.total?Math.round(count*100/motmState.total):0;
+    return '<button type="button" class="motm-btn'+
+      (motmState.mine===n?" selected":"")+'" data-motm-player="'+esc(n)+
+      '" aria-pressed="'+String(motmState.mine===n)+'"'+
+      ((state!=="open"||motmState.busy)?" disabled":"")+'>'+esc(n)+
+      '<span class="motm-num">'+count+' صوت · '+pct+'%</span></button>';
+  }).join("")||'<p class="petro-empty">لا لاعب يطابق بحثك.</p>';
+  if(winner){
+    if(state!=="after"){winner.innerHTML=""}
+    else{
+      var w=motmWinnerEntries();
+      winner.innerHTML=w.names.length?
+        '<div class="petro-rank-row"><span>🏆 رجل المباراة</span><span><b>'+
+        esc(w.names.join(" · "))+'</b></span><span class="rank-val">'+
+        w.max+' صوت</span></div>':
+        '<p class="petro-empty">أُغلق التصويت دون أصوات — لا رجل مباراة هذه الليلة.</p>';
+    }
+  }
+}
+function renderMatchMemory(){
+  var body=$("#matchMemoryBody");
+  if(!body)return;
+  var top=petroSortMessages(petroMessages).slice(0,3);
+  var watchTotal=WATCH_CHOICES.reduce(function(sum,k){
+    return sum+(watchState.counts[k]||0)},0);
+  var watchText=WATCH_CHOICES.map(function(k){
+    return WATCH_LABELS[k]+" "+(watchState.counts[k]||0)+
+      " ("+watchPercent(watchState.counts[k]||0,watchTotal)+"%)";
+  }).join(" · ");
+  var footballPreds=petroPredictionRows.filter(function(r){
+    return r.match_id==="football-2026-12-18-petro"}).length;
+  var fm=predictionMatchById("football-2026-12-18-petro");
+  var resultText=fm&&fm.result?predictionResultText("football",fm.result):
+    "النتيجة الرسمية لم تُدخل بعد — تظهر هنا فور تأكدها.";
+  var win=predictionWinners.football;
+  var winnerText=win&&win.entries&&win.entries.length?
+    "🏆 "+win.entries.map(function(e){return e.name}).join(" · ")+
+    " ("+win.maxPoints+" نقطة)":
+    (fm&&fm.result?"لا فائز بتكهن صحيح هذه المباراة.":
+     "فائز التكهن يظهر تلقائيًا بعد النتيجة الرسمية.");
+  var motmText;
+  if(motmWindowState(Date.now())!=="after")
+    motmText="رجل المباراة يُعلن بعد إغلاق التصويت في 23:00.";
+  else{
+    var w=motmWinnerEntries();
+    motmText=w.names.length?"🏆 "+w.names.join(" · ")+" ("+w.max+" صوت)":
+      "لا رجل مباراة — أُغلق التصويت دون أصوات.";
+  }
+  body.innerHTML=
+    '<div class="memory-item"><b>💌 رسائل الجمهور:</b> '+
+    (top.length?top.map(function(m){
+      return "«"+esc(m.text)+"» — "+esc(m.by)+" ❤️ "+m.hearts;
+    }).join("<br>"):"لا رسائل بعد.")+'</div>'+
+    '<div class="memory-item"><b>📍 وين الفرجة:</b> '+esc(watchText)+
+    ' · المجموع '+watchTotal+'</div>'+
+    '<div class="memory-item"><b>🎯 التكهنات:</b> '+footballPreds+
+    ' تكهنًا لمباراة بيترو</div>'+
+    '<div class="memory-item"><b>⚽ النتيجة:</b> '+esc(resultText)+'</div>'+
+    '<div class="memory-item"><b>🏆 فائز التكهن:</b> '+esc(winnerText)+'</div>'+
+    '<div class="memory-item"><b>⭐ رجل المباراة:</b> '+esc(motmText)+'</div>';
+}
+function renderPetroExtras(){
+  renderTopPetroCounts();
+  renderFirst100Strip();
+  renderDoubleNight();
+  renderPetroTicket();
+  renderInvite();
+  renderFanLineup();
+  renderMotm();
+  renderMatchMemory();
+}
+function petroExtrasAuthSync(){
+  if(!account)motmState.mine=null;
+  renderPetroExtras();
+}
+function sbLoadPetroExtras(){
+  return Promise.all([
+    sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=like.invite:*&limit=10000")
+      .catch(function(){return []}),
+    sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=eq.lineup:petro-2026-12-18&limit=10000")
+      .catch(function(){return []}),
+    sbFetch("/rest/v1/votes?select=user_id,category,choice,period&category=eq.motm:petro-2026-12-18&limit=10000")
+      .catch(function(){return []}),
+    sbFetch("/rest/v1/predictions?select=user_id,branch,match_id,payload,points,created_at&match_id=in.(football-2026-12-18-petro,handball-2026-12-18-jemmal)&limit=10000")
+      .catch(function(){return null})
+  ]).then(function(res){
+    inviteVoteRows=res[0]||[];
+    fanLineupChoices=(res[1]||[]).filter(function(v){
+      return v.period==="all"}).map(function(v){
+        try{return JSON.parse(v.choice)}catch(e){return null}
+      }).filter(Boolean);
+    motmState.counts={};motmState.mine=null;motmState.total=0;
+    var players=motmPlayers();
+    (res[2]||[]).forEach(function(v){
+      if(v.period!=="all"||players.indexOf(v.choice)<0)return;
+      motmState.counts[v.choice]=(motmState.counts[v.choice]||0)+1;
+      motmState.total++;
+      if(account&&v.user_id===account.id)motmState.mine=v.choice;
+    });
+    if(res[3])petroPredictionRows=res[3];
+    renderPetroExtras();
+  });
+}
+function initPetroExtras(){
+  captureInviteFromUrl();
+  var shareWall=$("#sharePetroWall");
+  if(shareWall)shareWall.addEventListener("click",function(){
+    shareOrCopy("💌 رسالتي للترجي قبل بيترو ★\nاكتب رسالتك القصيرة للترجي قبل موعد بيترو أتلتيكو نهار الجمعة في رادس، وخلي المكشّخين يعملولها قلوب. أكثر رسالة قلوب تتصدّر الحائط.\nدم وذهب — الطريق إلى النجمة الخامسة ★\n"+APP_PUBLIC_URL,
+      "رسالتي للترجي قبل بيترو — دم وذهب");
+  });
+  var shareWatch=$("#shareWatch");
+  if(shareWatch)shareWatch.addEventListener("click",function(){
+    shareOrCopy("📍 وين الفرجة نهار بيترو؟ ★\nالترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس. في الستاد، في قهوة، في الدار، ولا أخرى؟ قول وين باش تتفرّج يا مكشّخ.\nدم وذهب — الطريق إلى النجمة الخامسة ★\n"+APP_PUBLIC_URL,
+      "وين الفرجة نهار بيترو؟ — دم وذهب");
+  });
+  var shareTicket=$("#sharePetroTicket");
+  if(shareTicket)shareTicket.addEventListener("click",function(){
+    if(!requireAccount("مشاركة تذكرتك",shareTicket))return;
+    shareOrCopy(petroTicketShareText(),"تذكرة مكشّخ نهار بيترو — دم وذهب");
+  });
+  var downloadTicket=$("#downloadPetroTicket");
+  if(downloadTicket)downloadTicket.addEventListener("click",downloadPetroTicket);
+  var copyInvite=$("#copyInviteLink");
+  if(copyInvite)copyInvite.addEventListener("click",function(){
+    if(!requireAccount("نسخ رابط دعوتك",copyInvite))return;
+    copyText(inviteLinkFor(account.username),
+      "نُسخ رابط دعوتك — ابعثو لمكشّخ آخر يا سفير المدرجات ★");
+  });
+  var shareInvite=$("#shareInvite");
+  if(shareInvite)shareInvite.addEventListener("click",function(){
+    if(!requireAccount("مشاركة دعوتك",shareInvite))return;
+    shareOrCopy("★ مكشّخ يدعو مكشّخ ★\nأنا "+account.name+" (@"+account.username+") ندعوك لتطبيق دم وذهب: أخبار الترجي، نشرة صوتية، تكهن وتصويت قبل بيترو. سجّل من رابطي وكن من أول 100 مكشّخ.\nالطريق إلى النجمة الخامسة ★\n"+inviteLinkFor(account.username),
+      "مكشّخ يدعو مكشّخ — دم وذهب");
+  });
+  var motmSearch=$("#motmSearch");
+  if(motmSearch)motmSearch.addEventListener("input",renderMotm);
+  var motmList=$("#motmList");
+  if(motmList)motmList.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-motm-player]"):null;
+    if(!btn||btn.disabled||motmState.busy)return;
+    if(motmWindowState(Date.now())!=="open"){
+      toast("تصويت رجل المباراة يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس");
+      renderMotm();return;
+    }
+    if(!requireAccount("التصويت لرجل المباراة",btn))return;
+    var player=btn.dataset.motmPlayer;
+    if(motmState.mine===player)return;
+    motmState.busy=true;renderMotm();
+    sbEnsureFresh().then(function(){
+      return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+        method:"POST",
+        body:{user_id:account.id,category:"motm:petro-2026-12-18",
+              choice:player,period:"all"},
+        prefer:"resolution=merge-duplicates,return=representation"});
+    }).then(function(){
+      toast("صوّتَّ لـ"+player+" رجلًا للمباراة ★");
+      return sbLoadPetroExtras().catch(function(){});
+    }).catch(function(err){
+      toast(sbArabicError(err,"تعذّر تسجيل صوتك — حاول مجددًا."));
+    }).then(function(){motmState.busy=false;renderMotm()});
+  });
+  setInterval(renderMotm,30000);
+  renderPetroExtras();
 }
 
 /* news rating: audience stars on every news card, one rating per
@@ -4518,7 +5164,7 @@ function initNewsRatings(){
   renderNewsRatings();
 }
 function sbLoadPublicData(){
-  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings()])
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras()])
    .then(function(results){
      var failed=results.some(function(r){return r.status==="rejected"});
      if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
@@ -4526,7 +5172,8 @@ function sbLoadPublicData(){
 }
 function sbLoadUserData(){
   return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
-    sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings()]);
+    sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),
+    sbLoadPetroExtras()]);
 }
 
 /* ===== owner-only statistics =====
@@ -5101,6 +5748,7 @@ function updateAuthUI(){
   if(typeof lineupAuthSync==="function")lineupAuthSync();
   if(typeof syncOwnerStats==="function")syncOwnerStats();
   if(typeof petroAuthSync==="function")petroAuthSync();
+  if(typeof petroExtrasAuthSync==="function")petroExtrasAuthSync();
 }
 $("#openRegister").addEventListener("click",function(){openAuth("register","",this)});
 var first100Btn=$("#first100Register");
@@ -5670,6 +6318,7 @@ $("#registerForm").addEventListener("submit",function(e){
        });
    })
    .then(function(){return sbAfterLogin({name:name,username:username,city:city})})
+   .then(function(){return recordInviteAfterRegister(username)})
    .then(function(){
      $("#regPassword").value="";
      closeAuth();
@@ -6278,12 +6927,14 @@ $("#saveLineup").addEventListener("click",function(){
   if(!requireAccount("حفظ التشكيلة",this))return;
   if(!lineupComplete(this,"الحفظ"))return;
   lineup.saved=true;renderLineupPreview();
+  if(typeof saveFanLineupVote==="function")saveFanLineupVote();
   toast("حُفظت تشكيلتك باسم "+account.name+" — بالتوفيق يا مكشّخ");
 });
 $("#shareLineup").addEventListener("click",function(){
   if(!requireAccount("مشاركة بطاقة التشكيلة",this))return;
   if(!lineupComplete(this,"المشاركة"))return;
   lineup.saved=true;renderLineupPreview();
+  if(typeof saveFanLineupVote==="function")saveFanLineupVote();
   var lines=lineupLines();
   copyText("تشكيلتي المفضلة للترجي — "+account.name+" (@"+account.username+") · الخطة "+lineup.formation+
     " · القائد: "+lineup.captain+"\n"+
@@ -6295,6 +6946,7 @@ function nominateLineup(key,label,btn){
   if(!requireAccount("ترشيح التشكيلة ل"+label,btn))return;
   if(!lineupComplete(btn,"الترشيح"))return;
   lineup.saved=true;renderLineupPreview();
+  if(typeof saveFanLineupVote==="function")saveFanLineupVote();
   var text="تشكيلة "+esc(account.name)+" (@"+esc(account.username)+") — "+lineup.formation+
     " · القائد: "+esc(lineup.captain);
   var opts=voteData[key].opts,at=-1;
@@ -6842,6 +7494,7 @@ $("#submitSuggestion").addEventListener("click",function(){
 });
 renderSuggestions();
 initPetroFeatures();
+initPetroExtras();
 
 initNewsRatings();
 
@@ -7296,7 +7949,7 @@ function dwSetRefreshState(state,message){
 }
 function dwRefreshLiveData(){
   var tasks=[sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),
-    sbLoadNewsRatings(),sbLoadProfiles()];
+    sbLoadNewsRatings(),sbLoadProfiles(),sbLoadPetroExtras()];
   if(account)tasks.push(sbLoadMyPredictions());
   if(isOwnerAccount()){
     var stats=syncOwnerStats();

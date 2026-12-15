@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=123">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=124">
 <title>دم وذهب — تطبيق الترجي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1793,6 +1793,27 @@ html:not([data-theme="historic"]) #screen-home h2,html:not([data-theme="historic
 html:not([data-theme="historic"]) #screen-home .petro-lead,html:not([data-theme="historic"]) #screen-home .memory-day-body,
 html:not([data-theme="historic"]) #screen-home .guest-register-lead,html:not([data-theme="historic"]) #screen-home .academy-lead,
 html:not([data-theme="historic"]) #screen-home .first100-lead{text-shadow:0 1px 9px rgba(0,0,0,.75)}
+
+/* v124: owner asked stronger wallpaper light, NOT transparency-dependent.
+   Image itself brightened; shade minimal; cards opaque enough for text;
+   lion shows strongly in gaps/header/around cards. Historic untouched. */
+html:not([data-theme="historic"]) #dwAppBg img{filter:brightness(1.22) saturate(1.18) contrast(1.05)}
+html:not([data-theme="historic"]) #dwAppBg .dw-app-bg-shade{background:linear-gradient(180deg,rgba(5,3,4,.04),rgba(5,3,4,.12) 55%,rgba(5,3,4,.26))}
+html:not([data-theme="historic"]) header{background:rgba(8,8,10,.72)}
+html:not([data-theme="historic"]) #screen-home .card{background:rgba(14,13,17,.82)}
+html:not([data-theme="historic"]) #screen-home .home-main-title,
+html:not([data-theme="historic"]) #screen-home .visitor-intro,
+html:not([data-theme="historic"]) #screen-home .memory-day-card,
+html:not([data-theme="historic"]) #screen-home .next-match,
+html:not([data-theme="historic"]) #screen-home .branches-head,
+html:not([data-theme="historic"]) #screen-home .guest-register-card,
+html:not([data-theme="historic"]) #screen-home .academy-card,
+html:not([data-theme="historic"]) #screen-home .first100-card,
+html:not([data-theme="historic"]) #screen-home .petro-extra,
+html:not([data-theme="historic"]) #screen-home .dynamic,
+html:not([data-theme="historic"]) #screen-home .predict{background:radial-gradient(circle at 88% 0,rgba(255,196,0,.22),transparent 44%),linear-gradient(150deg,rgba(96,8,16,.84),rgba(10,10,13,.88) 72%)}
+html:not([data-theme="historic"]) #screen-home h2,html:not([data-theme="historic"]) #screen-home h3,
+html:not([data-theme="historic"]) #screen-home p,html:not([data-theme="historic"]) #screen-home li{text-shadow:0 1px 8px rgba(0,0,0,.8)}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
@@ -1804,7 +1825,7 @@ html:not([data-theme="historic"]) #screen-home .first100-lead{text-shadow:0 1px 
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=123" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=124" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -3894,7 +3915,7 @@ html:not([data-theme="historic"]) #screen-home .first100-lead{text-shadow:0 1px 
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v123</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v124</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>

@@ -1935,6 +1935,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
         <button class="btn ghost" type="button" data-live-admin="finish">🏁 نهاية المباراة</button>
         <button class="btn ghost" type="button" data-live-admin="reset">تصفير اللوحة</button>
       </div>
+      <div class="live-board" id="liveAdminPreview" aria-live="polite"></div>
       <p class="petro-my-status" id="liveAdminStatus" aria-live="polite"></p>
     </div>
     <div class="md-nav">
@@ -3808,7 +3809,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v115</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v116</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -8715,17 +8716,27 @@ var LIVE_CFG={
 var liveState={football:null,handball:null,volleyball:null};
 var liveSeen={};
 try{liveSeen=JSON.parse(localStorage.getItem("dw-live-seen")||"{}")}catch(e){}
-function liveElapsed(st){
+/* v116: a forgotten test state must never look like a real match.
+   Clock caps are the natural outer limit per branch (football
+   90+stoppage, handball 60+extra time, volleyball long five sets);
+   the displayed clock and event minute never pass them. */
+var LIVE_CLOCK_CAP={football:110*60,handball:75*60,volleyball:240*60};
+var LIVE_STALE_MS=6*60*60*1000;
+function liveElapsed(st,branch){
   if(!st)return 0;
   var base=st.elapsedBase||0;
   if(st.running&&st.startedAt)base+=Math.floor((Date.now()-st.startedAt)/1000);
-  return Math.max(0,base);
+  base=Math.max(0,base);
+  var cap=LIVE_CLOCK_CAP[branch];
+  return cap?Math.min(base,cap):base;
 }
-function liveClockText(st){
-  var sec=liveElapsed(st),m=Math.floor(sec/60),s=sec%60;
+function liveClockText(st,branch){
+  var sec=liveElapsed(st,branch),m=Math.floor(sec/60),s=sec%60;
   return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
 }
-function liveMinute(st){return Math.floor(liveElapsed(st)/60)+1}
+function liveMinute(st,branch){
+  return Math.floor(liveElapsed(st,branch)/60)+1;
+}
 function liveScoreText(branch,st){
   var cfg=LIVE_CFG[branch];
   if(!st)return cfg.home+" × "+cfg.away;
@@ -8742,32 +8753,76 @@ function liveStatusText(branch,st){
   return "🔴 مباشرة — "+(branch==="volleyball"?"الشوط ":"الشوط ")+(st.period||1);
 }
 var LIVE_MATCH_DAYS={football:"2026-12-18",handball:"2026-12-18",volleyball:null};
+function liveStateAnchor(st){
+  if(!st)return 0;
+  var ts=[st.startedAt,st.updatedAt];
+  if(st.events&&st.events.length)ts.push(st.events[st.events.length-1].ts);
+  ts=ts.map(Number).filter(function(t){return t>0});
+  return ts.length?Math.max.apply(null,ts):0;
+}
+/* Age-stale: started/updated over 6 hours ago, or a non-before state
+   with no timestamp at all. Such a state is a forgotten test, never
+   a match still being played. */
+function liveStateAgeStale(st){
+  if(!st||st.status==="before")return false;
+  var anchor=liveStateAnchor(st),now=Date.now();
+  if(!anchor)return true;
+  if(st.startedAt&&now-Number(st.startedAt)>LIVE_STALE_MS)return true;
+  return now-anchor>LIVE_STALE_MS;
+}
+/* The only state the public (and the owner outside his desk) may see:
+   on the match day itself, written on that same Tunis day, and not
+   age-stale. Volleyball has no fixed day yet, so its state must be
+   from today. Anything else is ignored, however it got into Supabase. */
+function livePublicState(branch){
+  var st=liveState[branch];
+  if(!st||liveStateAgeStale(st))return null;
+  var day=LIVE_MATCH_DAYS[branch],anchor=liveStateAnchor(st);
+  if(day){
+    if(sbDayKey()!==day)return null;
+    if(anchor&&sbDayKey(new Date(anchor))!==day)return null;
+    return st;
+  }
+  if(!anchor||sbDayKey(new Date(anchor))!==sbDayKey())return null;
+  return (st.status==="live"||st.status==="halftime"||
+    st.status==="finished")?st:null;
+}
 function liveIsMatchDay(branch){
   var day=LIVE_MATCH_DAYS[branch];
   if(day)return sbDayKey()===day;
-  var st=liveState[branch];
-  return !!(st&&(st.status==="live"||st.status==="halftime"||st.status==="finished"));
+  return !!livePublicState(branch);
+}
+function liveBoardHtml(branch,st){
+  var events=(st&&st.events?st.events.slice().reverse():[]);
+  return '<div class="live-kicker">'+LIVE_CFG[branch].icon+
+    ' المباراة مباشرة ★★★★★</div>'+
+    '<div class="live-score">'+esc(liveScoreText(branch,st))+'</div>'+
+    '<div class="live-clock'+(st&&!st.running&&st.status==="live"?" paused":"")+'">'+
+    (st&&st.status!=="before"?liveClockText(st,branch):"--:--")+'</div>'+
+    '<div>'+esc(liveStatusText(branch,st))+'</div>'+
+    (events.length?'<ul class="live-events">'+events.map(function(ev){
+      return "<li>"+esc(ev.text)+"</li>"}).join("")+"</ul>":"");
 }
 function renderLiveBoards(){
   Object.keys(LIVE_CFG).forEach(function(branch){
-    var st=liveState[branch];
-    var visible=liveIsMatchDay(branch)||isOwnerAccount();
+    /* v116: match day only, for everyone including the owner. The
+       owner's only out-of-day view is the preview inside his desk. */
+    var visible=liveIsMatchDay(branch);
+    var st=visible?livePublicState(branch):null;
     $$('[data-live-board="'+branch+'"]').forEach(function(box){
       box.style.display=visible?"":"none";
-      if(!visible)return;
-      var events=(st&&st.events?st.events.slice().reverse():[]);
-      box.innerHTML='<div class="live-kicker">'+LIVE_CFG[branch].icon+
-        ' المباراة مباشرة ★★★★★</div>'+
-        '<div class="live-score">'+esc(liveScoreText(branch,st))+'</div>'+
-        '<div class="live-clock'+(st&&!st.running&&st.status==="live"?" paused":"")+'">'+
-        (st&&st.status!=="before"?liveClockText(st):"--:--")+'</div>'+
-        '<div>'+esc(liveStatusText(branch,st))+'</div>'+
-        (events.length?'<ul class="live-events">'+events.map(function(ev){
-          return "<li>"+esc(ev.text)+"</li>"}).join("")+"</ul>":"");
+      box.innerHTML=visible?liveBoardHtml(branch,st):"";
     });
   });
   var admin=$("#liveAdmin");
   if(admin)admin.hidden=!isOwnerAccount();
+  var preview=$("#liveAdminPreview"),sel=$("#liveAdminBranch");
+  if(preview&&sel&&isOwnerAccount()){
+    var branch=sel.value,raw=liveState[branch];
+    preview.innerHTML=liveBoardHtml(branch,raw)+
+      (raw&&!livePublicState(branch)?
+        '<div>حالة خارج يوم المباراة أو قديمة — لا تظهر للعموم</div>':"");
+  }
 }
 function liveNotify(title,body){
   toast(body);
@@ -8815,7 +8870,7 @@ function loadLiveStates(){
        });
      });
      Object.keys(LIVE_CFG).forEach(function(branch){
-       liveHandleNewEvents(branch,liveState[branch])});
+       liveHandleNewEvents(branch,livePublicState(branch))});
      renderLiveBoards();
    }).catch(function(){renderLiveBoards()});
 }
@@ -8841,20 +8896,25 @@ function liveAdminAction(action){
   var player=($("#liveAdminPlayer").value||"").trim();
   var status=$("#liveAdminStatus");
   var st=liveState[branch]||liveDefaultState();
-  var cfg=LIVE_CFG[branch],min=liveMinute(st),text="";
+  if(liveStateAgeStale(st))st=liveDefaultState();
+  var cfg=LIVE_CFG[branch],min=liveMinute(st,branch),text="";
   function ev(type,t){st.events.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
     type:type,text:t,ts:Date.now(),minute:min});text=t;
     if((type==="goal-taraji"||type==="goal-opp")&&branch==="football"&&
        !st.firstGoalMinute)st.firstGoalMinute=min;}
   if(action==="reset"){st=liveDefaultState();ev("info","صُفّرت اللوحة الحية");}
-  else if(action==="start"){st.status="live";st.running=true;st.startedAt=Date.now();
+  else if(action==="start"){
+    if(st.status==="before"||st.status==="finished"||
+       liveElapsed(st,branch)>=(LIVE_CLOCK_CAP[branch]||0))
+      st=liveDefaultState();
+    st.status="live";st.running=true;st.startedAt=Date.now();
     ev("start","▶️ انطلقت المباراة: "+cfg.home+" × "+cfg.away);}
-  else if(action==="pause"){st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;
+  else if(action==="pause"){st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;
     ev("timeout","⏸️ وقت مستقطع في الدقيقة "+min+" — الساعة واقفة · "+liveScoreText(branch,st));}
   else if(action==="resume"){st.status="live";st.running=true;st.startedAt=Date.now();
     ev("resume","▶️ استُؤنف اللعب في الدقيقة "+min+" · "+liveScoreText(branch,st));}
   else if(action==="period2"){
-    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="halftime";
+    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="halftime";
     ev("halftime",(branch==="volleyball"?"🏐 نهاية الشوط "+(st.period||1):"⏸️ نهاية الشوط "+(st.period||1))+
       " — النتيجة: "+liveScoreText(branch,st));
     st.period=(st.period||1)+1;
@@ -8883,10 +8943,10 @@ function liveAdminAction(action){
     else if((st.pointsAway||0)>(st.pointsHome||0))st.setsAway=(st.setsAway||0)+1;
     ev("set-end","🏐 نهاية الشوط "+(st.period||1)+" — النتيجة: "+liveScoreText(branch,st));
     st.period=(st.period||1)+1;st.pointsHome=0;st.pointsAway=0;
-    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="halftime";
+    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="halftime";
   }
   else if(action==="finish"){
-    st.elapsedBase=liveElapsed(st);st.running=false;st.startedAt=null;st.status="finished";
+    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="finished";
     ev("fulltime","🏁 نهاية المباراة — النتيجة النهائية: "+liveScoreText(branch,st));
   }
   if(status)status.textContent="جارٍ إرسال الحدث لكل المتابعين...";
@@ -8904,6 +8964,8 @@ function initLiveBoards(){
   $$("[data-live-admin]").forEach(function(btn){
     btn.addEventListener("click",function(){liveAdminAction(btn.dataset.liveAdmin)});
   });
+  var liveSel=$("#liveAdminBranch");
+  if(liveSel)liveSel.addEventListener("change",renderLiveBoards);
   renderLiveBoards();
   loadLiveStates();
   setInterval(loadLiveStates,15000);
@@ -9429,7 +9491,8 @@ function crowdProfileName(uid){
 function firstGoalActual(){
   if(FIRST_GOAL_ACTUAL!==null&&FIRST_GOAL_ACTUAL!==undefined)
     return FIRST_GOAL_ACTUAL;
-  var st=liveState&&liveState.football;
+  var st=(typeof livePublicState==="function")?
+    livePublicState("football"):null;
   if(st&&st.firstGoalMinute)return Number(st.firstGoalMinute);
   if(st&&st.status==="finished"&&
      !(st.scoreHome||0)&&!(st.scoreAway||0))return "none";

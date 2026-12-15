@@ -742,7 +742,7 @@ html[data-theme="historic"] .songs-ident-text small{color:#eafff1}
 .songs-player-note{margin-top:12px!important;padding:10px 12px;border:1.5px solid var(--gold);border-radius:13px;background:rgba(0,0,0,.38);color:#fff!important;line-height:1.65}
 .radio-big-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:2px solid var(--gold);border-radius:999px;padding:15px 18px;background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;font:inherit;font-weight:900;font-size:1.08rem;cursor:pointer;min-height:56px;box-shadow:0 10px 24px rgba(92,7,16,.35)}
 .radio-big-btn:active{transform:scale(.98)}
-#homeNashra{scroll-margin-top:96px}
+#homeNashra,#nashraTextDetails{scroll-margin-top:96px}
 .top-match-countdown{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(160deg,#171114,#3d050c 58%,var(--red-dark));color:#fff;font-weight:900;font-size:.86rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
 .top-match-countdown .tmc-match{color:var(--gold-light)}
 .top-match-countdown .tmc-time{color:#fff;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
@@ -1455,6 +1455,10 @@ img{max-width:100%}
 html[data-theme="historic"] .nashra-top-btn{background:linear-gradient(160deg,#fff,#cfe6d6);border-color:#137a3a;color:#063d1c}
 html[data-theme="historic"] .nashra-top-btn svg{stroke:#063d1c}
 html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
+.nashra-text-top-btn{background:linear-gradient(160deg,#171114,#3d050c);border-color:var(--gold);color:var(--gold-light)}
+.nashra-text-top-btn svg{stroke:var(--gold-light)}
+html[data-theme="historic"] .nashra-text-top-btn{background:#fff;border-color:#137a3a;color:#063d1c}
+html[data-theme="historic"] .nashra-text-top-btn svg{stroke:#063d1c}
 /* رسالتي للترجي قبل بيترو + وين الفرجة */
 .petro-wall,.watch-card{position:relative;overflow:hidden;margin:14px 0 16px;border:2.5px solid var(--gold);border-radius:24px;background:radial-gradient(circle at 88% 0,rgba(255,196,0,.30),transparent 46%),linear-gradient(150deg,var(--red-dark) 0%,var(--coal) 64%);color:var(--on-dark);box-shadow:0 18px 40px rgba(11,11,13,.42),inset 0 -5px 0 var(--red)}
 .petro-wall::before,.watch-card::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
@@ -1582,6 +1586,9 @@ html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
     <button class="nashra-top-btn" id="nashraTopBtn" type="button" aria-label="النشرة الصباحية الصوتية: تشغيل أو إيقاف" title="النشرة الصباحية">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><span>نشرة</span><span class="nashra-top-stars" aria-hidden="true">★★</span>
     </button>
+    <button class="nashra-top-btn nashra-text-top-btn" id="nashraTextTopBtn" type="button" aria-label="فتح نص النشرة الصباحية" title="نص النشرة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>نص النشرة</span>
+    </button>
     <div class="header-account" id="headerAccount" hidden aria-live="polite">
       <div class="header-account-avatar" id="headerAccountAvatar" aria-hidden="true">م</div>
       <div class="header-account-text">
@@ -1610,6 +1617,33 @@ html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
     <h2 id="homeMainTitle">من حلم الطفولة إلى نبض المدرجات</h2>
     <p>هكا نكبروا مع الترجي.</p>
   </section>
+  <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">15 ديسمبر 2026</span></div>
+  <div class="card feature-card gold-top" id="homeNashra">
+    <div class="audio">
+      <button type="button" class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
+        <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div style="flex:1">
+        <b class="display">نشرة الثلاثاء 15 ديسمبر 2026</b>
+        <div class="progress" id="audioSeek" style="margin:8px 0" title="اضغط للتنقل في النشرة"><i id="audioProgress"></i></div>
+        <span class="small muted" id="audioTime">0:00 / 2:10 — أهم أخبار الفروع الثلاثة، اضغط زر التشغيل للاستماع</span>
+      </div>
+    </div>
+    <audio id="nashraAudio" src="audio/nashra-2026-12-15.mp3" type="audio/mpeg" preload="metadata"></audio>
+    <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
+    <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
+    <details class="nashra-text" id="nashraTextDetails">
+      <summary>نص النشرة</summary>
+      <div class="body">
+        <p>نشرة دم وذهب اليومية، الثلاثاء الخامس عشر من ديسمبر ألفين وستة وعشرين. أهلًا بكم يا مكشّخين.</p>
+        <p>كرة القدم: كل الأنظار على الموعد الإفريقي يوم الجمعة الثامن عشر من ديسمبر، حين يستقبل الترجي بيترو أتلتيكو الأنغولي في الثامنة مساءً برادس، ضمن الجولة الثالثة من دوري أبطال إفريقيا، في الطريق إلى النجمة الخامسة. وحسب الرصد الأولي، سُمح بحضور تسعة وعشرين ألف مشجّع، مع نحو ألفي تذكرة مدارج منتظرة بعد احتساب الاشتراكات، وموعد طرحها لم يُعلن بعد. كما عاد قصي السميري من الإعارة والتحق بالمجموعة في التدريبات، وحارسنا بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة ألفين وستة وعشرين، وكلاهما بانتظار التأكيد الرسمي. ووجّهت الهيئة المديرة رسالة مساندة رسمية تمنّت فيها الشفاء العاجل لمحمود الخطيب.</p>
+        <p>الشبان والأكاديمية: يبدأ اليوم أسبوع أكاديمية الترجي، من الخامس عشر إلى العشرين من ديسمبر، بتدريبات ومباريات ودية وبطولة. وغدًا الأربعاء، ستة دربيات لشبان الترجي في كرة القدم دون حضور جمهور، بين مركب الحديقة أ ومركب الحديقة ب.</p>
+        <p>كرة اليد: الترجي متصدّر بطولة النخبة بالعلامة الكاملة، أربعة عشر فوزًا واثنتان وأربعون نقطة، ويحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة في السادسة مساءً، قبل مباراة بيترو بساعتين. ومدارس الترجي تشارك الخميس في دورة ودية ببني خيار.</p>
+        <p>الكرة الطائرة: أكابر الترجي في صدارة مجموعتهم بثماني عشرة نقطة بعد الفوز في صفاقس بثلاثة أشواط مقابل شوط.</p>
+        <p>هذه كانت نشرة اليوم. دم وذهب، دائمًا مع الترجي.</p>
+      </div>
+    </details>
+  </div>
   <div class="branches-head"><span class="branches-shield" aria-hidden="true"><span class="bs-stars">★★★</span><img src="icons/icon-512.png" alt="" loading="lazy" decoding="async" width="512" height="512"><span class="bs-stars">★★★★</span></span><div><h2>فروع الترجي ★</h2><p>دم وذهب — دائمًا مع الترجي · كل فرع في قسمه الخاص</p></div></div>
   <div class="branch-entry-grid">
     <button class="branch-entry" type="button" data-branch-open="football"><img src="images/football.jpg" alt="" loading="lazy" decoding="async"><span class="be-body"><span class="be-stars">★★★★★</span><h3>كرة القدم</h3><p>أخبار الترجي ومبارياته وموقعه والتكهن والتصويت</p></span></button>
@@ -1920,33 +1954,6 @@ html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
       <div class="foot"><span>آخر تحديث</span><span>27 نوفمبر 2026</span></div>
     </article>
     <p class="empty" id="newsEmpty">لا توجد أخبار مطابقة لبحثك أو للفرع المختار.</p>
-  </div>
-  <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">15 ديسمبر 2026</span></div>
-  <div class="card feature-card gold-top" id="homeNashra">
-    <div class="audio">
-      <button type="button" class="play" id="audioBtn" aria-label="تشغيل النشرة اليومية">
-        <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div style="flex:1">
-        <b class="display">نشرة الثلاثاء 15 ديسمبر 2026</b>
-        <div class="progress" id="audioSeek" style="margin:8px 0" title="اضغط للتنقل في النشرة"><i id="audioProgress"></i></div>
-        <span class="small muted" id="audioTime">0:00 / 2:10 — أهم أخبار الفروع الثلاثة، اضغط زر التشغيل للاستماع</span>
-      </div>
-    </div>
-    <audio id="nashraAudio" src="audio/nashra-2026-12-15.mp3" type="audio/mpeg" preload="metadata"></audio>
-    <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
-    <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
-    <details class="nashra-text">
-      <summary>نص النشرة</summary>
-      <div class="body">
-        <p>نشرة دم وذهب اليومية، الثلاثاء الخامس عشر من ديسمبر ألفين وستة وعشرين. أهلًا بكم يا مكشّخين.</p>
-        <p>كرة القدم: كل الأنظار على الموعد الإفريقي يوم الجمعة الثامن عشر من ديسمبر، حين يستقبل الترجي بيترو أتلتيكو الأنغولي في الثامنة مساءً برادس، ضمن الجولة الثالثة من دوري أبطال إفريقيا، في الطريق إلى النجمة الخامسة. وحسب الرصد الأولي، سُمح بحضور تسعة وعشرين ألف مشجّع، مع نحو ألفي تذكرة مدارج منتظرة بعد احتساب الاشتراكات، وموعد طرحها لم يُعلن بعد. كما عاد قصي السميري من الإعارة والتحق بالمجموعة في التدريبات، وحارسنا بشير بن سعيد ضمن المرشحين الخمسة لجائزة أفضل لاعب كرة قدم تونسي لسنة ألفين وستة وعشرين، وكلاهما بانتظار التأكيد الرسمي. ووجّهت الهيئة المديرة رسالة مساندة رسمية تمنّت فيها الشفاء العاجل لمحمود الخطيب.</p>
-        <p>الشبان والأكاديمية: يبدأ اليوم أسبوع أكاديمية الترجي، من الخامس عشر إلى العشرين من ديسمبر، بتدريبات ومباريات ودية وبطولة. وغدًا الأربعاء، ستة دربيات لشبان الترجي في كرة القدم دون حضور جمهور، بين مركب الحديقة أ ومركب الحديقة ب.</p>
-        <p>كرة اليد: الترجي متصدّر بطولة النخبة بالعلامة الكاملة، أربعة عشر فوزًا واثنتان وأربعون نقطة، ويحلّ ضيفًا على نادي كرة اليد بجمال يوم الجمعة في السادسة مساءً، قبل مباراة بيترو بساعتين. ومدارس الترجي تشارك الخميس في دورة ودية ببني خيار.</p>
-        <p>الكرة الطائرة: أكابر الترجي في صدارة مجموعتهم بثماني عشرة نقطة بعد الفوز في صفاقس بثلاثة أشواط مقابل شوط.</p>
-        <p>هذه كانت نشرة اليوم. دم وذهب، دائمًا مع الترجي.</p>
-      </div>
-    </details>
   </div>
   <section class="card fifth-road" aria-labelledby="fifthRoadTitle">
     <span class="fifth-eyebrow">★ دوري أبطال إفريقيا ★</span>
@@ -3204,7 +3211,7 @@ html[data-theme="historic"] .nashra-top-btn .nashra-top-stars{color:#137a3a}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v94</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v96</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -5551,6 +5558,22 @@ function goToNashra(){
 }
 var nashraTopBtn=$("#nashraTopBtn");
 if(nashraTopBtn)nashraTopBtn.addEventListener("click",goToNashra);
+var nashraTextTopBtn=$("#nashraTextTopBtn");
+if(nashraTextTopBtn)nashraTextTopBtn.addEventListener("click",function(){
+  var homeScreen=$("#screen-home");
+  if(!homeScreen||!homeScreen.classList.contains("active")){
+    var homeBtn=$('nav button[data-nav="home"]');
+    if(homeBtn)homeBtn.click();
+  }
+  var details=$("#nashraTextDetails");
+  if(details)details.open=true;
+  function scrollToNashraText(){
+    var target=$("#nashraTextDetails")||$("#homeNashra");
+    if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  setTimeout(scrollToNashraText,120);
+  setTimeout(scrollToNashraText,650);
+});
 var quickRateBtn=$("#quickRate");
 if(quickRateBtn)quickRateBtn.addEventListener("click",function(){
   var homeBtn=$('nav button[data-nav="home"]');

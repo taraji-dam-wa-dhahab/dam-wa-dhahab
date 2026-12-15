@@ -1668,6 +1668,50 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
 .swim-results{margin:8px 0;padding-inline-start:18px;line-height:1.9;color:var(--muted)}
 .swim-results li{margin:8px 0}
 .swim-results strong{color:var(--text)}
+
+/* ===== v113: زائر + كيما اليوم + روابط مباشرة + صوت المدرجات ★ ===== */
+.visitor-intro{position:relative;overflow:hidden;margin:14px 0;padding:20px;border:2.5px solid var(--gold);border-radius:24px;background:radial-gradient(circle at 88% 0,rgba(255,196,0,.34),transparent 42%),linear-gradient(150deg,var(--red-dark),var(--coal) 68%);color:#fff;box-shadow:var(--shadow-lift)}
+.visitor-intro[hidden]{display:none!important}
+.visitor-intro::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.visitor-intro .vi-stars{color:var(--gold);letter-spacing:.35em;text-align:center}
+.visitor-intro h2{text-align:center;font-size:1.65rem;margin:5px 0 10px}
+.visitor-lines{display:grid;gap:8px;margin:0 0 15px;padding:0;list-style:none}
+.visitor-lines li{border:1.5px solid rgba(255,196,0,.62);border-radius:15px;background:rgba(0,0,0,.38);padding:10px 13px;font-weight:800;line-height:1.65}
+.visitor-lines b{color:var(--gold-light)}
+.visitor-actions{display:flex;flex-wrap:wrap;gap:10px}
+.visitor-actions .btn{flex:1 1 220px;padding:15px 18px;font-size:1.05rem}
+.visitor-actions .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.memory-day-card{position:relative;overflow:hidden;margin:14px 0 16px;padding:20px;border:2.5px solid var(--gold);border-radius:24px;background:radial-gradient(circle at 12% 0,rgba(255,196,0,.3),transparent 40%),linear-gradient(155deg,var(--coal),var(--red-dark));color:#fff;box-shadow:var(--shadow-lift)}
+.memory-day-card::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,var(--gold) 44px 88px,var(--black) 88px 96px)}
+.memory-day-card .mdy-stars{color:var(--gold);letter-spacing:.35em;text-align:center}
+.memory-day-card h2{text-align:center;font-size:1.55rem;margin:5px 0 4px}
+.memory-day-date{text-align:center;color:var(--gold-light);font-family:Cairo;font-weight:900}
+.memory-day-result{text-align:center;font-family:Cairo;font-weight:900;font-size:1.7rem;margin:9px 0;color:#fff}
+.memory-day-body{color:#ffe9a8;font-weight:750;line-height:1.85;text-align:center;max-width:580px;margin:0 auto 14px}
+.memory-day-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.memory-day-actions .btn{flex:1 1 190px}
+.deep-flash{outline:4px solid var(--gold)!important;outline-offset:4px;box-shadow:0 0 0 7px rgba(200,16,29,.45),var(--shadow-lift)!important;transition:outline-color .3s,box-shadow .3s}
+.crowd-card{position:relative;overflow:hidden}
+.crowd-card .crowd-stars{color:var(--gold);letter-spacing:.35em;text-align:center}
+.crowd-total{text-align:center;font-family:Cairo;font-weight:900;font-size:2.5rem;line-height:1.15;color:var(--red);margin:8px 0 2px}
+.crowd-total-label{text-align:center;font-weight:900;color:var(--muted)}
+.crowd-heat{height:18px;border-radius:99px;border:1.5px solid var(--gold);background:var(--surface2);overflow:hidden;margin:13px 0}
+.crowd-heat i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--red-bright) 0 18px,var(--gold) 18px 36px);transition:width .35s ease}
+.cheer-btn{width:100%;padding:19px 16px;font-size:1.35rem;border-radius:20px}
+.cheer-btn:active{transform:scale(.985)}
+.cheer-btn[disabled]{opacity:.58;cursor:not-allowed}
+.crowd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.crowd-stat{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.crowd-stat b{display:block;font-family:Cairo;font-size:1.25rem;color:var(--red)}
+.crowd-rank-row{display:flex;gap:9px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:800}
+.crowd-rank-row .rank-val{margin-inline-start:auto;color:var(--gold-dark);font-family:Cairo;font-weight:900}
+.first-goal-box{margin-top:17px;border-top:2px dashed var(--line);padding-top:15px}
+.first-goal-row{display:flex;gap:9px;flex-wrap:wrap;align-items:end}
+.first-goal-row .field{flex:1 1 180px;margin:0}
+.first-goal-row .btn{flex:1 1 190px}
+.first-goal-dist{display:grid;gap:7px;margin-top:12px}
+.first-goal-dist-row{display:grid;grid-template-columns:105px 1fr 82px;gap:9px;align-items:center;font-weight:800}
+@media(max-width:420px){.crowd-grid{grid-template-columns:1fr 1fr 1fr}.crowd-stat{padding:8px 4px}.first-goal-dist-row{grid-template-columns:88px 1fr 72px}}
 </style>
 <meta name="theme-color" content="#B3001B">
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة">
@@ -1775,6 +1819,32 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <div class="home-main-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="homeMainTitle">من حلم الطفولة إلى نبض المدرجات</h2>
     <p>هكا نكبروا مع الترجي.</p>
+  </section>
+  <section class="visitor-intro" id="visitorIntroCard" aria-labelledby="visitorIntroTitle">
+    <div class="vi-stars" aria-hidden="true">★★★★★</div>
+    <h2 id="visitorIntroTitle">شنوّة تلقى هنا؟ ★</h2>
+    <ul class="visitor-lines">
+      <li>★ <b>الترجي فقط:</b> أخبار القدم واليد والطائرة والسباحة، نشرة صوتية، ومركز نهار الماتش.</li>
+      <li>🎯 <b>العب مع المكشّخين:</b> تكهّن وتصويت وتحديات وأرقام الترجي وذاكرة باب سويقة.</li>
+      <li>🏅 <b>سجّل مجانًا:</b> احفظ نقاطك واسمك في الترتيب، وكن من أول 100 مكشّخ بشارة ذهبية.</li>
+    </ul>
+    <div class="visitor-actions">
+      <button class="btn yellow" id="visitorIntroRegister" type="button">سجّل وخذ شارة أول 100 ★</button>
+      <button class="btn ghost" id="visitorIntroLogin" type="button">عندي حساب — دخول</button>
+    </div>
+  </section>
+  <script>try{if(localStorage.getItem("dam-wa-dhahab-session"))document.getElementById("visitorIntroCard").hidden=true}catch(e){}</script>
+  <section class="memory-day-card" id="memoryDayCard" aria-labelledby="memoryDayTitle">
+    <div class="mdy-stars" aria-hidden="true">★★★★★</div>
+    <h2 id="memoryDayTitle">كيما اليوم ★</h2>
+    <p class="memory-day-date" id="memoryDayDate">ذاكرة باب سويقة</p>
+    <div class="memory-day-result" id="memoryDayResult"></div>
+    <p class="memory-day-body" id="memoryDayBody"></p>
+    <div class="memory-day-actions">
+      <button class="btn yellow" id="memoryDayShareImage" type="button">شارك بطاقة الذكرى PNG ★</button>
+      <button class="btn ghost" id="memoryDayNext" type="button" hidden>ذكرى أخرى في اليوم نفسه</button>
+      <button class="btn ghost" id="memoryDayShareText" type="button">شارك الذكرى كنص ★</button>
+    </div>
   </section>
   <div class="section-title"><h2>النشرة اليومية — الملخص الصباحي الصوتي</h2><span class="hint">15 ديسمبر 2026</span></div>
   <div class="card feature-card gold-top" id="homeNashra">
@@ -1948,6 +2018,38 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     </div>
     <p class="watch-total" id="watchTotal" aria-live="polite">لا اختيارات بعد — كن أول مكشّخ يقول وين الفرجة.</p>
     <div class="petro-share-row"><button class="btn ghost" id="shareWatch" type="button">شارك «وين الفرجة نهار بيترو؟» ★</button></div>
+  </section>
+
+  <section class="petro-extra crowd-card" id="crowdCard" aria-labelledby="crowdTitle">
+    <div class="crowd-stars" aria-hidden="true">★★★★★</div>
+    <h2 id="crowdTitle">صوت المدرجات نهار بيترو ★</h2>
+    <p class="petro-lead">الترجي × بيترو أتلتيكو، الجمعة 18 ديسمبر 2026 في 20:00 برادس. يفتح التشجيع قبل المباراة بساعة في 19:00 ويبقى حتى 23:00 بتوقيت تونس. كل ضغطة محسوبة مرة كل ثانية تقريبًا، والعدّاد يبدأ من الصفر.</p>
+    <div class="crowd-total" id="cheerTotal" aria-live="polite">0</div>
+    <div class="crowd-total-label">ضغطة تشجيع حقيقية من المكشّخين ★</div>
+    <div class="crowd-heat" aria-hidden="true"><i id="cheerHeatFill"></i></div>
+    <button class="btn yellow cheer-btn" id="cheerBtn" type="button" disabled>شجّع الترجي ★</button>
+    <p class="petro-my-status" id="cheerStatus" aria-live="polite">يفتح صوت المدرجات الجمعة 19:00 بتوقيت تونس.</p>
+    <div class="crowd-grid" aria-label="أرقام صوت المدرجات الحقيقية">
+      <div class="crowd-stat"><b id="cheerLastMinute">0</b><span class="small muted">في آخر دقيقة</span></div>
+      <div class="crowd-stat"><b id="cheerMine">0</b><span class="small muted">ضغطاتي</span></div>
+      <div class="crowd-stat"><b id="cheerFans">0</b><span class="small muted">مشجّع مسجّل</span></div>
+    </div>
+    <div class="row"><b class="display">ترتيب المشجعين المسجلين ★</b><span class="spacer"></span><span class="small muted">يبدأ من الصفر</span></div>
+    <div id="cheerRanking" aria-live="polite"><p class="petro-empty">لا ضغطات مسجلة بعد — كن أول صوت في المدرجات ★</p></div>
+    <div class="petro-share-row"><button class="btn ghost" id="shareCrowd" type="button">شارك صوت المدرجات ★</button></div>
+    <div class="first-goal-box" id="firstGoalBox">
+      <h3 class="display" style="font-size:1.25rem">توقّع دقيقة أول هدف ضد بيترو ★</h3>
+      <p class="petro-lead" style="margin-bottom:10px">للمسجلين: اختر دقيقة أول هدف في المباراة من 1 إلى 120، أو «لا هدف». يقفل التوقّع عند الانطلاق في 20:00، والأقرب بعد المباراة يأخذ شارة «الأقرب لدقيقة الهدف ★».</p>
+      <div class="first-goal-row">
+        <div class="field"><label for="firstGoalMinute">دقيقة أول هدف</label>
+          <input id="firstGoalMinute" type="number" min="1" max="120" step="1" inputmode="numeric" placeholder="مثال: 23"></div>
+        <button class="btn yellow" id="firstGoalSubmit" type="button">احفظ توقّعي ★</button>
+        <button class="btn ghost" id="firstGoalNone" type="button">لا هدف في المباراة</button>
+      </div>
+      <p class="petro-my-status" id="firstGoalStatus" aria-live="polite">لا توقّعات بعد — كن أول مكشّخ يخمّن دقيقة أول هدف.</p>
+      <div class="first-goal-dist" id="firstGoalDist" aria-live="polite"></div>
+      <div id="firstGoalWinner" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="petro-extra" id="first100Strip" aria-labelledby="first100StripTitle">
@@ -3499,6 +3601,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     </div>
     <div class="feature-actions">
       <button type="button" class="btn yellow" id="missingPlayerShare">شارك التحدي ★</button>
+      <button type="button" class="btn ghost" id="missingPlayerShareImage">بطاقة التحدي PNG ★</button>
       <button type="button" class="btn ghost" id="missingPlayerRegister" hidden>سجّل لحفظ نقاطي ★</button>
     </div>
   </div>
@@ -3707,7 +3810,7 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
     <p class="small muted" style="margin-top:10px">يصل البلاغ للإدارة، ويظهر على الخبر المصحَّح وقت التصحيح.</p>
   </div>
   <div id="ownerStats" hidden>
-  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v112</span></div>
+  <div class="section-title" style="margin-top:4px"><h2>إحصائيات التطبيق ★</h2><span class="hint">خاصة بصاحب التطبيق فقط · اليوم بتوقيت تونس · v113</span></div>
   <div class="card stats-card" id="appStats">
     <div class="stats-head">
       <span class="display">عدادات الجمهور ★</span>
@@ -4367,6 +4470,7 @@ function sbLoadProfiles(){
      });
      renderFirst100();
      if(typeof renderMissingPlayer==="function")renderMissingPlayer();
+     if(typeof renderCrowd==="function")renderCrowd();
      return sbProfiles;
    }).catch(function(err){
      sbFirst100={loaded:false,error:true,total:null,ranks:{}};
@@ -5570,7 +5674,7 @@ function initNewsRatings(){
   renderNewsRatings();
 }
 function sbLoadPublicData(){
-  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras(),sbLoadMissingPlayer()])
+  return Promise.allSettled([sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd()])
    .then(function(results){
      var failed=results.some(function(r){return r.status==="rejected"});
      if(failed)toast("تعذّر تحديث بعض البيانات من قاعدة البيانات — التصفح كزائر يعمل، وحاول لاحقًا.");
@@ -5579,7 +5683,7 @@ function sbLoadPublicData(){
 function sbLoadUserData(){
   return Promise.allSettled([sbLoadVotes(),sbLoadMyPredictions(),
     sbLoadLeaderboards(),sbLoadSuggestions(),sbLoadNewsRatings(),
-    sbLoadPetroExtras(),sbLoadMissingPlayer()]);
+    sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd()]);
 }
 
 /* ===== owner-only statistics =====
@@ -6135,6 +6239,8 @@ function updateAuthUI(){
   $("#accountUser").hidden=!account;
   var guestCard=$("#guestRegisterCard");
   if(guestCard)guestCard.hidden=!!account;
+  var visitorIntro=$("#visitorIntroCard");
+  if(visitorIntro)visitorIntro.hidden=!!account;
   var quickRegister=$("#quickRegister");
   if(quickRegister)quickRegister.hidden=!!account;
   var headerAccount=$("#headerAccount");
@@ -6163,6 +6269,7 @@ function updateAuthUI(){
   if(typeof syncOwnerStats==="function")syncOwnerStats();
   if(typeof petroAuthSync==="function")petroAuthSync();
   if(typeof petroExtrasAuthSync==="function")petroExtrasAuthSync();
+  if(typeof crowdAuthSync==="function")crowdAuthSync();
 }
 $("#openRegister").addEventListener("click",function(){openAuth("register","",this)});
 var first100Btn=$("#first100Register");
@@ -8299,35 +8406,6 @@ function restoreGuestDrafts(){
           String(x.getAttribute(attr)===p.choice))});
     }
   }
-  if(drafts.missingPlayer&&
-     MISSING_PLAYER.choices.indexOf(drafts.missingPlayer.choice)>-1){
-    chain=chain.then(function(){
-      var choice=drafts.missingPlayer.choice;
-      return sbSaveMissingPlayer(choice).then(function(){
-        clearGuestDraft("missingPlayer");sentAny=true;
-        MISSING_PLAYER.myChoice=choice;
-        toast(choice===MISSING_PLAYER.answer?
-          "حُفظت نقاطك العشر في تحدي من ينقص التشكيلة باسمك ★":
-          "حُفظت مشاركتك في تحدي من ينقص التشكيلة باسمك ★");
-        return sbLoadMissingPlayer().catch(function(){});
-      }).catch(function(){
-        toast("تعذّر إرسال مسودة تحدي من ينقص التشكيلة الآن — تبقى محفوظة لدخولك القادم.");
-      });
-    });
-  }
-  if(drafts.symbolVote&&drafts.symbolVote.player&&
-     ["++","+","=","-"].indexOf(drafts.symbolVote.symbol)>-1){
-    chain=chain.then(function(){
-      return sbSaveSymbolVote(drafts.symbolVote.player,drafts.symbolVote.symbol)
-       .then(function(){
-         clearGuestDraft("symbolVote");sentAny=true;
-         toast("حُفظ تقييمك بالرمز باسمك ★");
-         return sbLoadSymbolVotes().catch(function(){});
-       }).catch(function(){
-         toast("تعذّر إرسال مسودة تقييمك بالرمز الآن — تبقى محفوظة لدخولك القادم.");
-       });
-    });
-  }
   if(drafts.lineup&&formations[drafts.lineup.formation]&&
      Array.isArray(drafts.lineup.picks)&&
      drafts.lineup.picks.length===11&&drafts.lineup.picks.every(Boolean)){
@@ -8340,7 +8418,13 @@ function restoreGuestDrafts(){
         String(c.dataset.formation===lineup.formation))});
     renderPitch();
   }
+  if(drafts.firstGoal&&drafts.firstGoal.choice){
+    var fgInput=$("#firstGoalMinute");
+    if(fgInput&&/^\d+$/.test(String(drafts.firstGoal.choice)))
+      fgInput.value=drafts.firstGoal.choice;
+  }
   renderWatch();
+  if(typeof renderCrowd==="function")renderCrowd();
 }
 function flushGuestDrafts(){
   if(!account||guestDraftBusy)return Promise.resolve(false);
@@ -8426,6 +8510,67 @@ function flushGuestDrafts(){
       clearGuestDraft("lineup");sentAny=true;
       if(typeof saveFanLineupVote==="function")saveFanLineupVote();
       toast("حُفظت تشكيلتك من المسودة باسمك ودخلت تشكيلة الجمهور ★");
+    });
+  }
+  if(drafts.missingPlayer&&
+     MISSING_PLAYER.choices.indexOf(drafts.missingPlayer.choice)>-1){
+    chain=chain.then(function(){
+      var choice=drafts.missingPlayer.choice;
+      return sbSaveMissingPlayer(choice).then(function(){
+        clearGuestDraft("missingPlayer");sentAny=true;
+        MISSING_PLAYER.myChoice=choice;
+        toast(choice===MISSING_PLAYER.answer?
+          "حُفظت نقاطك العشر في تحدي من ينقص التشكيلة باسمك ★":
+          "حُفظت مشاركتك في تحدي من ينقص التشكيلة باسمك ★");
+        return sbLoadMissingPlayer().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال مسودة تحدي من ينقص التشكيلة الآن — تبقى محفوظة لدخولك القادم.");
+      });
+    });
+  }
+  if(drafts.symbolVote&&drafts.symbolVote.player&&
+     ["++","+","=","-"].indexOf(drafts.symbolVote.symbol)>-1){
+    chain=chain.then(function(){
+      return sbSaveSymbolVote(drafts.symbolVote.player,drafts.symbolVote.symbol)
+       .then(function(){
+         clearGuestDraft("symbolVote");sentAny=true;
+         toast("حُفظ تقييمك بالرمز باسمك ★");
+         return sbLoadSymbolVotes().catch(function(){});
+       }).catch(function(){
+         toast("تعذّر إرسال مسودة تقييمك بالرمز الآن — تبقى محفوظة لدخولك القادم.");
+       });
+    });
+  }
+  if(drafts.firstGoal&&drafts.firstGoal.choice&&
+     typeof sbSaveFirstGoal==="function"){
+    chain=chain.then(function(){
+      if(Date.now()>=FIRST_GOAL_LOCK){
+        clearGuestDraft("firstGoal");
+        toast("انطلقت مباراة بيترو وقُفل توقّع دقيقة أول هدف — مسودتك لم تُرسل بعد القفل.");
+        return;
+      }
+      return sbSaveFirstGoal(String(drafts.firstGoal.choice)).then(function(){
+        clearGuestDraft("firstGoal");sentAny=true;
+        toast("حُفظ توقّعك لدقيقة أول هدف باسمك ★");
+        return sbLoadCrowd().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال مسودة دقيقة أول هدف الآن — تبقى محفوظة لدخولك القادم.");
+      });
+    });
+  }
+  if(drafts.cheer&&Number(drafts.cheer.count)>0&&
+     typeof sbSaveGuestCheers==="function"){
+    chain=chain.then(function(){
+      var count=Math.min(1000,Math.floor(Number(drafts.cheer.count)||0));
+      if(!count)return;
+      return sbSaveGuestCheers(count).then(function(){
+        clearGuestDraft("cheer");sentAny=true;
+        try{localStorage.removeItem("dw-cheer-petro-guest")}catch(e){}
+        toast("دخلت ضغطات تشجيعك في عدّاد المدرجات باسمك ★");
+        return sbLoadCrowd().catch(function(){});
+      }).catch(function(){
+        toast("تعذّر إرسال ضغطات تشجيعك الآن — تبقى محفوظة لدخولك القادم.");
+      });
     });
   }
   return chain.then(function(){
@@ -8543,12 +8688,27 @@ initPetroFeatures();
 initPetroExtras();
 
 
-/* ===== v103: لوحة المباراة الحية للفروع الثلاثة =====
-   Owner-operated live desk: the owner account writes one JSON state
-   per match into votes (category live:<matchId>); every visitor reads
-   only the owner's row, polls every 15s, ticks the clock locally each
-   second, vibrates + shows GOOOALLL on a Taraji goal, and notifies on
-   every new event incl. half-time/set-end and full-time scores. */
+/* ===== v103/v113: لوحة المباراة الحية + بنية الربط الآمن =====
+   Current truth: the board is NOT automatic yet. It reads one JSON
+   state per match from Supabase votes (category live:<matchId>) and
+   only the owner account row is trusted; the manual owner desk below
+   remains a hidden fallback. No provider API key exists in this file
+   and none may ever be added to the public UI.
+   Secure bridge to add later (server-side only, e.g. a Supabase Edge
+   Function or another free serverless worker):
+     1) store the SportsAPI Pro key only as a server secret;
+     2) the worker polls/websockets the provider for the tested
+        fixtures (football Petro 18 Dec, handball Jemmal 18 Dec,
+        volleyball Carthage 26 Dec) within the free quota;
+     3) it normalises score/clock/status/events into the exact JSON
+        shape consumed here (status, period, running, startedAt,
+        elapsedBase, scoreHome/Away or sets/points, events[] with
+        id/type/text/ts/minute, firstGoalMinute, source:"bridge",
+        updatedAt) and upserts it with a service credential into
+        votes as the owner/live writer row;
+     4) browsers keep reading only that Supabase row every 15s.
+   Until that worker is deployed and verified live, do not claim the
+   score changes automatically. */
 var LIVE_CFG={
   football:{id:"football-2026-12-18-petro",icon:"⚽",home:"الترجي",away:"بيترو أتلتيكو",taraji:"home"},
   handball:{id:"handball-2026-12-18-jemmal",icon:"🤾",home:"نادي كرة اليد بجمال",away:"الترجي",taraji:"away"},
@@ -8664,7 +8824,7 @@ function loadLiveStates(){
 function liveDefaultState(){
   return {status:"before",period:1,running:false,startedAt:null,elapsedBase:0,
     scoreHome:0,scoreAway:0,setsHome:0,setsAway:0,pointsHome:0,pointsAway:0,
-    events:[],updatedAt:Date.now()};
+    events:[],firstGoalMinute:null,source:"manual-fallback",updatedAt:Date.now()};
 }
 function liveSave(branch,st){
   st.updatedAt=Date.now();
@@ -8685,7 +8845,9 @@ function liveAdminAction(action){
   var st=liveState[branch]||liveDefaultState();
   var cfg=LIVE_CFG[branch],min=liveMinute(st),text="";
   function ev(type,t){st.events.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
-    type:type,text:t,ts:Date.now()});text=t;}
+    type:type,text:t,ts:Date.now(),minute:min});text=t;
+    if((type==="goal-taraji"||type==="goal-opp")&&branch==="football"&&
+       !st.firstGoalMinute)st.firstGoalMinute=min;}
   if(action==="reset"){st=liveDefaultState();ev("info","صُفّرت اللوحة الحية");}
   else if(action==="start"){st.status="live";st.running=true;st.startedAt=Date.now();
     ev("start","▶️ انطلقت المباراة: "+cfg.home+" × "+cfg.away);}
@@ -8916,7 +9078,7 @@ function initMissingPlayer(){
       "أصبت في تحدي من ينقص التشكيلة؟ وحصلت على 10 نقاط ★":
       "لعبت تحدي من ينقص التشكيلة؟ في دم وذهب ★"):
       "تحدي جديد في دم وذهب: من ينقص التشكيلة؟ ★";
-    shareOrCopy(result+" تشكيلة الترجي في ليلة النجمة الثالثة 2018 ولاعب مخفي… تعرف شكون؟ العب هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ ★★★★☆ الطريق إلى النجمة الخامسة",
+    shareOrCopy(result+" تشكيلة الترجي في ليلة النجمة الثالثة 2018 ولاعب مخفي… تعرف شكون؟ العب هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?go=challenge ★★★★☆ الطريق إلى النجمة الخامسة",
       "من ينقص التشكيلة؟ ★ دم وذهب");
   });
   var reg=$("#missingPlayerRegister");
@@ -9051,15 +9213,581 @@ function initSymbolVote(){
   });
   var dataShare=$("#tarajiDataShare");
   if(dataShare)dataShare.addEventListener("click",function(){
-    shareOrCopy("أرقام الترجي بطريقتنا في دم وذهب ★★★★★ المستوري هدافنا في البطولة بـ4 أهداف، البلايلي هدف وتمريران حاسمتان في البطولة وهدفان إفريقيًا، ودفاعنا 5 شباك نظيفة و8 أهداف مقبولة في 10 جولات. شوف بطاقات لاعبينا هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ الطريق إلى النجمة الخامسة.",
+    shareOrCopy("أرقام الترجي بطريقتنا في دم وذهب ★★★★★ المستوري هدافنا في البطولة بـ4 أهداف، البلايلي هدف وتمريران حاسمتان في البطولة وهدفان إفريقيًا، ودفاعنا 5 شباك نظيفة و8 أهداف مقبولة في 10 جولات. شوف بطاقات لاعبينا هنا: https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?go=numbers الطريق إلى النجمة الخامسة.",
       "أرقام الترجي بطريقتنا ★ دم وذهب");
   });
   sbLoadSymbolVotes().catch(function(){});
 }
+
+/* ===== v113: شنوّة تلقى هنا؟ + كيما اليوم + روابط مباشرة + بطاقات PNG
+   + صوت المدرجات + دقيقة أول هدف ★ =====
+   Memories below are only memories already documented in this app
+   (news cards / challenge / treasury). No invented dates or scores.
+   Cheer presses by signed-in fans are real rows in Supabase votes,
+   one unique category per press:
+     cheer:petro-2026-12-18:<unique> / choice "cheer" / period "all".
+   Guests can press too; because votes require an account, guest
+   presses are kept as a local draft and written to votes after
+   registration/login, so the public counter only shows real rows.
+   First-goal predictions are votes category
+   first-goal:petro-2026-12-18 / choice minute or "none" / period all. */
+var MEMORY_DAYS=[
+  {month:11,day:9,year:2018,dateLabel:"9 نوفمبر 2018",result:"الترجي 3–0 · النجمة الثالثة ★",
+   title:"ليلة النجمة الثالثة في رادس",
+   body:"في إياب نهائي دوري أبطال إفريقيا 2018 برادس، فاز الترجي 3–0 وتُوّج بالنجمة الثالثة. تشكيلة تلك الليلة هي تحدي «من ينقص التشكيلة؟» في التطبيق."},
+  {month:11,day:27,year:2026,dateLabel:"27 نوفمبر 2026",result:"الترجي 3–1 · كأس السوبر ★",
+   title:"سوبر الكرة الطائرة في المنزه",
+   body:"تُوّج أكابر الترجي للكرة الطائرة بكأس السوبر بالفوز 3–1 في قصر الرياضة بالمنزه، بأشواط 18–25 و25–22 و25–20 و25–23."},
+  {month:12,day:14,year:2024,dateLabel:"14 ديسمبر 2024",result:"الترجي 2–0 في رادس ★",
+   title:"فوز إفريقي بهدفي البلايلي وموكوانا",
+   body:"فاز الترجي 2–0 في رادس ضمن دور مجموعات دوري أبطال إفريقيا، بهدفي يوسف البلايلي وإلياس موكوانا."},
+  {month:12,day:14,year:2011,dateLabel:"14 ديسمبر 2011",result:"هدفا الترجي عالميًا ★",
+   title:"أول مشاركة في كأس العالم للأندية",
+   body:"في أول مشاركة للترجي في كأس العالم للأندية باليابان، سجّل يانيك ندجينغ في الدقيقة 31 وخالد المولهي من ركلة جزاء في الدقيقة 76."},
+  {month:12,day:15,year:2002,dateLabel:"15 ديسمبر 2002",result:"الترجي 2–0 · دربي العاصمة ★",
+   title:"ثنائية كانديا تراوري وعرض الفيراج العالمي",
+   body:"حسم كانديا تراوري دربي العاصمة بثنائية في المنزه، وعرض فيراج «دم وذهب» مثّل إفريقيا والعالم العربي وحلّ ثالثًا عالميًا بـ212 صوتًا."},
+  {month:12,day:15,year:1985,dateLabel:"15 ديسمبر 1985",result:"الترجي 5–0 في المنزه ★",
+   title:"خماسية نظيفة من جيل باب سويقة",
+   body:"أمطر الترجي مستقبل المرسى بخماسية نظيفة في المنزه، بأهداف طارق ذياب ولطفي جبارة ونبيل معلول وعادل لطرش وإبراهيم الحمروني."}
+];
+var memoryDayState={list:[],index:0,exact:false};
+function memoryDayDistance(a,b){
+  var year=2024; /* leap year keeps 29 Feb distances sane */
+  var da=Date.UTC(year,a.month-1,a.day),db=Date.UTC(year,b.month-1,b.day);
+  var diff=Math.abs(da-db)/86400000;
+  return Math.min(diff,366-diff);
+}
+function memoryDayPick(today){
+  var exact=MEMORY_DAYS.filter(function(m){
+    return m.month===today.month&&m.day===today.day;
+  }).sort(function(a,b){return b.year-a.year});
+  if(exact.length)return {list:exact,exact:true};
+  var nearest=MEMORY_DAYS.slice().sort(function(a,b){
+    return memoryDayDistance(a,today)-memoryDayDistance(b,today)||b.year-a.year;
+  })[0];
+  return {list:[nearest],exact:false};
+}
+function currentMemoryDay(){
+  return memoryDayState.list[memoryDayState.index]||MEMORY_DAYS[0];
+}
+function renderMemoryDay(){
+  var card=$("#memoryDayCard");if(!card)return;
+  if(!memoryDayState.list.length){
+    var pick=memoryDayPick(sbTunisDateParts(new Date()));
+    memoryDayState.list=pick.list;memoryDayState.exact=pick.exact;
+    memoryDayState.index=0;
+  }
+  var m=currentMemoryDay();
+  $("#memoryDayTitle").textContent=memoryDayState.exact?
+    "كيما اليوم ★":"أقرب ذكرى موثقة ★";
+  $("#memoryDayDate").textContent=m.dateLabel+" · "+m.title+
+    (memoryDayState.exact?"":" · لا ذكرى موثقة عندنا لليوم، فهذه أقربها");
+  $("#memoryDayResult").textContent=m.result;
+  $("#memoryDayBody").textContent=m.body;
+  var next=$("#memoryDayNext");
+  if(next)next.hidden=memoryDayState.list.length<2;
+}
+function wrapCanvasText(ctx,text,maxWidth){
+  var words=String(text||"").split(/\s+/),lines=[],line="";
+  words.forEach(function(word){
+    var test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      lines.push(line);line=word;
+    }else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function drawShareCardPng(opts){
+  var canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1350;
+  var ctx=canvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,1080,1350);
+  grad.addColorStop(0,"#7a0010");grad.addColorStop(.55,"#171114");
+  grad.addColorStop(1,"#0b0b0d");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
+  for(var x=0;x<1080;x+=96){
+    ctx.fillStyle=(x/96)%2?"#ffc400":"#c8101d";ctx.fillRect(x,0,48,26);
+  }
+  ctx.strokeStyle="#ffc400";ctx.lineWidth=10;
+  ctx.strokeRect(36,36,1008,1278);
+  ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillStyle="#ffc400";ctx.font="900 58px Cairo, Arial";
+  ctx.fillText("★★★★★",540,155);
+  ctx.fillStyle="#ffe27a";ctx.font="900 46px Cairo, Arial";
+  wrapCanvasText(ctx,opts.kicker,900).slice(0,2).forEach(function(line,i){
+    ctx.fillText(line,540,235+i*62);
+  });
+  ctx.fillStyle="#ffffff";ctx.font="900 74px Cairo, Arial";
+  var titleLines=wrapCanvasText(ctx,opts.title,920).slice(0,3);
+  titleLines.forEach(function(line,i){ctx.fillText(line,540,390+i*92)});
+  var y=390+titleLines.length*92+35;
+  ctx.fillStyle="#ffe9a8";ctx.font="900 50px Cairo, Arial";
+  wrapCanvasText(ctx,opts.date,920).slice(0,2).forEach(function(line){
+    ctx.fillText(line,540,y);y+=66;
+  });
+  ctx.fillStyle="#ffc400";ctx.font="900 82px Cairo, Arial";
+  wrapCanvasText(ctx,opts.result,940).slice(0,2).forEach(function(line){
+    ctx.fillText(line,540,y+35);y+=105;
+  });
+  ctx.fillStyle="#ffffff";ctx.font="700 43px Cairo, Arial";
+  wrapCanvasText(ctx,opts.body,900).slice(0,5).forEach(function(line){
+    ctx.fillText(line,540,y+45);y+=62;
+  });
+  ctx.fillStyle="#ffe27a";ctx.font="900 46px Cairo, Arial";
+  ctx.fillText("دم وذهب — الطريق إلى النجمة الخامسة ★",540,1165);
+  ctx.fillStyle="#ffffff";ctx.direction="ltr";
+  var linkText=opts.link||APP_PUBLIC_URL,linkSize=34;
+  ctx.font="800 "+linkSize+"px Arial";
+  while(ctx.measureText(linkText).width>940&&linkSize>20){
+    linkSize-=2;ctx.font="800 "+linkSize+"px Arial";
+  }
+  ctx.fillText(linkText,540,1245);
+  return canvas;
+}
+function shareCanvasPng(canvas,fileName,text,title){
+  function download(){
+    var a=document.createElement("a");
+    a.download=fileName;a.href=canvas.toDataURL("image/png");
+    document.body.appendChild(a);a.click();a.remove();
+    toast("حُمّلت بطاقة PNG يا مكشّخ ★");
+  }
+  try{
+    if(navigator.share&&navigator.canShare&&canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(!blob){download();return}
+        var file=new File([blob],fileName,{type:"image/png"});
+        if(navigator.canShare({files:[file]})){
+          navigator.share({title:title,text:text,files:[file]})
+            .catch(function(){});
+        }else download();
+      },"image/png");
+      return;
+    }
+  }catch(e){}
+  download();
+}
+function shareMemoryDayImage(){
+  var m=currentMemoryDay();
+  var link=APP_PUBLIC_URL+"?go=memory";
+  var canvas=drawShareCardPng({
+    kicker:memoryDayState.exact?"كيما اليوم ★ ذاكرة باب سويقة":
+      "أقرب ذكرى موثقة ★ ذاكرة باب سويقة",
+    title:m.title,date:m.dateLabel,result:m.result,body:m.body,link:link});
+  shareCanvasPng(canvas,"dam-wa-dhahab-memory.png",
+    "كيما اليوم في دم وذهب ★ "+m.dateLabel+" — "+m.title+" · "+m.result+
+    "\n"+link+" الطريق إلى النجمة الخامسة ★",
+    "كيما اليوم — دم وذهب");
+}
+function shareChallengeImage(){
+  var my=MISSING_PLAYER.myChoice||
+    (!account?missingPlayerDraftChoice():null);
+  var answered=!!my;
+  var canvas=drawShareCardPng({
+    kicker:"تحدي من ينقص التشكيلة؟ ★",
+    title:"ليلة النجمة الثالثة في رادس",
+    date:"9 نوفمبر 2018 · إياب نهائي دوري أبطال إفريقيا",
+    result:"الترجي 3–0 ★",
+    body:answered?
+      "اللاعب الناقص كان أيمن بن محمد، الظهير الأيسر. العب التحدي واجمع 10 نقاط إن أصبت.":
+      "تشكيلة الترجي كاملة إلا لاعبًا واحدًا مخفيًا في الظهير الأيسر… تعرف شكون؟ العب واجمع 10 نقاط.",
+    link:APP_PUBLIC_URL+"?go=challenge"});
+  shareCanvasPng(canvas,"dam-wa-dhahab-challenge.png",
+    "تحدي من ينقص التشكيلة؟ في دم وذهب ★ تشكيلة الترجي في ليلة النجمة الثالثة 2018 ولاعب مخفي… العب هنا: "+
+    APP_PUBLIC_URL+"?go=challenge الطريق إلى النجمة الخامسة ★",
+    "من ينقص التشكيلة؟ — دم وذهب");
+}
+
+var CHEER_OPEN=new Date("2026-12-18T19:00:00+01:00").getTime();
+var CHEER_CLOSE=new Date("2026-12-18T23:00:00+01:00").getTime();
+var FIRST_GOAL_LOCK=new Date("2026-12-18T20:00:00+01:00").getTime();
+/* Enter ONLY after the match from the official/live record:
+   first goal minute 1..120, or "none" if the match ended goalless.
+   Until then the closest-fan badge stays honestly undecided. */
+var FIRST_GOAL_ACTUAL=null;
+var crowdState={cheerRows:[],firstGoalRows:[],loaded:false,error:false,
+  busy:false,lastPressAt:0,optimistic:0};
+function cheerWindowState(nowMs){
+  if(nowMs<CHEER_OPEN)return "before";
+  if(nowMs<CHEER_CLOSE)return "open";
+  return "after";
+}
+function guestCheerCount(){
+  var d=loadGuestDrafts().cheer;
+  var n=d?Number(d.count)||0:0;
+  if(!n){
+    try{n=Number(localStorage.getItem("dw-cheer-petro-guest"))||0}catch(e){}
+  }
+  return Math.max(0,Math.floor(n));
+}
+function crowdProfileName(uid){
+  var prof=sbProfiles[uid]||{};
+  if(account&&account.id===uid)
+    return account.name+" (@"+account.username+") (أنت)";
+  return (prof.display_name||"مكشّخ")+
+    (prof.username?" @"+prof.username:"");
+}
+function firstGoalActual(){
+  if(FIRST_GOAL_ACTUAL!==null&&FIRST_GOAL_ACTUAL!==undefined)
+    return FIRST_GOAL_ACTUAL;
+  var st=liveState&&liveState.football;
+  if(st&&st.firstGoalMinute)return Number(st.firstGoalMinute);
+  if(st&&st.status==="finished"&&
+     !(st.scoreHome||0)&&!(st.scoreAway||0))return "none";
+  return null;
+}
+function firstGoalWinners(){
+  var actual=firstGoalActual();
+  if(actual===null||actual===undefined)return {actual:null,winners:[]};
+  var rows=crowdState.firstGoalRows;
+  if(actual==="none"){
+    return {actual:actual,winners:rows.filter(function(r){
+      return r.choice==="none"})};
+  }
+  var best=null;
+  rows.forEach(function(r){
+    if(!/^\d+$/.test(String(r.choice)))return;
+    var diff=Math.abs(Number(r.choice)-Number(actual));
+    if(best===null||diff<best)best=diff;
+  });
+  if(best===null)return {actual:actual,winners:[]};
+  return {actual:actual,diff:best,winners:rows.filter(function(r){
+    return /^\d+$/.test(String(r.choice))&&
+      Math.abs(Number(r.choice)-Number(actual))===best;
+  })};
+}
+function renderCrowd(){
+  var card=$("#crowdCard");if(!card)return;
+  var now=Date.now(),state=cheerWindowState(now);
+  var rows=crowdState.cheerRows;
+  var total=rows.length+crowdState.optimistic;
+  var mine=account?rows.filter(function(r){
+    return r.user_id===account.id}).length+crowdState.optimistic:
+    guestCheerCount();
+  var lastMinute=rows.filter(function(r){
+    var m=String(r.category||"").match(/cheer:petro-2026-12-18:(?:guest-)?([0-9a-z]+)-/);
+    var t=m?parseInt(m[1],36):0;
+    return t&&now-t<=60000;
+  }).length;
+  var byUser={};
+  rows.forEach(function(r){byUser[r.user_id]=(byUser[r.user_id]||0)+1});
+  var ranking=Object.keys(byUser).map(function(uid){
+    return {uid:uid,count:byUser[uid]};
+  }).sort(function(a,b){return b.count-a.count});
+  $("#cheerTotal").textContent=String(total);
+  $("#cheerLastMinute").textContent=String(lastMinute);
+  $("#cheerMine").textContent=String(mine);
+  $("#cheerFans").textContent=String(ranking.length);
+  var heat=$("#cheerHeatFill");
+  if(heat)heat.style.width=Math.min(100,total?8+Math.min(92,total/5):0)+"%";
+  var btn=$("#cheerBtn"),status=$("#cheerStatus");
+  if(btn)btn.disabled=state!=="open"||crowdState.busy;
+  if(status){
+    if(crowdState.error)
+      status.textContent="تعذّر جلب عدّاد المدرجات الآن، فلا نعرض رقمًا غير مؤكد. حاول مجددًا بعد لحظات.";
+    else if(state==="before")
+      status.textContent="🔒 يفتح صوت المدرجات الجمعة 18 ديسمبر 2026 في 19:00، قبل بيترو بساعة، ويبقى حتى 23:00 بتوقيت تونس.";
+    else if(state==="open")
+      status.textContent="🟢 صوت المدرجات مفتوح يا مكشّخ — اضغط «شجّع الترجي ★» وكل ضغطة محسوبة مرة كل ثانية تقريبًا."+
+        (account?"":" ضغطاتك كزائر محفوظة وتدخل العدّاد والترتيب بعد التسجيل.");
+    else
+      status.textContent="🏁 أُغلق صوت المدرجات في 23:00 — هذا هو مجموع تشجيع المكشّخين نهار بيترو ★";
+  }
+  var rankBox=$("#cheerRanking");
+  if(rankBox){
+    rankBox.innerHTML=ranking.length?ranking.slice(0,10).map(function(e,i){
+      return '<div class="crowd-rank-row"><span>'+(i+1)+'. ★</span><span>'+
+        esc(crowdProfileName(e.uid))+'</span><span class="rank-val">'+
+        e.count+' ضغطة</span></div>';
+    }).join(""):
+      '<p class="petro-empty">لا ضغطات مسجلة بعد — كن أول صوت في المدرجات ★</p>';
+  }
+  /* first goal */
+  var fgRows=crowdState.firstGoalRows;
+  var myChoice=null;
+  if(account)fgRows.forEach(function(r){
+    if(r.user_id===account.id)myChoice=r.choice;
+  });
+  else{
+    var draft=loadGuestDrafts().firstGoal;
+    if(draft&&draft.choice)myChoice=String(draft.choice);
+  }
+  var locked=now>=FIRST_GOAL_LOCK;
+  var input=$("#firstGoalMinute");
+  if(input&&myChoice&&/^\d+$/.test(String(myChoice))&&
+     document.activeElement!==input)input.value=myChoice;
+  ["#firstGoalSubmit","#firstGoalNone"].forEach(function(sel){
+    var b=$(sel);if(b)b.disabled=locked||crowdState.busy;
+  });
+  if(input)input.disabled=locked;
+  var fgStatus=$("#firstGoalStatus");
+  if(fgStatus){
+    if(crowdState.error)
+      fgStatus.textContent="تعذّر جلب توقّعات دقيقة أول هدف الآن، فلا نعرض رقمًا غير مؤكد.";
+    else if(locked)
+      fgStatus.textContent="🔒 قُفل توقّع دقيقة أول هدف عند الانطلاق — "+fgRows.length+" توقّعًا مسجلًا."+
+        (myChoice?" توقّعك: "+(myChoice==="none"?"لا هدف":"الدقيقة "+myChoice)+".":"");
+    else
+      fgStatus.textContent=fgRows.length+" توقّعًا حتى الآن."+
+        (myChoice?" توقّعك الحالي: "+(myChoice==="none"?"لا هدف":"الدقيقة "+myChoice)+
+          " — تنجم تبدّله قبل الانطلاق.":
+          " اختر دقيقة أول هدف قبل 20:00 يا مكشّخ.")+
+        (account?"":" الزائر يجهّز توقّعه ويسجّل لحفظه باسمه.");
+  }
+  var buckets=[
+    {label:"1–15",test:function(n){return n>=1&&n<=15}},
+    {label:"16–30",test:function(n){return n>=16&&n<=30}},
+    {label:"31–45+",test:function(n){return n>=31&&n<=50}},
+    {label:"46–60",test:function(n){return n>=51&&n<=60}},
+    {label:"61–75",test:function(n){return n>=61&&n<=75}},
+    {label:"76–90+",test:function(n){return n>=76&&n<=120}},
+    {label:"لا هدف",test:function(n){return n==="none"}}
+  ];
+  var dist=$("#firstGoalDist");
+  if(dist){
+    dist.innerHTML=buckets.map(function(bucket){
+      var n=fgRows.filter(function(r){
+        var v=r.choice==="none"?"none":Number(r.choice);
+        return bucket.test(v);
+      }).length;
+      var pct=fgRows.length?Math.round(n*100/fgRows.length):0;
+      return '<div class="first-goal-dist-row"><span>'+bucket.label+
+        '</span><div class="pos-track"><div class="pos-fill" style="width:'+
+        pct+'%"></div></div><span>'+n+' · '+pct+'%</span></div>';
+    }).join("");
+  }
+  var winnerBox=$("#firstGoalWinner");
+  if(winnerBox){
+    var fw=firstGoalWinners();
+    if(fw.actual===null||fw.actual===undefined){
+      winnerBox.innerHTML=locked?
+        '<p class="petro-empty">شارة «الأقرب لدقيقة الهدف ★» تُحسم بعد تأكد دقيقة أول هدف رسميًا.</p>':"";
+    }else if(fw.winners.length){
+      winnerBox.innerHTML='<div class="crowd-rank-row"><span>🏅 شارة الأقرب لدقيقة الهدف ★</span><span><b>'+
+        esc(fw.winners.map(function(r){
+          return crowdProfileName(r.user_id)+" ("+
+            (r.choice==="none"?"لا هدف":"الدقيقة "+r.choice)+")";
+        }).join(" · "))+'</b></span><span class="rank-val">'+
+        (fw.actual==="none"?"لا هدف":"أول هدف: الدقيقة "+fw.actual)+
+        '</span></div>';
+    }else{
+      winnerBox.innerHTML='<p class="petro-empty">لا توقّع قريبًا مسجلًا لشارة دقيقة أول هدف.</p>';
+    }
+  }
+}
+function sbLoadCrowd(){
+  return Promise.all([
+    sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+      "&category=like.cheer%3Apetro-2026-12-18%3A%25&period=eq.all&limit=10000"),
+    sbFetch("/rest/v1/votes?select=user_id,category,choice,period"+
+      "&category=eq.first-goal:petro-2026-12-18&period=eq.all&limit=10000")
+  ]).then(function(res){
+    crowdState.cheerRows=(res[0]||[]).filter(function(r){
+      return String(r.category||"").indexOf("cheer:petro-2026-12-18:")===0&&
+        r.choice==="cheer";
+    });
+    crowdState.firstGoalRows=(res[1]||[]).filter(function(r){
+      return r.category==="first-goal:petro-2026-12-18"&&
+        (r.choice==="none"||/^\d+$/.test(String(r.choice)));
+    });
+    crowdState.loaded=true;crowdState.error=false;
+    crowdState.optimistic=0;
+    renderCrowd();
+    return crowdState;
+  }).catch(function(err){
+    crowdState.error=true;renderCrowd();throw err;
+  });
+}
+function cheerCategory(){
+  return "cheer:petro-2026-12-18:"+Date.now().toString(36)+"-"+
+    Math.random().toString(36).slice(2,10);
+}
+function sbSaveCheerPress(){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes",{method:"POST",
+      body:{user_id:account.id,category:cheerCategory(),
+            choice:"cheer",period:"all"},
+      prefer:"return=representation"});
+  });
+}
+function sbSaveGuestCheers(count){
+  var rows=[];
+  for(var i=0;i<count;i++){
+    rows.push({user_id:account.id,
+      category:"cheer:petro-2026-12-18:guest-"+Date.now().toString(36)+
+        "-"+i+"-"+Math.random().toString(36).slice(2,8),
+      choice:"cheer",period:"all"});
+  }
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes",{method:"POST",body:rows,
+      prefer:"return=minimal"});
+  });
+}
+function sbSaveFirstGoal(choice){
+  return sbEnsureFresh().then(function(){
+    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
+      method:"POST",
+      body:{user_id:account.id,category:"first-goal:petro-2026-12-18",
+            choice:String(choice),period:"all"},
+      prefer:"resolution=merge-duplicates,return=representation"});
+  });
+}
+function crowdAuthSync(){renderCrowd()}
+function initCrowd(){
+  var btn=$("#cheerBtn");
+  if(btn)btn.addEventListener("click",function(){
+    var now=Date.now();
+    if(cheerWindowState(now)!=="open"){
+      toast("صوت المدرجات يفتح الجمعة 19:00 ويُغلق 23:00 بتوقيت تونس");
+      renderCrowd();return;
+    }
+    if(now-crowdState.lastPressAt<1000||crowdState.busy)return;
+    crowdState.lastPressAt=now;
+    try{if(navigator.vibrate)navigator.vibrate(35)}catch(e){}
+    if(!account){
+      var count=Math.min(1000,guestCheerCount()+1);
+      saveGuestDraft("cheer",{count:count});
+      try{localStorage.setItem("dw-cheer-petro-guest",String(count))}catch(e){}
+      renderCrowd();
+      if(count===1)
+        toast("سُجّلت ضغطتك كزائر ★ سجّل لتدخل العدّاد والترتيب باسمك");
+      return;
+    }
+    crowdState.busy=true;crowdState.optimistic++;renderCrowd();
+    sbSaveCheerPress().then(function(){
+      return sbLoadCrowd().catch(function(){});
+    }).catch(function(err){
+      crowdState.optimistic=Math.max(0,crowdState.optimistic-1);
+      toast(sbArabicError(err,"تعذّر تسجيل ضغطتك — حاول مجددًا."));
+    }).then(function(){
+      crowdState.busy=false;renderCrowd();
+    });
+  });
+  function submitFirstGoal(choice,sourceBtn){
+    if(Date.now()>=FIRST_GOAL_LOCK){
+      toast("قُفل توقّع دقيقة أول هدف عند انطلاق مباراة بيترو");
+      renderCrowd();return;
+    }
+    if(choice!=="none"){
+      var minute=Number(choice);
+      if(!Number.isInteger(minute)||minute<1||minute>120){
+        toast("اكتب دقيقة أول هدف بين 1 و120 يا مكشّخ");
+        var input=$("#firstGoalMinute");if(input)input.focus();
+        return;
+      }
+      choice=String(minute);
+    }
+    if(!account){
+      saveGuestDraft("firstGoal",{choice:choice});
+      renderCrowd();
+      openAuth("register",
+        "حفظنا توقّعك لدقيقة أول هدف كمسودة يا مكشّخ — سجّل حسابك ويُحفظ تلقائيًا باسمك.",
+        sourceBtn);
+      return;
+    }
+    crowdState.busy=true;renderCrowd();
+    sbSaveFirstGoal(choice).then(function(){
+      toast("حُفظ توقّعك لدقيقة أول هدف باسمك ★");
+      return sbLoadCrowd().catch(function(){});
+    }).catch(function(err){
+      toast(sbArabicError(err,"تعذّر حفظ توقّعك — حاول مجددًا."));
+    }).then(function(){crowdState.busy=false;renderCrowd()});
+  }
+  var fgSubmit=$("#firstGoalSubmit");
+  if(fgSubmit)fgSubmit.addEventListener("click",function(){
+    submitFirstGoal(($("#firstGoalMinute")||{}).value,fgSubmit);
+  });
+  var fgNone=$("#firstGoalNone");
+  if(fgNone)fgNone.addEventListener("click",function(){
+    submitFirstGoal("none",fgNone);
+  });
+  var share=$("#shareCrowd");
+  if(share)share.addEventListener("click",function(){
+    shareOrCopy("📣 صوت المدرجات نهار بيترو في دم وذهب ★ الترجي × بيترو أتلتيكو الجمعة 20:00 برادس. التشجيع يفتح 19:00، وكل ضغطة محسوبة. شجّع من هنا: "+
+      APP_PUBLIC_URL+"?go=cheer وتوقّع دقيقة أول هدف. الطريق إلى النجمة الخامسة ★",
+      "صوت المدرجات نهار بيترو — دم وذهب");
+  });
+  renderCrowd();
+  sbLoadCrowd().catch(function(){});
+  setInterval(function(){
+    renderCrowd();
+    if(cheerWindowState(Date.now())==="open")
+      sbLoadCrowd().catch(function(){});
+  },15000);
+}
+function deepLinkTarget(go){
+  var map={
+    news:{nav:"news",selector:"#newsBlock",label:"أخبار الترجي ★"},
+    prediction:{nav:"vote",selector:'[data-branch-card="football"]',label:"تكهّن بيترو 🎯"},
+    challenge:{nav:"vote",selector:"#missingPlayerCard",label:"من ينقص التشكيلة؟ ★"},
+    numbers:{nav:"matches",selector:"#tarajiNumbers",label:"أرقام الترجي ★"},
+    live:{nav:"home",selector:"#matchDayCard",label:"مركز نهار الماتش والمباشرة ★"},
+    memory:{nav:"home",selector:"#memoryDayCard",label:"كيما اليوم ★"},
+    cheer:{nav:"home",selector:"#crowdCard",label:"صوت المدرجات ★"},
+    firstgoal:{nav:"home",selector:"#firstGoalBox",label:"دقيقة أول هدف ★"},
+    home:{nav:"home",selector:"#visitorIntroCard",label:"دم وذهب ★"}
+  };
+  return map[String(go||"").toLowerCase()]||null;
+}
+function applyDeepLink(){
+  var go=null;
+  try{go=new URLSearchParams(window.location.search).get("go")}catch(e){}
+  var target=deepLinkTarget(go);
+  if(!target)return false;
+  var navBtn=$('nav button[data-nav="'+target.nav+'"]');
+  if(navBtn)navBtn.click();
+  else if(typeof moveNewsBlock==="function")moveNewsBlock(target.nav==="news");
+  setTimeout(function(){
+    var el=document.querySelector(target.selector);
+    if(!el)return;
+    var header=document.querySelector("header");
+    var offset=(header?header.offsetHeight:0)+10;
+    var y=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top:Math.max(y,0),behavior:"smooth"});
+    el.classList.add("deep-flash");
+    setTimeout(function(){el.classList.remove("deep-flash")},2800);
+    toast(target.label);
+  },520);
+  return true;
+}
+function initV113(){
+  var reg=$("#visitorIntroRegister");
+  if(reg)reg.addEventListener("click",function(){
+    openAuth("register",
+      "سجّل حسابك لتكون من أول 100 مكشّخ وتحصل الشارة الذهبية.",reg);
+  });
+  var login=$("#visitorIntroLogin");
+  if(login)login.addEventListener("click",function(){
+    openAuth("login","",login);
+  });
+  renderMemoryDay();
+  var next=$("#memoryDayNext");
+  if(next)next.addEventListener("click",function(){
+    if(memoryDayState.list.length<2)return;
+    memoryDayState.index=(memoryDayState.index+1)%memoryDayState.list.length;
+    renderMemoryDay();
+  });
+  var img=$("#memoryDayShareImage");
+  if(img)img.addEventListener("click",shareMemoryDayImage);
+  var txt=$("#memoryDayShareText");
+  if(txt)txt.addEventListener("click",function(){
+    var m=currentMemoryDay();
+    shareOrCopy("كيما اليوم في دم وذهب ★ "+m.dateLabel+" — "+m.title+
+      " · "+m.result+"\n"+m.body+"\n"+APP_PUBLIC_URL+"?go=memory"+
+      " الطريق إلى النجمة الخامسة ★","كيما اليوم — دم وذهب");
+  });
+  var challengeImg=$("#missingPlayerShareImage");
+  if(challengeImg)challengeImg.addEventListener("click",shareChallengeImage);
+  initCrowd();
+  applyDeepLink();
+}
+
 initSymbolVote();
 
 initV98();
 initLiveBoards();
+initV113();
 
 updateFanLevel();
 renderChallenge();
@@ -9512,7 +10240,7 @@ function dwSetRefreshState(state,message){
 }
 function dwRefreshLiveData(){
   var tasks=[sbLoadVotes(),sbLoadLeaderboards(),sbLoadSuggestions(),
-    sbLoadNewsRatings(),sbLoadProfiles(),sbLoadPetroExtras(),sbLoadMissingPlayer()];
+    sbLoadNewsRatings(),sbLoadProfiles(),sbLoadPetroExtras(),sbLoadMissingPlayer(),sbLoadCrowd()];
   if(account)tasks.push(sbLoadMyPredictions());
   if(isOwnerAccount()){
     var stats=syncOwnerStats();
@@ -9891,7 +10619,7 @@ document.querySelectorAll("[data-standings-tab]").forEach(function(btn){
   var btn=document.getElementById("harvestShare");
   if(!btn)return;
   btn.addEventListener("click",function(){
-    shareOrCopy("حصاد الترجي بعد 10 جولات ★★★★★ الترجي ثانيًا بـ21 نقطة (6 فوز و3 تعادل وهزيمة، 13 هدفًا له و8 عليه)، ورادس حصنه: 5 انتصارات من 5 بـ15 نقطة كاملة، مقابل 6 نقاط خارج الديار. تابع دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/ وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","حصاد الترجي بعد 10 جولات ★");
+    shareOrCopy("حصاد الترجي بعد 10 جولات ★★★★★ الترجي ثانيًا بـ21 نقطة (6 فوز و3 تعادل وهزيمة، 13 هدفًا له و8 عليه)، ورادس حصنه: 5 انتصارات من 5 بـ15 نقطة كاملة، مقابل 6 نقاط خارج الديار. تابع دم وذهب من هنا https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?go=numbers وكن من أول 100 مكشّخ. الطريق إلى النجمة الخامسة.","حصاد الترجي بعد 10 جولات ★");
   });
 })();
 </script>

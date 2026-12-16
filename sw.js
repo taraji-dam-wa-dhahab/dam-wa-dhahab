@@ -1,5 +1,5 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
-const CACHE = "dam-wa-dhahab-v235";
+const CACHE = "dam-wa-dhahab-v236";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./privacy.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {

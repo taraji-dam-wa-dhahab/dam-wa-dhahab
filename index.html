@@ -2531,10 +2531,9 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
     <h2 id="homeMainTitle">من حلم الطفولة إلى نبض المدرجات</h2>
     <p>هكا نكبروا مع الترجي.</p>
   </section>
-  <section class="dw-live-banner" id="dwLiveBanner" aria-label="بث مباشر الآن">
-    <span class="dw-live-dot" aria-hidden="true"></span>
-    <b>🔴 بث مباشر الآن — سباحة الترجي في بطولة تونس بالمنزه</b>
-    <button class="btn yellow" type="button" data-branch-open="swimming">تفرّج داخل التطبيق ★</button>
+  <section class="dw-live-banner" id="dwLiveBanner" aria-label="إعادة سباحة الصباح">
+    <b>▶ إعادة سباحة الصباح — حصة اليوم الثالث في بطولة تونس بالمنزه</b>
+    <button class="btn yellow" type="button" data-branch-open="swimming">شاهد الإعادة داخل التطبيق ★</button>
   </section>
   <section class="visitor-intro" id="visitorIntroCard" aria-labelledby="visitorIntroTitle">
     <div class="vi-stars" aria-hidden="true">★★★★★</div>
@@ -3832,12 +3831,12 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
   <div class="branch-tabs" role="group" aria-label="أقسام الفروع"><button class="chip" type="button" data-branch-open="football" aria-pressed="false">كرة القدم</button><button class="chip" type="button" data-branch-open="handball" aria-pressed="false">كرة اليد</button><button class="chip" type="button" data-branch-open="volleyball" aria-pressed="false">الكرة الطائرة</button><button class="chip" type="button" data-branch-open="swimming" aria-pressed="true">السباحة</button><button class="chip" type="button" data-branch-open="home">الرئيسية</button></div>
   <div class="branch-hero"><img src="images/news-swimming.jpg" alt="السباحة في الترجي" loading="lazy" decoding="async"><div class="bh-body"><span class="be-stars" style="color:var(--gold);letter-spacing:.25em">★★★★★</span><h2>السباحة</h2><p>ميداليات أبطال الترجي وأخبارهم من المصدر الرسمي</p></div></div>
   <section class="petro-extra" id="swimLiveBoard" aria-labelledby="swimLiveTitle">
-    <div class="section-title"><h2 id="swimLiveTitle">🏊 السباحة مباشرة ★</h2><span class="hint">بطولة تونس · المنزه · حتى 18 ديسمبر</span></div>
+    <div class="section-title"><h2 id="swimLiveTitle">🏊 سباحة الترجي اليوم ★</h2><span class="hint">بطولة تونس · المنزه · حتى 18 ديسمبر</span></div>
     <p class="petro-lead">اليوم الثالث — الأربعاء 16 ديسمبر 2026: 8 ميداليات للترجي في حصة الصباح (ذهبيتان و3 فضيات و3 برونزيات)، وحصة بعد الظهر في 17:00.</p>
-    <div style="position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden">
-      <iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Fftndigital.tn%2Fvideos%2F1753333866497428%2F&show_text=false&width=560&t=0" title="بث مباشر — بطولة تونس للسباحة، حصة الصباح" style="position:absolute;inset:0;width:100%;height:100%;border:0" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    <p class="muted">▶ <b>إعادة حصة الصباح</b> — ليست بثًا مباشرًا. حصة بعد الظهر تبدأ في <b>17:00</b>، ويعود البث المباشر هنا داخل التطبيق عند بدئه ★</p>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#000">
+      <iframe title="إعادة حصة صباح اليوم الثالث — سباحة الترجي" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fftndigital.tn%2Fvideos%2F1753333866497428%2F&show_text=false&width=560" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
     </div>
-    <p class="muted">🔴 بث مباشر — حصة صباح اليوم الثالث من بطولة تونس للسباحة بالمنزه، داخل التطبيق ★</p>
     <ul class="dw-list">
       <li>🥇 <b>100م سباحة حرة ذكور:</b> ذهبية نايل بن سالم — 52.13</li>
       <li>🥈 <b>100م سباحة حرة إناث:</b> فضية ياسمين الجمل — 59.72</li>
@@ -13587,7 +13586,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=188;
+  var DW_APP_VERSION=190;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

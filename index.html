@@ -2389,6 +2389,14 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
 .dw-top-live-board .btn{margin-top:9px}
 html[data-theme="historic"] .dw-top-live-board{background:linear-gradient(135deg,#063d1c,#0a5c2c 55%,#041f10);border-color:#fff}
 @media (prefers-reduced-motion:reduce){.dw-top-live-dot{animation:none}}
+/* v204: لوحة النتيجة الحينية بأحمر الدم والذهبي لا الأسود، نص واضح */
+.live-board,html:not([data-theme="historic"]) #screen-home .live-board,.dw-top-live-board{background:radial-gradient(circle at 88% 0,rgba(255,216,77,.38),transparent 46%),linear-gradient(135deg,#7d0710 0%,#c8101d 48%,#8f0013 100%);border:2.5px solid #f5c542;color:#fff;box-shadow:0 10px 26px rgba(163,0,18,.45),inset 0 1px 0 rgba(255,216,77,.75),inset 0 -4px 0 rgba(245,197,66,.85);text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.live-board .live-kicker{color:#ffd84d}
+.live-board .live-score{color:#ffd84d;text-shadow:0 2px 0 #7d0710,0 4px 14px rgba(0,0,0,.55)}
+.live-board .live-clock{color:#fff}
+.live-board .live-clock.paused{color:#ffe9a8}
+.live-board .live-events li{border-top-color:rgba(255,216,77,.45);color:#fff}
+html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1c,#0a5c2c 55%,#041f10);border-color:#fff}
 </style>
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13705,7 +13713,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=203;
+  var DW_APP_VERSION=204;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

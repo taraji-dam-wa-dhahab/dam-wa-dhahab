@@ -25,7 +25,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=160" fetchpriority="low">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=161" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -34,8 +34,8 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=160">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=160">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=161">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=161">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=160">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=161">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1555,7 +1555,9 @@ html[data-theme="historic"] .fifth-stars-row .dream{text-shadow:0 0 22px rgba(25
 #dw-intro .dw-intro-content{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 18px calc(26px + env(safe-area-inset-bottom));text-align:center}
 #dw-intro .dw-intro-title{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(17px,4.6vw,22px);color:#ffc400;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.9)}
 #dw-intro .dw-intro-phrase{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(21px,6vw,28px);color:#fff;margin:0;text-align:center;line-height:1.5;text-shadow:0 2px 16px rgba(0,0,0,.95)}
-#dw-intro .dw-intro-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#dw-intro .dw-intro-actions{display:flex;flex-direction:column;gap:9px;align-items:stretch;width:min(330px,86vw);margin-top:10px}
+#dw-intro .dw-intro-actions .dw-intro-ghost{background:rgba(10,4,6,.55)}
+#dw-intro .dw-intro-actions .dw-intro-skip{background:transparent;border-color:rgba(255,255,255,.65);box-shadow:none;font-size:14px;padding:10px 20px}
 #dw-intro .dw-intro-actions button{border:1.5px solid #ffc400;border-radius:999px;background:linear-gradient(145deg,#e60023,#7a0714);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:16px;padding:13px 28px;cursor:pointer;box-shadow:0 6px 24px rgba(230,0,35,.45),0 0 0 1px rgba(255,196,0,.25)}
 #dw-intro .dw-intro-note{font-size:13px;color:#f4e7c3;margin:0;text-align:center;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 @keyframes dwStarGlow{0%{opacity:.25;transform:scale(.8)}55%{opacity:1;transform:scale(1.35);text-shadow:0 0 18px rgba(255,196,0,.95)}100%{opacity:1;transform:scale(1);text-shadow:0 0 10px rgba(255,196,0,.6)}}
@@ -2058,7 +2060,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=160") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=161") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2287,6 +2289,48 @@ html[data-theme="historic"] #screen-news>p.small.muted{background:rgba(6,61,28,.
 .quick-dock{transition:transform .28s ease,opacity .28s ease}
 body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.quick-dock{transition:none}}
+
+/* v161: الفكرة الجامعة — باندة رقيقة دائمة + درج عناوين برأس المسجّل + سكة أيقونات جانبية + رأس ماتش في الرئيسية */
+header{padding:8px 12px}
+header .fifth-top,header .head-row .sub,header .badge-demo,header .top-match-countdown,header .refresh-row,header .header-account{display:none!important}
+header .crest{width:38px;height:38px}
+header .head-row h1{font-size:1.3rem}
+header .search{display:none}
+.dw-menu-btn{flex:0 0 auto;width:46px;height:46px;min-height:46px;display:grid;place-items:center;border-radius:14px;border:2px solid var(--gold);background:linear-gradient(160deg,var(--red-bright),var(--red-dark));color:#fff;font-size:1.35rem;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.dw-menu-btn:active{transform:scale(.96)}
+.settings-top-btn{margin-inline-start:auto}
+.quick-dock{display:none!important}
+.dw-rail{position:fixed;inset-inline-start:6px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:6px;padding:7px 5px;border-radius:999px;background:linear-gradient(180deg,rgba(20,9,11,.92),rgba(92,7,16,.92));border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(11,11,13,.4);transition:transform .28s ease,opacity .28s ease}
+.dw-rail button{width:46px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:999px;background:rgba(255,255,255,.09);color:#fff;font-size:.58rem;font-weight:900;padding:5px 1px}
+.dw-rail button:active{background:var(--red)}
+.dw-rail .dw-rail-ico{font-size:1.05rem;line-height:1;color:var(--gold)}
+body.dw-dock-hidden .dw-rail{transform:translateY(-50%) translateX(72px);opacity:0;pointer-events:none}
+[dir="rtl"] body.dw-dock-hidden .dw-rail{transform:translateY(-50%) translateX(72px)}
+.dw-drawer-wrap{position:fixed;inset:0;z-index:90}
+.dw-drawer-wrap[hidden]{display:none!important}
+.dw-drawer-back{position:absolute;inset:0;background:rgba(5,5,7,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.dw-drawer{position:absolute;top:0;inset-inline-start:0;width:min(86vw,340px);height:100dvh;overflow-y:auto;background:linear-gradient(180deg,#1a0605 0%,#2b0508 55%,#12060a 100%);border-inline-end:2.5px solid var(--gold);box-shadow:18px 0 44px rgba(0,0,0,.5);padding:18px 16px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(105%);transition:transform .3s ease;color:#fff}
+[dir="rtl"] .dw-drawer{transform:translateX(105%)}
+.dw-drawer-wrap.open .dw-drawer{transform:translateX(0)}
+.dw-drawer-close{position:absolute;top:12px;inset-inline-end:12px;width:42px;height:42px;min-height:42px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;font-weight:900}
+.dw-profile{text-align:center;padding:8px 6px 16px;border-bottom:1.5px dashed rgba(255,196,0,.55);margin-bottom:14px}
+.dw-profile-head{width:88px;height:88px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe066,var(--gold) 55%,#b8860b);color:#241a00;font-family:Cairo;font-size:2.2rem;font-weight:900;border:3px solid var(--red);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 4px rgba(255,196,0,.25)}
+.dw-profile-stars{color:var(--gold);letter-spacing:.35em}
+.dw-profile b{display:block;font-family:Cairo;font-size:1.25rem;margin-top:4px}
+.dw-profile span{display:block;color:#ffe9a8;font-weight:800;font-size:.9rem;direction:ltr}
+.dw-profile .dw-profile-badge{display:inline-block;direction:rtl;margin-top:8px;padding:4px 14px;border-radius:999px;background:linear-gradient(160deg,#7a0010,#2b0508);border:1.5px solid var(--gold);color:#fff;font-size:.82rem}
+.dw-profile .btn{width:100%;margin-top:12px}
+.dw-drawer .search{display:block;margin:0 0 14px}
+.dw-drawer h3{color:var(--gold);font-family:Cairo;font-size:.95rem;margin:16px 4px 7px}
+.dw-drawer nav{display:grid;gap:4px}
+.dw-drawer nav button{width:100%;min-height:48px;text-align:start;padding:11px 14px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-weight:850;font-size:1rem}
+.dw-drawer nav button:active,.dw-drawer nav button:hover{background:linear-gradient(90deg,var(--red-dark),rgba(200,16,29,.35));border-color:rgba(255,196,0,.6)}
+.dw-drawer nav button .dw-nav-ico{color:var(--gold);margin-inline-end:8px}
+html[data-theme="historic"] .dw-drawer{background:linear-gradient(180deg,#063d1c,#0a5c2c)}
+html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61,28,.94),rgba(4,41,15,.94));border-color:#fff}
+#newsList .news:first-child .news-img{height:230px;object-fit:cover}
+#newsList .news:first-child h3{font-size:1.35rem}
+@media (prefers-reduced-motion:reduce){.dw-drawer,.dw-rail{transition:none}}
 </style>
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2297,7 +2341,7 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=160" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=161" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2305,7 +2349,9 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
     <p class="dw-intro-title">الطريق إلى النجمة الخامسة</p>
     <p class="dw-intro-phrase">من حلم الطفولة إلى نبض المدرجات</p>
     <div class="dw-intro-actions">
-      <button id="dwIntroEnter" type="button">ادخل دم وذهب ★</button>
+      <button id="dwIntroRegister" type="button">إنشاء حساب ★</button>
+      <button id="dwIntroLogin" type="button" class="dw-intro-ghost">دخول</button>
+      <button id="dwIntroEnter" type="button" class="dw-intro-skip">تخطّي · دخول كزائر</button>
     </div>
     <p class="dw-intro-note">هكا نكبروا مع الترجي</p>
   </div>
@@ -2324,6 +2370,7 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
     try{document.dispatchEvent(new CustomEvent("dw-intro-finished"));}catch(e){}
   }
   var seen=false; try{seen=sessionStorage.getItem("dw-intro-seen")==="1"}catch(e){}
+  var registered=false; try{registered=!!localStorage.getItem("dam-wa-dhahab-session")}catch(e){}
   var reduce=false; try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   var lite=false; try{lite=localStorage.getItem("dw-lite")==="1"}catch(e){}
   /* v143: hide the native splash only once the opening art is in the DOM,
@@ -2332,7 +2379,7 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
     var sp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;
     if(sp&&sp.hide)sp.hide({fadeOutDuration:0});
   })});}catch(e){}
-  if(seen||reduce||lite||document.body.classList.contains("lite")){
+  if(seen||registered||reduce||lite||document.body.classList.contains("lite")){
     /* v143: remove at once — fading the intro out revealed the dark app
        background as a brief black screen. */
     done=true; if(el.parentNode)el.parentNode.removeChild(el);
@@ -2341,12 +2388,22 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
   }
   var enterBtn=document.getElementById("dwIntroEnter");
   if(enterBtn)enterBtn.addEventListener("click",function(event){event.stopPropagation();hide();});
-  el.addEventListener("click",hide);
+  function openAuthFromIntro(mode){
+    hide();
+    setTimeout(function(){
+      var q=document.getElementById("quickRegister");if(q)q.click();
+      if(mode==="login")setTimeout(function(){var t=document.getElementById("authTabLogin");if(t)t.click();},80);
+    },320);
+  }
+  var regBtn=document.getElementById("dwIntroRegister");
+  if(regBtn)regBtn.addEventListener("click",function(event){event.stopPropagation();openAuthFromIntro("register");});
+  var loginBtn=document.getElementById("dwIntroLogin");
+  if(loginBtn)loginBtn.addEventListener("click",function(event){event.stopPropagation();openAuthFromIntro("login");});
   el.addEventListener("keydown",function(event){
     if(event.target!==el)return;
     if(event.key==="Enter"||event.key===" "||event.key==="Escape"){event.preventDefault();hide();}
   });
-  timer=setTimeout(hide,2200);
+  /* التسجيل في الأول: لا اختفاء تلقائي، الزائر يختار إنشاء حساب أو دخول أو تخطّي */
 })();
 </script>
 <div class="pull-refresh" id="pullRefresh" aria-hidden="true">
@@ -2370,6 +2427,7 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
 <header>
   <div class="fifth-top"><span class="fifth-stars" aria-hidden="true">★★★★★</span><span>الطريق إلى النجمة الخامسة</span><span class="fifth-stars" aria-hidden="true">★★★★★</span></div>
   <div class="head-row">
+    <button class="dw-menu-btn" id="dwMenuBtn" type="button" aria-label="فتح قائمة العناوين" aria-haspopup="dialog" title="العناوين">☰</button>
     <span class="shield-stars" aria-hidden="true"><span class="ss-top">★★★</span><img class="crest" src="icons/icon-512.png" alt="درع دم وذهب الأصلي بألوان الترجي و1919"><span class="ss-bottom">★★★★</span></span>
     <div>
       <h1><span class="brand-blood">دم</span> <span class="brand-gold">وذهب</span></h1>
@@ -2868,7 +2926,7 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
     <p class="petro-lead">فيديوهاتنا القصيرة يا مكشّخ، بصور التطبيق وتصميمنا دم وذهب والنجوم. أول ريلز: غدًا والجمعة الترجي في الموعد — طائرة غدًا بالمنزه، والجمعة بيترو برادس في الطريق إلى النجمة الخامسة.</p>
     <div class="reels-player-wrap">
       <video class="reels-video" id="reelVideo20261215" controls playsinline preload="metadata"
-        poster="images/reel-2026-12-15.jpg?v=160" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
+        poster="images/reel-2026-12-15.jpg?v=161" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
         <source src="videos/reel-2026-12-15.mp4" type="video/mp4">
         متصفحك لا يدعم تشغيل الفيديو داخل التطبيق يا مكشّخ.
       </video>
@@ -4924,6 +4982,68 @@ body.dw-dock-hidden .quick-dock{transform:translate(-50%,150%);opacity:0;pointer
 </div>
 
 
+
+<div class="dw-rail" id="dwRail" role="group" aria-label="سكة المدرجات السريعة">
+  <button type="button" data-dw-trigger="songFloat"><span class="dw-rail-ico">♪</span>إذاعة</button>
+  <button type="button" data-dw-trigger="reelsTopBtn"><span class="dw-rail-ico">▶</span>ريلز</button>
+  <button type="button" data-dw-trigger="madarajatTopBtn"><span class="dw-rail-ico">⌂</span>مدرجات</button>
+  <button type="button" data-dw-trigger="nashraTopBtn"><span class="dw-rail-ico">🎙</span>نشرة</button>
+  <button type="button" data-dw-trigger="quickYouth"><span class="dw-rail-ico">🌱</span>شبان</button>
+  <button type="button" data-dw-trigger="quickAcademy"><span class="dw-rail-ico">🎓</span>أكاديمية</button>
+</div>
+<div class="dw-drawer-wrap" id="dwDrawerWrap" hidden>
+  <div class="dw-drawer-back" id="dwDrawerBack"></div>
+  <aside class="dw-drawer" role="dialog" aria-modal="true" aria-label="قائمة عناوين دم وذهب">
+    <button class="dw-drawer-close" id="dwDrawerClose" type="button" aria-label="إغلاق القائمة">✕</button>
+    <div class="dw-profile">
+      <div class="dw-profile-stars" aria-hidden="true">★★★★★</div>
+      <div class="dw-profile-head" id="dwProfileHead" aria-hidden="true">م</div>
+      <b id="dwProfileName">مكشّخ دم وذهب</b>
+      <span id="dwProfileHandle">سجّل حسابك وكن من أول 100</span>
+      <span class="dw-profile-badge" id="dwProfileBadge" hidden></span>
+      <button class="btn" id="dwProfileBtn" type="button">تسجيل / دخول ★</button>
+    </div>
+    <div id="dwDrawerSearch"></div>
+    <h3>الأساسي ★</h3>
+    <nav>
+      <button type="button" data-open-screen="home"><span class="dw-nav-ico">⌂</span>الرئيسية</button>
+      <button type="button" data-open-screen="news"><span class="dw-nav-ico">📰</span>الأخبار</button>
+      <button type="button" data-open-screen="matches"><span class="dw-nav-ico">⚽</span>المباريات</button>
+      <button type="button" data-open-screen="calendar"><span class="dw-nav-ico">🗓</span>الروزنامة</button>
+    </nav>
+    <h3>فروع الترجي ★</h3>
+    <nav>
+      <button type="button" data-branch-open="football"><span class="dw-nav-ico">⚽</span>كرة القدم</button>
+      <button type="button" data-branch-open="handball"><span class="dw-nav-ico">🤾</span>كرة اليد</button>
+      <button type="button" data-branch-open="volleyball"><span class="dw-nav-ico">🏐</span>الكرة الطائرة</button>
+      <button type="button" data-branch-open="swimming"><span class="dw-nav-ico">🏊</span>السباحة</button>
+      <button type="button" data-dw-trigger="quickYouth"><span class="dw-nav-ico">🌱</span>الشبان</button>
+      <button type="button" data-dw-trigger="quickAcademy"><span class="dw-nav-ico">🎓</span>الأكاديمية</button>
+    </nav>
+    <h3>المدرجات والصوت ★</h3>
+    <nav>
+      <button type="button" data-dw-trigger="madarajatTopBtn"><span class="dw-nav-ico">⌂</span>مدرجات دم وذهب</button>
+      <button type="button" data-dw-trigger="reelsTopBtn"><span class="dw-nav-ico">▶</span>ريلز دم وذهب</button>
+      <button type="button" data-dw-trigger="nashraTopBtn"><span class="dw-nav-ico">🎙</span>النشرة الصوتية</button>
+      <button type="button" data-dw-trigger="nashraTextTopBtn"><span class="dw-nav-ico">📄</span>نص النشرة</button>
+      <button type="button" data-dw-trigger="songFloat"><span class="dw-nav-ico">♪</span>إذاعة صوتية</button>
+    </nav>
+    <h3>العب واكتشف ★</h3>
+    <nav>
+      <button type="button" data-open-screen="vote"><span class="dw-nav-ico">🎯</span>تكهن وتصويت</button>
+      <button type="button" data-dw-go="numbers"><span class="dw-nav-ico">📊</span>أرقام الترجي</button>
+      <button type="button" data-open-screen="treasury"><span class="dw-nav-ico">🏆</span>الخزينة</button>
+      <button type="button" data-open-screen="fans"><span class="dw-nav-ico">🗺</span>خريطة الجمهور</button>
+    </nav>
+    <h3>حسابي والتطبيق ★</h3>
+    <nav>
+      <button type="button" data-dw-trigger="settingsTopBtn"><span class="dw-nav-ico">☀</span>الإعدادات</button>
+      <button type="button" data-dw-trigger="refreshAppBtn"><span class="dw-nav-ico">↻</span>تحديث التطبيق</button>
+      <button type="button" data-dw-trigger="quickDownload"><span class="dw-nav-ico">⬇</span>تحميل التطبيق</button>
+      <button type="button" data-dw-trigger="quickShare"><span class="dw-nav-ico">↗</span>مشاركة التطبيق</button>
+    </nav>
+  </aside>
+</div>
 <div class="quick-dock" id="quickDock" role="group" aria-label="إجراءات سريعة">
   <button class="quick-register" id="quickRegister" type="button" aria-label="سجّل حسابك مجانًا" aria-haspopup="dialog" title="تسجيل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.5 0 2.8.4 3.9 1.3M18 14v6M15 17h6"/></svg><span id="quickRegisterLabel">تسجيل ★</span></button>
   <button class="quick-download" id="quickDownload" type="button" aria-label="تحميل التطبيق" aria-haspopup="dialog"><span class="apk-update-badge" id="apkUpdateBadge" aria-hidden="true">!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>تحميل</button>
@@ -13363,7 +13483,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=160;
+  var DW_APP_VERSION=161;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -13919,6 +14039,61 @@ setTimeout(function(){check(true)},2500);
   window.addEventListener("scroll",function(){
     if(!ticking){ticking=true;window.requestAnimationFrame(onScroll);}
   },{passive:true});
+})();
+</script>
+<script>
+/* v161: درج العناوين برأس المسجّل + سكة المدرجات. الأزرار الأصلية تبقى
+   في أماكنها بوظائفها، والدرج والسكة يشغّلانها بالضغط عليها. */
+(function(){
+  var wrap=document.getElementById("dwDrawerWrap");
+  var menuBtn=document.getElementById("dwMenuBtn");
+  if(!wrap||!menuBtn)return;
+  var search=document.querySelector("header .search");
+  var slot=document.getElementById("dwDrawerSearch");
+  if(search&&slot)slot.appendChild(search);
+  function syncProfile(){
+    var name=document.getElementById("headerAccountName");
+    var handle=document.getElementById("headerAccountHandle");
+    var avatar=document.getElementById("headerAccountAvatar");
+    var badge=document.getElementById("headerFirst100Badge");
+    var account=document.getElementById("headerAccount");
+    var logged=account&&!account.hidden&&name&&name.textContent.trim();
+    document.getElementById("dwProfileHead").textContent=logged?(avatar?avatar.textContent.trim()||"م":"م"):"م";
+    document.getElementById("dwProfileName").textContent=logged?name.textContent.trim():"مكشّخ دم وذهب";
+    document.getElementById("dwProfileHandle").textContent=logged?(handle?handle.textContent.trim():""):"سجّل حسابك وكن من أول 100";
+    var b=document.getElementById("dwProfileBadge");
+    if(logged&&badge&&!badge.hidden&&badge.textContent.trim()){b.textContent=badge.textContent.trim();b.hidden=false;}
+    else b.hidden=true;
+    document.getElementById("dwProfileBtn").textContent=logged?"حسابي ★":"تسجيل / دخول ★";
+  }
+  function openDrawer(){syncProfile();wrap.hidden=false;requestAnimationFrame(function(){wrap.classList.add("open")});document.body.style.overflow="hidden";}
+  function closeDrawer(){wrap.classList.remove("open");document.body.style.overflow="";setTimeout(function(){wrap.hidden=true},300);}
+  menuBtn.addEventListener("click",openDrawer);
+  document.getElementById("dwDrawerClose").addEventListener("click",closeDrawer);
+  document.getElementById("dwDrawerBack").addEventListener("click",closeDrawer);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!wrap.hidden)closeDrawer();});
+  document.getElementById("dwProfileBtn").addEventListener("click",function(){
+    closeDrawer();
+    var q=document.getElementById("quickRegister");if(q)q.click();
+  });
+  wrap.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest("[data-dw-trigger],[data-open-screen],[data-branch-open],[data-dw-go]"):null;
+    if(!t)return;
+    var trigger=t.getAttribute("data-dw-trigger");
+    var go=t.getAttribute("data-dw-go");
+    closeDrawer();
+    if(trigger){setTimeout(function(){var el=document.getElementById(trigger);if(el)el.click();},320);}
+    if(go==="numbers"){setTimeout(function(){
+      var nav=document.querySelector('nav button[data-nav="numbers"]');if(nav)nav.click();
+    },320);}
+  });
+  var rail=document.getElementById("dwRail");
+  if(rail)rail.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest("[data-dw-trigger]"):null;
+    if(!t)return;
+    var el=document.getElementById(t.getAttribute("data-dw-trigger"));
+    if(el)el.click();
+  });
 })();
 </script>
 </body>

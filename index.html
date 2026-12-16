@@ -2231,6 +2231,9 @@ html[data-theme="historic"] .mkashkh-clear{color:#8f0f1d!important;border-color:
 .reels-actions .btn{width:100%}
 @media (max-width:420px){.reels-actions{grid-template-columns:1fr}
   .reels-player-wrap{max-width:min(100%,360px)}}
+/* ===== v216: ريلز تحليل بيترو داخل ريلز دم وذهب ★ ===== */
+.reels-subtitle{font-family:Cairo;font-weight:900;text-align:center;margin:18px 0 2px;color:var(--gold)}
+.reels-subtitle:first-of-type{margin-top:8px}
 /* ===== v146: خبر اليوم ★ ===== */
 .news-day{border:2px solid var(--gold);position:relative;overflow:hidden;scroll-margin-top:190px}
 .news-day::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;pointer-events:none;
@@ -3018,7 +3021,26 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
   <section class="petro-extra reels-card" id="reelsCard" aria-labelledby="reelsTitle">
     <div class="petro-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="reelsTitle">ريلز دم وذهب ★</h2>
-    <p class="petro-lead">فيديوهاتنا القصيرة يا مكشّخ، بصور التطبيق وتصميمنا دم وذهب والنجوم. أول ريلز: غدًا والجمعة الترجي في الموعد — طائرة غدًا بالمنزه، والجمعة بيترو برادس في الطريق إلى النجمة الخامسة.</p>
+    <p class="petro-lead">فيديوهاتنا القصيرة يا مكشّخ، بصور التطبيق وتصميمنا دم وذهب والنجوم. جديدنا: تحليل بيترو أتلتيكو قبل موعد الجمعة برادس — أين الثغرة؟ في الطريق إلى النجمة الخامسة.</p>
+    <h3 class="reels-subtitle">🎬 تحليل بيترو: أين الثغرة؟ ★</h3>
+    <div class="reels-player-wrap">
+      <video class="reels-video" id="reelVideoPetro20261216" controls playsinline preload="metadata"
+        poster="images/reel-petro-analysis-2026-12-16.jpg?v=216" aria-label="ريلز دم وذهب: تحليل بيترو أتلتيكو، أين الثغرة؟">
+        <source src="videos/reel-petro-analysis-2026-12-16.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو داخل التطبيق يا مكشّخ.
+      </video>
+    </div>
+    <div class="reels-meta" aria-label="معلومات ريلز تحليل بيترو">
+      <span>🎬 بيترو أتلتيكو: أين الثغرة؟</span>
+      <span>⏱️ 18 ثانية</span>
+      <span>★★★★☆</span>
+    </div>
+    <div class="reels-actions">
+      <button class="btn yellow" id="reelPetroPlayPause" type="button" aria-controls="reelVideoPetro20261216">▶ شغّل ريلز بيترو ★</button>
+      <button class="btn ghost" id="shareReelPetro" type="button">شارك ريلز بيترو ★</button>
+    </div>
+    <p class="petro-my-status" id="reelsPetroStatus" aria-live="polite">اضغط تشغيل وشوف تحليل بيترو داخل التطبيق يا مكشّخ ★</p>
+    <h3 class="reels-subtitle">🎬 غدًا والجمعة الترجي في الموعد ★</h3>
     <div class="reels-player-wrap">
       <video class="reels-video" id="reelVideo20261215" controls playsinline preload="metadata"
         poster="images/reel-2026-12-15.jpg?v=184" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
@@ -12824,7 +12846,9 @@ function initMadarajat(){
 
 function initReels(){
   var video=$("#reelVideo20261215"),toggle=$("#reelPlayPause"),
-      status=$("#reelsStatus"),share=$("#shareReels"),topBtn=$("#reelsTopBtn");
+      status=$("#reelsStatus"),share=$("#shareReels"),topBtn=$("#reelsTopBtn"),
+      petroVideo=$("#reelVideoPetro20261216"),petroToggle=$("#reelPetroPlayPause"),
+      petroStatus=$("#reelsPetroStatus"),petroShare=$("#shareReelPetro");
   /* v151: top «ريلز» icon beside radio/nashra opens home, scrolls to
      the reels card and flashes it, so it cannot be missed. */
   if(topBtn)topBtn.addEventListener("click",function(){
@@ -12860,6 +12884,7 @@ function initReels(){
     }else video.pause();
   });
   video.addEventListener("play",function(){
+    if(petroVideo&&!petroVideo.paused)petroVideo.pause();
     sync();
     if(status)status.textContent="الريلز يشتغل توّا يا مكشّخ ★★★★☆";
   });
@@ -12877,11 +12902,13 @@ function initReels(){
     if(status)status.textContent="تعذّر تحميل الريلز الآن يا مكشّخ — تحقق من الاتصال وحاول مجددًا.";
   },true);
   document.addEventListener("visibilitychange",function(){
-    if(document.hidden&&!video.paused)video.pause();
+    if(document.hidden){if(!video.paused)video.pause();
+      if(petroVideo&&!petroVideo.paused)petroVideo.pause();}
   });
   document.querySelectorAll("nav button[data-nav]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      if(btn.getAttribute("data-nav")!=="home"&&!video.paused)video.pause();
+      if(btn.getAttribute("data-nav")!=="home"){if(!video.paused)video.pause();
+        if(petroVideo&&!petroVideo.paused)petroVideo.pause();}
     });
   });
   if(share)share.addEventListener("click",function(){
@@ -12891,6 +12918,48 @@ function initReels(){
       "سجّل وكن من أول 100 مكشّخ ★\n"+
       "#الترجي #دم_وذهب #المكشخين #الطريق_إلى_النجمة_الخامسة",
       "ريلز دم وذهب — غدًا والجمعة الترجي في الموعد");
+  });
+  /* v216: ريلز تحليل بيترو — نفس سلوك الريلز الأول */
+  if(petroVideo){
+    function petroSync(){
+      if(petroToggle)petroToggle.textContent=petroVideo.paused?"▶ شغّل ريلز بيترو ★":"⏸ أوقف ريلز بيترو";
+    }
+    if(petroToggle)petroToggle.addEventListener("click",function(){
+      if(petroVideo.paused){
+        var played=petroVideo.play();
+        if(played&&played.catch)played.catch(function(){
+          if(petroStatus)petroStatus.textContent="تعذّر تشغيل ريلز بيترو الآن يا مكشّخ — جرّب زر التشغيل في المشغّل.";
+          petroSync();
+        });
+      }else petroVideo.pause();
+    });
+    petroVideo.addEventListener("play",function(){
+      if(!video.paused)video.pause();
+      petroSync();
+      if(petroStatus)petroStatus.textContent="ريلز بيترو يشتغل توّا يا مكشّخ ★★★★☆";
+    });
+    petroVideo.addEventListener("pause",function(){
+      petroSync();
+      if(!petroVideo.ended&&petroStatus)
+        petroStatus.textContent="وقفت ريلز بيترو — اضغط تشغيل لتكمل يا مكشّخ ★";
+    });
+    petroVideo.addEventListener("ended",function(){
+      petroSync();
+      if(petroStatus)petroStatus.textContent="كمل ريلز بيترو يا مكشّخ ★ شاركه مع المكشّخين وخليهم يشوفوه في دم وذهب.";
+    });
+    petroVideo.addEventListener("error",function(){
+      petroSync();
+      if(petroStatus)petroStatus.textContent="تعذّر تحميل ريلز بيترو الآن يا مكشّخ — تحقق من الاتصال وحاول مجددًا.";
+    },true);
+    petroSync();
+  }
+  if(petroShare)petroShare.addEventListener("click",function(){
+    shareOrCopy("🎬 ريلز دم وذهب: تحليل بيترو أتلتيكو ★★★★☆\n"+
+      "أين ثغرة بيترو؟ قبل 5 أهداف في 11 مباراة وكلها في الشوط الثاني و3 منها بالرأس — شوف الريلز داخل تطبيق دم وذهب من هنا "+APP_PUBLIC_URL+"?go=reels وتلقى فيه أخبار الفروع الأربعة وقراءة بيترو وتيفو الهاتف وفلاش رادس وصورة مكشّخ.\n"+
+      "والجمعة الترجي × بيترو أتلتيكو 20:00 برادس في الطريق إلى النجمة الخامسة.\n"+
+      "سجّل وكن من أول 100 مكشّخ ★\n"+
+      "#الترجي #دم_وذهب #المكشخين #الطريق_إلى_النجمة_الخامسة",
+      "ريلز دم وذهب — تحليل بيترو أتلتيكو");
   });
   sync();
 }
@@ -13628,7 +13697,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=215;
+  var DW_APP_VERSION=216;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

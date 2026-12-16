@@ -34,8 +34,8 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=196">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=196">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=197">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=197">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=196">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=197">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10117,14 +10117,14 @@ function liveMinute(st,branch){
 }
 function liveScoreText(branch,st){
   var cfg=LIVE_CFG[branch];
-  if(!st)return cfg.home+" × "+cfg.away;
+  if(!st)return branch==="volleyball"?cfg.home+" 0–0 "+cfg.away+" · الشوط 1: 0–0":cfg.home+" × "+cfg.away;
   if(branch==="volleyball")
     return cfg.home+" "+(st.setsHome||0)+"–"+(st.setsAway||0)+" "+cfg.away+
       " · الشوط "+(st.period||1)+": "+(st.pointsHome||0)+"–"+(st.pointsAway||0);
   return cfg.home+" "+(st.scoreHome||0)+"–"+(st.scoreAway||0)+" "+cfg.away;
 }
 function liveStatusText(branch,st){
-  if(!st||st.status==="before")return "⏳ اللوحة الحية تفتح عند انطلاق المباراة";
+  if(!st||st.status==="before")return branch==="volleyball"?"⏳ الأشواط والنقاط — بانتظار أول تحديث حي":"⏳ اللوحة الحية تفتح عند انطلاق المباراة";
   if(st.status==="finished")return "🏁 نهاية المباراة — النتيجة النهائية";
   if(st.status==="halftime")return branch==="volleyball"?"⏸️ بين الأشواط":"⏸️ نهاية الشوط — استراحة";
   if(!st.running)return "⏸️ وقت مستقطع — الساعة واقفة";
@@ -13603,7 +13603,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=196;
+  var DW_APP_VERSION=197;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

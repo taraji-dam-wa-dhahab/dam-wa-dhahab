@@ -1,4 +1,3 @@
-// deploy
 // Pure conversion logic for the Dam wa Dhahab live-score bridge.
 // No secrets, no network: unit-tested locally with fixture payloads.
 // Provider shapes follow SportsAPI Pro V2 docs (football + handball):
@@ -13,7 +12,7 @@
 // Output shape is EXACTLY what index.html consumes from Supabase votes
 // category live:<matchId> (see LIVE_CFG / liveDefaultState there).
 
-type Branch = "football" | "handball";
+type Branch = "football" | "handball" | "volleyball";
 
 interface FixtureCfg {
   branch: Branch;
@@ -33,6 +32,22 @@ interface FixtureCfg {
 }
 
 const FIXTURES: FixtureCfg[] = [
+  {
+    branch: "volleyball",
+    sport: "volleyball",
+    category: "live:volleyball-next",
+    homeLabel: "الترجي",
+    awayLabel: "سعيدية سيدي بوسعيد",
+    taraji: "home",
+    date: "2026-12-16",
+    // 16:00 Tunis = 15:00 UTC. Poll 15:45-18:30 Tunis.
+    kickoffUtc: "2026-12-16T15:00:00Z",
+    windowStartUtc: "2026-12-16T14:45:00Z",
+    windowEndUtc: "2026-12-16T17:30:00Z",
+    homeNeedles: ["esperance", "taraji"],
+    awayNeedles: ["saidia", "sidi bou", "bou said", "boussaid", "ssbs"],
+    clockCapSec: 240 * 60,
+  },
   {
     branch: "handball",
     sport: "handball",
@@ -209,6 +224,26 @@ function phaseOf(ev: Record<string, unknown>, cfg: FixtureCfg): Phase {
     desc = st.toLowerCase();
   }
   code = code ?? numOrNull(ev.statusCode);
+  if (cfg.branch === "volleyball") {
+    // V2 volleyball codes: 11-15 = sets 1-5, 31 = set break, 100 ended.
+    // homeScore.current = sets won, period1..period5 = points per set.
+    const sets = scoreOf(ev.homeScore) + scoreOf(ev.awayScore);
+    if (type === "finished" || code === 100 || /ended|finished/.test(desc)) {
+      return { status: "finished", period: Math.max(1, Math.min(5, sets)), running: false };
+    }
+    if (code !== null && code >= 11 && code <= 15) {
+      return { status: "live", period: code - 10, running: true };
+    }
+    const setDesc = desc.match(/([1-5])(?:st|nd|rd|th) set/);
+    if (setDesc) return { status: "live", period: Number(setDesc[1]), running: true };
+    if (code === 31 || /set break|break/.test(desc)) {
+      return { status: "halftime", period: Math.min(5, sets + 1), running: false };
+    }
+    if (type === "inprogress" || /live/.test(desc)) {
+      return { status: "live", period: Math.min(5, sets + 1), running: true };
+    }
+    return { status: "before", period: 1, running: false };
+  }
   // V2 codes (football + handball docs): 0 not started, 6 1st half,
   // 7 2nd half, 31 halftime, 40 overtime, 100 ended.
   if (type === "finished" || code === 100 || /ended|finished|full ?time/.test(desc)) {
@@ -239,6 +274,18 @@ function clockOf(
   prev: LiveState | null,
   now: number,
 ): { startedAt: number | null; elapsedBase: number } {
+  if (cfg.branch === "volleyball") {
+    if (phase.status === "before") return { startedAt: null, elapsedBase: 0 };
+    if (phase.status === "live") {
+      if (prev?.running && prev.startedAt) {
+        return { startedAt: prev.startedAt, elapsedBase: prev.elapsedBase };
+      }
+      const startTs = numOrNull(ev.startTimestamp);
+      return { startedAt: startTs ? startTs * 1000 : now, elapsedBase: 0 };
+    }
+    // set break / finished: freeze elapsed where it was
+    return { startedAt: null, elapsedBase: Math.min(prev ? elapsedOf(prev, now) : 0, cfg.clockCapSec) };
+  }
   const halfSec = cfg.branch === "handball" ? 30 * 60 : 45 * 60;
   if (phase.status === "before") return { startedAt: null, elapsedBase: 0 };
   if (phase.status === "halftime") {
@@ -360,6 +407,24 @@ function mergeState(
   const clock = clockOf(ev, cfg, phase, prev, now);
   const home = Math.max(scoreOf(ev.homeScore), prev?.scoreHome ?? 0);
   const away = Math.max(scoreOf(ev.awayScore), prev?.scoreAway ?? 0);
+  // Volleyball: current = sets won; periodN = points in set N.
+  const periodPoints = (score: unknown, period: number): number => {
+    if (score && typeof score === "object") {
+      const n = Number((score as Record<string, unknown>)[`period${period}`]);
+      return Number.isFinite(n) ? n : 0;
+    }
+    return 0;
+  };
+  let setsHome = 0, setsAway = 0, pointsHome = 0, pointsAway = 0;
+  if (cfg.branch === "volleyball") {
+    setsHome = home; setsAway = away;
+    pointsHome = periodPoints(ev.homeScore, phase.period);
+    pointsAway = periodPoints(ev.awayScore, phase.period);
+    if (prev && prev.period === phase.period && phase.status === "live") {
+      pointsHome = Math.max(pointsHome, prev.pointsHome);
+      pointsAway = Math.max(pointsAway, prev.pointsAway);
+    }
+  }
 
   const byId = new Map<string, LiveEvent>();
   for (const e of prev?.events ?? []) byId.set(e.id, e);
@@ -375,8 +440,11 @@ function mergeState(
       `▶️ انطلقت المباراة: ${cfg.homeLabel} × ${cfg.awayLabel}`);
   }
   if (phase.status === "halftime") {
-    addSynthetic("syn:halftime", "halftime",
-      `⏸️ نهاية الشوط 1 — النتيجة: ${scoreText(cfg, home, away)}`);
+    addSynthetic(cfg.branch === "volleyball" ? `syn:setbreak:${setsHome}-${setsAway}` : "syn:halftime",
+      "halftime",
+      cfg.branch === "volleyball"
+        ? `🏐 نهاية شوط — الأشواط: ${scoreText(cfg, setsHome, setsAway)}`
+        : `⏸️ نهاية الشوط 1 — النتيجة: ${scoreText(cfg, home, away)}`);
   }
   if (phase.status === "live" && phase.period === 2 && prev?.status === "halftime") {
     addSynthetic("syn:period2", "resume",
@@ -384,7 +452,9 @@ function mergeState(
   }
   if (phase.status === "finished") {
     addSynthetic("syn:fulltime", "fulltime",
-      `🏁 نهاية المباراة — النتيجة النهائية: ${scoreText(cfg, home, away)}`);
+      cfg.branch === "volleyball"
+        ? `🏁 نهاية المباراة — الأشواط: ${scoreText(cfg, setsHome, setsAway)}`
+        : `🏁 نهاية المباراة — النتيجة النهائية: ${scoreText(cfg, home, away)}`);
   }
   // Handball has too many goals for incident polling on the free quota:
   // record score changes as one event per new scoreline instead.
@@ -396,6 +466,12 @@ function mergeState(
     addSynthetic(`syn:score:${home}-${away}`,
       tarajiScored ? "goal-taraji" : "goal-opp",
       `${tarajiScored ? "🤾 هدف للترجي" : "🤾 هدف للمنافس"} في الدقيقة ${minuteNow} · ${scoreText(cfg, home, away)}`);
+  }
+  if (cfg.branch === "volleyball" && prev &&
+      (setsHome !== prev.setsHome || setsAway !== prev.setsAway) &&
+      phase.status !== "before") {
+    addSynthetic(`syn:set:${setsHome}-${setsAway}`, "set",
+      `🏐 شوط ${setsHome + setsAway} انتهى — الأشواط: ${scoreText(cfg, setsHome, setsAway)}`);
   }
   for (const e of incidentEvents(incidents, cfg, now)) {
     if (!byId.has(e.id)) byId.set(e.id, e);
@@ -418,7 +494,7 @@ function mergeState(
     elapsedBase: Math.min(clock.elapsedBase, cfg.clockCapSec),
     scoreHome: home,
     scoreAway: away,
-    setsHome: 0, setsAway: 0, pointsHome: 0, pointsAway: 0,
+    setsHome, setsAway, pointsHome, pointsAway,
     events,
     firstGoalMinute,
     source: "bridge",
@@ -436,6 +512,10 @@ function meaningfulChange(prev: LiveState | null, next: LiveState): boolean {
     prev.running !== next.running ||
     prev.scoreHome !== next.scoreHome ||
     prev.scoreAway !== next.scoreAway ||
+    prev.setsHome !== next.setsHome ||
+    prev.setsAway !== next.setsAway ||
+    prev.pointsHome !== next.pointsHome ||
+    prev.pointsAway !== next.pointsAway ||
     prev.startedAt !== next.startedAt ||
     prev.elapsedBase !== next.elapsedBase ||
     prev.events.length !== next.events.length ||

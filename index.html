@@ -3207,6 +3207,13 @@ html[data-theme="historic"] .dw-top-live-board{background:linear-gradient(135deg
     <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
   </section>
   <div id="newsList">
+    <article class="card news" data-sport="football" data-youth="1">
+      <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag youth">🌱 شبان</span><span class="tag">رصد أولي</span></div>
+      <h3>أكاديمية الترجي مواليد 2018/2019: فوزان على أكاديمية أريانة ومونديال المعمورة ★</h3>
+      <a href="images/youth-derbies-assignments.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/youth-derbies-assignments.jpg" alt="أكاديمية الترجي بتصميم دم وذهب والنجوم" loading="lazy" decoding="async"></a>
+      <p class="muted">★★★★★ حقّق صغار أكاديمية الترجي، مواليد 2018/2019، فوزين: 5–1 على أكاديمية أريانة، و1–0 على مونديال المعمورة. برافو لصغار الترجي، والطريق إلى النجمة الخامسة يبدأ من الأكاديمية. نتائج فقط، دون أسماء أو بيانات شخصية للصغار.</p>
+      <div class="foot"><span>آخر تحديث</span><span>16 ديسمبر 2026، 17:27</span></div>
+    </article>
     <article class="card news" data-sport="swimming">
       <div class="meta"><span class="tag sport">السباحة</span><span class="tag official">رسمي</span></div>
       <h3>سباحة الترجي: 8 ميداليات في صباح اليوم الثالث ومنصة كاملة في 200م صدر</h3>
@@ -13698,7 +13705,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=202;
+  var DW_APP_VERSION=203;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

@@ -25,7 +25,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="preload" as="image" href="images/opening-bg.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/app-bg.jpg?v=170" fetchpriority="low">
+<link rel="preload" as="image" href="images/app-bg.jpg?v=171" fetchpriority="low">
 <title>دم وذهب — تطبيق الترجي</title>
 <meta name="description" content="دم وذهب — تطبيق الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:type" content="website">
@@ -34,8 +34,8 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta property="og:title" content="دم وذهب — تطبيق الترجي ★">
 <meta property="og:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
 <meta property="og:url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/">
-<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=170">
-<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=170">
+<meta property="og:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=171">
+<meta property="og:image:secure_url" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=171">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@ html[data-theme="historic"] .mkcard-stars{color:#0b6e2f}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دم وذهب — تطبيق الترجي ★">
 <meta name="twitter:description" content="أخبار الترجي الرياضي التونسي: قدم، يد، طائرة، سباحة. الطريق إلى النجمة الخامسة ★">
-<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=170">
+<meta name="twitter:image" content="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/og-preview.jpg?v=171">
 <meta name="twitter:image:alt" content="دم وذهب — الطريق إلى النجمة الخامسة ★">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2060,7 +2060,7 @@ html:not([data-theme="historic"]) #screen-home #h2hCard{
     repeating-linear-gradient(115deg,rgba(255,226,122,.13) 0 3px,transparent 3px 34px),
     radial-gradient(circle at 50% -8%,rgba(255,196,0,.52),transparent 48%),
     linear-gradient(165deg,rgba(200,16,29,.82) 0%,rgba(143,0,19,.88) 46%,rgba(92,0,12,.94) 100%),
-    url("images/app-bg.jpg?v=170") center 16%/cover no-repeat;
+    url("images/app-bg.jpg?v=171") center 16%/cover no-repeat;
   box-shadow:0 20px 44px rgba(92,0,12,.48),inset 0 -6px 0 var(--gold);
 }
 html:not([data-theme="historic"]) #h2hCard::before{z-index:2;background:repeating-linear-gradient(90deg,#fff3cf 0 44px,var(--gold) 44px 88px,var(--red) 88px 132px)}
@@ -2324,9 +2324,17 @@ body.dw-dock-hidden .dw-rail{transform:translateY(-50%) translateX(72px);opacity
 .dw-drawer h3{color:var(--gold);font-family:Cairo;font-size:.95rem;margin:16px 4px 7px}
 .dw-drawer nav{display:grid!important;grid-template-columns:1fr!important;gap:4px;position:static!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
 .dw-drawer nav button{white-space:normal;line-height:1.5}
-.dw-drawer nav button{width:100%;min-height:48px;text-align:start;padding:11px 14px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-weight:850;font-size:1rem}
+.dw-drawer nav button{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;width:100%;min-height:44px;text-align:start;padding:9px 12px;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.05);color:#fff;font-weight:850;font-size:.98rem;box-sizing:border-box}
 .dw-drawer nav button:active,.dw-drawer nav button:hover{background:linear-gradient(90deg,var(--red-dark),rgba(200,16,29,.35));border-color:rgba(255,196,0,.6)}
-.dw-drawer nav button .dw-nav-ico{color:var(--gold);margin-inline-end:8px}
+.dw-drawer nav button .dw-nav-ico{color:var(--gold);margin:0;font-size:1.05rem;line-height:1;flex:0 0 auto}
+.dw-drawer{box-sizing:border-box;max-width:100vw}
+.dw-drawer .search,.dw-drawer .search input{width:100%;max-width:100%;box-sizing:border-box}
+.dw-live-banner{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#8f0013,#c8101d);border:2px solid var(--gold);color:#fff;box-shadow:0 10px 26px rgba(200,16,29,.35)}
+.dw-live-dot{width:12px;height:12px;border-radius:50%;background:#fff;flex:0 0 auto;animation:dwLivePulse 1.1s infinite}
+@keyframes dwLivePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.dw-live-banner b{font-family:Cairo;font-size:1.02rem}
+.dw-live-banner .btn{margin-inline-start:auto;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){.dw-live-dot{animation:none}}
 html[data-theme="historic"] .dw-drawer{background:linear-gradient(180deg,#063d1c,#0a5c2c)}
 html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61,28,.94),rgba(4,41,15,.94));border-color:#fff}
 #newsList .news:first-child .news-img{height:230px;object-fit:cover}
@@ -2342,7 +2350,7 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
 <meta name="apple-mobile-web-app-title" content="دم وذهب">
 </head>
 <body>
-<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=170" alt=""><div class="dw-app-bg-shade"></div></div>
+<div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=171" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
   <img class="dw-intro-bg" src="images/opening-bg.jpg" fetchpriority="high" decoding="async" alt="درع دم وذهب والأسد الذهبي والنجوم الخمس و1919">
   <div class="dw-intro-shade" aria-hidden="true"></div>
@@ -2484,6 +2492,11 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
     <div class="home-main-stars" aria-hidden="true">★★★★☆</div>
     <h2 id="homeMainTitle">من حلم الطفولة إلى نبض المدرجات</h2>
     <p>هكا نكبروا مع الترجي.</p>
+  </section>
+  <section class="dw-live-banner" id="dwLiveBanner" aria-label="بث مباشر الآن">
+    <span class="dw-live-dot" aria-hidden="true"></span>
+    <b>🔴 بث مباشر الآن — سباحة الترجي في بطولة تونس بالمنزه</b>
+    <button class="btn yellow" type="button" data-branch-open="swimming">تفرّج داخل التطبيق ★</button>
   </section>
   <section class="visitor-intro" id="visitorIntroCard" aria-labelledby="visitorIntroTitle">
     <div class="vi-stars" aria-hidden="true">★★★★★</div>
@@ -2927,7 +2940,7 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
     <p class="petro-lead">فيديوهاتنا القصيرة يا مكشّخ، بصور التطبيق وتصميمنا دم وذهب والنجوم. أول ريلز: غدًا والجمعة الترجي في الموعد — طائرة غدًا بالمنزه، والجمعة بيترو برادس في الطريق إلى النجمة الخامسة.</p>
     <div class="reels-player-wrap">
       <video class="reels-video" id="reelVideo20261215" controls playsinline preload="metadata"
-        poster="images/reel-2026-12-15.jpg?v=170" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
+        poster="images/reel-2026-12-15.jpg?v=171" aria-label="ريلز دم وذهب: غدًا والجمعة الترجي في الموعد">
         <source src="videos/reel-2026-12-15.mp4" type="video/mp4">
         متصفحك لا يدعم تشغيل الفيديو داخل التطبيق يا مكشّخ.
       </video>
@@ -13525,7 +13538,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=170;
+  var DW_APP_VERSION=171;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -14138,6 +14151,6 @@ setTimeout(function(){check(true)},2500);
   });
 })();
 </script>
-<script>(function(){try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));var end=new Date(2026,11,19);if(d>=end){var b=document.getElementById("swimLiveBoard");if(b)b.style.display="none";}}catch(e){}})();</script>
+<script>(function(){try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));var end=new Date(2026,11,19);if(d>=end){var b=document.getElementById("swimLiveBoard");if(b)b.style.display="none";var lb=document.getElementById("dwLiveBanner");if(lb)lb.style.display="none";}}catch(e){}})();</script>
 </body>
 </html>

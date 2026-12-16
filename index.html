@@ -2535,6 +2535,10 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
     <b>▶ إعادة سباحة الصباح — حصة اليوم الثالث في بطولة تونس بالمنزه</b>
     <button class="btn yellow" type="button" data-branch-open="swimming">شاهد الإعادة داخل التطبيق ★</button>
   </section>
+  <section class="dw-live-banner" id="dwVolleyBanner" aria-label="طائرة الترجي اليوم">
+    <b>🏐 طائرة الترجي 16:00 على الوطنية 2</b>
+    <button class="btn yellow" type="button" data-branch-open="volleyball">افتح صفحة الطائرة ★</button>
+  </section>
   <section class="visitor-intro" id="visitorIntroCard" aria-labelledby="visitorIntroTitle">
     <div class="vi-stars" aria-hidden="true">★★★★★</div>
     <h2 id="visitorIntroTitle">شنوّة تلقى هنا؟ ★</h2>
@@ -2595,7 +2599,7 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
     <div class="tomorrow-rows">
       <div class="tomorrow-row"><span class="tr-icon" aria-hidden="true">⚽</span><div><b>شبان القدم — ستة دربيات</b><p><span class="tr-when">08:30 – 13:30</span> · مركب الحديقة أ ومركب الحديقة ب · دون حضور جمهور<br>أداني 14 وأصاغر 17 في 08:30، أداني 15 والأواسط في 11:00، النخبة في 13:00، وأصاغر 16 في 13:30.<br><b>📺 بث مباشر حصري للمشتركين على منصة النادي الرسمية:</b> الأصاغر أ 08:30، الأواسط 11:00، الأكابر ب 13:30. ومواكبة النتيجة والوقت عندنا في «دم وذهب».</p></div></div>
       <div class="tomorrow-row"><span class="tr-icon" aria-hidden="true">🏊</span><div><b>السباحة — اليوم الثالث من بطولة تونس</b><p><span class="tr-when">09:00 و17:00</span> · المسبح الأولمبي بالمنزه<br>الصباح: 100م سباحة حرة و100م متنوع و200م سباحة على الصدر. بعد الظهر: 200م فراشة وتتابع 4×50م متنوع. ميداليات الترجي عندنا أولًا بأول.</p><p><a class="btn" href="https://www.ftndigital.com/" target="_blank" rel="noopener">النتائج المباشرة 🏊</a></p></div></div>
-      <div class="tomorrow-row"><span class="tr-icon" aria-hidden="true">🏐</span><div><b>الكرة الطائرة — الترجي × سعيدية سيدي بوسعيد</b><p><span class="tr-when">16:00</span> · قصر الرياضة بالمنزه · الجولة الثالثة إيابًا، القسم الوطني «أ» رجال<br>أكابر الترجي متصدّرو المجموعة بـ18 نقطة، وطاقم التحكيم: عبد الرزاق حريز وسيف بالحاج صالح.</p></div></div>
+      <div class="tomorrow-row"><span class="tr-icon" aria-hidden="true">🏐</span><div><b>الكرة الطائرة — الترجي × سعيدية سيدي بوسعيد</b><p><span class="tr-when">16:00</span> · قصر الرياضة بالمنزه · الجولة الثالثة إيابًا، القسم الوطني «أ» رجال<br>أكابر الترجي متصدّرو المجموعة بـ18 نقطة، وطاقم التحكيم: عبد الرزاق حريز وسيف بالحاج صالح. منقولة على الوطنية 2.</p><p><a class="btn yellow" href="https://www.tunisiatv.tn/ar/live/69c593d18d6cac7a55cd575c/%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9%202" target="_blank" rel="noopener">تفرّج مباشرة 📺</a></p></div></div>
     </div>
     <div id="volleyLiveWrap" hidden>
       <h3>نتيجة الطائرة مباشرة ★</h3>
@@ -3810,6 +3814,10 @@ html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,
     <button class="btn ghost" type="button" data-branch-open="home">عودة للرئيسية</button>
   </div>
   <div class="live-board" hidden data-live-board="volleyball" aria-live="polite"></div>
+  <section class="dw-live-banner" id="dwVolleyStream" aria-label="بث طائرة اليوم">
+    <b>🏐 طائرة الترجي اليوم 16:00 — سعيدية سيدي بوسعيد بالمنزه، منقولة على الوطنية 2</b>
+    <a class="btn yellow" href="https://www.tunisiatv.tn/ar/live/69c593d18d6cac7a55cd575c/%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9%202" target="_blank" rel="noopener">تفرّج مباشرة 📺</a>
+  </section>
   <div class="section-title"><h2>أخبار الترجي — الكرة الطائرة</h2><span class="hint">بوسم التحقق ووقت التحديث</span></div>
   <div data-branch-news="volleyball"></div>
   <div class="section-title"><h2>مباريات الترجي القادمة</h2><span class="hint">الكرة الطائرة فقط</span></div>
@@ -13586,7 +13594,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=193;
+  var DW_APP_VERSION=194;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -14204,7 +14212,7 @@ setTimeout(function(){check(true)},2500);
   });
 })();
 </script>
-<script>(function(){try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));var end=new Date(2026,11,19);if(d>=end){var b=document.getElementById("swimLiveBoard");if(b)b.style.display="none";var lb=document.getElementById("dwLiveBanner");if(lb)lb.style.display="none";}}catch(e){}})();</script>
+<script>(function(){try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));var end=new Date(2026,11,19);if(d>=end){var b=document.getElementById("swimLiveBoard");if(b)b.style.display="none";var lb=document.getElementById("dwLiveBanner");if(lb)lb.style.display="none";}var vend=new Date(2026,11,16,19,0);if(d>=vend){["dwVolleyBanner","dwVolleyStream"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});}}catch(e){}})();</script>
 
 <script>
 (function(){

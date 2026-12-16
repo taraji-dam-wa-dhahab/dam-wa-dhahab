@@ -2358,6 +2358,19 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
 #newsList .news:first-child .news-img{height:230px;object-fit:cover}
 #newsList .news:first-child h3{font-size:1.35rem}
 @media (prefers-reduced-motion:reduce){.dw-drawer,.dw-rail{transition:none}}
+/* v186: شريط أخبار مارّ تحت الباندة العلوية — بنية جاهزة لشعار مستشهر لاحقًا (.dw-ticker-sponsor) دون أي إعلان وهمي الآن */
+.dw-ticker{display:flex;align-items:stretch;gap:0;margin:6px 10px 2px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(90deg,#7d0710,#16080b 55%,#7d0710);color:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.dw-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:5px 12px;background:linear-gradient(160deg,var(--gold-light,#ffe066),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.78rem;white-space:nowrap;z-index:1}
+.dw-ticker-view{flex:1 1 auto;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.dw-ticker-track{display:flex;align-items:center;gap:0;width:max-content;animation:dwTickerMove 55s linear infinite;will-change:transform}
+.dw-ticker:hover .dw-ticker-track,.dw-ticker:focus-within .dw-ticker-track{animation-play-state:paused}
+@keyframes dwTickerMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.dw-ticker-item{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#fff;font:inherit;font-size:.85rem;font-weight:800;padding:6px 14px;white-space:nowrap;cursor:pointer;min-height:34px}
+.dw-ticker-item b{color:var(--gold-light,#ffe9a8)}
+.dw-ticker-sep{color:var(--gold);flex:0 0 auto}
+.dw-ticker-sponsor{display:none}
+html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,#0a5c2c);border-color:#fff}
+@media (prefers-reduced-motion:reduce){.dw-ticker-track{animation:none}.dw-ticker-view{overflow-x:auto}}
 </style>
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2504,6 +2517,11 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
     <input id="search" type="search" placeholder="ابحث في الأخبار…" aria-label="بحث في الأخبار" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search">
   </div>
 </header>
+
+<div class="dw-ticker" role="region" aria-label="شريط أخبار الترجي">
+  <span class="dw-ticker-label">★ آخر الأخبار</span>
+  <div class="dw-ticker-view"><div class="dw-ticker-track"><button class="dw-ticker-item" type="button" data-ticker-nav="news"><b>🌱 شبان</b><span>أواسط الترجي 0–2 النادي الإفريقي حينيًا، وأصاغر أ فازت 3–2</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="news"><b>🏊 سباحة</b><span>8 ميداليات للترجي في صباح اليوم الثالث، وحصة بعد الظهر 17:00</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches"><b>🏐 طائرة اليوم</b><span>الترجي × سعيدية سيدي بوسعيد 16:00 بالمنزه</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches"><b>🤾 يد الجمعة</b><span>جمال × الترجي 17:00 بقاعة جمال</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches"><b>⚽ قدم الجمعة</b><span>الترجي × بيترو أتلتيكو 20:00 برادس — الطريق إلى النجمة الخامسة ★★★★☆</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><!-- dw-ticker-sponsor: موضع شعار مستشهر مستقبلي بين الأخبار --><button class="dw-ticker-item" type="button" data-ticker-nav="news" tabindex="-1" aria-hidden="true"><b>🌱 شبان</b><span>أواسط الترجي 0–2 النادي الإفريقي حينيًا، وأصاغر أ فازت 3–2</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="news" tabindex="-1" aria-hidden="true"><b>🏊 سباحة</b><span>8 ميداليات للترجي في صباح اليوم الثالث، وحصة بعد الظهر 17:00</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches" tabindex="-1" aria-hidden="true"><b>🏐 طائرة اليوم</b><span>الترجي × سعيدية سيدي بوسعيد 16:00 بالمنزه</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches" tabindex="-1" aria-hidden="true"><b>🤾 يد الجمعة</b><span>جمال × الترجي 17:00 بقاعة جمال</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><button class="dw-ticker-item" type="button" data-ticker-nav="matches" tabindex="-1" aria-hidden="true"><b>⚽ قدم الجمعة</b><span>الترجي × بيترو أتلتيكو 20:00 برادس — الطريق إلى النجمة الخامسة ★★★★☆</span></button><span class="dw-ticker-sep" aria-hidden="true">★</span><!-- dw-ticker-sponsor: موضع شعار مستشهر مستقبلي بين الأخبار --></div></div>
+</div>
 
 <!-- ============ الرئيسية ============ -->
 <main id="mainContent" tabindex="-1">
@@ -13569,7 +13587,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=185;
+  var DW_APP_VERSION=186;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),
@@ -14188,5 +14206,17 @@ setTimeout(function(){check(true)},2500);
 })();
 </script>
 <script>(function(){try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));var end=new Date(2026,11,19);if(d>=end){var b=document.getElementById("swimLiveBoard");if(b)b.style.display="none";var lb=document.getElementById("dwLiveBanner");if(lb)lb.style.display="none";}}catch(e){}})();</script>
+
+<script>
+(function(){
+  document.querySelectorAll("[data-ticker-nav]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var target=document.querySelector('nav button[data-nav="'+btn.getAttribute("data-ticker-nav")+'"]');
+      if(target)target.click();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+})();
+</script>
 </body>
 </html>

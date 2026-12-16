@@ -2397,6 +2397,9 @@ html[data-theme="historic"] .dw-top-live-board{background:linear-gradient(135deg
 .live-board .live-clock.paused{color:#ffe9a8}
 .live-board .live-events li{border-top-color:rgba(255,216,77,.45);color:#fff}
 html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1c,#0a5c2c 55%,#041f10);border-color:#fff}
+/* v206: Friday counters fit clear day/hour/minute/second units */
+.md-count{font-size:1.08rem;line-height:1.7}
+.friday-item .fi-time{font-size:1.05rem;line-height:1.7}
 </style>
 <meta name="description" content="دم وذهب — أخبار الترجي الرياضي التونسي: كرة القدم وكرة اليد والكرة الطائرة والسباحة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -9415,8 +9418,9 @@ function matchCountdownText(nowMs,kickoff){
   var total=Math.floor(diff/1000);
   var d=Math.floor(total/86400),h=Math.floor(total%86400/3600),
       m=Math.floor(total%3600/60),sec=total%60;
-  function pad(n){return (n<10?"0":"")+n}
-  return (d?("<b>"+d+"</b> يوم "):"")+pad(h)+":"+pad(m)+":"+pad(sec);
+  /* v206: unified clear units for both Friday counters */
+  return "<b>"+d+"</b> يوم · <b>"+h+"</b> ساعة · <b>"+m+
+    "</b> دقيقة · <b>"+sec+"</b> ثانية";
 }
 function matchWinnerText(branch){
   var win=predictionWinners[branch];
@@ -13702,7 +13706,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=205;
+  var DW_APP_VERSION=206;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

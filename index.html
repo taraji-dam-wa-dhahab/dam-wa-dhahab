@@ -3195,7 +3195,7 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 16 ديسمبر 2026، 17:58</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 16 ديسمبر 2026، 18:34</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 16 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -3216,6 +3216,13 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
     <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
   </section>
   <div id="newsList">
+    <article class="card news" data-sport="football">
+      <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag">رصد أولي</span></div>
+      <h3>كيما اليوم 1984: الترجي بطل الخريف بفوز على شبيبة القيروان 1–0 ★</h3>
+      <a href="images/football.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/football.jpg" alt="ذكرى الترجي بطل الخريف 1984 بصورة التطبيق وتصميم دم وذهب والنجوم" loading="lazy" decoding="async"></a>
+      <p class="muted">★★★★★ في 16 ديسمبر 1984، تُوّج الترجي بطلًا للخريف بعد فوزه على شبيبة القيروان 1–0، بهدف عادل لطرش إثر تمريرة من طارق ذياب. ذكرى من جيل باب سويقة الذهبي، على الطريق إلى النجمة الخامسة.</p>
+      <div class="foot"><span>آخر تحديث</span><span>16 ديسمبر 2026، 18:34</span></div>
+    </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
       <h3>تدريبات الترجي اليوم وغدًا دون حضور الجمهور استعدادًا لبيترو ★</h3>
@@ -11026,6 +11033,9 @@ var MEMORY_DAYS=[
   {month:12,day:14,year:2011,dateLabel:"14 ديسمبر 2011",result:"هدفا الترجي عالميًا ★",
    title:"أول مشاركة في كأس العالم للأندية",
    body:"في أول مشاركة للترجي في كأس العالم للأندية باليابان، سجّل يانيك ندجينغ في الدقيقة 31 وخالد المولهي من ركلة جزاء في الدقيقة 76."},
+  {month:12,day:16,year:1984,dateLabel:"16 ديسمبر 1984",result:"الترجي 1–0 · بطل الخريف ★",
+   title:"هدف عادل لطرش وتمرير طارق ذياب",
+   body:"تُوّج الترجي بطلًا للخريف بالفوز على شبيبة القيروان 1–0، بهدف عادل لطرش إثر تمريرة من طارق ذياب."},
   {month:12,day:15,year:2002,dateLabel:"15 ديسمبر 2002",result:"الترجي 2–0 · دربي العاصمة ★",
    title:"ثنائية كانديا تراوري وعرض الفيراج العالمي",
    body:"حسم كانديا تراوري دربي العاصمة بثنائية في المنزه، وعرض فيراج «دم وذهب» مثّل إفريقيا والعالم العربي وحلّ ثالثًا عالميًا بـ212 صوتًا."},
@@ -13618,7 +13628,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=214;
+  var DW_APP_VERSION=215;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

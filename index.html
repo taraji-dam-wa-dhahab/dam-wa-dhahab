@@ -2414,7 +2414,11 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 .dw-top-live-sub{font-size:clamp(.98rem,4.6vw,1.28rem);line-height:1.45;overflow-wrap:break-word}
 .dw-top-live-kicker{font-size:.88rem;flex-wrap:wrap}
 .dw-top-live-status{overflow-wrap:break-word}
-}</style></head>
+}</style><style>/* v210: نتيجة الطائرة الترجي أولًا دائمًا بصريًا (يسارًا) 3–0 ثم السعيدية، حتى لا تُقرأ السعيدية فائزة في RTL */
+[data-top-live-board="volleyball"] .dw-top-live-teams{direction:ltr}
+[data-live-board="volleyball"] .live-score{direction:ltr;unicode-bidi:isolate}
+.dw-volley-result{direction:ltr}
+</style></head>
 <body>
 <div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=184" alt=""><div class="dw-app-bg-shade"></div></div>
 <div id="dw-intro" role="dialog" aria-label="مقدمة دم وذهب" tabindex="0">
@@ -2562,7 +2566,7 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 <section class="dw-top-live" id="dwTopLive" aria-label="النتيجة الحينية مباشرة">
   <div class="dw-top-live-board" id="dwTopLiveVolleyball" data-top-live-board="volleyball">
     <div class="dw-top-live-kicker">🏐 الكرة الطائرة · نتيجة نهائية ★★★★★</div>
-    <div class="dw-top-live-teams"><span class="dw-top-live-team">الترجي</span><span class="dw-top-live-score" dir="ltr">3–0</span><span class="dw-top-live-team">سعيدية سيدي بوسعيد</span></div>
+    <div class="dw-top-live-teams" dir="ltr"><span class="dw-top-live-team">الترجي</span><span class="dw-top-live-score" dir="ltr">3–0</span><span class="dw-top-live-team">سعيدية سيدي بوسعيد</span></div>
     <div class="dw-top-live-sub">الأشواط: <b dir="ltr">25–17 · 25–15 · 25–18</b></div>
     <div class="dw-top-live-status">🏁 نهاية المباراة — نتيجة نهائية · آخر تحديث 17:26</div>
     <button class="btn yellow" type="button" data-branch-open="volleyball">صفحة الطائرة ★</button>
@@ -3982,9 +3986,9 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 
   <article class="card match" data-sport="volleyball">
     <div class="row"><span class="tag sport">الكرة الطائرة · الجولة الثالثة إيابًا</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><span class="small muted">قصر الرياضة بالمنزه · 16 ديسمبر 2026</span></div>
-    <div class="teams">
+    <div class="teams dw-volley-result" dir="ltr">
       <div class="team home"><div class="dot">تر</div><b>الترجي</b></div>
-      <div class="score">3 – 0</div>
+      <div class="score" dir="ltr">3 – 0</div>
       <div class="team"><div class="dot">سع</div><b>سعيدية سيدي بوسعيد</b></div>
     </div>
     <p class="small muted" style="text-align:center">الأشواط: 25–17، 25–15، 25–18. صدارة المجموعة بـ21 نقطة بعد 8 جولات.</p>
@@ -10201,7 +10205,7 @@ function liveBoardHtml(branch,st){
   var events=(st&&st.events?st.events.slice().reverse():[]);
   return '<div class="live-kicker">'+LIVE_CFG[branch].icon+
     ' المباراة مباشرة ★★★★★</div>'+
-    '<div class="live-score">'+esc(liveScoreText(branch,st))+'</div>'+
+    '<div class="live-score"'+(branch==="volleyball"?' dir="ltr"':"")+'>'+esc(liveScoreText(branch,st))+'</div>'+
     (branch!=="volleyball"&&!(st&&st.status==="finished")?
       '<div class="live-clock'+(st&&!st.running&&st.status==="live"?" paused":"")+'">'+
       (st&&st.status!=="before"?liveClockText(st,branch):"--:--")+'</div>':"")+
@@ -10243,7 +10247,7 @@ function topLiveBoardHtml(branch,st){
   var finished=branch==="volleyball"&&(!st||st.status==="before"||st.status==="finished");
   return '<div class="dw-top-live-kicker">'+(finished?"":'<span class="dw-top-live-dot" aria-hidden="true"></span>')+
     cfg.icon+" "+DW_TOP_LIVE_LABEL[branch]+" · "+(finished?"نتيجة نهائية":"مباشرة")+" ★★★★★</div>"+
-    '<div class="dw-top-live-teams"><span class="dw-top-live-team">'+esc(cfg.home)+
+    '<div class="dw-top-live-teams"'+(branch==="volleyball"?' dir="ltr"':"")+'><span class="dw-top-live-team">'+esc(cfg.home)+
     '</span><span class="dw-top-live-score" dir="ltr">'+score+
     '</span><span class="dw-top-live-team">'+esc(cfg.away)+"</span></div>"+
     sub+
@@ -13574,7 +13578,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=209;
+  var DW_APP_VERSION=210;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

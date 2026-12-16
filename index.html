@@ -3262,6 +3262,13 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
     <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
   </section>
   <div id="newsList">
+    <article class="card news" data-sport="football">
+      <div class="meta"><span class="tag sport">كرة القدم · أرقام الترجي</span><span class="tag rumor">رصد أولي</span></div>
+      <h3>حصن رادس: 3 هزائم فقط في 69 مباراة على أرض الترجي في دور مجموعات دوري الأبطال ★</h3>
+      <a href="images/news-home-fortress.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/news-home-fortress.jpg" alt="حصن الترجي على أرضه في دوري الأبطال بتصميم دم وذهب والنجوم" loading="lazy" decoding="async"></a>
+      <p class="muted">★★★★★ منذ 1999 لعب الترجي 69 مباراة على أرضه في دور مجموعات رابطة أبطال إفريقيا: 50 فوزًا و16 تعادلًا و3 هزائم فقط، أمام الزمالك 2005 ووفاق سطيف 2014 والأهلي 2018. ومنذ آخر هزيمة، 25 مباراة متتالية دون هزيمة على أرضه في دور المجموعات. الجمعة 18 ديسمبر 2026، المباراة رقم 70 أمام بيترو أتلتيكو برادس. الطريق إلى النجمة الخامسة ★</p>
+      <div class="foot"><span>آخر تحديث</span><span>16 ديسمبر 2026، 20:42</span></div>
+    </article>
     <article class="card news" data-sport="handball">
       <div class="meta"><span class="tag sport">كرة اليد · ذاكرة باب سويقة</span><span class="tag confirmed">مؤكد</span></div>
       <h3>كيما اليوم 2019: الترجي يفوز على جمعية الحمامات 25–24 ويتوّج بأول كأس جامعة في التاريخ ★</h3>
@@ -13746,7 +13753,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=223;
+  var DW_APP_VERSION=224;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

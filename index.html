@@ -2431,6 +2431,11 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 .live-score.dw-volley-paired{display:flex;direction:ltr;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .live-score.dw-volley-paired .dw-pair-team{font-size:1.05rem;font-weight:900;color:#fff}
 .live-score.dw-volley-paired .dw-pair-num{color:#ffd84d}
+</style><style>/* v217: تنقّل الدرج كان يرث إزاحة الشريط السفلي (left:50% وtranslateX(-50%))
+   فتُقصّ كلمات أسفل الدرج مثل الإعدادات والتحديث؛ نلغي الإزاحة كليًا داخل الدرج */
+.dw-drawer nav{left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.dw-drawer nav button{max-width:100%!important;box-sizing:border-box!important;overflow-wrap:break-word}
+.dw-drawer h3,.dw-drawer .search{max-width:100%!important;box-sizing:border-box!important}
 </style></head>
 <body>
 <div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=184" alt=""><div class="dw-app-bg-shade"></div></div>
@@ -13697,7 +13702,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=216;
+  var DW_APP_VERSION=217;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

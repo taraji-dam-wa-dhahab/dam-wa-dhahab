@@ -2358,16 +2358,16 @@ html[data-theme="historic"] .dw-rail{background:linear-gradient(180deg,rgba(6,61
 #newsList .news:first-child .news-img{height:230px;object-fit:cover}
 #newsList .news:first-child h3{font-size:1.35rem}
 @media (prefers-reduced-motion:reduce){.dw-drawer,.dw-rail{transition:none}}
-/* v186: شريط أخبار مارّ تحت الباندة العلوية — بنية جاهزة لشعار مستشهر لاحقًا (.dw-ticker-sponsor) دون أي إعلان وهمي الآن */
-.dw-ticker{display:flex;align-items:stretch;gap:0;margin:6px 10px 2px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(90deg,#7d0710,#16080b 55%,#7d0710);color:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.dw-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:5px 12px;background:linear-gradient(160deg,var(--gold-light,#ffe066),var(--gold));color:#241a00;font-family:Cairo;font-weight:900;font-size:.78rem;white-space:nowrap;z-index:1}
+/* v188: شريط أخبار مارّ بألوان الترجي الصريحة — أحمر الدم والذهبي والأسود والنجوم، دون مستشهرين الآن */
+.dw-ticker{display:flex;align-items:stretch;gap:0;margin:6px 10px 2px;border:2px solid #f5c542;border-radius:999px;background:linear-gradient(90deg,#5c0208 0%,#a30012 28%,#d9041d 50%,#a30012 72%,#5c0208 100%);color:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(163,0,18,.45),inset 0 1px 0 rgba(245,197,66,.65),inset 0 -2px 0 rgba(0,0,0,.35)}
+.dw-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:5px 12px;background:linear-gradient(160deg,#ffe066,#f5c542 55%,#c9930a);color:#7d0710;border-inline-end:2px solid #7d0710;font-family:Cairo;font-weight:900;font-size:.78rem;white-space:nowrap;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .dw-ticker-view{flex:1 1 auto;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .dw-ticker-track{display:flex;align-items:center;gap:0;width:max-content;animation:dwTickerMove 55s linear infinite;will-change:transform}
 .dw-ticker:hover .dw-ticker-track,.dw-ticker:focus-within .dw-ticker-track{animation-play-state:paused}
 @keyframes dwTickerMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .dw-ticker-item{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#fff;font:inherit;font-size:.85rem;font-weight:800;padding:6px 14px;white-space:nowrap;cursor:pointer;min-height:34px}
-.dw-ticker-item b{color:var(--gold-light,#ffe9a8)}
-.dw-ticker-sep{color:var(--gold);flex:0 0 auto}
+.dw-ticker-item{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}.dw-ticker-item b{color:#ffd84d}
+.dw-ticker-sep{color:#ffd84d;flex:0 0 auto;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .dw-ticker-sponsor{display:none}
 html[data-theme="historic"] .dw-ticker{background:linear-gradient(90deg,#063d1c,#0a5c2c);border-color:#fff}
 @media (prefers-reduced-motion:reduce){.dw-ticker-track{animation:none}.dw-ticker-view{overflow-x:auto}}
@@ -13587,7 +13587,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=187;
+  var DW_APP_VERSION=188;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

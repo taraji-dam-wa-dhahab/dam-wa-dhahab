@@ -1,3 +1,4 @@
+// deploy
 // Pure conversion logic for the Dam wa Dhahab live-score bridge.
 // No secrets, no network: unit-tested locally with fixture payloads.
 // Provider shapes follow SportsAPI Pro V2 docs (football + handball):

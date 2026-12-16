@@ -1,0 +1,4 @@
+project_id = "taoxmkpdijsscbzyzgtw"
+
+[functions.live-bridge]
+verify_jwt = false

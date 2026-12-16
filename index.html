@@ -3262,6 +3262,13 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
     <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
   </section>
   <div id="newsList">
+    <article class="card news" data-sport="volleyball">
+      <div class="meta"><span class="tag sport">الكرة الطائرة</span><span class="tag official">رسمي</span></div>
+      <h3>طائرة الترجي تتصدّر مجموعتها بـ21 نقطة بعد الجولة الثالثة إيابًا ★</h3>
+      <a href="images/volleyball.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/volleyball.jpg" alt="الكرة الطائرة بالترجي بصورة التطبيق وتصميم دم وذهب والنجوم" loading="lazy" decoding="async"></a>
+      <p class="muted">★★★★★ بعد فوز الترجي على سعيدية سيدي بوسعيد 3–0، أكّد ترتيب بطولة القسم الوطني أ أكابر بعد الجولة الثالثة إيابًا، الأربعاء 16 ديسمبر 2026، صدارة الترجي لمجموعته الأولى بـ21 نقطة. صدارة تليق بدم وذهب ★</p>
+      <div class="foot"><span>آخر تحديث</span><span>16 ديسمبر 2026، 20:52</span></div>
+    </article>
     <article class="card news" data-sport="football">
       <div class="meta"><span class="tag sport">كرة القدم · أرقام الترجي</span><span class="tag rumor">رصد أولي</span></div>
       <h3>حصن رادس: 3 هزائم فقط في 69 مباراة على أرض الترجي في دور مجموعات دوري الأبطال ★</h3>
@@ -13753,7 +13760,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=224;
+  var DW_APP_VERSION=225;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

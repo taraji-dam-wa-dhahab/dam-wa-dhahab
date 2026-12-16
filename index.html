@@ -2418,6 +2418,16 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 [data-top-live-board="volleyball"] .dw-top-live-teams{direction:ltr}
 [data-live-board="volleyball"] .live-score{direction:ltr;unicode-bidi:isolate}
 .dw-volley-result{direction:ltr}
+</style><style>/* v214: لوحة الطائرة تُقرأ بالعربية من اليمين: الترجي (المستقبِل) أولًا
+   على اليمين بجانب 3، ثم –، ثم 0 بجانب السعيدية على اليسار،
+   فلا تُقرأ النتيجة بالعكس أبدًا */
+.dw-top-live-teams.dw-paired{direction:ltr;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);gap:6px}
+.dw-top-live-teams.dw-paired .dw-top-live-team.away{text-align:left}
+.dw-top-live-teams.dw-paired .dw-top-live-team.home{text-align:right}
+.dw-top-live-teams.dw-paired .dw-top-live-score{font-size:clamp(1.6rem,8vw,3rem)}
+.live-score.dw-volley-paired{display:flex;direction:ltr;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.live-score.dw-volley-paired .dw-pair-team{font-size:1.05rem;font-weight:900;color:#fff}
+.live-score.dw-volley-paired .dw-pair-num{color:#ffd84d}
 </style></head>
 <body>
 <div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=184" alt=""><div class="dw-app-bg-shade"></div></div>
@@ -2566,7 +2576,7 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 <section class="dw-top-live" id="dwTopLive" aria-label="النتيجة الحينية مباشرة">
   <div class="dw-top-live-board" id="dwTopLiveVolleyball" data-top-live-board="volleyball">
     <div class="dw-top-live-kicker">🏐 الكرة الطائرة · نتيجة نهائية ★★★★★</div>
-    <div class="dw-top-live-teams" dir="ltr"><span class="dw-top-live-team">الترجي</span><span class="dw-top-live-score" dir="ltr">3–0</span><span class="dw-top-live-team">سعيدية سيدي بوسعيد</span></div>
+    <div class="dw-top-live-teams dw-paired" dir="ltr" role="img" aria-label="الترجي 3، سعيدية سيدي بوسعيد 0"><span class="dw-top-live-team away" aria-hidden="true">السعيدية</span><span class="dw-top-live-score" aria-hidden="true">0</span><span class="dw-top-live-score" aria-hidden="true">–</span><span class="dw-top-live-score" aria-hidden="true">3</span><span class="dw-top-live-team home" aria-hidden="true">الترجي</span></div>
     <div class="dw-top-live-sub">الأشواط: <b dir="ltr">25–17 · 25–15 · 25–18</b></div>
     <div class="dw-top-live-status">🏁 نهاية المباراة — نتيجة نهائية · آخر تحديث 17:26</div>
     <button class="btn yellow" type="button" data-branch-open="volleyball">صفحة الطائرة ★</button>
@@ -3997,10 +4007,10 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
 
   <article class="card match" data-sport="volleyball">
     <div class="row"><span class="tag sport">الكرة الطائرة · الجولة الثالثة إيابًا</span><span class="tag confirmed">مؤكد</span><span class="spacer"></span><span class="small muted">قصر الرياضة بالمنزه · 16 ديسمبر 2026</span></div>
-    <div class="teams dw-volley-result" dir="ltr">
-      <div class="team home"><div class="dot">تر</div><b>الترجي</b></div>
-      <div class="score" dir="ltr">3 – 0</div>
-      <div class="team"><div class="dot">سع</div><b>سعيدية سيدي بوسعيد</b></div>
+    <div class="teams dw-volley-result" dir="ltr" role="img" aria-label="الترجي 3، سعيدية سيدي بوسعيد 0">
+      <div class="team" aria-hidden="true"><div class="dot">سع</div><b>سعيدية سيدي بوسعيد</b></div>
+      <div class="score" dir="ltr" aria-hidden="true">0 – 3</div>
+      <div class="team home" aria-hidden="true"><div class="dot">تر</div><b>الترجي</b></div>
     </div>
     <p class="small muted" style="text-align:center">الأشواط: 25–17، 25–15، 25–18. صدارة المجموعة بـ21 نقطة بعد 8 جولات.</p>
     <div class="stream-box">
@@ -10214,9 +10224,25 @@ function liveIsMatchDay(branch){
 }
 function liveBoardHtml(branch,st){
   var events=(st&&st.events?st.events.slice().reverse():[]);
-  return '<div class="live-kicker">'+LIVE_CFG[branch].icon+
-    ' المباراة مباشرة ★★★★★</div>'+
-    '<div class="live-score"'+(branch==="volleyball"?' dir="ltr"':"")+'>'+esc(liveScoreText(branch,st))+'</div>'+
+  var cfg=LIVE_CFG[branch],scoreHtml;
+  if(branch==="volleyball"){
+    var hs=(!st||st.status==="before")?3:(st.setsHome||0);
+    var as=(!st||st.status==="before")?0:(st.setsAway||0);
+    scoreHtml='<div class="live-score dw-volley-paired" dir="ltr" role="img" aria-label="'+
+      esc(cfg.home)+" "+hs+"، "+esc(cfg.away)+" "+as+'">'+
+      '<span class="dw-pair-team" aria-hidden="true">السعيدية</span>'+
+      '<span class="dw-pair-num" aria-hidden="true">'+as+'</span>'+
+      '<span class="dw-pair-num" aria-hidden="true">–</span>'+
+      '<span class="dw-pair-num" aria-hidden="true">'+hs+'</span>'+
+      '<span class="dw-pair-team" aria-hidden="true">'+esc(cfg.home)+'</span></div>'+
+      '<div>'+esc(st&&st.status!=="before"
+        ?"الشوط "+(st.period||1)+": النقاط "+(st.pointsHome||0)+"–"+(st.pointsAway||0)
+        :"الأشواط: 25–17 · 25–15 · 25–18")+'</div>';
+  }else{
+    scoreHtml='<div class="live-score">'+esc(liveScoreText(branch,st))+'</div>';
+  }
+  return '<div class="live-kicker">'+cfg.icon+
+    ' المباراة مباشرة ★★★★★</div>'+scoreHtml+
     (branch!=="volleyball"&&!(st&&st.status==="finished")?
       '<div class="live-clock'+(st&&!st.running&&st.status==="live"?" paused":"")+'">'+
       (st&&st.status!=="before"?liveClockText(st,branch):"--:--")+'</div>':"")+
@@ -10241,10 +10267,11 @@ function topLiveVisible(branch,st){
     st.status==="finished"));
 }
 function topLiveBoardHtml(branch,st){
-  var cfg=LIVE_CFG[branch],score,sub="";
+  var cfg=LIVE_CFG[branch],score,sub="",hs=0,as=0;
   if(branch==="volleyball"){
     var fb=!st||st.status==="before";
-    score=(fb?3:(st.setsHome||0))+"–"+(fb?0:(st.setsAway||0));
+    hs=fb?3:(st.setsHome||0);as=fb?0:(st.setsAway||0);
+    score=hs+"–"+as;
     sub=fb?'<div class="dw-top-live-sub">الأشواط: <b dir="ltr">25–17 · 25–15 · 25–18</b></div>'
       :'<div class="dw-top-live-sub">الأشواط · الشوط '+(st.period||1)+
       ': النقاط <b dir="ltr">'+(st.pointsHome||0)+"–"+
@@ -10258,9 +10285,11 @@ function topLiveBoardHtml(branch,st){
   var finished=branch==="volleyball"&&(!st||st.status==="before"||st.status==="finished");
   return '<div class="dw-top-live-kicker">'+(finished?"":'<span class="dw-top-live-dot" aria-hidden="true"></span>')+
     cfg.icon+" "+DW_TOP_LIVE_LABEL[branch]+" · "+(finished?"نتيجة نهائية":"مباشرة")+" ★★★★★</div>"+
-    '<div class="dw-top-live-teams"'+(branch==="volleyball"?' dir="ltr"':"")+'><span class="dw-top-live-team">'+esc(cfg.home)+
-    '</span><span class="dw-top-live-score" dir="ltr">'+score+
-    '</span><span class="dw-top-live-team">'+esc(cfg.away)+"</span></div>"+
+    (branch==="volleyball"
+      ?'<div class="dw-top-live-teams dw-paired" dir="ltr" role="img" aria-label="'+esc(cfg.home)+" "+hs+"، "+esc(cfg.away)+" "+as+'"><span class="dw-top-live-team away" aria-hidden="true">السعيدية</span><span class="dw-top-live-score" aria-hidden="true">'+as+'</span><span class="dw-top-live-score" aria-hidden="true">–</span><span class="dw-top-live-score" aria-hidden="true">'+hs+'</span><span class="dw-top-live-team home" aria-hidden="true">'+esc(cfg.home)+"</span></div>"
+      :'<div class="dw-top-live-teams"><span class="dw-top-live-team">'+esc(cfg.home)+
+        '</span><span class="dw-top-live-score" dir="ltr">'+score+
+        '</span><span class="dw-top-live-team">'+esc(cfg.away)+"</span></div>")+
     sub+
     '<div class="dw-top-live-status">'+esc(liveStatusText(branch,st))+"</div>"+
     (events?'<div class="dw-top-live-event">'+esc(events.text)+"</div>":"")+
@@ -13589,7 +13618,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=212;
+  var DW_APP_VERSION=214;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

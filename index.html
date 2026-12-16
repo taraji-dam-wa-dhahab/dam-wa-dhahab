@@ -2451,6 +2451,9 @@ html:not([data-theme="historic"]) body,html:not([data-theme="historic"]) p,html:
 html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:not([data-theme="historic"]) h3,html:not([data-theme="historic"]) h4{color:#ffe27a!important;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 html:not([data-theme="historic"]) .btn:not(.yellow):not(.ghost){color:#ffffff!important}
 html:not([data-theme="historic"]) .btn.yellow{color:#171106!important}
+</style><style>/* v223: المحتوى ذهبي والعناوين بيضاء */
+html:not([data-theme="historic"]) body,html:not([data-theme="historic"]) p,html:not([data-theme="historic"]) li,html:not([data-theme="historic"]) .muted,html:not([data-theme="historic"]) .small{color:#ffe9a8!important}
+html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:not([data-theme="historic"]) h3,html:not([data-theme="historic"]) h4{color:#ffffff!important}
 </style></head>
 <body>
 <div id="dwAppBg" aria-hidden="true"><img src="images/app-bg.jpg?v=184" alt=""><div class="dw-app-bg-shade"></div></div>
@@ -13743,7 +13746,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=222;
+  var DW_APP_VERSION=223;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

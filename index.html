@@ -1791,9 +1791,6 @@ html[data-theme="historic"] .md-count b{color:#b3001b}
 .live-clock.paused{color:var(--gold)}
 .live-events{text-align:right;margin:10px 0 0;padding:0;list-style:none}
 .live-events li{padding:7px 10px;border-top:1px solid rgba(255,215,0,.25);font-weight:700}
-.live-admin{margin-top:14px;border:2px dashed var(--gold);border-radius:18px;padding:14px;background:#111;color:#fff}
-.live-admin .petro-actions{flex-wrap:wrap}
-.live-admin select,.live-admin input{width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid var(--gold);font:inherit}
 #goalOverlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#8f0013,#0b0b0d 70%);color:#fff;text-align:center;padding:24px}
 #goalOverlay.show{display:flex;animation:goalPop .45s ease}
 #goalOverlay .goal-word{font-size:clamp(3rem,14vw,6rem);font-weight:900;color:var(--gold);letter-spacing:.03em}
@@ -2706,32 +2703,6 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
     <div class="memory-grid">
       <div class="memory-item md-lineup" id="mdLineup" aria-live="polite"><b>📋 التشكيلة الرسمية:</b> التشكيلة الرسمية تُعلن قبل المباراة.</div>
       <div class="memory-item" id="mdMotm" aria-live="polite"><b>⭐ رجل المباراة:</b> التصويت يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس.</div>
-    </div>
-    <div class="live-admin" id="liveAdmin" hidden>
-      <h3>🎛️ مكتب المباراة الحي — لصاحب التطبيق فقط</h3>
-      <p class="petro-lead">اختر الفرع، اكتب اسم اللاعب عند الحاجة، واضغط الحدث. يصل فورًا لكل المتابعين مع إشعار.</p>
-      <select id="liveAdminBranch" aria-label="فرع المباراة الحية">
-        <option value="football">⚽ كرة القدم — الترجي × بيترو</option>
-        <option value="handball">🤾 كرة اليد — جمال × الترجي</option>
-        <option value="volleyball">🏐 الكرة الطائرة — الترجي</option>
-      </select>
-      <input id="liveAdminPlayer" type="text" maxlength="80" placeholder="اسم اللاعب أو نص الحدث (اختياري)">
-      <div class="petro-actions">
-        <button class="btn yellow" type="button" data-live-admin="start">▶️ انطلاق</button>
-        <button class="btn ghost" type="button" data-live-admin="pause">⏸️ وقت مستقطع / إيقاف الساعة</button>
-        <button class="btn ghost" type="button" data-live-admin="resume">▶️ استئناف</button>
-        <button class="btn ghost" type="button" data-live-admin="period2">الشوط / الشوط التالي</button>
-        <button class="btn yellow" type="button" data-live-admin="goal-taraji">⚽ هدف / نقطة للترجي</button>
-        <button class="btn ghost" type="button" data-live-admin="goal-opp">هدف / نقطة للمنافس</button>
-        <button class="btn ghost" type="button" data-live-admin="yellow">🟨 إنذار</button>
-        <button class="btn ghost" type="button" data-live-admin="red">🟥 طرد / إيقاف</button>
-        <button class="btn ghost" type="button" data-live-admin="sub">🔁 تغيير</button>
-        <button class="btn ghost" type="button" data-live-admin="set-end">🏐 نهاية شوط طائرة</button>
-        <button class="btn ghost" type="button" data-live-admin="finish">🏁 نهاية المباراة</button>
-        <button class="btn ghost" type="button" data-live-admin="reset">تصفير اللوحة</button>
-      </div>
-      <div class="live-board" hidden id="liveAdminPreview" aria-live="polite"></div>
-      <p class="petro-my-status" id="liveAdminStatus" aria-live="polite"></p>
     </div>
     <div class="md-nav">
       <button class="btn yellow" type="button" data-md-go="predict-football">تكهّن في بيترو 🎯</button>
@@ -10117,27 +10088,18 @@ initPetroFeatures();
 initPetroExtras();
 
 
-/* ===== v103/v113: لوحة المباراة الحية + بنية الربط الآمن =====
-   Current truth: the board is NOT automatic yet. It reads one JSON
-   state per match from Supabase votes (category live:<matchId>) and
-   only the owner account row is trusted; the manual owner desk below
-   remains a hidden fallback. No provider API key exists in this file
-   and none may ever be added to the public UI.
-   Secure bridge to add later (server-side only, e.g. a Supabase Edge
-   Function or another free serverless worker):
-     1) store the SportsAPI Pro key only as a server secret;
-     2) the worker polls/websockets the provider for the tested
-        fixtures (football Petro 18 Dec, handball Jemmal 18 Dec,
-        volleyball Carthage 26 Dec) within the free quota;
-     3) it normalises score/clock/status/events into the exact JSON
-        shape consumed here (status, period, running, startedAt,
-        elapsedBase, scoreHome/Away or sets/points, events[] with
-        id/type/text/ts/minute, firstGoalMinute, source:"bridge",
-        updatedAt) and upserts it with a service credential into
-        votes as the owner/live writer row;
-     4) browsers keep reading only that Supabase row every 15s.
-   Until that worker is deployed and verified live, do not claim the
-   score changes automatically. */
+/* ===== v209: لوحة المباراة الحية — تلقائية بالكامل =====
+   The manual match desk was removed at the owner's request
+   (16 Dec 2026). Every live score comes automatically from the
+   server-side bridge (Supabase Edge Function live-bridge, key kept
+   only as a server secret): it polls the provider inside match
+   windows, normalises score/clock/status/events into the JSON shape
+   consumed here with source:"bridge", and upserts it into Supabase
+   votes (category live:<matchId>) as the owner row. Browsers read
+   that row every 15s and the clock ticks every second on the phone.
+   Only bridge-written states are shown; any other source is ignored.
+   No provider API key exists in this file and none may ever be
+   added to the public UI. */
 var LIVE_CFG={
   football:{id:"football-2026-12-18-petro",icon:"⚽",home:"الترجي",away:"بيترو أتلتيكو",taraji:"home"},
   handball:{id:"handball-2026-12-18-jemmal",icon:"🤾",home:"نادي كرة اليد بجمال",away:"الترجي",taraji:"away"},
@@ -10216,7 +10178,8 @@ function liveStateCapped(branch,st){
 }
 function livePublicState(branch){
   var st=liveState[branch];
-  if(!st||liveStateAgeStale(st)||liveStateCapped(branch,st))return null;
+  if(!st||st.source!=="bridge")return null;
+  if(liveStateAgeStale(st)||liveStateCapped(branch,st))return null;
   var anchor0=liveStateAnchor(st);
   if(anchor0&&anchor0>Date.now()+5*60*1000)return null;
   var day=LIVE_MATCH_DAYS[branch],anchor=liveStateAnchor(st);
@@ -10308,8 +10271,7 @@ function renderTopLiveBoards(){
 function renderLiveBoards(){
   renderTopLiveBoards();
   Object.keys(LIVE_CFG).forEach(function(branch){
-    /* v116: match day only, for everyone including the owner. The
-       owner's only out-of-day view is the preview inside his desk. */
+    /* v116: match day only, for everyone including the owner. */
     var visible=liveIsMatchDay(branch);
     var st=visible?livePublicState(branch):null;
     $$('[data-live-board="'+branch+'"]').forEach(function(box){
@@ -10318,22 +10280,6 @@ function renderLiveBoards(){
       box.innerHTML=visible?liveBoardHtml(branch,st):"";
     });
   });
-  var admin=$("#liveAdmin");
-  if(admin)admin.hidden=!isOwnerAccount();
-  var preview=$("#liveAdminPreview"),sel=$("#liveAdminBranch");
-  if(preview&&sel&&isOwnerAccount()){
-    var branch=sel.value,pub=livePublicState(branch);
-    /* v127: the desk preview must not resurrect a stale/capped test
-       state as a live-looking board on the home screen. Outside the
-       match day (or with an ignored state) it shows words only: no
-       score, no clock, no events. On the match day it mirrors the
-       exact public board. */
-    preview.hidden=false;
-    preview.innerHTML=pub?liveBoardHtml(branch,pub):
-      '<div class="live-kicker">'+LIVE_CFG[branch].icon+
-      ' اللوحة الحية ★★★★★</div>'+
-      '<div>لا لوحة حية الآن — تظهر للعموم يوم المباراة فقط، وأي حالة قديمة أو بلغت حد الساعة تُتجاهل.</div>';
-  }else if(preview){preview.hidden=true;preview.innerHTML="";}
 }
 function liveNotify(title,body){
   toast(body);
@@ -10389,98 +10335,10 @@ function loadLiveStates(){
      renderLiveBoards();
    }).catch(function(){renderLiveBoards()});
 }
-function liveDefaultState(){
-  return {status:"before",period:1,running:false,startedAt:null,elapsedBase:0,
-    scoreHome:0,scoreAway:0,setsHome:0,setsAway:0,pointsHome:0,pointsAway:0,
-    events:[],firstGoalMinute:null,source:"manual-fallback",updatedAt:Date.now()};
-}
-function liveSave(branch,st){
-  st.updatedAt=Date.now();
-  liveState[branch]=st;renderLiveBoards();
-  return sbEnsureFresh().then(function(){
-    return sbFetch("/rest/v1/votes?on_conflict=user_id,category,period",{
-      method:"POST",
-      body:{user_id:account.id,category:"live:"+LIVE_CFG[branch].id,
-        choice:JSON.stringify(st),period:"all"},
-      prefer:"resolution=merge-duplicates,return=representation"});
-  });
-}
-function liveAdminAction(action){
-  if(!isOwnerAccount())return;
-  var branch=$("#liveAdminBranch").value;
-  var player=($("#liveAdminPlayer").value||"").trim();
-  var status=$("#liveAdminStatus");
-  var st=liveState[branch]||liveDefaultState();
-  if(liveStateAgeStale(st)||liveStateCapped(branch,st))st=liveDefaultState();
-  var cfg=LIVE_CFG[branch],min=liveMinute(st,branch),text="";
-  function ev(type,t){st.events.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
-    type:type,text:t,ts:Date.now(),minute:min});text=t;
-    if((type==="goal-taraji"||type==="goal-opp")&&branch==="football"&&
-       !st.firstGoalMinute)st.firstGoalMinute=min;}
-  if(action==="reset"){st=liveDefaultState();ev("info","صُفّرت اللوحة الحية");}
-  else if(action==="start"){
-    if(st.status==="before"||st.status==="finished"||
-       liveElapsed(st,branch)>=(LIVE_CLOCK_CAP[branch]||0))
-      st=liveDefaultState();
-    st.status="live";st.running=true;st.startedAt=Date.now();
-    ev("start","▶️ انطلقت المباراة: "+cfg.home+" × "+cfg.away);}
-  else if(action==="pause"){st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;
-    ev("timeout","⏸️ وقت مستقطع في الدقيقة "+min+" — الساعة واقفة · "+liveScoreText(branch,st));}
-  else if(action==="resume"){st.status="live";st.running=true;st.startedAt=Date.now();
-    ev("resume","▶️ استُؤنف اللعب في الدقيقة "+min+" · "+liveScoreText(branch,st));}
-  else if(action==="period2"){
-    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="halftime";
-    ev("halftime",(branch==="volleyball"?"🏐 نهاية الشوط "+(st.period||1):"⏸️ نهاية الشوط "+(st.period||1))+
-      " — النتيجة: "+liveScoreText(branch,st));
-    st.period=(st.period||1)+1;
-    if(branch!=="volleyball"&&st.period===2)st.elapsedBase=(branch==="handball"?30:45)*60;
-  }
-  else if(action==="goal-taraji"||action==="goal-opp"){
-    var taraji=action==="goal-taraji";
-    if(branch==="volleyball"){
-      if((cfg.taraji==="home")===taraji)st.pointsHome=(st.pointsHome||0)+1;
-      else st.pointsAway=(st.pointsAway||0)+1;
-      ev(taraji?"goal-taraji":"goal-opp",(taraji?"🏐 نقطة للترجي":"🏐 نقطة للمنافس")+
-        (player?" — "+player:"")+" · "+liveScoreText(branch,st));
-    }else{
-      if((cfg.taraji==="home")===taraji)st.scoreHome=(st.scoreHome||0)+1;
-      else st.scoreAway=(st.scoreAway||0)+1;
-      ev(taraji?"goal-taraji":"goal-opp",
-        (taraji?"⚽ GOOOALLL هدف للترجي":"⚽ هدف للمنافس")+
-        (player?" — "+player:"")+" في الدقيقة "+min+" · "+liveScoreText(branch,st));
-    }
-  }
-  else if(action==="yellow")ev("yellow","🟨 إنذار في الدقيقة "+min+(player?" للاعب "+player:""));
-  else if(action==="red")ev("red",(branch==="handball"?"🟥 إيقاف":"🟥 طرد")+" في الدقيقة "+min+(player?" للاعب "+player:""));
-  else if(action==="sub")ev("sub","🔁 تغيير في الدقيقة "+min+(player?" — "+player:""));
-  else if(action==="set-end"){
-    if((st.pointsHome||0)>(st.pointsAway||0))st.setsHome=(st.setsHome||0)+1;
-    else if((st.pointsAway||0)>(st.pointsHome||0))st.setsAway=(st.setsAway||0)+1;
-    ev("set-end","🏐 نهاية الشوط "+(st.period||1)+" — النتيجة: "+liveScoreText(branch,st));
-    st.period=(st.period||1)+1;st.pointsHome=0;st.pointsAway=0;
-    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="halftime";
-  }
-  else if(action==="finish"){
-    st.elapsedBase=liveElapsed(st,branch);st.running=false;st.startedAt=null;st.status="finished";
-    ev("fulltime","🏁 نهاية المباراة — النتيجة النهائية: "+liveScoreText(branch,st));
-  }
-  if(status)status.textContent="جارٍ إرسال الحدث لكل المتابعين...";
-  liveSave(branch,st).then(function(){
-    if(status)status.textContent="✅ وصل: "+text;
-    $("#liveAdminPlayer").value="";
-  }).catch(function(){
-    if(status)status.textContent="تعذّر الإرسال — تحقق من الإنترنت وحاول مجددًا.";
-  });
-}
 function initLiveBoards(){
   var close=$("#goalOverlayClose");
   if(close)close.addEventListener("click",function(){
     $("#goalOverlay").classList.remove("show")});
-  $$("[data-live-admin]").forEach(function(btn){
-    btn.addEventListener("click",function(){liveAdminAction(btn.dataset.liveAdmin)});
-  });
-  var liveSel=$("#liveAdminBranch");
-  if(liveSel)liveSel.addEventListener("change",renderLiveBoards);
   renderLiveBoards();
   loadLiveStates();
   setInterval(loadLiveStates,15000);
@@ -13716,7 +13574,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=208;
+  var DW_APP_VERSION=209;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

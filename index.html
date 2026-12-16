@@ -3181,7 +3181,7 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
       <b class="display" style="font-size:1.1rem">الأخبار أولًا بأول</b>
       
       <span class="spacer"></span>
-      <span class="small muted" id="liveLastUpdate">آخر تحديث: 16 ديسمبر 2026، 17:01</span>
+      <span class="small muted" id="liveLastUpdate">آخر تحديث: 16 ديسمبر 2026، 17:58</span>
     </div>
     <p class="small muted" style="margin-top:8px">آخر تحديث للأخبار في 16 ديسمبر 2026، وكل خبر بوسم تحققه ووقت تحديثه، ويُرقّى وسمه عند تأكيده، ويصلك إشعار عند الخبر المهم فقط.</p>
     <div class="feature-actions">
@@ -3202,6 +3202,13 @@ html[data-theme="historic"] .live-board{background:linear-gradient(135deg,#063d1
     <button type="button" class="btn ghost news-day-share" id="shareNewsDay">شارك خبر اليوم ★</button>
   </section>
   <div id="newsList">
+    <article class="card news" data-sport="football">
+      <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag official">رسمي</span></div>
+      <h3>تدريبات الترجي اليوم وغدًا دون حضور الجمهور استعدادًا لبيترو ★</h3>
+      <a href="images/football.jpg" target="_blank" rel="noopener"><img class="news-img" src="images/football.jpg" alt="الترجي يستعد لمواجهة بيترو بتصميم دم وذهب والنجوم" loading="lazy" decoding="async"></a>
+      <p class="muted">★★★★★ أعلم الإطار الفني للترجي الرياضي التونسي أن تدريبات الفريق المبرمجة اليوم الأربعاء 16 ديسمبر 2026 وغدًا الخميس 17 ديسمبر 2026 ستجرى دون حضور الجمهور، وذلك استعدادًا للمباراة التي ستجمع الترجي ببيترو أتلتيكو يوم الجمعة 18 ديسمبر 2026 في 20:00 بملعب حمادي العقربي برادس، على الطريق إلى النجمة الخامسة.</p>
+      <div class="foot"><span>آخر تحديث</span><span>16 ديسمبر 2026، 17:58</span></div>
+    </article>
     <article class="card news" data-sport="football" data-youth="1">
       <div class="meta"><span class="tag sport">كرة القدم</span><span class="tag youth">🌱 شبان</span><span class="tag">رصد أولي</span></div>
       <h3>أكاديمية الترجي مواليد 2018/2019: فوزان على أكاديمية أريانة ومونديال المعمورة ★</h3>
@@ -13578,7 +13585,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=210;
+  var DW_APP_VERSION=211;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

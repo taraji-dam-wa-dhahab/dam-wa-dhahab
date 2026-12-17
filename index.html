@@ -5189,7 +5189,7 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
       <div class="daily-head"><span>اليوم</span><span>الزوار</span><span>تحميلات وتثبيتات</span><span>التسجيلات</span><span>التوقعات</span></div>
       <div id="statDaily"></div>
     </div>
-    <div class="stat-tile total-tile"><div class="stat-num">🌐</div><div class="stat-lbl">زوار الموقع</div><div class="stat-sub"><a href="https://neocities.org/site/damwadhahab/stats" target="_blank" rel="noopener" style="color:inherit">افتح إحصائيات الموقع</a></div></div><p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّادات اليوم الأربعة تبدأ من <b>الصفر</b> عند منتصف الليل بتوقيت تونس، والمجاميع منذ الإطلاق محفوظة ولا تُمسح. الأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
+    <div class="stat-tile total-tile"><div class="stat-num" id="statSiteVisits">0</div><div class="stat-lbl">زوار الموقع</div><div class="stat-sub">منذ إطلاق الموقع</div></div><p class="stats-note" id="statNote">هذه الإحصائيات خاصة بك وحدك ولا تظهر للزوار ولا للمستخدمين. عدّادات اليوم الأربعة تبدأ من <b>الصفر</b> عند منتصف الليل بتوقيت تونس، والمجاميع منذ الإطلاق محفوظة ولا تُمسح. الأحداث مجمّعة دون أي بيانات شخصية أو تتبع فردي.</p>
   </div>
   </div>
 </section>
@@ -13799,7 +13799,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=256;
+  var DW_APP_VERSION=257;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

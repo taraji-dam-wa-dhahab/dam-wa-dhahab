@@ -13808,7 +13808,7 @@ sbInit();
   if(!banner||!installBtn)return;
   var registration=null,pendingVersion=0,installing=false,reloading=false,
       lastCheckAt=0,checkTimer=null;
-  var hasSW=("serviceWorker" in navigator)&&/^https?:$/.test(location.protocol);
+  var hasSW=("serviceWorker" in navigator)&&/^https?:$/.test(location.protocol); var hadController=hasSW&&!!navigator.serviceWorker.controller;
 
   function setStatus(msg,isError){
     if(!statusEl)return;
@@ -13822,12 +13822,12 @@ sbInit();
   }
   function showUpdate(version){
     if(version&&version>DW_APP_VERSION)pendingVersion=version;
-    if(wasDismissed())return;
-    if(banner.hidden){
-      banner.hidden=false;
-      /* next frame so the slide-in transition runs */
-      requestAnimationFrame(function(){banner.classList.add("show")});
-    }else banner.classList.add("show");
+    try{if(sessionStorage.getItem("dw-auto-update")===dismissedKey())return;sessionStorage.setItem("dw-auto-update",dismissedKey())}catch(e){}
+    installUpdate();
+       
+      /* v271: automatic update, no manual banner. */
+       
+     
   }
   function hideUpdate(){
     banner.classList.remove("show");
@@ -13945,7 +13945,7 @@ sbInit();
   }
   function checkForUpdate(force){
     var now=Date.now();
-    if(!force&&now-lastCheckAt<5*60*1000)return;
+    if(!force&&now-lastCheckAt<45*1000)return;
     lastCheckAt=now;
     if(hasSW&&registration&&registration.update)
       registration.update().catch(function(){});
@@ -13955,12 +13955,12 @@ sbInit();
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(installing){reloadFresh();return}
       /* Activated from another tab: tell the user, let them open it. */
-      if(!banner.hidden){
-        setStatus("تم تثبيت التحديث ★ اضغط «ثبّت الآن» لفتح النسخة الجديدة.");
+      if(hadController){
+        reloadFresh();
       }
     });
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js").then(function(reg){
+      navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
         watchRegistration(reg);
         checkForUpdate(true);
       }).catch(function(){checkForUpdate(true)});
@@ -13972,7 +13972,7 @@ sbInit();
     if(document.visibilityState==="visible")checkForUpdate(false);
   });
   window.addEventListener("online",function(){checkForUpdate(true)});
-  checkTimer=setInterval(function(){checkForUpdate(false)},15*60*1000);
+  checkTimer=setInterval(function(){checkForUpdate(false)},60*1000);
   window.dwCheckForUpdate=function(){checkForUpdate(true)};
 })();
 

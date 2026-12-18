@@ -223,7 +223,7 @@ function phaseOf(ev: Record<string, unknown>, cfg: FixtureCfg): Phase {
   } else if (typeof st === "string") {
     desc = st.toLowerCase();
   }
-  code = code ?? numOrNull(ev.statusCode);
+  code = code ?? numOrNull(ev.statusCode); if (cfg.branch !== "volleyball" && type !== "finished" && scoreOf(ev.homeScore) + scoreOf(ev.awayScore) > 0 && /not started|scheduled/.test(desc)) return { status: "live", period: 2, running: true };
   if (cfg.branch === "volleyball") {
     // V2 volleyball codes: 11-15 = sets 1-5, 31 = set break, 100 ended.
     // homeScore.current = sets won, period1..period5 = points per set.

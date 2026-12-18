@@ -1,9 +1,9 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
-const CACHE = "dam-wa-dhahab-v278";
-const SHELL = ["./?dw_refresh=278", "./index.html?dw_refresh=278", "./live-pitch.js?v=278", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
+const CACHE = "dam-wa-dhahab-v279";
+const SHELL = ["./?dw_refresh=279", "./index.html?dw_refresh=279", "./live-pitch.js?v=279", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
-  /* v278: automatic update, no manual banner. skipWaiting at once so
+  /* v279: automatic update, no manual banner. skipWaiting at once so
      tell the user «تحديث جديد ★» and install it from inside when they
      press «ثبّت الآن» (or the refresh button). */
   event.waitUntil(

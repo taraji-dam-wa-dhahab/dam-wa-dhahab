@@ -57,9 +57,9 @@ const FIXTURES: FixtureCfg[] = [
     taraji: "away",
     date: "2026-12-18",
     // 17:00 Tunis = 16:00 UTC. Poll 16:45-19:15 Tunis.
-    kickoffUtc: "2026-12-18T16:00:00Z",
-    windowStartUtc: "2026-12-18T15:45:00Z",
-    windowEndUtc: "2026-12-18T18:15:00Z",
+    kickoffUtc: "2026-12-18T17:00:00Z",
+    windowStartUtc: "2026-12-18T16:45:00Z",
+    windowEndUtc: "2026-12-18T19:30:00Z",
     homeNeedles: ["jemmal", "jamel", "jammel"],
     awayNeedles: ["esperance", "taraji", "tunis"],
     clockCapSec: 75 * 60,

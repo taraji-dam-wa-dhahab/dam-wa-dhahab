@@ -2609,7 +2609,7 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
   </div>
   <div class="dw-top-live-board" data-top-live-board="handball" hidden></div>
   <div class="dw-top-live-board" data-top-live-board="football" hidden></div>
-</section><section class="card" style="text-align:center;border:2px solid gold"><h2>ثبّت دم وذهب على هاتفك ★</h2><p>أخبار الترجي أولًا بأول، بضغطة واحدة</p><button class="btn wide" type="button" onclick="document.getElementById('quickDownload').click()">⬇ ثبّت التطبيق الآن ★</button><p><button class="btn wide" type="button" onclick="document.querySelector('[data-dw-trigger=quickRegister]')?.click()">إنشاء حساب ★ أول 100 مكشّخ</button></p></section>
+</section><section id="dwHandLiveTop" aria-label="بث مباشر اليد جمال × الترجي" style="margin:10px auto;max-width:760px;border:3px solid #ffd700;border-radius:18px;overflow:hidden;background:#7d0710;color:#fff;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45)"><img src="images/media-generation-0-71fdff61-5b89-4540-be0a-40f091bcebf1.webp" alt="بث مباشر كرة اليد: جمال × الترجي اليوم 18:00" style="display:block;width:100%;height:auto"><div style="padding:14px 16px 18px"><div style="font-size:1.35rem;font-weight:900;color:#ffd700">🔴 بث مباشر اليد اليوم 18:00 ★</div><h2 style="margin:6px 0;font-size:1.8rem">جمال × الترجي</h2><p style="margin:0;font-weight:800">الجمعة 18 ديسمبر 2026 · 18:00 · قاعة جمال — تابعوا المباراة مباشرة مع دم وذهب ★</p></div></section><section class="card" style="text-align:center;border:2px solid gold"><h2>ثبّت دم وذهب على هاتفك ★</h2><p>أخبار الترجي أولًا بأول، بضغطة واحدة</p><button class="btn wide" type="button" onclick="document.getElementById('quickDownload').click()">⬇ ثبّت التطبيق الآن ★</button><p><button class="btn wide" type="button" onclick="document.querySelector('[data-dw-trigger=quickRegister]')?.click()">إنشاء حساب ★ أول 100 مكشّخ</button></p></section>
 
 <!-- ============ الرئيسية ============ -->
 <main id="mainContent" tabindex="-1">
@@ -7263,7 +7263,7 @@ function syncOwnerStats(){
   if(sbStatsSyncPromise)return sbStatsSyncPromise;
   sbStatsLastSyncAt=Date.now();
   sbStatsShownDay=sbDayKey();
-  function set(id,v){var el=$(id);if(el)el.textContent=v}
+  function set(id,v){var el=$(id);if(!el)return;var isDaily=id.indexOf("Today")>-1;var cur=parseInt(el.textContent,10)||0;var num=parseInt(v,10);if(!isDaily&&!isNaN(num)&&num===0&&cur>0)return;el.textContent=v;if(!isDaily){try{var snap=JSON.parse(localStorage.getItem("dw_owner_stats_v1")||"{}");snap[id]=String(v);localStorage.setItem("dw_owner_stats_v1",JSON.stringify(snap))}catch(e){}}}try{var dwSnap=JSON.parse(localStorage.getItem("dw_owner_stats_v1")||"{}");Object.keys(dwSnap).forEach(function(id){var el=$(id);if(el&&dwSnap[id]&&dwSnap[id]!=="0")el.textContent=dwSnap[id]})}catch(e){}
   var syncPromise=Promise.allSettled([
     sbCountRows("profiles",{cache:"no-store"}),
     sbCountRows("votes",{cache:"no-store"}),
@@ -13800,7 +13800,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=277;
+  var DW_APP_VERSION=289;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

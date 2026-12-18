@@ -4,7 +4,7 @@
   "private": true,
   "description": "دم وذهب — تطبيق أخبار الترجي الرياضي التونسي",
   "scripts": {
-    "copy-web": "mkdir -p www/icons www/images www/audio && cp index.html manifest.webmanifest sw.js www/ && cp icons/*.png www/icons/ && cp images/*.jpg www/images/ && cp audio/*.mp3 www/audio/",
+    "copy-web": "mkdir -p www/icons www/images www/audio && cp index.html goal-sound.js live-pitch.js manifest.webmanifest sw.js www/ && cp icons/*.png www/icons/ && cp images/*.jpg www/images/ && cp audio/*.mp3 www/audio/",
     "icons:android": "python3 scripts/generate-icons.py",
     "cap:sync": "npm run copy-web && npx cap sync android",
     "apk": "npm run cap:sync && cd android && ./gradlew assembleDebug"

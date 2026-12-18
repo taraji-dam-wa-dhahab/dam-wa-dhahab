@@ -62,7 +62,7 @@
     '.dd-bar-lab{display:flex;justify-content:space-between;font-size:.88em;opacity:.92;margin-top:3px}',
     '.dd-events{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}',
     '.dd-events li{background:#ffffff14;border:1px solid #ffffff26;border-radius:11px;padding:8px 11px;display:flex;gap:9px;align-items:center}',
-    '.dd-ev-min{font-weight:900;color:#ffd75e;min-width:44px}', '.dd-team-tag{position:absolute;z-index:7;transform:translate(-50%,-190%);background:#120404e6;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.95em;white-space:nowrap;pointer-events:none;transition:left 2.6s cubic-bezier(.45,.05,.35,1),top 2.6s cubic-bezier(.45,.05,.35,1)}', '.dd-ev-team{background:#ffd75e;color:#7a0505;border-radius:999px;padding:1px 10px;font-weight:900;white-space:nowrap}',
+    '.dd-ev-min{font-weight:900;color:#ffd75e;min-width:44px}', '.dd-team-tag{position:absolute;z-index:7;transform:translate(-50%,90%);background:#120404e6;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.95em;white-space:nowrap;pointer-events:none;transition:left 2.6s cubic-bezier(.45,.05,.35,1),top 2.6s cubic-bezier(.45,.05,.35,1)}', '.dd-ev-team{background:#ffd75e;color:#7a0505;border-radius:999px;padding:1px 10px;font-weight:900;white-space:nowrap}',
     '.dd-empty{opacity:.88;text-align:center;padding:10px}',
     '.dd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}',
     '.dd-actions button{cursor:pointer;border:1px solid #ffd75e88;background:#c8102e;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;font-family:inherit}',
@@ -136,7 +136,7 @@
   var attacking = false;
 
   function el(id) { return section.querySelector('#' + id); }
-  function moveBall(x, y, label) { var ball = el('dd-ball'); if (ball) { ball.style.left = x + '%'; ball.style.top = y + '%'; } var tag = el('dd-team-tag'); if (tag) { if (label) { tag.textContent = label; tag.hidden = false; } if (!tag.hidden) { tag.style.left = x + '%'; tag.style.top = y + '%'; } } }
+  function moveBall(x, y, label) { var ball = el('dd-ball'); if (ball) { ball.style.left = x + '%'; ball.style.top = y + '%'; } var tag = el('dd-team-tag'); if (tag) { if (label) { tag.textContent = label; tag.hidden = false; } if (!tag.hidden) { tag.style.left = Math.max(18, Math.min(82, x)) + '%'; tag.style.top = Math.max(4, Math.min(80, y)) + '%'; } } }
   function momentum() {
     if (!state) return 50;
     var m = 50 + (state.scoreHome - state.scoreAway) * 14;

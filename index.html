@@ -10332,7 +10332,7 @@ function liveStateCapped(branch,st){
 }
 function livePublicState(branch){
   var st=liveState[branch];
-  if(!st||st.source!=="bridge")return null;
+  if(!st||(st.source!=="bridge"&&st.source!=="manual-fallback"))return null;
   if(liveStateAgeStale(st)||liveStateCapped(branch,st))return null;
   var anchor0=liveStateAnchor(st);
   if(anchor0&&anchor0>Date.now()+5*60*1000)return null;
@@ -13800,7 +13800,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=295;
+  var DW_APP_VERSION=300;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

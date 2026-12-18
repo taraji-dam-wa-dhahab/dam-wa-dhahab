@@ -176,9 +176,9 @@
     return { 'goal-taraji': '⚽🔴', 'goal-opp': '⚽', 'yellow-taraji': '🟨', 'yellow-opp': '🟨', 'red-taraji': '🟥', 'red-opp': '🟥', 'sub-taraji': '🔁', 'sub-opp': '🔁', 'penalty-taraji': '🎯', 'penalty-opp': '🎯', 'var': '📺', 'chance-taraji': '🔥', 'chance-opp': '⚠️' }[type] || '•';
   }
   function evMinute(ev) {
-    if (ev.minute != null) return ev.minute + \"'\";
+    if (ev.minute != null) return ev.minute + String.fromCharCode(39);
     var m = String(ev.text || '').match(/([0-9]{1,3}) *['’]/);
-    return m ? m[1] + \"'\" : '—';
+    return m ? m[1] + String.fromCharCode(39) : '—';
   }
   function clockText(st) {
     if (!st) return '⏳ في انتظار صافرة البداية';
@@ -188,7 +188,7 @@
     if (st.running && st.startedAt) elapsed += Math.max(0, (Date.now() - st.startedAt) / 1000);
     var min = Math.floor(elapsed / 60);
     var label = st.period === '2H' ? 'الشوط الثاني' : st.period === 'HT' ? 'بين الشوطين' : 'الشوط الأول';
-    return '⏱️ ' + label + ' • الدقيقة ' + min + \"'\";
+    return '⏱️ ' + label + ' • الدقيقة ' + min + String.fromCharCode(39);
   }
   function render() {
     mount();

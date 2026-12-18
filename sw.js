@@ -47,7 +47,7 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.endsWith("/sw.js") || url.pathname.endsWith("/apk-version.json")) return; // v129: فحص نسخة APK من الشبكة دائمًا
   // الصوت والفيديو وطلبات النطاق (Range) من الشبكة مباشرة: اعتراضها وتخزينها يكسر التشغيل في بعض المتصفحات
   if (req.headers.has("range") || req.destination === "audio" || req.destination === "video" ||
-      /\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname)) return;
+      (/\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname) && !url.pathname.endsWith("/audio/goal-v3-a-goal-only.mp3"))) return;
 
   if (isPageRequest(req, url)) {
     /* v143: cache-first for the page itself. Network-first made every

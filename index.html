@@ -10423,7 +10423,7 @@ function topLiveBoardHtml(branch,st){if(branch==="handball"&&!st)st={status:"hal
         '</span><span class="dw-top-live-team">'+esc(cfg.away)+"</span></div>")+
     sub+
     '<div class="dw-top-live-status">'+esc(liveStatusText(branch,st))+"</div>"+
-    (events?'<div class="dw-top-live-event">'+esc(events.text)+"</div>":"")+
+    (events?'<div class="dw-top-live-event">'+esc(branch==="handball"?String(events.text).replace(/الدقيقة\s*(\d+)/g,function(m,n){return "الدقيقة "+Math.min(60,+n)}):events.text)+"</div>":"")+
     '<button class="btn yellow" type="button" data-branch-open="'+branch+'">'+
     (branch==="volleyball"?"صفحة الطائرة ★":"صفحة الفرع ★")+"</button>";
 }

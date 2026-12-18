@@ -251,7 +251,7 @@
           var score = st.scoreHome + '-' + st.scoreAway;
           if (prevScore && score !== prevScore) {
             var homeGoal = st.scoreHome > Number(prevScore.split('-')[0]);
-            celebrate(homeGoal ? '⚽🔴🟡 هدف للترجي!' : '⚽ هدف للمنافس');
+            if (homeGoal && window.__ddGoalSound) window.__ddGoalSound(); celebrate(homeGoal ? '⚽🔴🟡 هدف للترجي!' : '⚽ هدف للمنافس');
             moveBall(homeGoal ? 96 : 4, 50);
           }
           prevScore = score; state = st;

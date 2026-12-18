@@ -261,7 +261,7 @@ function phaseOf(ev: Record<string, unknown>, cfg: FixtureCfg): Phase {
   if (type === "inprogress" || code === 6 || code === 20 || /1st half|first half|live/.test(desc)) {
     return { status: "live", period: 1, running: true };
   }
-  void cfg;
+  if (scoreOf(ev.homeScore) + scoreOf(ev.awayScore) > 0) return { status: "live", period: 2, running: true }; void cfg;
   return { status: "before", period: 1, running: false };
 }
 

@@ -184,7 +184,7 @@
     if (!st) return '⏳ في انتظار صافرة البداية';
     if (st.status === 'finished') return '🏁 نهاية المباراة';
     if (st.status !== 'live') return '⏳ قبل انطلاق المباراة';
-    var elapsed = Number(st.elapsedBase) || 0;
+    var elapsed = Number(st.elapsedBase) || 0; if (st.period === '2H' && elapsed < 2700) elapsed += 2700;
     if (st.running && st.startedAt) elapsed += Math.max(0, (Date.now() - st.startedAt) / 1000);
     var min = Math.floor(elapsed / 60);
     var label = st.period === '2H' ? 'الشوط الثاني' : st.period === 'HT' ? 'بين الشوطين' : 'الشوط الأول';

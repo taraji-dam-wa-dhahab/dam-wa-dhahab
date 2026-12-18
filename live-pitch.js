@@ -7,7 +7,7 @@
   var SB_URL = 'https://vuzuzuzuzu.supabase.co';
   var SB_KEY = 'sb_publishable_G6S9W0O8g4r6O7U9k3Q0pA_Xq8r7s6t5u4v3w2x1y0zA9B8C7D6E5F4G3H2I1J0K';
   var OWNER_USERNAMES = ['Moktar', 'moktar', 'Mokhtar', 'mokhtar'];
-  var OPP_NAMES = { petro: 'بيترو أتلتيكو' };
+  var OPP_NAMES = { petro: 'بيترو أتلتيكو', 'petro-atletico': 'بيترو أتلتيكو', atletico: 'بيترو أتلتيكو', 'petro-atletico-luanda': 'بيترو أتلتيكو' };
   var STALE_MS = 6 * 60 * 60 * 1000;
 
   function esc(s) {
@@ -94,7 +94,7 @@
       '<div class="dd-score" aria-live="polite">' +
         '<div class="dd-team">الترجي</div>' +
         '<div><div class="dd-nums" id="dd-nums">– : –</div><div class="dd-clock" id="dd-clock">⏳</div></div>' +
-        '<div class="dd-team" id="dd-opp">المنافس</div>' +
+        '<div class="dd-team" id="dd-opp">بيترو أتلتيكو</div>' +
       '</div>' +
       '<div class="dd-status" id="dd-status">جارٍ الاتصال بالنتيجة الحية…</div>' +
       '<div class="dd-pitch" id="dd-pitch" role="img" aria-label="ملعب كرة قدم متحرك تتحرك فيه الكرة حسب مجريات المباراة">' +
@@ -107,13 +107,13 @@
         '<div class="dd-banner" id="dd-banner"></div>' +
       '</div>' +
       '<div class="dd-momentum"><div class="dd-bar"><i id="dd-momentum" style="width:50%"></i></div>' +
-      '<div class="dd-bar-lab"><span>زخم الترجي 🔴🟡</span><span id="dd-momentum-lab">50٪</span><span>زخم المنافس</span></div></div>' +
+      '<div class="dd-bar-lab"><span>ضغط الترجي 🔴🟡</span><span id="dd-momentum-lab">50٪</span><span id="dd-pressure-opp">ضغط بيترو أتلتيكو</span></div></div>' +
       '<h3 style="margin:14px 0 0;color:#ffd75e">📋 أحداث المباراة</h3>' +
       '<ul class="dd-events" id="dd-events"><li class="dd-empty">الأحداث تظهر هنا فور وصولها من النتيجة الحية…</li></ul>' +
       '<div class="dd-actions">' +
         '<button type="button" id="dd-attack">🔥 هجمة مكشّخة</button>' +
-        '<button type="button" class="alt" id="dd-toggle">⏸️ إيقاف الحركة</button>' +
-        '<button type="button" class="alt" id="dd-refresh">↻ تحديث الآن</button>' +
+         
+         
       '</div>' +
       '<div class="dd-updated" id="dd-updated"></div>' +
     '</div>';
@@ -193,10 +193,10 @@
   function render() {
     mount();
     var st = state;
-    el('dd-opp').textContent = (st && st.oppName) || 'المنافس';
+    var oppName = (st && st.oppName) || 'بيترو أتلتيكو'; el('dd-opp').textContent = oppName; el('dd-pressure-opp').textContent = 'ضغط ' + oppName;
     el('dd-nums').textContent = st ? st.scoreHome + ' : ' + st.scoreAway : '– : –';
     el('dd-clock').textContent = clockText(st);
-    el('dd-status').textContent = !st ? 'الكرة في الملعب… النتيجة والأحداث تصل هنا فور انطلاق البث المباشر 🔴🟡' : st.status === 'live' ? 'المباراة جارية الآن — الكرة تتحرك مع زخم اللعب والأحداث' : st.status === 'finished' ? 'انتهت المباراة — شكراً لمتابعتكم دم وذهب' : 'قبل انطلاق المباراة — إحماء الكشّخة في الملعب';
+    el('dd-status').textContent = !st ? 'الكرة في الملعب… النتيجة والأحداث تصل هنا فور انطلاق البث المباشر 🔴🟡' : st.status === 'live' ? 'المباراة جارية الآن — الكرة تتحرك مع ضغط اللعب والأحداث' : st.status === 'finished' ? 'انتهت المباراة — شكراً لمتابعتكم دم وذهب' : 'قبل انطلاق المباراة — إحماء الكشّخة في الملعب';
     var m = momentum();
     el('dd-momentum').style.width = m + '%';
     el('dd-momentum-lab').textContent = m + '٪';
@@ -204,7 +204,7 @@
     el('dd-events').innerHTML = events.length ? events.map(function (ev) {
       return '<li><span class="dd-ev-min">' + esc(evMinute(ev)) + '</span><span>' + evIcon(ev.type) + '</span><span>' + esc(ev.text || '') + '</span></li>';
     }).join('') : '<li class="dd-empty">لا أحداث بعد — أول حدث يظهر هنا لحظة بلحظة ⚽</li>';
-    el('dd-updated').textContent = st && st.updatedAt ? 'آخر تحديث من النتيجة الحية: ' + new Date(st.updatedAt).toLocaleTimeString('ar-TN') + ' • تحديث تلقائي كل 15 ثانية' : 'تحديث تلقائي كل 15 ثانية';
+    el('dd-updated').textContent = st && st.updatedAt ? 'آخر تحديث من النتيجة الحية: ' + new Date(st.updatedAt).toLocaleTimeString('ar-TN') + ' • تحديث تلقائي كل 5 ثوانٍ' : 'تحديث تلقائي كل 5 ثوانٍ';
     var last = events[0];
     if (last && last.type === 'goal-taraji') moveBall(96, 50);
     else if (last && last.type === 'goal-opp') moveBall(4, 50);
@@ -218,7 +218,7 @@
     if (!st || typeof st !== 'object') return null;
     var updated = Number(st.updatedAt) || Date.parse(row.created_at || '') || 0;
     if (updated && Date.now() - updated > STALE_MS && st.status !== 'finished') return null;
-    st.oppName = OPP_NAMES[m[2]] || 'المنافس';
+    st.oppName = OPP_NAMES[m[2]] || 'بيترو أتلتيكو';
     st.scoreHome = Number(st.scoreHome) || 0;
     st.scoreAway = Number(st.scoreAway) || 0;
     st.events = Array.isArray(st.events) ? st.events : [];
@@ -263,8 +263,8 @@
 
   section.addEventListener('click', function (e) {
     var id = e.target && e.target.id;
-    if (id === 'dd-refresh') fetchLive();
-    if (id === 'dd-toggle') { animating = !animating; e.target.textContent = animating ? '⏸️ إيقاف الحركة' : '▶️ تشغيل الحركة'; if (animating) ballStep(); }
+     
+     
     if (id === 'dd-attack' && !attacking) {
       attacking = true;
       var path = [[50,50],[63,34],[76,62],[88,38],[96,50]];
@@ -275,9 +275,9 @@
 
   function start() {
     mount(); render(); fetchLive();
-    setInterval(fetchLive, 15000);
+    setInterval(fetchLive, 5000);
     setInterval(ballStep, 2700);
-    setInterval(function () { if (state && state.status === 'live') render(); }, 30000);
+    setInterval(function () { if (state && state.status === 'live') render(); }, 5000); document.addEventListener('visibilitychange', function () { if (!document.hidden) fetchLive(); }); window.addEventListener('online', fetchLive); window.addEventListener('focus', fetchLive);
     setInterval(mount, 3000);
     ballStep();
   }

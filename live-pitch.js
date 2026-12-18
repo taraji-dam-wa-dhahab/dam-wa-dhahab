@@ -268,7 +268,7 @@
     if (id === 'dd-attack' && !attacking) {
       attacking = true;
       var path = [[50,50],[63,34],[76,62],[88,38],[96,50]];
-      path.forEach(function (p, i) { setTimeout(function () { moveBall(p[0], p[1]); }, i * 850); });
+      path.forEach(function (p, i) { setTimeout(function () { moveBall(p[0], p[1], 'تمريرة · الترجي'); }, i * 850); });
       setTimeout(function () { celebrate('🔥 هجمة مكشّخة!'); attacking = false; }, path.length * 850);
     }
   });

@@ -2746,7 +2746,7 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
       </article>
     </div>
     <div class="memory-grid">
-      <div class="memory-item md-lineup" id="mdLineup" aria-live="polite"><b>📋 التشكيلة الرسمية:</b><a href='images/1797620307550_4_skll.jpg' target='_blank' rel='noopener'><img src='images/1797620307550_4_skll.jpg' alt='التشكيلة الرسمية' style='display:block;width:100%;height:auto;margin-top:8px;border-radius:10px'></a></div>
+      <div class="memory-item md-lineup" id="mdLineup" aria-live="polite"><b>📋 التشكيلة الرسمية:</b><a href='images/1797620307550_4_skll.jpg' target='_blank' rel='noopener'><img src='images/1797620307550_4_skll.jpg' alt='التشكيلة الرسمية' style='display:block;width:100%;height:auto;margin-top:8px;border-radius:10px'></a><a href='https://www.tropsport.tn' target='_blank' rel='noopener' style='display:block;text-align:center;margin-top:10px;padding:12px;border-radius:10px;background:#B3001B;color:#FFC400;font-weight:900;text-decoration:none'>🔴 رابط البث المباشر — الترجي × بيترو</a></div>
       <div class="memory-item" id="mdMotm" aria-live="polite"><b>⭐ رجل المباراة:</b> التصويت يفتح الجمعة 22:00 ويُغلق 23:00 بتوقيت تونس.</div>
     </div>
     <div class="md-nav">
@@ -9606,7 +9606,7 @@ function renderMatchCenter(){
           "<br><b>الاحتياطيون:</b> "+
           OFFICIAL_LINEUP_PETRO.bench.map(esc).join("، "):"");
     }else{
-      lineupHtml="<b>📋 التشكيلة الرسمية:</b><a href='images/1797620307550_4_skll.jpg' target='_blank' rel='noopener'><img src='images/1797620307550_4_skll.jpg' alt='التشكيلة الرسمية' style='display:block;width:100%;height:auto;margin-top:8px;border-radius:10px'></a>";
+      lineupHtml="<b>📋 التشكيلة الرسمية:</b><a href='images/1797620307550_4_skll.jpg' target='_blank' rel='noopener'><img src='images/1797620307550_4_skll.jpg' alt='التشكيلة الرسمية' style='display:block;width:100%;height:auto;margin-top:8px;border-radius:10px'></a><a href='https://www.tropsport.tn' target='_blank' rel='noopener' style='display:block;text-align:center;margin-top:10px;padding:12px;border-radius:10px;background:#B3001B;color:#FFC400;font-weight:900;text-decoration:none'>🔴 رابط البث المباشر — الترجي × بيترو</a>";
     }
     if(lineupHtml!==mdLineupHtmlCache){
       mdLineupHtmlCache=lineupHtml;lineupEl.innerHTML=lineupHtml;
@@ -13800,7 +13800,7 @@ sbInit();
    cache when no waiting worker is visible yet (e.g. cached old page).
    If instant install fails, the banner stays and says so clearly. */
 (function(){
-  var DW_APP_VERSION=301;
+  var DW_APP_VERSION=302;
   var banner=document.getElementById("dwUpdateBanner"),
       installBtn=document.getElementById("dwUpdateInstallBtn"),
       laterBtn=document.getElementById("dwUpdateLaterBtn"),

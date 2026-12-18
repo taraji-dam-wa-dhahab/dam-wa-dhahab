@@ -62,7 +62,7 @@
     '.dd-bar-lab{display:flex;justify-content:space-between;font-size:.88em;opacity:.92;margin-top:3px}',
     '.dd-events{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}',
     '.dd-events li{background:#ffffff14;border:1px solid #ffffff26;border-radius:11px;padding:8px 11px;display:flex;gap:9px;align-items:center}',
-    '.dd-ev-min{font-weight:900;color:#ffd75e;min-width:44px}',
+    '.dd-ev-min{font-weight:900;color:#ffd75e;min-width:44px}', '.dd-team-tag{position:absolute;z-index:7;transform:translate(-50%,-190%);background:#120404e6;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.95em;white-space:nowrap;pointer-events:none;transition:left 2.6s cubic-bezier(.45,.05,.35,1),top 2.6s cubic-bezier(.45,.05,.35,1)}', '.dd-ev-team{background:#ffd75e;color:#7a0505;border-radius:999px;padding:1px 10px;font-weight:900;white-space:nowrap}',
     '.dd-empty{opacity:.88;text-align:center;padding:10px}',
     '.dd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}',
     '.dd-actions button{cursor:pointer;border:1px solid #ffd75e88;background:#c8102e;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;font-family:inherit}',
@@ -103,7 +103,7 @@
         '<div class="dd-line dd-six dd-box-l"></div><div class="dd-line dd-six dd-box-r"></div>' +
         '<div class="dd-line dd-goal" style="left:0"></div><div class="dd-line dd-goal" style="right:0"></div>' +
         players(homeFormation, 'dd-home') + players(awayFormation, 'dd-away') +
-        '<div class="dd-ball" id="dd-ball" style="left:50%;top:50%"><span>⚽</span></div>' +
+        '<div class="dd-ball" id="dd-ball" style="left:50%;top:50%"><span>⚽</span></div><div class="dd-team-tag" id="dd-team-tag" hidden></div>' +
         '<div class="dd-banner" id="dd-banner"></div>' +
       '</div>' +
       '<div class="dd-momentum"><div class="dd-bar"><i id="dd-momentum" style="width:50%"></i></div>' +
@@ -136,7 +136,7 @@
   var attacking = false;
 
   function el(id) { return section.querySelector('#' + id); }
-  function moveBall(x, y) { var ball = el('dd-ball'); if (ball) { ball.style.left = x + '%'; ball.style.top = y + '%'; } }
+  function moveBall(x, y, label) { var ball = el('dd-ball'); if (ball) { ball.style.left = x + '%'; ball.style.top = y + '%'; } var tag = el('dd-team-tag'); if (tag) { if (label) { tag.textContent = label; tag.hidden = false; } if (!tag.hidden) { tag.style.left = x + '%'; tag.style.top = y + '%'; } } }
   function momentum() {
     if (!state) return 50;
     var m = 50 + (state.scoreHome - state.scoreAway) * 14;
@@ -148,13 +148,13 @@
     });
     return Math.max(12, Math.min(88, m));
   }
-  function ballStep() {
+  function possessionName() { var evs = state && Array.isArray(state.events) ? state.events : []; var last = evs[evs.length - 1]; if (last && /-opp$/.test(last.type || '')) return (state && state.oppName) || 'المنافس'; if (last && /-taraji$/.test(last.type || '')) return 'الترجي'; return momentum() >= 50 ? 'الترجي' : ((state && state.oppName) || 'المنافس'); } function ballStep() {
     if (!animating || attacking || document.hidden) return;
     var m = momentum();
     var live = state && state.status === 'live';
     var x = live ? 18 + Math.random() * 64 + (m - 50) * 0.45 : 38 + Math.random() * 24;
     var y = 16 + Math.random() * 68;
-    moveBall(Math.max(5, Math.min(95, x)), y);
+    moveBall(Math.max(5, Math.min(95, x)), y, 'تمريرة · ' + possessionName());
   }
   function celebrate(text) {
     var banner = el('dd-banner'); var pitch = el('dd-pitch');
@@ -202,13 +202,13 @@
     el('dd-momentum-lab').textContent = m + '٪';
     var events = st && Array.isArray(st.events) ? st.events.slice().reverse() : [];
     el('dd-events').innerHTML = events.length ? events.map(function (ev) {
-      return '<li><span class="dd-ev-min">' + esc(evMinute(ev)) + '</span><span>' + evIcon(ev.type) + '</span><span>' + esc(ev.text || '') + '</span></li>';
+      var team = /^(chance|pass)-/.test(ev.type || '') ? (/-opp$/.test(ev.type) ? oppName : 'الترجي') : ''; return '<li><span class="dd-ev-min">' + esc(evMinute(ev)) + '</span><span>' + evIcon(ev.type) + '</span>' + (team ? '<span class="dd-ev-team">' + esc(team) + '</span>' : '') + '<span>' + esc(ev.text || '') + '</span></li>';
     }).join('') : '<li class="dd-empty">لا أحداث بعد — أول حدث يظهر هنا لحظة بلحظة ⚽</li>';
     el('dd-updated').textContent = st && st.updatedAt ? 'آخر تحديث من النتيجة الحية: ' + new Date(st.updatedAt).toLocaleTimeString('ar-TN') + ' • تحديث تلقائي كل 5 ثوانٍ' : 'تحديث تلقائي كل 5 ثوانٍ';
     var last = events[0];
     if (last && last.type === 'goal-taraji') moveBall(96, 50);
     else if (last && last.type === 'goal-opp') moveBall(4, 50);
-    else if (last && /yellow|red/.test(last.type || '')) moveBall(50, 50);
+    else if (last && last.type === 'chance-taraji') moveBall(88, 50, '🔥 فرصة · الترجي'); else if (last && last.type === 'chance-opp') moveBall(12, 50, '⚠️ فرصة · ' + oppName); else if (last && last.type === 'pass-taraji') moveBall(62, 50, 'تمريرة · الترجي'); else if (last && last.type === 'pass-opp') moveBall(38, 50, 'تمريرة · ' + oppName); else if (last && /yellow|red/.test(last.type || '')) moveBall(50, 50);
   }
 
   function parseRow(row) {

@@ -4,8 +4,8 @@
   if (window.__ddLivePitch) return;
   window.__ddLivePitch = true;
 
-  var SB_URL = 'https://vuzuzuzuzu.supabase.co';
-  var SB_KEY = 'sb_publishable_G6S9W0O8g4r6O7U9k3Q0pA_Xq8r7s6t5u4v3w2x1y0zA9B8C7D6E5F4G3H2I1J0K';
+  var SB_URL = 'https://taoxmkpdijsscbzyzgtw.supabase.co';
+  var SB_KEY = 'sb_publishable_Bd2S7S_D8hTTUd7LzZD5Zw_pRRFglqo';
   var OWNER_USERNAMES = ['Moktar', 'moktar', 'Mokhtar', 'mokhtar'];
   var OPP_NAMES = { petro: 'بيترو أتلتيكو', 'petro-atletico': 'بيترو أتلتيكو', atletico: 'بيترو أتلتيكو', 'petro-atletico-luanda': 'بيترو أتلتيكو' };
   var STALE_MS = 6 * 60 * 60 * 1000;

@@ -1,6 +1,6 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
-const CACHE = "dam-wa-dhahab-v324";
-const SHELL = ["./?dw_refresh=324", "./index.html?dw_refresh=324", "./site.html", "./site.html?dw_refresh=324", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=324", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
+const CACHE = "dam-wa-dhahab-v325";
+const SHELL = ["./?dw_refresh=325", "./index.html?dw_refresh=325", "./site.html", "./site.html?dw_refresh=325", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=325", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
   /* v280: automatic update, no manual banner. skipWaiting at once so

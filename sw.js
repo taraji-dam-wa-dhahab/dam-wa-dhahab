@@ -1,13 +1,13 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
-const CACHE = "dam-wa-dhahab-v388";
-const SHELL = ["./?dw_refresh=388", "./index.html?dw_refresh=388", "./site.html", "./site.html?dw_refresh=388", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=357", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
+const CACHE = "dam-wa-dhahab-v389";
+const SHELL = ["./?dw_refresh=389", "./index.html?dw_refresh=389", "./site.html", "./site.html?dw_refresh=389", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=357", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
   /* v280: automatic update, no manual banner. skipWaiting at once so
      tell the user «تحديث جديد ★» and install it from inside when they
      press «ثبّت الآن» (or the refresh button). */
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => Promise.allSettled(SHELL.map((u) => fetch(u, {cache: "reload"}).then((r) => { if (r && r.ok) return cache.put(u, r); })))).then(() => self.skipWaiting())
   );
 });
 
@@ -28,7 +28,7 @@ self.addEventListener("activate", (event) => {
           return self.registration.navigationPreload.enable().catch(() => {});
         }
       })
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()).then(() => self.clients.matchAll({type: "window"})).then((cs) => Promise.allSettled(cs.filter((c) => c.url.indexOf("dw_refresh=389") < 0).map((c) => c.navigate("./?dw_refresh=389"))))
   );
 });
 
@@ -72,7 +72,7 @@ self.addEventListener("fetch", (event) => {
     event.waitUntil(network.catch(() => {}));
     /* An explicit in-app update/refresh (dw_refresh) must land on the
        newest page, so it stays network-first with cache fallback. */
-    if (true) { /* v388 network-first page, cache fallback */
+    if (true) { /* v389 network-first page, cache fallback */
       event.respondWith(network.catch(() =>
         caches.match("./index.html", { ignoreSearch: true })));
       return;

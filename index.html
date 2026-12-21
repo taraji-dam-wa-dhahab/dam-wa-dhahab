@@ -2664,12 +2664,12 @@ html:not([data-theme="historic"]) h1,html:not([data-theme="historic"]) h2,html:n
         <svg viewBox="0 0 24 24" id="audioIcon"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <div style="flex:1">
-        <b class="display">نشرة السبت 19 ديسمبر 2026</b>
+        <b class="display">نشرة الاثنين 21 ديسمبر 2026</b>
         <div class="progress" id="audioSeek" style="margin:8px 0" title="اضغط للتنقل في النشرة"><i id="audioProgress"></i></div>
-        <span class="small muted" id="audioTime">0:00 / 1:10 — أهم أخبار فروع الترجي الأربعة، اضغط زر التشغيل للاستماع</span>
+        <span class="small muted" id="audioTime">0:00 / 0:59 — أهم أخبار فروع الترجي الأربعة، اضغط زر التشغيل للاستماع</span>
       </div>
     </div>
-    <audio id="nashraAudio" src="audio/nashra-2026-12-19.mp3" type="audio/mpeg" preload="metadata"></audio>
+    <audio id="nashraAudio" src="audio/nashra-2026-12-21.mp3" type="audio/mpeg" preload="metadata"></audio>
     <p class="small" id="audioMsg" aria-live="polite" style="margin:10px 0 0"></p>
     <button class="btn ghost" id="audioRetry" type="button" hidden style="margin-top:10px">إعادة محاولة تشغيل النشرة</button>
     <details class="nashra-text" id="nashraTextDetails">
@@ -9078,7 +9078,7 @@ function nashraIcon(){
   $("#audioIcon").innerHTML=playing?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
   $("#audioBtn").setAttribute("aria-label",playing?"إيقاف النشرة اليومية مؤقتًا":"تشغيل النشرة اليومية");
 }
-var nashraSrcs=["audio/nashra-2026-12-19.mp3"],nashraSrcIdx=0,nashraWantPlay=false; /* v131: نشرة اليوم فقط، لا نشرة قديمة باسم اليوم */
+var nashraSrcs=["audio/nashra-2026-12-21.mp3"],nashraSrcIdx=0,nashraWantPlay=false; /* v131: نشرة اليوم فقط، لا نشرة قديمة باسم اليوم */
 function nashraMsg(t){$("#audioMsg").textContent=t||"";$("#audioRetry").hidden=!t}
 function nashraFail(){
   if(nashraSrcIdx<nashraSrcs.length-1){

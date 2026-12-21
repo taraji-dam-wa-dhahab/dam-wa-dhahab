@@ -1,0 +1,83 @@
+name: nashra-2026-12-21
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish bulletin
+        env:
+          TEXT: "صباح الخير يا مكشّخين، معكم نشرة دم وذهب ليوم الاثنين واحد وعشرين ديسمبر. في كرة القدم، التَّرَجِّي متصدّر مجموعته في رابطة الأبطال بتسع نقاط، بعد الفوز المثير على بيترو أتلتيكو بأربعة أهداف لثلاثة في رادس. وغدًا الثلاثاء، الموعد في رادس على الساعة الثانية بعد الظهر، التَّرَجِّي يستقبل الترجي الرياضي الجرجيسي في البطولة. التكهّن مفتوح في دم وذهب ويُغلق عند انطلاق المباراة، سجّل وتكهّن بالنتيجة والهدّاف قبل صافرة البداية. في كرة اليد، التَّرَجِّي فاز في جمال بخمسة وثلاثين مقابل ثمانية وعشرين، وتسعة لاعبين في تربّص المنتخب الوطني بالحمامات إلى ثلاثين ديسمبر. في الكرة الطائرة، الرجال متصدّرون مجموعتهم بأربع وعشرين نقطة، والكبريات في المركز الثاني بسبع عشرة نقطة، والموعد ودّيًا أمام كندا يوم الأربعاء على الساعة الخامسة بقاعة المشاتل. وفي السباحة، التَّرَجِّي بطل تونس لجميع الأصناف بإحدى عشرة ميدالية. دم وذهب، دائمًا مع التَّرَجِّي. الطريق إلى النجمة الخامسة."
+        run: |
+          pip install -q mutagen
+          python3 - <<'PY'
+          import os, re, json, urllib.request, urllib.parse, pathlib
+          text = os.environ['TEXT']
+          headers = {'User-Agent':'Mozilla/5.0','Referer':'https://ttsmp3.com/','Origin':'https://ttsmp3.com'}
+          mp3 = None
+          for payload in [
+              {'msg':text,'lang':'Zayd','source':'ttsmp3'},
+              {'msg':text,'lang':'Zayd','source':'ttsmp3.com'},
+          ]:
+              try:
+                  req = urllib.request.Request('https://ttsmp3.com/makemp3_new.php', data=urllib.parse.urlencode(payload).encode(), headers=headers)
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      body = r.read()
+                  print('ttsmp3 response', body[:500])
+                  data = json.loads(body)
+                  url = data.get('URL') or data.get('url')
+                  if url:
+                      req2 = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req2, timeout=60) as r:
+                          mp3 = r.read()
+                      break
+              except Exception as e:
+                  print('attempt failed', repr(e))
+          if not mp3 or len(mp3) < 50000:
+              raise SystemExit('MP3 generation failed, size=%s' % (len(mp3) if mp3 else 0))
+          out = pathlib.Path('audio/nashra-2026-12-21.mp3')
+          out.write_bytes(mp3)
+          from mutagen.mp3 import MP3
+          secs = round(MP3(str(out)).info.length)
+          dur = '%d:%02d' % (secs//60, secs%60)
+          print('mp3 bytes', len(mp3), 'duration', dur)
+          def edit(path, pairs):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  c = s.count(old); print(path, repr(old[:60]), c)
+                  s = s.replace(old, new)
+              p.write_text(s, encoding='utf-8')
+              return s
+          idx = edit('index.html', [
+              ('نشرة السبت 19 ديسمبر 2026', 'نشرة الاثنين 21 ديسمبر 2026'),
+              ('audio/nashra-2026-12-19.mp3', 'audio/nashra-2026-12-21.mp3'),
+              ('0:00 / 1:10', '0:00 / ' + dur),
+              ('v418', 'v419'),
+              ('dw_refresh=418', 'dw_refresh=419'),
+          ])
+          assert 'nashra-2026-12-21.mp3' in idx and 'نشرة الاثنين 21 ديسمبر 2026' in idx
+          card = ('<section class="card" id="dwNashra20261221"><h2>🎙️ نشرة الاثنين 21 ديسمبر 2026 — صوت دم وذهب</h2>'
+            '<div class="meta">الاثنين 21 ديسمبر 2026 • نشرة صوتية ' + dur + ' • قدم • يد • طائرة • سباحة</div>'
+            '<p>صباح الخير يا مكشّخين، معكم نشرة دم وذهب ليوم الاثنين 21 ديسمبر. في كرة القدم، الترجي متصدّر مجموعته في رابطة الأبطال بـ9 نقاط، بعد الفوز المثير على بيترو أتلتيكو 4-3 في رادس. وغدًا الثلاثاء، الموعد في رادس على الساعة 14:00، الترجي يستقبل الترجي الرياضي الجرجيسي في البطولة. التكهّن مفتوح في دم وذهب ويُغلق عند انطلاق المباراة: سجّل وتكهّن بالنتيجة والهدّاف قبل صافرة البداية.</p>'
+            '<p>في كرة اليد، الترجي فاز في جمّال 35-28، وتسعة لاعبين في تربّص المنتخب الوطني بالحمامات إلى 30 ديسمبر. في الكرة الطائرة، الرجال متصدّرون مجموعتهم بـ24 نقطة، والكبريات في المركز الثاني بـ17 نقطة، والموعد ودّيًا أمام كندا يوم الأربعاء على الساعة 17:00 بقاعة المشاتل. وفي السباحة، الترجي بطل تونس لجميع الأصناف بـ11 ميدالية. دم وذهب، دائمًا مع الترجي. الطريق إلى النجمة الخامسة ⭐</p>'
+            '<div class="audioBox"><audio controls preload="metadata" src="audio/nashra-2026-12-21.mp3"></audio>'
+            '<a class="dl" href="audio/nashra-2026-12-21.mp3" download>⬇️ تحميل النشرة MP3</a></div></section>')
+          p = pathlib.Path('site.html'); s = p.read_text(encoding='utf-8')
+          if 'dwNashra20261221' not in s:
+              marker = '<main class="wrap">'
+              assert marker in s
+              s = s.replace(marker, marker + card, 1)
+          s = s.replace('v418', 'v419')
+          p.write_text(s, encoding='utf-8')
+          edit('sw.js', [('v418','v419'), ('dw_refresh=418','dw_refresh=419')])
+          print('edits done')
+          PY
+          git config user.name "taraji-dam-wa-dhahab"
+          git config user.email "actions@github.com"
+          git add audio/nashra-2026-12-21.mp3 index.html site.html sw.js
+          git diff --cached --stat
+          git commit -m "v419 : نشرة الاثنين 21 ديسمبر 2026 — bulletin audio Zayd, app + site"
+          git push

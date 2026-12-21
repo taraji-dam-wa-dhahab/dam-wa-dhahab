@@ -7,7 +7,7 @@
   var SB_URL = 'https://taoxmkpdijsscbzyzgtw.supabase.co';
   var SB_KEY = 'sb_publishable_Bd2S7S_D8hTTUd7LzZD5Zw_pRRFglqo';
   var OWNER_USERNAMES = ['Moktar', 'moktar', 'Mokhtar', 'mokhtar'];
-  var OPP_NAMES = { petro: 'بيترو أتلتيكو', 'petro-atletico': 'بيترو أتلتيكو', atletico: 'بيترو أتلتيكو', 'petro-atletico-luanda': 'بيترو أتلتيكو' };
+  var OPP_NAMES = { zarzis: 'الترجي الرياضي الجرجيسي', 'الجرجيسي': 'الترجي الرياضي الجرجيسي', petro: 'الترجي الرياضي الجرجيسي', 'petro-atletico': 'الترجي الرياضي الجرجيسي', atletico: 'الترجي الرياضي الجرجيسي', 'petro-atletico-luanda': 'الترجي الرياضي الجرجيسي' };
   var STALE_MS = 6 * 60 * 60 * 1000;
 
   function esc(s) {
@@ -94,7 +94,7 @@
       '<div class="dd-score" aria-live="polite">' +
         '<div class="dd-team">الترجي</div>' +
         '<div><div class="dd-nums" id="dd-nums">– : –</div><div class="dd-clock" id="dd-clock">⏳</div></div>' +
-        '<div class="dd-team" id="dd-opp">بيترو أتلتيكو</div>' +
+        '<div class="dd-team" id="dd-opp">الترجي الرياضي الجرجيسي</div>' +
       '</div>' +
       '<div class="dd-status" id="dd-status">جارٍ الاتصال بالنتيجة الحية…</div>' +
       '<div class="dd-pitch" id="dd-pitch" role="img" aria-label="ملعب كرة قدم متحرك تتحرك فيه الكرة حسب مجريات المباراة">' +
@@ -107,7 +107,7 @@
         '<div class="dd-banner" id="dd-banner"></div>' +
       '</div>' +
       '<div class="dd-momentum"><div class="dd-bar"><i id="dd-momentum" style="width:50%"></i></div>' +
-      '<div class="dd-bar-lab"><span>ضغط الترجي 🔴🟡</span><span id="dd-momentum-lab">50٪</span><span id="dd-pressure-opp">ضغط بيترو أتلتيكو</span></div></div>' +
+      '<div class="dd-bar-lab"><span>ضغط الترجي 🔴🟡</span><span id="dd-momentum-lab">50٪</span><span id="dd-pressure-opp">ضغط الترجي الرياضي الجرجيسي</span></div></div>' +
       '<h3 style="margin:14px 0 0;color:#ffd75e">📋 أحداث المباراة</h3>' +
       '<ul class="dd-events" id="dd-events"><li class="dd-empty">الأحداث تظهر هنا فور وصولها من النتيجة الحية…</li></ul>' +
       '<div class="dd-actions">' +
@@ -193,7 +193,7 @@
   function render() {
     mount();
     var st = state;
-    var oppName = (st && st.oppName) || 'بيترو أتلتيكو'; el('dd-opp').textContent = oppName; el('dd-pressure-opp').textContent = 'ضغط ' + oppName;
+    var oppName = (st && st.oppName) || 'الترجي الرياضي الجرجيسي'; el('dd-opp').textContent = oppName; el('dd-pressure-opp').textContent = 'ضغط ' + oppName;
     el('dd-nums').textContent = st ? st.scoreHome + ' : ' + st.scoreAway : '– : –';
     el('dd-clock').textContent = clockText(st);
     el('dd-status').textContent = !st ? 'الكرة في الملعب… النتيجة والأحداث تصل هنا فور انطلاق البث المباشر 🔴🟡' : st.status === 'live' ? 'المباراة جارية الآن — الكرة تتحرك مع ضغط اللعب والأحداث' : st.status === 'finished' ? 'انتهت المباراة — شكراً لمتابعتكم دم وذهب' : 'قبل انطلاق المباراة — إحماء الكشّخة في الملعب';
@@ -218,13 +218,13 @@
     if (!st || typeof st !== 'object') return null;
     var updated = Number(st.updatedAt) || Date.parse(row.created_at || '') || 0;
     if (updated && Date.now() - updated > STALE_MS && st.status !== 'finished') return null;
-    st.oppName = OPP_NAMES[m[2]] || 'بيترو أتلتيكو';
+    st.oppName = OPP_NAMES[m[2]] || 'الترجي الرياضي الجرجيسي';
     st.scoreHome = Number(st.scoreHome) || 0;
     st.scoreAway = Number(st.scoreAway) || 0;
     st.events = Array.isArray(st.events) ? st.events : [];
     st.updatedAt = updated || st.updatedAt;
     st._userId = row.user_id;
-    if(m[1]==='2026-12-18'&&m[2]==='petro'&&(st.status!=='finished'||st.scoreHome<4||st.scoreAway<3)){st.scoreHome=4;st.scoreAway=3;st.status='finished';st.period='2H';st.elapsedBase=5400;st.events=st.events.concat([{id:'ft-2026-12-18-petro',type:'fulltime',minute:90,text:'🏁 نهاية المباراة: الترجي 4-3 بيترو أتلتيكو'}]);} st._bridge = st.source === 'bridge';
+    if(m[1]==='2026-12-18'&&m[2]==='petro'&&(st.status!=='finished'||st.scoreHome<4||st.scoreAway<3)){st.scoreHome=4;st.scoreAway=3;st.status='finished';st.period='2H';st.elapsedBase=5400;st.events=st.events.concat([{id:'ft-2026-12-18-petro',type:'fulltime',minute:90,text:'🏁 نهاية المباراة: الترجي 4-3 الترجي الرياضي الجرجيسي'}]);} st._bridge = st.source === 'bridge';
     return st;
   }
   function fetchLive() {

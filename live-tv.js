@@ -21,7 +21,7 @@ function mount(){
     btn.style.display='none';
     if(started){go();return;}started=true;
     
-    var s=document.createElement('script');s.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/hls.min.js?v=444';
+    var s=document.createElement('script');s.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/hls.min.js?v=449';
     s.onload=function(){if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:30,liveSyncDurationCount:3,maxBufferLength:60,startFragPrefetch:true,testBandwidth:false,manifestLoadingTimeOut:30000,levelLoadingTimeOut:30000,fragLoadingTimeOut:30000,fragLoadingMaxRetry:8,manifestLoadingMaxRetry:8,levelLoadingMaxRetry:8});h.loadSource(SRC);h.attachMedia(v);h.on(window.Hls.Events.MANIFEST_PARSED,go);h.on(window.Hls.Events.ERROR,function(e,d){if(d&&d.fatal){if(d.type===window.Hls.ErrorTypes.NETWORK_ERROR)h.loadSource(SRC+'?t='+Date.now());h.startLoad();else if(d.type===window.Hls.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();}});}else{v.src=SRC;go();}};
     s.onerror=function(){v.src=SRC;go();};document.head.appendChild(s);
   });

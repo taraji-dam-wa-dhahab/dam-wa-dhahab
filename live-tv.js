@@ -4,7 +4,7 @@ function mount(){
   var existing=document.getElementById('dw-live-tv');if(existing&&existing.dataset.wired)return;if(existing)existing.dataset.wired='1';
   var host=null,heads=document.querySelectorAll('h1,h2,h3');
   for(var i=0;i<heads.length;i++){var t=(heads[i].textContent||'').trim();if(t.indexOf('مباشر دم وذهب')>-1||/^[^a-zA-Z0-9]*مباشرة\s*$/.test(t)){host=heads[i];break;}}
-  var box=document.createElement('section');box.id='dw-live-tv';box.setAttribute('aria-label','البث الحي');
+  var box=existing||document.createElement('section');box.id='dw-live-tv';box.setAttribute('aria-label','البث الحي');
   box.style.cssText='position:relative;width:100%;max-width:100%;margin:12px auto;background:#000;border:2px solid #d4af37;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 8px 28px rgba(0,0,0,.45)';
   box.innerHTML='<video id="dw-live-video" controls playsinline preload="none" style="width:100%;height:100%;display:block;background:#000;object-fit:contain"></video>'+
     '<div style="position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-family:inherit;font-weight:800">'+

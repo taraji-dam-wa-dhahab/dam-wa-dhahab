@@ -1,0 +1,34 @@
+name: publish-sw-v449
+on:
+  push:
+    paths: ['.github/workflows/publish-sw-v449.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Network-first SW v449
+        run: |
+          node --check live-tv.js && echo live-tv-syntax-ok
+          python3 - <<'PY'
+          import pathlib, json
+          sw='''const CACHE="dam-wa-dhahab-v449";
+          self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","./index.html","./site.html","./live-tv.js?v=449","./hls.min.js?v=449","./manifest.webmanifest"]).catch(()=>{})));});
+          self.addEventListener("activate",e=>{e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();const cs=await self.clients.matchAll({type:"window"});for(const c of cs){try{const u=new URL(c.url);if(!u.searchParams.has("dw_refresh")){u.searchParams.set("dw_refresh","449");await c.navigate(u.href);}}catch(_){}}})());});
+          self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;if(u.origin!==self.location.origin)return;if(u.pathname.endsWith("/sw.js")||u.pathname.endsWith("/apk-version.json")||u.pathname.endsWith("/live-tv.js")||u.pathname.endsWith("/hls.min.js"))return;const nav=e.request.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith("index.html")||u.pathname.endsWith("site.html");if(nav){e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put("./index.html",cp));return r;}).catch(()=>caches.match("./index.html")));return;}e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));}return r;})));});
+          '''
+          pathlib.Path('sw.js').write_text(sw,encoding='utf-8')
+          for name in ['index.html','site.html','live-tv.js']:
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8').replace('v448','v449').replace('hls.min.js?v=444','hls.min.js?v=449');p.write_text(s,encoding='utf-8');print(name,'v449' in s)
+          p=pathlib.Path('apk-version.json');d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=449;d['versionName']='449';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('done v449')
+          PY
+          rm -f .github/workflows/publish-sw-v449.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v449: التحديث يوصل وحدو بلا مسح بيانات — البث والعداد والنتيجة والوقت'
+          git push

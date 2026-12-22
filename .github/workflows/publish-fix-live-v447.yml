@@ -1,0 +1,37 @@
+name: publish-fix-live-v447
+on:
+  push:
+    paths: ['.github/workflows/publish-fix-live-v447.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preload official DVR stream v447
+        run: |
+          python3 - <<'PY'
+          import pathlib, json
+          p=pathlib.Path('live-tv.js');js=p.read_text(encoding='utf-8')
+          js=js.replace('watania1/playlist.m3u8','watania1/playlist.m3u8?DVR')
+          js=js.replace('maxBufferLength:30}','maxBufferLength:60,startFragPrefetch:true,testBandwidth:false,manifestLoadingTimeOut:30000,levelLoadingTimeOut:30000,fragLoadingTimeOut:30000,fragLoadingMaxRetry:8,manifestLoadingMaxRetry:8,levelLoadingMaxRetry:8}')
+          js=js.replace("function go(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){});}","function go(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});});}")
+          if 'dw-preload' not in js:
+              js=js.replace("v.addEventListener('playing'","setTimeout(function(){if(!started)btn.click();},800);/*dw-preload*/v.addEventListener('playing'",1)
+          js=js.replace('v446','v447')
+          p.write_text(js,encoding='utf-8')
+          print('DVR','?DVR' in js,'preload','dw-preload' in js)
+          for name in ['index.html','site.html']:
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8').replace('v446','v447');p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8').replace('v446','v447').replace('dw_refresh=446','dw_refresh=447');p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('apk-version.json');d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=447;d['versionName']='447';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('done v447')
+          PY
+          rm -f .github/workflows/publish-fix-live-v447.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v447: البث الرسمي يتحمل وحدو صورة وصوت بلا مسح بيانات'
+          git push

@@ -336,7 +336,7 @@ sec.innerHTML='<div>★★★★★ دم وذهب v459 ★★★★★</div>'
 +'<div class="dw-num"><b>26</b>ديسمبر: بن قردان</div>'
 +'<div class="dw-num"><b>206</b>هدف في مجموعات الأبطال</div>'
 +'<div class="dw-num"><b>9/9</b>نقاط في الأبطال</div></div>'
-+'<h3>🎯 تصويت: شكون يسجّل الهدف الجاي؟ ★</h3><div class="dw-row" id="dw459-vote"></div><div class="dw-msg" id="dw459-vote-msg"></div>'
++'<h3>🎯 تصويت: شكون يسجّل الهدف الجاي؟ هدافينا الكل ★</h3><div class="dw-row" id="dw459-vote"></div><div class="dw-msg" id="dw459-vote-msg"></div>'
 +'<h3>🔔 تنبيه الهدف ★</h3><div class="dw-row"><button type="button" id="dw459-alert">فعّل تنبيه الهدف 🔔</button><button type="button" id="dw459-test">جرّب تنبيه هدف ⚽</button></div><div class="dw-msg" id="dw459-alert-msg">التنبيه يوصلك كي يكون التطبيق مفتوحًا أو عند فتحه.</div>'
 +'<h3>❓ أسئلة المكشّخين ★</h3><div id="dw459-quiz"></div><div class="dw-msg" id="dw459-quiz-msg"></div>';
 main.insertBefore(sec,main.firstChild);
@@ -347,7 +347,7 @@ tick();setInterval(tick,30000);
 document.getElementById('dw459-cal').onclick=function(){
 var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DamWaDhahab//v459//AR','BEGIN:VEVENT','UID:ben-guerdane-20261226@damwadhahab','DTSTAMP:20261222T170000Z','DTSTART;VALUE=DATE:20261226','DTEND;VALUE=DATE:20261227','SUMMARY:الترجي × بن قردان — دم وذهب','DESCRIPTION:الماتش الجاي. التوقيت والملعب يؤكدان رسميا. https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/','END:VEVENT','END:VCALENDAR'].join('\r\n');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='taraji-ben-guerdane-2026-12-26.ics';document.body.appendChild(a);a.click();a.remove();};
-var scorers=['يوسف البلايلي','أشرف الجبري','فلوريان دانهو','شهاب الجبالي','لوكاس ريبيرو','بن قردان يسجّل الأول','لا هدف'];
+var scorers=['يوسف البلايلي','أشرف الجبري','فلوريان دانهو','حسام الدين المسطوري','لوكاس ريبيرو','إلياس بشة','رائد الضو','محمد الفراجي','فرنانديز','كايتا','شهاب الجبالي','حمزة رفيعة','محمد بلحاج محمود','عبد الرحمان كوناتي','حاج علي','أرقم الطبوبي','القنيشي','الميداوي','كاستيلو','أوقبيلو','تقا','الشيخاوي','عليلات','ياسين مرياح','أمين توغاي','الجلاصي','محمد أمين بن حميدة','بوشنيبة','بن علي','بن محمد','هدف ضد مرماه','بن قردان يسجّل الأول','لا هدف'];
 var voteBox=document.getElementById('dw459-vote'),voteMsg=document.getElementById('dw459-vote-msg');
 function showVote(){var v=localStorage.getItem('dw459Vote');Array.prototype.forEach.call(voteBox.children,function(b){b.className=(b.textContent===v?'dw-on':'');});voteMsg.textContent=v?('صوتك محفوظ على هاتفك: '+v+' ★ تنجم تبدّلو في أي وقت.'):'اختر هداف الهدف الجاي يا مكشّخ ★';}
 scorers.forEach(function(name){var b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=function(){localStorage.setItem('dw459Vote',name);showVote();};voteBox.appendChild(b);});showVote();
@@ -394,5 +394,6 @@ function show(){var out=[];players.forEach(function(pl){var v=localStorage.getIt
 players.forEach(function(pl){var row=document.createElement('div');row.className='dw-row';var lab=document.createElement('span');lab.textContent=pl+': ';row.appendChild(lab);[6,7,8,9,10].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;if(localStorage.getItem('dw460Rate-'+pl)===String(n))b.className='dw-on';b.onclick=function(){localStorage.setItem('dw460Rate-'+pl,String(n));Array.prototype.forEach.call(row.querySelectorAll('button'),function(x){x.className='';});b.className='dw-on';show();};row.appendChild(b);});box.appendChild(row);});show();
 }
 if(document.readyState!=='loading')setTimeout(add,600);else document.addEventListener('DOMContentLoaded',function(){setTimeout(add,600);});
-setInterval(function(){if(document.title.indexOf('v460')<0)document.title='دم وذهب v460';},2000);
+setInterval(function(){if(document.title.indexOf('v461')<0)document.title='دم وذهب v461';},2000);
 })();
+/* dw461: vote prochain but, tous nos buteurs (30 joueurs de champ). */

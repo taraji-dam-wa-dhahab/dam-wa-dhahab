@@ -72,7 +72,7 @@ function mountScore(){
   var bar=document.createElement('div');bar.id='dw-scoreboard';
   bar.style.cssText='margin:12px auto;width:100%;max-width:100%;background:linear-gradient(90deg,#7a0000,#160404 55%,#7a5a00);border:2px solid #d4af37;border-radius:16px;color:#fff;font-family:inherit;text-align:center;padding:12px 8px;box-shadow:0 8px 28px rgba(0,0,0,.45)';
   bar.innerHTML='<div style="font-weight:800;color:#ffd700">🔴 مباشر لحظة بلحظة — الرابطة المحترفة الأولى · الجولة 11 · رادس</div>'+
-    '<div style="display:flex;justify-content:center;align-items:center;gap:14px;font-size:24px;font-weight:900;margin:6px 0"><span>الترجي</span><span dir="ltr" style="background:#000;border:1px solid #d4af37;border-radius:10px;padding:2px 16px">1 - 0</span><span>الجرجيسي</span></div>'+
+    '<div style="display:flex;justify-content:center;align-items:center;gap:14px;font-size:24px;font-weight:900;margin:6px 0"><span>الترجي</span><span dir="ltr" style="background:#000;border:1px solid #d4af37;border-radius:10px;padding:2px 16px">3 - 0</span><span>الجرجيسي</span></div>'+
     '<div dir="ltr" style="font-weight:800"><span id="dw-match-clock">00:00</span> \u00b7 <span id="dw-wall-clock">--:--:--</span></div>';
   var live=document.getElementById('dw-live-tv');
   if(live&&live.parentNode){live.parentNode.insertBefore(bar,live);}else{var m=document.querySelector('main')||document.body;m.insertBefore(bar,m.firstChild);}

@@ -291,4 +291,21 @@
 
 /*dw-v455*/;(function(){function f(){var m=document.querySelector('main');if(!m||!m.parentNode)return;['dw-scoreboard','dw-live-tv','dw-lineup','dw-match-sheet'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentNode!==m.parentNode)m.parentNode.insertBefore(e,m);});var b=document.getElementById('dw-live-tv');if(b&&!document.getElementById('dw-official-link')){var a=document.createElement('a');a.id='dw-official-link';a.href='https://www.tunisiatv.tn/ar/live';a.target='_blank';a.rel='noopener';a.textContent='▶ شاهد البث الرسمي — الوطنية 1 ↗';a.style.cssText='position:absolute;bottom:12px;inset-inline:12px;background:#c00;color:#fff;border:2px solid #ffd700;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;z-index:5';b.appendChild(a);}}setInterval(f,1500);f();})();
 
-/*dw-v456*/;(function(){function f(){['dw-live-tv','dw-official-link'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});var m=document.querySelector('main');var b=document.getElementById('dw-scoreboard');if(m&&b&&b.parentNode!==m.parentNode)m.parentNode.insertBefore(b,m);if(b){b.style.display='block';b.style.visibility='visible';}document.querySelectorAll('.dd-score').forEach(function(x){x.textContent='2 : 0';});}setInterval(f,1000);f();})();
+/*dw-v457*/;(function(){function f(){['dw-live-tv','dw-official-link'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});var m=document.querySelector('main');var b=document.getElementById('dw-scoreboard');if(m&&b&&b.parentNode!==m.parentNode)m.parentNode.insertBefore(b,m);if(b){b.style.display='block';b.style.visibility='visible';}document.querySelectorAll('.dd-score').forEach(function(x){x.textContent='2 : 0';});}setInterval(f,1000);f();})();
+
+/* v457: final result, no duplicate */
+(function(){
+  function show(){
+    document.title='دم وذهب v457';
+    var tv=document.getElementById('dw-live-tv'); if(tv) tv.style.display='none';
+    if(document.getElementById('dw-final-v457')) return;
+    var card=document.createElement('section');
+    card.id='dw-final-v457'; card.dir='rtl';
+    card.style.cssText='margin:12px;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;text-align:center;font-family:inherit';
+    card.innerHTML='<div style="color:#d4af37;font-weight:700">🏁 النتيجة النهائية</div><div style="font-size:24px;font-weight:800;margin:8px 0">الترجي 3-0 الترجي الرياضي الجرجيسي</div><div>⚽ البلايلي 8’ (ضربة جزاء) • الشيخاوي 45+1’ • عليلات 77’</div><div style="margin-top:8px;font-weight:700">الترجي 24 نقطة</div>';
+    var host=document.querySelector('main')||document.body;
+    host.insertBefore(card,host.firstChild);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show); else show();
+  setInterval(show,3000);
+})();

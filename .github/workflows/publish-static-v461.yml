@@ -1,0 +1,42 @@
+name: Publish static v461
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-static-v461.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v461 all scorers vote
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('live-pitch.js')
+          s=p.read_text(encoding='utf-8')
+          names=['يوسف البلايلي','أشرف الجبري','فلوريان دانهو','حسام الدين المسطوري','لوكاس ريبيرو','إلياس بشة','رائد الضو','محمد الفراجي','فرنانديز','كايتا','شهاب الجبالي','حمزة رفيعة','محمد بلحاج محمود','عبد الرحمان كوناتي','حاج علي','أرقم الطبوبي','القنيشي','الميداوي','كاستيلو','أوقبيلو','تقا','الشيخاوي','عليلات','ياسين مرياح','أمين توغاي','الجلاصي','محمد أمين بن حميدة','بوشنيبة','بن علي','بن محمد','هدف ضد مرماه','بن قردان يسجّل الأول','لا هدف']
+          new='var scorers=['+','.join("'"+n+"'" for n in names)+'];'
+          s2,n=re.subn(r'var scorers=\[.*?\];',new,s,count=1)
+          assert n==1,'scorers array not found'
+          s=s2.replace('تصويت: شكون يسجّل الهدف الجاي؟','تصويت: شكون يسجّل الهدف الجاي؟ هدافينا الكل')
+          s=s.replace('دم وذهب v460','دم وذهب v461').replace("'v460'","'v461'")
+          if 'dw461' not in s:
+              s=s.rstrip()+'\n/* dw461: vote prochain but, tous nos buteurs (30 joueurs de champ). */\n'
+          p.write_text(s,encoding='utf-8')
+          for name in ('index.html','site.html','sw.js'):
+              q=pathlib.Path(name)
+              if q.exists():
+                  t=q.read_text(encoding='utf-8')
+                  q.write_text(t.replace('v460','v461').replace('?v=460','?v=461'),encoding='utf-8')
+          PY
+          node --check live-pitch.js
+          grep -q dw461 live-pitch.js
+          grep -q 'المسطوري' live-pitch.js
+          rm .github/workflows/publish-static-v461.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v461: هدافينا الكل في تصويت الهدف الجاي'
+          git push

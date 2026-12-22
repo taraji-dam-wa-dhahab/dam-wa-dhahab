@@ -1,7 +1,7 @@
 (function(){
 var SRC='https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8?DVR';
 function mount(){
-  if(document.getElementById('dw-live-tv'))return;
+  var existing=document.getElementById('dw-live-tv');if(existing&&existing.dataset.wired)return;if(existing)existing.dataset.wired='1';
   var host=null,heads=document.querySelectorAll('h1,h2,h3');
   for(var i=0;i<heads.length;i++){var t=(heads[i].textContent||'').trim();if(t.indexOf('مباشر دم وذهب')>-1||/^[^a-zA-Z0-9]*مباشرة\s*$/.test(t)){host=heads[i];break;}}
   var box=document.createElement('section');box.id='dw-live-tv';box.setAttribute('aria-label','البث الحي');

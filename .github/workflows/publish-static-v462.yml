@@ -1,0 +1,43 @@
+name: Publish static v462
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-static-v462.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v462 vote two options and phone alert
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('live-pitch.js')
+          s=p.read_text(encoding='utf-8')
+          new="var scorers=['بن قردان يسجّل الأول','لا هدف'];"
+          s,n=re.subn(r'var scorers=\[.*?\];',new,s,count=1)
+          assert n==1,'scorers array not found'
+          s=s.replace('تصويت: شكون يسجّل الهدف الجاي؟ هدافينا الكل','تصويت الهدف الجاي')
+          s=s.replace('🔔 تنبيه الهدف ★','📱 تنبيه الهاتف — تنبيه الهدف ★')
+          s=s.replace('فعّل تنبيه الهدف 🔔','فعّل تنبيه الهاتف للهدف 📱🔔')
+          s=s.replace('دم وذهب v461','دم وذهب v462').replace("'v461'","'v462'")
+          if 'dw462' not in s:
+              s=s.rstrip()+'\n/* dw462: vote garde seulement Ben Guerdane premier et pas de but, plus alerte telephone. */\n'
+          p.write_text(s,encoding='utf-8')
+          for name in ('index.html','site.html','sw.js'):
+              q=pathlib.Path(name)
+              if q.exists():
+                  t=q.read_text(encoding='utf-8')
+                  q.write_text(t.replace('v461','v462').replace('?v=461','?v=462'),encoding='utf-8')
+          PY
+          node --check live-pitch.js
+          grep -q dw462 live-pitch.js
+          grep -q 'تنبيه الهاتف' live-pitch.js
+          rm .github/workflows/publish-static-v462.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v462: اترك فقط بن قردان يسجل الأول ولا هدف، وتنبيه الهاتف'
+          git push

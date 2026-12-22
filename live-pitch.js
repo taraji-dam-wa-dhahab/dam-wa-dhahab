@@ -394,7 +394,32 @@ function show(){var out=[];players.forEach(function(pl){var v=localStorage.getIt
 players.forEach(function(pl){var row=document.createElement('div');row.className='dw-row';var lab=document.createElement('span');lab.textContent=pl+': ';row.appendChild(lab);[6,7,8,9,10].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;if(localStorage.getItem('dw460Rate-'+pl)===String(n))b.className='dw-on';b.onclick=function(){localStorage.setItem('dw460Rate-'+pl,String(n));Array.prototype.forEach.call(row.querySelectorAll('button'),function(x){x.className='';});b.className='dw-on';show();};row.appendChild(b);});box.appendChild(row);});show();
 }
 if(document.readyState!=='loading')setTimeout(add,600);else document.addEventListener('DOMContentLoaded',function(){setTimeout(add,600);});
-setInterval(function(){if(document.title.indexOf('v462')<0)document.title='دم وذهب v462';},2000);
+setInterval(function(){if(document.title.indexOf('v463')<0)document.title='دم وذهب v463';},2000);
 })();
 /* dw461: vote prochain but, tous nos buteurs (30 joueurs de champ). */
 /* dw462: vote garde seulement Ben Guerdane premier et pas de but, plus alerte telephone. */
+
+/* dw463: case statistiques du match, chiffres seulement, design Taraji rouge et or. */
+(function(){
+function row(label,a,b,pa){
+return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:#ffd94d;font-size:1.15em;min-width:52px">'+a+'</b><span>'+label+'</span><b style="min-width:52px">'+b+'</b></div>'
++'<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.18);margin-top:4px"><div style="width:'+pa+'%;background:linear-gradient(90deg,#a80012,#f5c542)"></div><div style="flex:1;background:rgba(255,255,255,.35)"></div></div></div>';
+}
+function add(){
+if(document.getElementById('dw463'))return;
+var host=document.getElementById('dw460')||document.getElementById('dw459');
+if(!host)return;
+var d=document.createElement('div');d.id='dw463';
+d.style.cssText='margin-top:14px;padding:12px;border:1.5px solid #f5c542;border-radius:14px;background:rgba(0,0,0,.35)';
+d.innerHTML='<h3>📊 خانة إحصائيات المباراة بالأرقام ★</h3>'
++'<div style="display:flex;justify-content:space-between;color:#ffd94d;font-weight:bold"><span>الترجي</span><span>الجرجيسي</span></div>'
++row('الاستحواذ %','68','32',68)
++row('الأهداف المتوقعة xG','1.72','0.17',91)
++row('التسديدات','13','5',72)
++row('على المرمى','4','2',67)
++row('الركنيات','8','6',57);
+var ref=host.querySelector('h3');
+if(host.id==='dw460'&&ref&&ref.nextSibling){host.insertBefore(d,ref.nextSibling.nextSibling);}else{host.appendChild(d);}
+}
+setTimeout(add,900);setTimeout(add,2000);
+})();

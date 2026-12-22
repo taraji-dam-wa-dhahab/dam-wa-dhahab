@@ -1,0 +1,33 @@
+name: Publish static v458
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-static-v458.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v458 score fix
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in ['index.html','sw.js','live-pitch.js']:
+              p=Path(path); s=p.read_text(encoding='utf-8').replace('v457','v458'); p.write_text(s,encoding='utf-8')
+          p=Path('apk-version.json'); s=p.read_text(encoding='utf-8').replace('457','458').replace('1.458','1.458'); p.write_text(s,encoding='utf-8')
+          p=Path('live-pitch.js'); s=p.read_text(encoding='utf-8')
+          if 'dw-fix-v458' not in s:
+              s += """
+          /* dw-fix-v458: replace live 2-0 with final 3-0 */
+          (function(){function fix(){document.title='دم وذهب v458';var map={'2 - 0':'3 - 0','2 : 0':'3 : 0','🔴 مباشر لحظة بلحظة — الترجي × الجرجيسي · رادس':'🏁 النتيجة النهائية — الترجي 3-0 الترجي الرياضي الجرجيسي · الترجي 24 نقطة'};var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue.trim();if(map[v])n.nodeValue=n.nodeValue.replace(v,map[v]);}}fix();setInterval(fix,1000);})();
+          """
+              p.write_text(s,encoding='utf-8')
+          PY
+          rm .github/workflows/publish-static-v458.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v458: إظهار النتيجة النهائية 3-0 بدل المباشر 2-0' || exit 0
+          git push

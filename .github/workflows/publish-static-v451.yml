@@ -1,0 +1,43 @@
+name: publish-static-v451
+on:
+  push:
+    paths: ['.github/workflows/publish-static-v451.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static live score clock v451
+        run: |
+          python3 - <<'PY'
+          import pathlib, json, re
+          static='''<div id="dw-scoreboard" style="margin:12px auto;width:100%;background:linear-gradient(90deg,#7a0000,#160404 55%,#7a5a00);border:2px solid #d4af37;border-radius:16px;color:#fff;text-align:center;padding:12px 8px"><div style="font-weight:800;color:#ffd700">🔴 مباشر لحظة بلحظة — الترجي × الجرجيسي · رادس</div><div style="display:flex;justify-content:center;gap:14px;font-size:24px;font-weight:900;margin:6px 0"><span>الترجي</span><span dir="ltr" style="background:#000;border:1px solid #d4af37;border-radius:10px;padding:2px 16px">0 - 0</span><span>الجرجيسي</span></div><div dir="ltr" style="font-weight:800"><span id="dw-match-clock">--:--</span> · <span id="dw-wall-clock">--:--:--</span></div></div><section id="dw-live-tv" aria-label="البث الحي" style="position:relative;width:100%;margin:12px auto;background:#000;border:2px solid #d4af37;border-radius:16px;overflow:hidden;aspect-ratio:16/9"><video id="dw-live-video" controls playsinline preload="auto" style="width:100%;height:100%;display:block;background:#000"></video><div style="position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;pointer-events:none;font-weight:800"><span style="background:#c00;color:#fff;border-radius:999px;padding:4px 12px">🔴 مباشر</span><span id="dw-live-clock" dir="ltr" style="background:rgba(0,0,0,.65);color:#ffd700;border:1px solid #d4af37;border-radius:999px;padding:4px 12px">--:--:--</span></div><button id="dw-live-play" type="button" aria-label="تشغيل البث الحي بالصوت" style="position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;border:3px solid #ffd700;background:rgba(160,0,0,.88);color:#fff;font-size:34px;cursor:pointer">▶</button></section>'''
+          for name in ['index.html','site.html']:
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8')
+              s=re.sub(r'<script>/\*dw-inline-v\d+\*/.*?</script>','',s,flags=re.S)
+              if 'dw-scoreboard' not in s:
+                  m=re.search(r'<main[^>]*>',s)
+                  if m: s=s[:m.end()]+static+s[m.end():]
+                  else: s=s.replace('<body>','<body>'+static,1)
+              if 'live-tv.js?v=451' not in s:
+                  idx=s.rfind('</body>');s=s[:idx]+'<script src="live-tv.js?v=451"></script>'+s[idx:]
+              s=s.replace('v450','v451')
+              p.write_text(s,encoding='utf-8');print(name,'static','dw-scoreboard' in s)
+          # live-tv.js: wire existing static elements instead of skipping
+          p=pathlib.Path('live-tv.js');js=p.read_text(encoding='utf-8')
+          js=js.replace("if(document.getElementById('dw-live-tv'))return;","var existing=document.getElementById('dw-live-tv');if(existing&&existing.dataset.wired)return;if(existing)existing.dataset.wired='1';")
+          js=js.replace('v450','v451')
+          p.write_text(js,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8').replace('v450','v451').replace('dw_refresh=450','dw_refresh=451');p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('apk-version.json');d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=451;d['versionName']='451';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('done v451')
+          PY
+          rm -f .github/workflows/publish-static-v451.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v451: البث والعداد والنتيجة والوقت ظاهرين تو في التطبيق'
+          git push

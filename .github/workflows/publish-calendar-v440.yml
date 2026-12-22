@@ -24,12 +24,12 @@ jobs:
           'مارس 2027: الجولة 19 يومي 11 و12، الجولة 20 أيام 13 و14 و15، الجولة 21 يومي 19 و20.']
           body='<br><br>'.join(paras)
           def fix(block):
-              b=re.sub(r'images/AEOJRH[^" ]+', 'images/'+NEW, block)
+              b=re.sub(r'images/AEOJRH[^"]+', 'images/'+NEW, block)
               b=b.replace('تحيين رزنامة الترجي الرياضي التونسي في انتظار التأكيد','تحيين جديد لرزنامة البطولة')
               b=b.replace('في انتظار التأكيد الرسمي','تحيين جديد لرزنامة البطولة')
               b=b.replace('<span class="tag">في انتظار التأكيد</span>','<span class="tag">تحيين جديد</span>')
-              b=b.replace('تحيين رزنامة الترجي الرياضي التونسي، في انتظار التأكيد الرسمي.',body)
-              assert NEW in b and 'مارس 2027' in b and 'في انتظار' not in b, b[:500]
+              b=re.sub(r'(<p[^>]*>).*?(</p>)', lambda m: m.group(1)+body+m.group(2), b, count=1, flags=re.S)
+              assert NEW in b and 'مارس 2027' in b and 'في انتظار' not in b, b
               return b
           s=open('index.html',encoding='utf-8').read()
           m=re.search(r'<article[^>]*id="calendar-update-22dec".*?</article>',s,re.S)

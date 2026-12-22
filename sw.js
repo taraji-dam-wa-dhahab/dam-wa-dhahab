@@ -1,6 +1,6 @@
 // دم وذهب — تخزين دون إنترنت، والصفحة من المخزن فورًا مع تحديث في الخلفية حتى لا تظهر شاشة سوداء عند الفتح
-const CACHE = "dam-wa-dhahab-v444";
-const SHELL = ["./?dw_refresh=440", "./index.html?dw_refresh=440", "./site.html", "./site.html?dw_refresh=440", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=432", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
+const CACHE = "dam-wa-dhahab-v445";
+const SHELL = ["./?dw_refresh=445", "./index.html?dw_refresh=445", "./site.html", "./live-tv.js?v=445", "./hls.min.js?v=445", "./site.html?dw_refresh=445", "./goal-sound.js?v=280", "./audio/goal-v3-a-goal-only.mp3?v=280", "./live-pitch.js?v=432", "./manifest.webmanifest", "./privacy.html", "./images/app-qr-pro.png", "./images/site-qr-pro.png", "./images/facebook-qr-pro.png", "./images/youtube-qr-pro.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./images/opening-bg.jpg", "./images/app-bg.jpg"];
 
 self.addEventListener("install", (event) => {
   /* v280: automatic update, no manual banner. skipWaiting at once so
@@ -28,7 +28,7 @@ self.addEventListener("activate", (event) => {
           return self.registration.navigationPreload.enable().catch(() => {});
         }
       })
-      .then(() => self.clients.claim()).then(() => self.clients.matchAll({type: "window"})).then((cs) => Promise.allSettled(cs.filter((c) => c.url.indexOf("dw_refresh=440") < 0).map((c) => c.navigate("./?dw_refresh=440"))))
+      .then(() => self.clients.claim()).then(() => self.clients.matchAll({type: "window"})).then((cs) => Promise.allSettled(cs.filter((c) => c.url.indexOf("dw_refresh=445") < 0).map((c) => c.navigate("./?dw_refresh=445"))))
   );
 });
 
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // البث والروابط الخارجية من الشبكة مباشرة
   // v126: sw.js نفسه من الشبكة مباشرة دائمًا، حتى يرى فحص النسخة أحدث كاش فورًا ولا يرجع بنسخة مخزنة قديمة
-  if (url.pathname.endsWith("/sw.js") || url.pathname.endsWith("/apk-version.json")) return; // v129: فحص نسخة APK من الشبكة دائمًا
+  if (url.pathname.endsWith("/sw.js") || url.pathname.endsWith("/apk-version.json") || url.pathname.endsWith("/live-tv.js") || url.pathname.endsWith("/hls.min.js")) return; // v129: فحص نسخة APK من الشبكة دائمًا
   // الصوت والفيديو وطلبات النطاق (Range) من الشبكة مباشرة: اعتراضها وتخزينها يكسر التشغيل في بعض المتصفحات
   if (req.headers.has("range") || req.destination === "audio" || req.destination === "video" ||
       (/\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(url.pathname) && !url.pathname.endsWith("/audio/goal-v3-a-goal-only.mp3"))) return;

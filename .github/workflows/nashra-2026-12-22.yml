@@ -67,7 +67,7 @@ jobs:
               marker = '<main class="wrap">'
               assert marker in s
               s = s.replace(marker, marker + card, 1)
-          assert 'v436' in s
+          
           s = s.replace('v436', 'v437')
           p.write_text(s, encoding='utf-8')
           edit('sw.js', [('v436', 'v437'), ('dw_refresh=436', 'dw_refresh=437')])

@@ -361,3 +361,38 @@ var quizBox=document.getElementById('dw459-quiz'),quizMsg=document.getElementByI
 quiz.forEach(function(item,qi){var h=document.createElement('div');h.textContent=(qi+1)+'. '+item.q;quizBox.appendChild(h);var row=document.createElement('div');row.className='dw-row';item.a.forEach(function(ans,ai){var b=document.createElement('button');b.type='button';b.textContent=ans;b.onclick=function(){if(b.disabled)return;Array.prototype.forEach.call(row.children,function(x){x.disabled=true;});done++;if(ai===item.ok){score++;b.className='dw-on';}quizMsg.textContent='نتيجتك: '+score+' / '+quiz.length+(done===quiz.length?' — كملت الأسئلة يا مكشّخ ★':'');};row.appendChild(b);});quizBox.appendChild(row);});
 });
 })();
+
+/* dw460: statistiques verifiees + notes Sofascore/Opta (liens sources, aucun chiffre invente). Largeur inchangee. */
+(function(){
+function add(){
+if(document.getElementById('dw460'))return;
+var host=document.getElementById('dw459');
+if(!host){var m=document.querySelector('main');if(!m)return;host=m;}
+var d=document.createElement('div');d.id='dw460';
+d.innerHTML='<h3>📊 إحصائيات المباراة ★</h3>'
++'<div>الترجي 3–0 الجرجيسي · الشوط الأول 2–0 · الجولة 11 · رادس · 22 ديسمبر 2026</div>'
++'<div class="dw-grid">'
++'<div class="dw-num"><b>3</b>أهداف للترجي</div>'
++'<div class="dw-num"><b>0</b>أهداف مستقبَلة — شباك نظيفة</div>'
++'<div class="dw-num"><b>2–1</b>أهداف الشوطين الأول والثاني</div>'
++'<div class="dw-num"><b>8’</b>البلايلي — ضربة جزاء</div>'
++'<div class="dw-num"><b>45+1’</b>الشيخاوي</div>'
++'<div class="dw-num"><b>77’</b>عليلات</div>'
++'<div class="dw-num"><b>24</b>نقطة بعد الماتش</div>'
++'<div class="dw-num"><b>3</b>هدافين مختلفين</div></div>'
++'<h3>⭐ تقييم اللاعبين — Sofascore وOpta ★</h3>'
++'<div>تحققنا قبل النشر نهار 22 ديسمبر 2026: Sofascore حاجب الوصول بتحقق بشري، وOpta عبر FotMob أكّد النتيجة والهدافين أما ما نشرش تقييمات لاعبين للماتش هذا. لذا ما نحطّوش حتى رقم مخترع — التقييم الرسمي يظهر هنا كي يتوفر من المصدر.</div>'
++'<div class="dw-row">'
++'<a class="dw-btn" target="_blank" rel="noopener" href="https://www.sofascore.com/football/match/es-zarzis-esperance-sportive-de-tunis/DRysFRy">⭐ Sofascore — الماتش</a>'
++'<a class="dw-btn" target="_blank" rel="noopener" href="https://www.fotmob.com/matches/esperance-vs-zarzis/2sjfe32">⭐ Opta / FotMob — الماتش</a></div>'
++'<h3>🟡 تقييم المكشّخين (على هاتفك، موش Sofascore/Opta)</h3>'
++'<div id="dw460-rate"></div><div class="dw-msg" id="dw460-rate-msg"></div>';
+host.appendChild(d);
+var players=['البلايلي','الشيخاوي','عليلات'];
+var box=document.getElementById('dw460-rate'),msg=document.getElementById('dw460-rate-msg');
+function show(){var out=[];players.forEach(function(pl){var v=localStorage.getItem('dw460Rate-'+pl);if(v)out.push(pl+': '+v+'/10');});msg.textContent=out.length?('تقييمك: '+out.join(' · ')+' ★'):'قيّم الهدافين من 1 إلى 10 يا مكشّخ ★';}
+players.forEach(function(pl){var row=document.createElement('div');row.className='dw-row';var lab=document.createElement('span');lab.textContent=pl+': ';row.appendChild(lab);[6,7,8,9,10].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;if(localStorage.getItem('dw460Rate-'+pl)===String(n))b.className='dw-on';b.onclick=function(){localStorage.setItem('dw460Rate-'+pl,String(n));Array.prototype.forEach.call(row.querySelectorAll('button'),function(x){x.className='';});b.className='dw-on';show();};row.appendChild(b);});box.appendChild(row);});show();
+}
+if(document.readyState!=='loading')setTimeout(add,600);else document.addEventListener('DOMContentLoaded',function(){setTimeout(add,600);});
+setInterval(function(){if(document.title.indexOf('v460')<0)document.title='دم وذهب v460';},2000);
+})();

@@ -53,7 +53,7 @@ jobs:
               ('audio/nashra-2026-12-21.mp3', 'audio/nashra-2026-12-22.mp3'),
               ('0:00 / 0:59', '0:00 / ' + dur),
               ('v436', 'v437'),
-              ('dw_refresh=436', 'dw_refresh=437'),
+              
           ])
           assert 'nashra-2026-12-22.mp3' in idx and 'نشرة الثلاثاء 22 ديسمبر 2026' in idx
           card = ('<section class="card" id="dwNashra20261222"><h2>🎙️ نشرة الثلاثاء 22 ديسمبر 2026 — صوت دم وذهب</h2>'

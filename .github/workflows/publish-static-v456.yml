@@ -1,0 +1,34 @@
+name: publish-static-v456
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-static-v456.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {token: "${{ github.token }}"}
+      - run: |
+          python3 - <<'PY'
+          import re,pathlib
+          for name in ['index.html','site.html','sw.js']:
+            p=pathlib.Path(name);s=p.read_text().replace('v455','v456').replace('dw_refresh=455','dw_refresh=456')
+            s=re.sub(r'(live-pitch\.js\?v=)\d+',r'\g<1>456',s)
+            s=re.sub(r'<script id="dw-live-tv-loader"[^>]*></script>','',s)
+            s=s.replace('1 - 0','2 - 0')
+            p.write_text(s);print(name,'loader' in s)
+          p=pathlib.Path('live-pitch.js');s=p.read_text().replace('1 : 0','2 : 0').replace("indexOf('1')","indexOf('2')")
+          if 'dw-v456' not in s:
+            s+="\n/*dw-v456*/;(function(){function f(){['dw-live-tv','dw-official-link'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});var m=document.querySelector('main');var b=document.getElementById('dw-scoreboard');if(m&&b&&b.parentNode!==m.parentNode)m.parentNode.insertBefore(b,m);if(b){b.style.display='block';b.style.visibility='visible';}document.querySelectorAll('.dd-score').forEach(function(x){x.textContent='2 : 0';});}setInterval(f,1000);f();})();\n"
+          p.write_text(s)
+          p=pathlib.Path('apk-version.json');s=re.sub(r'"versionCode":\d+','"versionCode":456',p.read_text());s=re.sub(r'"versionName":"\d+"','"versionName":"456"',s);p.write_text(s)
+          PY
+          rm .github/workflows/publish-static-v456.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v456: إلغاء البث، النتيجة 2-0 والمباشر فقط'
+          git push

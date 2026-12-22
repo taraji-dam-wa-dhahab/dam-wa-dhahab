@@ -65,3 +65,21 @@ function mountSheet(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSheet);else mountSheet();
 setInterval(mountSheet,2000);
 })();
+
+(function(){
+function mountScore(){
+  if(document.getElementById('dw-scoreboard'))return;
+  var bar=document.createElement('div');bar.id='dw-scoreboard';
+  bar.style.cssText='margin:12px auto;width:100%;max-width:100%;background:linear-gradient(90deg,#7a0000,#160404 55%,#7a5a00);border:2px solid #d4af37;border-radius:16px;color:#fff;font-family:inherit;text-align:center;padding:12px 8px;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+  bar.innerHTML='<div style="font-weight:800;color:#ffd700">🔴 مباشر لحظة بلحظة — الرابطة المحترفة الأولى · الجولة 11 · رادس</div>'+
+    '<div style="display:flex;justify-content:center;align-items:center;gap:14px;font-size:24px;font-weight:900;margin:6px 0"><span>الترجي</span><span dir="ltr" style="background:#000;border:1px solid #d4af37;border-radius:10px;padding:2px 16px">0 - 0</span><span>الجرجيسي</span></div>'+
+    '<div dir="ltr" style="font-weight:800"><span id="dw-match-clock">00:00</span> \u00b7 <span id="dw-wall-clock">--:--:--</span></div>';
+  var live=document.getElementById('dw-live-tv');
+  if(live&&live.parentNode){live.parentNode.insertBefore(bar,live);}else{var m=document.querySelector('main')||document.body;m.insertBefore(bar,m.firstChild);}
+  var kick=new Date('2026-12-22T14:00:00+01:00').getTime();
+  function tick(){var now=Date.now(),el=Math.max(0,Math.floor((now-kick)/1000));var mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(el%60).padStart(2,'0');var c=document.getElementById('dw-match-clock');if(c)c.textContent=mm+':'+ss+' \u2032';var w=document.getElementById('dw-wall-clock');if(w){try{w.textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Tunis',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}catch(e){}}}
+  tick();setInterval(tick,1000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountScore);else mountScore();
+setInterval(mountScore,2000);
+})();

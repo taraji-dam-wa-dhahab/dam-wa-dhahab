@@ -1,0 +1,41 @@
+name: publish-static-v453
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-static-v453.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {token: "${{ github.token }}"}
+      - run: |
+          python3 - <<'PY'
+          import re,pathlib
+          tag='<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/live-tv.js?v=453" defer></script>'
+          for name in ['index.html','site.html']:
+            p=pathlib.Path(name);s=p.read_text()
+            s=s.replace('v452','v453')
+            s=re.sub(r'live-pitch\.js\?v=\d+','live-pitch.js?v=453',s)
+            s=re.sub(r'live-tv\.js\?v=\d+','live-tv.js?v=453',s)
+            if 'live-tv.js' not in s:
+              s=s.replace('</body>',tag+'\n</body>',1)
+            p.write_text(s);print(name,'live-tv' in s)
+          p=pathlib.Path('live-tv.js');s=p.read_text()
+          s2,n=re.subn(r'>\s*0\s*-\s*0\s*<','>1 - 0<',s,count=1)
+          print('scoreboard',n);p.write_text(s2)
+          p=pathlib.Path('live-pitch.js');s=p.read_text()
+          if 'dw-v453' not in s:
+            s+="\n/*dw-v453*/;(function(){if(document.querySelector('script[src*=\"live-tv.js\"]'))return;var t=document.createElement('script');t.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/live-tv.js?v=453';t.defer=true;document.head.appendChild(t);function f(){try{if(new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Tunis'})!=='2026-12-22')return;}catch(e){}document.querySelectorAll('.dd-score').forEach(function(x){if(x.textContent.indexOf('1')<0)x.textContent='1 : 0';});}setInterval(f,1000);f();})();\n"
+            p.write_text(s)
+          p=pathlib.Path('sw.js');s=p.read_text().replace('v452','v453').replace('dw_refresh=452','dw_refresh=453');p.write_text(s)
+          p=pathlib.Path('apk-version.json');s=p.read_text().replace('"versionCode":452','"versionCode":453').replace('"versionName":"452"','"versionName":"453"');p.write_text(s)
+          PY
+          rm .github/workflows/publish-static-v453.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v453: البث يخدم في التطبيق والموقع والنتيجة 1-0 للترجي'
+          git push

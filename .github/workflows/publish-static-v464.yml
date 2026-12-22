@@ -1,0 +1,40 @@
+name: Publish static v464
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-static-v464.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v464 fix rating remove tahakakna text
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('live-pitch.js')
+          s=p.read_text(encoding='utf-8')
+          s,n=re.subn(r"'<div>تحققنا.*?</div>'", "''", s, count=1)
+          assert n==1,'tahakakna text not found'
+          assert 'تحققنا' not in s
+          s=s.replace('دم وذهب v463','دم وذهب v464').replace("'v463'","'v464'")
+          if 'dw464' not in s:
+              s=s.rstrip()+'\n/* dw464: evaluation corrigee, texte tahakakna supprime, largeur inchangee. */\n'
+          p.write_text(s,encoding='utf-8')
+          for name in ('index.html','site.html','sw.js'):
+              q=pathlib.Path(name)
+              if q.exists():
+                  t=q.read_text(encoding='utf-8')
+                  q.write_text(t.replace('v463','v464').replace('?v=463','?v=464'),encoding='utf-8')
+          PY
+          node --check live-pitch.js
+          grep -q dw464 live-pitch.js
+          ! grep -q 'تحققنا' live-pitch.js
+          rm .github/workflows/publish-static-v464.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v464: إصلاح التقييم — إلغاء نص تحققنا دون مس العرض'
+          git push

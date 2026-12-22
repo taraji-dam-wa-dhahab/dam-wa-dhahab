@@ -49,3 +49,19 @@ function mountLineup(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountLineup);else mountLineup();
 setInterval(mountLineup,2000);
 })();
+
+(function(){
+function mountSheet(){
+  if(document.getElementById('dw-match-sheet'))return;
+  var card=document.createElement('article');card.id='dw-match-sheet';
+  card.style.cssText='margin:12px auto;width:100%;max-width:100%;background:linear-gradient(160deg,#3a0000,#160404);border:2px solid #d4af37;border-radius:16px;overflow:hidden;color:#fff;font-family:inherit;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+  card.innerHTML='<h2 style="margin:0;padding:14px 10px 10px;color:#ffd700;font-size:26px">📋 ورقة الماتش كما هي ★</h2>'+
+    '<img src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/assets/match-sheet-2026-12-22.jpg" alt="ورقة الماتش" style="width:100%;display:block">'+
+    '<p style="margin:0;padding:12px 10px;color:#ffd700;font-weight:800">❤️💛 دم وذهب — الطريق إلى النجمة الخامسة ★★★★★</p>';
+  var anchor=document.getElementById('dw-lineup')||document.getElementById('dw-live-tv');
+  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor.nextSibling);return;}
+  var m=document.querySelector('main')||document.body;m.insertBefore(card,m.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSheet);else mountSheet();
+setInterval(mountSheet,2000);
+})();

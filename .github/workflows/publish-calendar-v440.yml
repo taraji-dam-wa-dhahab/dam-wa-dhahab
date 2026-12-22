@@ -24,7 +24,7 @@ jobs:
           'مارس 2027: الجولة 19 يومي 11 و12، الجولة 20 أيام 13 و14 و15، الجولة 21 يومي 19 و20.']
           body='<br><br>'.join(paras)
           def fix(block):
-              b=re.sub(r'images/AEOJRHQdc[^" ]+', 'images/'+NEW, block)
+              b=re.sub(r'images/AEOJRH[^" ]+', 'images/'+NEW, block)
               b=b.replace('تحيين رزنامة الترجي الرياضي التونسي في انتظار التأكيد','تحيين جديد لرزنامة البطولة')
               b=b.replace('في انتظار التأكيد الرسمي','تحيين جديد لرزنامة البطولة')
               b=b.replace('<span class="tag">في انتظار التأكيد</span>','<span class="tag">تحيين جديد</span>')

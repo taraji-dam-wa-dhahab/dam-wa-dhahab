@@ -29,5 +29,23 @@ function mount(){
   v.addEventListener('playing',function(){btn.style.display='none';});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-setTimeout(mount,1500);
+setInterval(mount,2000);
+})();
+
+(function(){
+function mountLineup(){
+  if(document.getElementById('dw-lineup'))return;
+  var card=document.createElement('article');card.id='dw-lineup';
+  card.style.cssText='margin:12px auto;width:100%;max-width:100%;background:linear-gradient(160deg,#3a0000,#160404);border:2px solid #d4af37;border-radius:16px;overflow:hidden;color:#fff;font-family:inherit;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+  card.innerHTML='<h2 style="margin:0;padding:14px 10px 4px;color:#ffd700;font-size:26px">⚽ التشكيلة الرسمية ★</h2>'+
+    '<p style="margin:0;padding:0 10px 10px;font-weight:700">الترجي الرياضي التونسي × الترجي الرياضي الجرجيسي — الثلاثاء 22 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس</p>'+
+    '<img src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/assets/lineup-2026-12-22.jpg" alt="التشكيلة الرسمية للترجي" style="width:100%;display:block">'+
+    '<p style="margin:0;padding:14px 12px;font-size:19px;font-weight:800;line-height:2">بن سعيد، بن علي، عليلات، الشيخاوي، عرعار، الحاج علي، الحاج محمود، كاستيو، ريبرو، المستوري، البلايلي (قائد) ©</p>'+
+    '<p style="margin:0;padding:0 10px 14px;color:#ffd700;font-weight:800">❤️💛 دم وذهب — الطريق إلى النجمة الخامسة ★★★★★</p>';
+  var live=document.getElementById('dw-live-tv');
+  if(live&&live.parentNode){live.parentNode.insertBefore(card,live.nextSibling);return;}
+  var m=document.querySelector('main')||document.body;m.insertBefore(card,m.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountLineup);else mountLineup();
+setInterval(mountLineup,2000);
 })();

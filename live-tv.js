@@ -20,9 +20,9 @@ function mount(){
   btn.addEventListener('click',function(){
     btn.style.display='none';
     if(started){go();return;}started=true;
-    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=SRC;go();return;}
+    
     var s=document.createElement('script');s.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/hls.min.js?v=444';
-    s.onload=function(){if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:30,liveSyncDurationCount:3,maxBufferLength:30});h.loadSource(SRC);h.attachMedia(v);h.on(window.Hls.Events.MANIFEST_PARSED,go);h.on(window.Hls.Events.ERROR,function(e,d){if(d&&d.fatal){if(d.type===window.Hls.ErrorTypes.NETWORK_ERROR)h.startLoad();else if(d.type===window.Hls.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();}});}else{v.src=SRC;go();}};
+    s.onload=function(){if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:30,liveSyncDurationCount:3,maxBufferLength:30});h.loadSource(SRC);h.attachMedia(v);h.on(window.Hls.Events.MANIFEST_PARSED,go);h.on(window.Hls.Events.ERROR,function(e,d){if(d&&d.fatal){if(d.type===window.Hls.ErrorTypes.NETWORK_ERROR)h.loadSource(SRC+'?t='+Date.now());h.startLoad();else if(d.type===window.Hls.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();}});}else{v.src=SRC;go();}};
     s.onerror=function(){v.src=SRC;go();};document.head.appendChild(s);
   });
   v.addEventListener('pause',function(){if(started)btn.style.display='block';});

@@ -1,0 +1,38 @@
+name: publish-autoupdate-v445
+on:
+  push:
+    paths: ['.github/workflows/publish-autoupdate-v445.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auto update installed app v445
+        run: |
+          python3 - <<'PY'
+          import pathlib, json
+          # sw.js: new cache, force one reload to dw_refresh=445 on activate (data/localStorage preserved), precache live scripts, never cache-first them
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          s=s.replace('dam-wa-dhahab-v444','dam-wa-dhahab-v445')
+          s=s.replace('dw_refresh=440','dw_refresh=445').replace('dw_refresh=444','dw_refresh=445')
+          if 'live-tv.js?v=445' not in s:
+              s=s.replace('"./site.html"','"./site.html", "./live-tv.js?v=445", "./hls.min.js?v=445"',1)
+          if 'live-tv.js") || url.pathname.endsWith("/hls.min.js")' not in s:
+              s=s.replace('url.pathname.endsWith("/apk-version.json")) return;','url.pathname.endsWith("/apk-version.json") || url.pathname.endsWith("/live-tv.js") || url.pathname.endsWith("/hls.min.js")) return;',1)
+          p.write_text(s,encoding='utf-8')
+          print('sw v445', 'dam-wa-dhahab-v445' in s, 'dw_refresh=445' in s, 'dw_refresh=440' not in s, 'live-tv.js?v=445' in s)
+          assert 'dw_refresh=440' not in s and 'dam-wa-dhahab-v445' in s
+          for name in ['index.html','site.html','live-tv.js']:
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8').replace('v444','v445');p.write_text(s,encoding='utf-8');print(name,'v445' in s)
+          p=pathlib.Path('apk-version.json');d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=445;d['versionName']='445';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('done v445')
+          PY
+          rm -f .github/workflows/publish-autoupdate-v445.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v445: التحديث يوصل وحدو للتطبيق المثبت بلا مسح بيانات — البث صورة وصوت'
+          git push

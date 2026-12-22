@@ -26,8 +26,9 @@ jobs:
           def fix(block):
               b=re.sub(r'images/AEOJRH[^"]+', 'images/'+NEW, block)
               b=b.replace('تحيين رزنامة الترجي الرياضي التونسي في انتظار التأكيد','تحيين جديد لرزنامة البطولة')
-              b=b.replace('في انتظار التأكيد الرسمي','تحيين جديد لرزنامة البطولة')
-              b=b.replace('<span class="tag">في انتظار التأكيد</span>','<span class="tag">تحيين جديد</span>')
+              b=b.replace('في انتظار التأكيد','تحيين جديد لرزنامة البطولة')
+              b=b.replace('تحيين جديد لرزنامة البطولة الرسمي','تحيين جديد لرزنامة البطولة')
+              b=b.replace('<span class="tag">تحيين جديد لرزنامة البطولة</span>','<span class="tag">تحيين جديد</span>')
               b=re.sub(r'(<p[^>]*>).*?(</p>)', lambda m: m.group(1)+body+m.group(2), b, count=1, flags=re.S)
               assert NEW in b and 'مارس 2027' in b and 'في انتظار' not in b, b
               return b

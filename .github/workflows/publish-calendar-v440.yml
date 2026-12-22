@@ -1,0 +1,55 @@
+name: publish-calendar-v440
+on:
+  push:
+    paths: ['.github/workflows/publish-calendar-v440.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish calendar v440
+        run: |
+          python3 - <<'PY'
+          import re,os
+          NEW='AEOJRHfj63u6gFUgsiTIY-UVRzJDBgCQ_rsx27v3hT2ekA43eGROeUDo6qTXNGxdvmueah6VwI6u17k6utyLHQD1TE9R7F7e76yCdNhx-cG_ecqLgG1Wkvg60csC8qrg9rcDSt85ipiOtJujK1fzIR4LNaB7Uuig0jS4N6A9z4A_s0_0_kcun.jpg'
+          assert os.path.exists('images/'+NEW), 'image missing'
+          paras=[
+          'بعد التنسيق مع الإدارة الفنية الوطنية، صادق المكتب الجامعي على تحيين الرزنامة العامة لباقي جولات الموسم الرياضي 2026-2027.',
+          'ديسمبر 2026: تدارك الجولة 11 يومي 23 و24، الجولة 12 يومي 26 و27.',
+          'جانفي 2027: الجولة 13 يومي 2 و3، الجولة 14 يومي 9 و10، الجولة 15 يومي 16 و17، تدارك الجولة 14 يومي 27 و28، تدارك الجولة 15 يومي 30 و31.',
+          'فيفري 2027: الجولة 16 أيام 5 و6 و7، الجولة 17 يومي 13 و14، الجولة 18 يومي 20 و21.',
+          'مارس 2027: الجولة 19 يومي 11 و12، الجولة 20 أيام 13 و14 و15، الجولة 21 يومي 19 و20.']
+          body='<br><br>'.join(paras)
+          def fix(block):
+              b=re.sub(r'images/AEOJRHddc[^" ]+', 'images/'+NEW, block)
+              b=b.replace('تحيين رزنامة الترجي الرياضي التونسي في انتظار التأكيد','تحيين جديد لرزنامة البطولة')
+              b=b.replace('في انتظار التأكيد الرسمي','تحيين جديد لرزنامة البطولة')
+              b=b.replace('<span class="tag">في انتظار التأكيد</span>','<span class="tag">تحيين جديد</span>')
+              b=b.replace('تحيين رزنامة الترجي الرياضي التونسي، في انتظار التأكيد الرسمي.',body)
+              assert NEW in b and 'مارس 2027' in b and 'في انتظار' not in b, b[:500]
+              return b
+          s=open('index.html',encoding='utf-8').read()
+          m=re.search(r'<article[^>]*id="calendar-update-22dec".*?</article>',s,re.S)
+          assert m, 'app article not found'
+          s=s[:m.start()]+fix(m.group(0))+s[m.end():]
+          s=s.replace('v439','v440').replace('dw_refresh=439','dw_refresh=440')
+          open('index.html','w',encoding='utf-8').write(s)
+          s=open('site.html',encoding='utf-8').read()
+          m=re.search(r'<section class="card" id="dwCalendar20261222">.*?</section>',s,re.S)
+          assert m, 'site section not found'
+          s=s[:m.start()]+fix(m.group(0))+s[m.end():]
+          open('site.html','w',encoding='utf-8').write(s)
+          s=open('sw.js',encoding='utf-8').read()
+          s=s.replace('v439','v440').replace('dw_refresh=439','dw_refresh=440')
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('OK v440 app+site')
+          PY
+          rm -f .github/workflows/diag-calendar2-20261222.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html site.html sw.js .github/workflows/diag-calendar2-20261222.yml
+          git commit -m "v440 - تحيين جديد لرزنامة البطولة، تطبيق وموقع"
+          git push

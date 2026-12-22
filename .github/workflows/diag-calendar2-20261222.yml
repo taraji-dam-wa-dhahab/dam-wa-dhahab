@@ -1,0 +1,33 @@
+name: diag-calendar2-20261222
+on:
+  push:
+    paths: ['.github/workflows/diag-calendar2-20261222.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag
+        run: |
+          python3 - <<'PY'
+          import os,re
+          for fn in ['index.html','site.html','sw.js']:
+              s=open(fn,encoding='utf-8').read()
+              print('===',fn,len(s))
+              for term in ['dwCalendar20261222','v439','v357','AEOJRH','قرعة كأس تونس','تحيين رزنامة']:
+                  idx=[m.start() for m in re.finditer(re.escape(term),s)]
+                  print(term,'count',len(idx))
+                  for i in idx[:2]:
+                      print(repr(s[max(0,i-400):i+800]))
+                      print('---')
+          print('images AEOJ:',[f for f in sorted(os.listdir('images')) if f.startswith('AEOJ')][-20:])
+          PY
+          rm -rf .github/workflows/diag-calendar-20261222.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "diag cleanup" || true
+          git push || true

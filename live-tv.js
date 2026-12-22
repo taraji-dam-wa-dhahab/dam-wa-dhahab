@@ -1,5 +1,5 @@
 (function(){
-var SRC='https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8';
+var SRC='https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/playlist.m3u8?DVR';
 function mount(){
   if(document.getElementById('dw-live-tv'))return;
   var host=null,heads=document.querySelectorAll('h1,h2,h3');
@@ -16,17 +16,17 @@ function mount(){
   function tick(){try{clock.textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Tunis',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}catch(e){clock.textContent=new Date().toLocaleTimeString();}}
   tick();setInterval(tick,1000);
   var v=box.querySelector('#dw-live-video'),btn=box.querySelector('#dw-live-play'),started=false;
-  function go(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function go(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});});}
   btn.addEventListener('click',function(){
     btn.style.display='none';
     if(started){go();return;}started=true;
     
     var s=document.createElement('script');s.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/hls.min.js?v=444';
-    s.onload=function(){if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:30,liveSyncDurationCount:3,maxBufferLength:30});h.loadSource(SRC);h.attachMedia(v);h.on(window.Hls.Events.MANIFEST_PARSED,go);h.on(window.Hls.Events.ERROR,function(e,d){if(d&&d.fatal){if(d.type===window.Hls.ErrorTypes.NETWORK_ERROR)h.loadSource(SRC+'?t='+Date.now());h.startLoad();else if(d.type===window.Hls.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();}});}else{v.src=SRC;go();}};
+    s.onload=function(){if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:30,liveSyncDurationCount:3,maxBufferLength:60,startFragPrefetch:true,testBandwidth:false,manifestLoadingTimeOut:30000,levelLoadingTimeOut:30000,fragLoadingTimeOut:30000,fragLoadingMaxRetry:8,manifestLoadingMaxRetry:8,levelLoadingMaxRetry:8});h.loadSource(SRC);h.attachMedia(v);h.on(window.Hls.Events.MANIFEST_PARSED,go);h.on(window.Hls.Events.ERROR,function(e,d){if(d&&d.fatal){if(d.type===window.Hls.ErrorTypes.NETWORK_ERROR)h.loadSource(SRC+'?t='+Date.now());h.startLoad();else if(d.type===window.Hls.ErrorTypes.MEDIA_ERROR)h.recoverMediaError();}});}else{v.src=SRC;go();}};
     s.onerror=function(){v.src=SRC;go();};document.head.appendChild(s);
   });
   v.addEventListener('pause',function(){if(started)btn.style.display='block';});
-  v.addEventListener('playing',function(){btn.style.display='none';});
+  setTimeout(function(){if(!started)btn.click();},800);/*dw-preload*/v.addEventListener('playing',function(){btn.style.display='none';});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 setInterval(mount,2000);

@@ -1,0 +1,51 @@
+name: publish-matchsheet-v443
+on:
+  push:
+    paths: ['.github/workflows/publish-matchsheet-v443.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish match sheet v443
+        run: |
+          python3 - <<'PY'
+          import pathlib, json, os
+          src='assets/1797941852038_0_9vgv.jpg';dst='assets/match-sheet-2026-12-22.jpg'
+          assert os.path.exists(src), os.listdir('assets')
+          if os.path.exists(dst): os.remove(dst)
+          os.rename(src,dst);print('image ->',dst)
+          p=pathlib.Path('live-tv.js');js=p.read_text(encoding='utf-8')
+          if 'dw-match-sheet' not in js:
+              js+=r'''
+          (function(){
+          function mountSheet(){
+            if(document.getElementById('dw-match-sheet'))return;
+            var card=document.createElement('article');card.id='dw-match-sheet';
+            card.style.cssText='margin:12px auto;width:100%;max-width:100%;background:linear-gradient(160deg,#3a0000,#160404);border:2px solid #d4af37;border-radius:16px;overflow:hidden;color:#fff;font-family:inherit;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+            card.innerHTML='<h2 style="margin:0;padding:14px 10px 10px;color:#ffd700;font-size:26px">📋 ورقة الماتش كما هي ★</h2>'+
+              '<img src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/assets/match-sheet-2026-12-22.jpg" alt="ورقة الماتش" style="width:100%;display:block">'+
+              '<p style="margin:0;padding:12px 10px;color:#ffd700;font-weight:800">❤️💛 دم وذهب — الطريق إلى النجمة الخامسة ★★★★★</p>';
+            var anchor=document.getElementById('dw-lineup')||document.getElementById('dw-live-tv');
+            if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor.nextSibling);return;}
+            var m=document.querySelector('main')||document.body;m.insertBefore(card,m.firstChild);
+          }
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSheet);else mountSheet();
+          setInterval(mountSheet,2000);
+          })();
+          '''
+          p.write_text(js,encoding='utf-8')
+          for name in ['index.html','site.html','sw.js']:
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8').replace('v442','v443');p.write_text(s,encoding='utf-8');print(name,'v443' in s)
+          p=pathlib.Path('apk-version.json');d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=443;d['versionName']='443';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('done v443')
+          PY
+          rm -f .github/workflows/publish-matchsheet-v443.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'v443: ورقة الماتش كما هي بالصورة المرفقة'
+          git push

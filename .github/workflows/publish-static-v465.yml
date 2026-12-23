@@ -30,7 +30,7 @@ jobs:
                   j=json.loads(urllib.request.urlopen(req,timeout=60).read())
                   print(i,j)
                   assert j.get('Error')==0 and j.get('URL'), j
-                  f.write(urllib.request.urlopen(j['URL'],timeout=60).read())
+                  dl=urllib.request.Request(j['URL'],headers={'User-Agent':'Mozilla/5.0','Referer':'https://ttsmp3.com/'});f.write(urllib.request.urlopen(dl,timeout=60).read())
           print('audio bytes',out.stat().st_size)
           assert out.stat().st_size>50000
           dur='1:00'

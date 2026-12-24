@@ -14579,7 +14579,34 @@ function run(){
 run();[500,1500,3000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);
 })();
 </script>
+<script id="dw-v470-fix3">
+(function(){
+if(window.__dw470fix3)return;window.__dw470fix3=1;
+function T(e){return (e&&(e.innerText||e.textContent)||'').trim();}
+function run(){
+  var home=document.getElementById('screen-home');if(!home)return;
+  var news=Array.prototype.slice.call(home.querySelectorAll('h2')).filter(function(x){return T(x).indexOf('آخر أخبار الترجي')>-1;})[0];
+  function beforeNews(e){return !news||!!(e.compareDocumentPosition(news)&Node.DOCUMENT_POSITION_FOLLOWING);}
+  home.querySelectorAll('*').forEach(function(e){
+    if(e.closest('#dw-v470-card')||!beforeNews(e))return;
+    var t=T(e);
+    if(t.length<400&&t.indexOf('المباراة القادمة المهمّة')>-1&&e.children.length<8)e.style.display='none';
+  });
+  var w=document.createTreeWalker(home,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(!n.parentElement||n.parentElement.closest('#dw-v470-card')||!beforeNews(n.parentElement))return;
+    var v=n.nodeValue;
+    v=v.split('ضغط الترجي الرياضي الجرجيسي').join('ضغط اتحاد بن قردان').split('نهار الجرجيسي').join('نهار بن قردان').split('الترجي الرياضي الجرجيسي').join('اتحاد بن قردان').split('الجرجيسي').join('بن قردان').split('الثلاثاء 14:00 رادس').join('السبت 14:00 بن قردان').split('الثلاثاء').join('السبت');
+    n.nodeValue=v;
+  });
+}
+run();[500,1500,3000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);
+})();
+</script>
 </body>
+</html>
+
 </html>
 
 </html>

@@ -1,0 +1,128 @@
+name: publish-v470
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v470.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v470
+        run: |
+          python3 - <<'PY470'
+          import pathlib, re
+          root = pathlib.Path('.')
+          sw = root/'sw.js'
+          s = sw.read_text(encoding='utf-8')
+          assert 'v469' in s or 'v470' in s, 'sw version not found'
+          s = s.replace('dam-wa-dhahab-v469','dam-wa-dhahab-v470').replace('v469','v470')
+          sw.write_text(s, encoding='utf-8')
+          changed=[]
+          for p in root.rglob('*'):
+              if not p.is_file() or '.git/' in str(p) or '.github/' in str(p): continue
+              if p.suffix.lower() not in ('.html','.js','.json','.txt'): continue
+              if p.stat().st_size>6000000: continue
+              try: t=p.read_text(encoding='utf-8')
+              except Exception: continue
+              if 'DW_APP_VERSION' in t:
+                  for m in re.finditer(r'DW_APP_VERSION.{0,40}', t): print(p, m.group(0)[:80])
+                  t2,n=re.subn(r'(DW_APP_VERSION\D{0,30}?)(?:469|468)(?![0-9])', r'\g<1>470', t)
+                  if n: p.write_text(t2,encoding='utf-8'); changed.append((str(p),n))
+          print('DW_APP_VERSION changed', changed)
+          assert changed, 'DW_APP_VERSION 469/468 not found'
+          idx=root/'index.html'
+          h=idx.read_text(encoding='utf-8')
+          print('v339 count', h.count('v339'), 'v411 count', h.count('v411'), 'live-pitch at', h.rfind('live-pitch.js'))
+          SCRIPT=r'''<script id="dw-v470">
+          (function(){
+          if(window.__dw470)return;window.__dw470=1;
+          var TARGET=new Date('2026-12-26T14:00:00+01:00').getTime();
+          function T(e){return (e&&(e.innerText||e.textContent)||'').trim();}
+          function rep(root){
+            if(!root)return;
+            var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+            while(n=w.nextNode()){
+              var v=n.nodeValue;
+              if(v.indexOf('سجّل باش')>-1||v.indexOf('سجل باش')>-1){n.nodeValue='سجّل باش تشارك في التكهنات، تنشر رسالتك للترجي قبل بن قردان، وتتفاعل مع الجمهور ❤️💛';continue;}
+              v=v.split('نهار الجرجيسي').join('نهار بن قردان').split('قبل الجرجيسي').join('قبل بن قردان').split('ضد الجرجيسي').join('ضد بن قردان').split('الجرجيسي').join('بن قردان').split('الثلاثاء 22 ديسمبر').join('السبت 26 ديسمبر').split('الثلاثاء').join('السبت').split('22 ديسمبر').join('26 ديسمبر');
+              n.nodeValue=v;
+            }
+          }
+          function bad(t){return t.indexOf('الجرجيسي')>-1||t.indexOf('شنوّة تبدّل')>-1||t.indexOf('شنوة تبدل')>-1||t.indexOf('شنوّة تبدل')>-1||(t.indexOf('نهاية الشوط الأول')>-1&&t.indexOf('2-0')>-1)||t.indexOf('طاقم التحكيم')>-1;}
+          var KEEP=['guestRegisterCard','watchCard','petroWall','dw-v470-card'];
+          function scrub(node,depth){
+            if(!node||depth>7)return;
+            Array.prototype.slice.call(node.children||[]).forEach(function(ch){
+              if(!ch.isConnected)return;
+              var t=T(ch);
+              if(t.indexOf('آخر الأخبار')>-1&&depth===0)return;
+              if(KEEP.indexOf(ch.id)>-1){rep(ch);return;}
+              if(ch.querySelector&&ch.querySelector('#guestRegisterCard,#watchCard,#petroWall')){scrub(ch,depth+1);return;}
+              if(bad(t)){
+                if(t.length>900||t.indexOf('ثبّت التطبيق')>-1||t.indexOf('ثبت التطبيق')>-1){scrub(ch,depth+1);if(bad(T(ch))&&T(ch).length<500)ch.remove();}
+                else ch.remove();
+                return;
+              }
+              if(depth<2)scrub(ch,depth+1);
+            });
+          }
+          function summit(home){
+            if(document.getElementById('dw-v470-card'))return;
+            var d=document.createElement('section');d.id='dw-v470-card';d.setAttribute('dir','rtl');
+            d.style.cssText='margin:12px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#7a0c14,#b3001b 55%,#3d050a);color:#fff;border:2px solid #f5c542;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center;font-family:inherit';
+            d.innerHTML='<div style="font-size:15px;color:#ffd75e;font-weight:800">🔥 بطاقة القمة — الجولة القادمة</div>'
+            +'<h2 style="margin:8px 0;font-size:26px;line-height:1.5">اتحاد بن قردان ضد الترجي الرياضي التونسي</h2>'
+            +'<div style="font-size:17px;font-weight:700">السبت 26 ديسمبر 2026 — 14:00</div>'
+            +'<div style="margin:10px 0;font-size:18px">24 نقطة ضد 24 نقطة — والرابح يتصدّر وحدو 🏆</div>'
+            +'<div id="dw470-count" style="font-size:22px;font-weight:900;color:#ffd75e;margin:12px 0">⏳ العدّاد الحي…</div>'
+            +'<div style="background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin:10px 0"><b>🎯 التكهن في نتيجة القمة</b><br>'
+            +'<label>بن قردان <select id="dw470-a" style="font-size:18px;padding:4px 10px;border-radius:8px"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label> — '
+            +'<label>الترجي <select id="dw470-b" style="font-size:18px;padding:4px 10px;border-radius:8px"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label> '
+            +'<button id="dw470-pred" style="background:#f5c542;color:#40060b;border:0;border-radius:10px;padding:8px 16px;font-weight:900;cursor:pointer">ثبّت التكهن</button>'
+            +'<div id="dw470-pred-out" style="margin-top:8px"></div></div>'
+            +'<div style="background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin:10px 0"><b>📺 وين الفرجة نهار بن قردان؟</b><div>السبت 26 ديسمبر 14:00 — التفاصيل والروابط في بطاقة «وين الفرجة» في الرئيسية.</div>'
+            +'<button id="dw470-watch" style="margin-top:8px;background:#fff;color:#7a0c14;border:0;border-radius:10px;padding:8px 16px;font-weight:900;cursor:pointer">وين الفرجة؟</button></div>'
+            +'<div style="background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin:10px 0"><b>💌 رسالتك للترجي قبل بن قردان</b><br>'
+            +'<textarea id="dw470-msg" rows="2" placeholder="اكتب رسالتك للترجي قبل بن قردان…" style="width:92%;border-radius:10px;padding:8px;font-size:16px"></textarea><br>'
+            +'<button id="dw470-send" style="margin-top:8px;background:#f5c542;color:#40060b;border:0;border-radius:10px;padding:8px 16px;font-weight:900;cursor:pointer">انشر الرسالة</button>'
+            +'<div id="dw470-msg-out" style="margin-top:8px"></div></div>';
+            home.insertBefore(d,home.firstChild);
+            function tick(){var el=document.getElementById('dw470-count');if(!el)return;var ms=TARGET-Date.now();if(ms<=0){el.textContent='🔴 القمة بدات: بن قردان ضد الترجي!';return;}var s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;el.textContent='⏳ باقي '+dd+' يوم و'+hh+' ساعة و'+mm+' دقيقة و'+ss+' ثانية على القمة';}
+            tick();setInterval(tick,1000);
+            var saved=localStorage.getItem('dw470-prediction');if(saved)document.getElementById('dw470-pred-out').textContent='تكهنك المثبّت: '+saved;
+            document.getElementById('dw470-pred').onclick=function(){var v='بن قردان '+document.getElementById('dw470-a').value+' - '+document.getElementById('dw470-b').value+' الترجي';localStorage.setItem('dw470-prediction',v);document.getElementById('dw470-pred-out').textContent='✅ تثبّت تكهنك: '+v;};
+            document.getElementById('dw470-watch').onclick=function(){var w=document.getElementById('watchCard');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});};
+            document.getElementById('dw470-send').onclick=function(){var v=document.getElementById('dw470-msg').value.trim();if(!v)return;localStorage.setItem('dw470-message',v);document.getElementById('dw470-msg-out').textContent='✅ رسالتك قبل بن قردان: '+v;};
+          }
+          function run(){
+            var home=document.getElementById('screen-home');if(!home)return;
+            ['matchDayCard','fridayStrip'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
+            document.querySelectorAll('button').forEach(function(b){var t=T(b);if(t==='A+'||t==='A-'||t==='A−')b.remove();});
+            document.querySelectorAll('*').forEach(function(e){if(e.children.length===0){var t=T(e);if(t.indexOf('يوم المباراة')>-1&&t.indexOf('الجرجيسي')>-1)e.textContent='🔥 القمة: اتحاد بن قردان ضد الترجي — السبت 26 ديسمبر 14:00 — 24 ضد 24 والرابح يتصدّر وحدو';if(t.indexOf('نهاية الشوط الأول')>-1&&t.indexOf('2-0')>-1&&t.length<220)e.remove();}});
+            summit(home);
+            scrub(home,0);
+            ['guestRegisterCard','watchCard','petroWall'].forEach(function(id){rep(document.getElementById(id));});
+          }
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+          [400,1200,2500,5000].forEach(function(ms){setTimeout(run,ms);});
+          })();
+          </script>'''
+          if 'dw-v470' not in h:
+              assert 'live-pitch.js' in h
+              h2,n=re.subn(r'</body>\s*</html>\s*$', SCRIPT+'\n</body>\n</html>\n', h)
+              assert n==1, ('body/html end not replaced', n)
+              idx.write_text(h2,encoding='utf-8')
+          print('index dw-v470', 'dw-v470' in idx.read_text(encoding='utf-8'))
+          PY470
+      - name: Commit v470
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/publish-v470.yml
+          git add -A
+          git commit -m 'v470: summit Ben Guerdane card, remove Zarzis from home top'
+          git push

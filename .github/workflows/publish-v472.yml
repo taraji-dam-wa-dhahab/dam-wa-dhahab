@@ -1,0 +1,36 @@
+name: publish-v472
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v472.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v472 programme news
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          idx=pathlib.Path('index.html'); s=idx.read_text(encoding='utf-8')
+          assert 'DW_APP_VERSION=471' in s
+          s=s.replace('DW_APP_VERSION=471','DW_APP_VERSION=472',1)
+          if 'dwProgramme202612202703' not in s:
+              anchor='{id:"dwRefereesBenGuerdane20261226"'
+              assert anchor in s and s.index('live-pitch.js')<s.index(anchor)
+              item='''{id:"dwProgramme202612202703",html:`<article class="news-item" data-dw="programme-dec2026-mar2027"><img class="news-img" src="images/AEOJRHejVQiomoTqjtKfAEsCSwiH6OJWSDWzcVYOYmBgs2oKgGE7utXZQ-UdXFCOMOvZ_i8qaOAuZWJaxNwBU5jBXHKFS9_MGV7gOGXsP18W64BOxexG9iQtGz6MJHR1I1KErYs-NAx7buzdvaEMP3KBBRLA9jE3JMy2CATUI0hA_s0_0_phou.jpg" alt="برنامج مباريات الترجي الرياضي التونسي من ديسمبر 2026 إلى مارس 2027" loading="lazy"><div class="news-body"><div class="news-meta"><span class="news-badge">خبر مؤكد</span><span class="news-date">الخميس 24 ديسمبر 2026</span><span class="news-cat">كرة القدم</span></div><h3 class="news-title">📅 برنامج مباريات الترجي الرياضي التونسي من ديسمبر 2026 إلى مارس 2027</h3><div class="news-text"><p>هذا هو برنامج مباريات الترجي الرياضي التونسي من ديسمبر 2026 إلى مارس 2027، في البطولة ورابطة الأبطال، مع الإشارة إلى أن رمضان 2027 متوقع من 8 فيفري إلى 8 أو 9 مارس.</p><p><strong>ديسمبر 2026</strong><br>السبت 26 ديسمبر 2026 — البطولة، الجولة 12: اتحاد بن قردان ضد الترجي (خارج الديار)</p><p><strong>جانفي 2027</strong><br>السبت 2 جانفي — البطولة، الجولة 13: الترجي ضد النادي البنزرتي (في الدار)<br>السبت 9 جانفي — رابطة الأبطال، الجولة 4: بيترو أتليتيكو ضد الترجي (خارج الديار)<br>الأحد 17 جانفي — رابطة الأبطال، الجولة 5: ويليت ضد الترجي (خارج الديار)<br>من الجمعة 22 إلى الأحد 24 جانفي — رابطة الأبطال، الجولة 6: الترجي ضد نواذيبو (في الدار)<br>الأربعاء 27 أو الخميس 28 جانفي — البطولة، الجولة 14 المؤجلة: تقدم ساقية الداير ضد الترجي (خارج الديار)<br>السبت 30 أو الأحد 31 جانفي — البطولة، الجولة 15 المؤجلة: الترجي ضد نجم المتلوي (في الدار)</p><p><strong>فيفري 2027</strong><br>من الجمعة 5 إلى الأحد 7 فيفري — البطولة، الجولة 16: النجم الساحلي ضد الترجي (خارج الديار)<br>السبت 13 أو الأحد 14 فيفري — البطولة، الجولة 17: الترجي ضد شبيبة العمران (في الدار، رمضان)<br>السبت 20 أو الأحد 21 فيفري — البطولة، الجولة 18: مستقبل المرسى ضد الترجي (خارج الديار، رمضان)<br>من الجمعة 26 إلى الأحد 28 فيفري — رابطة الأبطال، ذهاب ربع النهائي: المنافس يحدد لاحقًا (رمضان)</p><p><strong>مارس 2027</strong><br>من الجمعة 5 إلى الأحد 7 مارس — رابطة الأبطال، إياب ربع النهائي: المنافس يحدد لاحقًا (رمضان)<br>من الثلاثاء 9 إلى الخميس 11 مارس — البطولة، الجولة 19: الترجي ضد نادي حمام الأنف (في الدار، نهاية رمضان والعيد للتأكيد)<br>السبت 13 أو الأحد 14 مارس — البطولة، الجولة 20: الأولمبي الباجي ضد الترجي (خارج الديار)<br>من الخميس 18 إلى السبت 20 مارس — البطولة، الجولة 21: الترجي ضد النادي الصفاقسي (في الدار)</p><p>برنامج قوي ومزدحم ينتظر المكشخة بين البطولة ورابطة الأبطال… والطريق إلى النجمة الخامسة يتواصل. ❤️💛</p></div><div class="news-foot"><span class="news-src">الخميس 24 ديسمبر 2026</span></div></div></article>`},'''
+              s=s.replace(anchor,item+anchor,1)
+          idx.write_text(s,encoding='utf-8')
+          sw=pathlib.Path('sw.js'); t=sw.read_text(encoding='utf-8')
+          assert 'v471' in t
+          sw.write_text(t.replace('v471','v472'),encoding='utf-8')
+          print('v472 done')
+          PY
+          rm .github/workflows/publish-v472.yml
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          git add index.html sw.js .github/workflows/publish-v472.yml
+          git commit -m 'v472: programme Dec 2026-Mar 2027 news'
+          git push

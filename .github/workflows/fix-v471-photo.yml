@@ -1,0 +1,36 @@
+name: fix-v471-photo
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-v471-photo.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace v471 photo with referee photo
+        run: |
+          python3 - <<'PY'
+          import pathlib, urllib.request
+          urls=['https://alhorria.com/wp-content/uploads/2026/04/trtr.jpg','https://th.bing.com/th/id/R.071050bd902bc68e355eb9668d71f63e?rik=9%2bSIRkxlNp8rpw&pid=ImgRaw&r=0']
+          dest=pathlib.Path('images/news-referee-benguerdane.jpg')
+          for u in urls:
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  data=urllib.request.urlopen(req,timeout=30).read()
+                  print(u,len(data),data[:3])
+                  if len(data)>8000 and data[:2]==b'\xff\xd8':
+                      dest.write_bytes(data); break
+              except Exception as e:
+                  print('fail',e)
+          else:
+              raise SystemExit('no referee photo fetched')
+          PY
+          rm .github/workflows/fix-v471-photo.yml
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          git add images/news-referee-benguerdane.jpg .github/workflows/fix-v471-photo.yml
+          git commit -m 'v471 fix: referee photo'
+          git push

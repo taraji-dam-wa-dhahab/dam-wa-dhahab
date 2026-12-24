@@ -14554,7 +14554,34 @@ function run(){
 run();[500,1500,3000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);
 })();
 </script>
+<script id="dw-v470-fix2">
+(function(){
+if(window.__dw470fix2)return;window.__dw470fix2=1;
+function T(e){return (e&&(e.innerText||e.textContent)||'').trim();}
+function run(){
+  var home=document.getElementById('screen-home');if(!home)return;
+  var news=Array.prototype.slice.call(home.querySelectorAll('h2')).filter(function(x){return T(x).indexOf('آخر أخبار الترجي')>-1;})[0];
+  function beforeNews(e){return !news||!!(e.compareDocumentPosition(news)&Node.DOCUMENT_POSITION_FOLLOWING);}
+  home.querySelectorAll('section,article,div').forEach(function(e){
+    if(e.closest('#dw-v470-card')||!beforeNews(e))return;
+    var t=T(e);
+    if(t.length<500&&t.indexOf('المباراة القادمة المهمّة')>-1)e.style.display='none';
+  });
+  var w=document.createTreeWalker(home,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(!n.parentElement||n.parentElement.closest('#dw-v470-card')||!beforeNews(n.parentElement))return;
+    var v=n.nodeValue;
+    v=v.split('الثلاثاء 22 ديسمبر 2026').join('السبت 26 ديسمبر 2026').split('الثلاثاء 22 ديسمبر').join('السبت 26 ديسمبر').split('نهار الثلاثاء').join('نهار السبت').split('يوم الثلاثاء').join('يوم السبت').split('في رادس').join('في بن قردان').split('برادس').join('ببن قردان');
+    n.nodeValue=v;
+  });
+}
+run();[500,1500,3000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);
+})();
+</script>
 </body>
+</html>
+
 </html>
 
 </html>

@@ -1,0 +1,58 @@
+name: fix2-v470
+on:
+  push:
+    paths:
+      - '.github/workflows/fix2-v470.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v470 date fix
+        run: |
+          python3 - <<'PY470G'
+          import pathlib, re
+          idx=pathlib.Path('index.html'); h=idx.read_text(encoding='utf-8')
+          assert 'dam-wa-dhahab-v470' in pathlib.Path('sw.js').read_text(encoding='utf-8')
+          assert re.search(r'DW_APP_VERSION\D{0,30}470(?![0-9])', h)
+          SCRIPT=r'''<script id="dw-v470-fix2">
+          (function(){
+          if(window.__dw470fix2)return;window.__dw470fix2=1;
+          function T(e){return (e&&(e.innerText||e.textContent)||'').trim();}
+          function run(){
+            var home=document.getElementById('screen-home');if(!home)return;
+            var news=Array.prototype.slice.call(home.querySelectorAll('h2')).filter(function(x){return T(x).indexOf('آخر أخبار الترجي')>-1;})[0];
+            function beforeNews(e){return !news||!!(e.compareDocumentPosition(news)&Node.DOCUMENT_POSITION_FOLLOWING);}
+            home.querySelectorAll('section,article,div').forEach(function(e){
+              if(e.closest('#dw-v470-card')||!beforeNews(e))return;
+              var t=T(e);
+              if(t.length<500&&t.indexOf('المباراة القادمة المهمّة')>-1)e.style.display='none';
+            });
+            var w=document.createTreeWalker(home,NodeFilter.SHOW_TEXT),nodes=[];
+            while(w.nextNode())nodes.push(w.currentNode);
+            nodes.forEach(function(n){
+              if(!n.parentElement||n.parentElement.closest('#dw-v470-card')||!beforeNews(n.parentElement))return;
+              var v=n.nodeValue;
+              v=v.split('الثلاثاء 22 ديسمبر 2026').join('السبت 26 ديسمبر 2026').split('الثلاثاء 22 ديسمبر').join('السبت 26 ديسمبر').split('نهار الثلاثاء').join('نهار السبت').split('يوم الثلاثاء').join('يوم السبت').split('في رادس').join('في بن قردان').split('برادس').join('ببن قردان');
+              n.nodeValue=v;
+            });
+          }
+          run();[500,1500,3000].forEach(function(ms){setTimeout(run,ms);});setInterval(run,2000);
+          })();
+          </script>'''
+          if 'dw-v470-fix2' not in h:
+              assert h.rfind('live-pitch.js')<h.rfind('</body>')
+              h2,n=re.subn(r'</body>', SCRIPT+'\n</body>\n</html>\n', h, count=1)
+              assert n==1; idx.write_text(h2,encoding='utf-8')
+          print('fix2 inserted')
+          PY470G
+      - name: Commit fix2
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/fix2-v470.yml
+          git add -A
+          git commit -m 'v470 fix2: summit date and venue on home'
+          git push

@@ -113,7 +113,7 @@ jobs:
           </script>'''
           if 'dw-v470' not in h:
               assert 'live-pitch.js' in h
-              h2,n=re.subn(r'</body>\s*</html>\s*$', SCRIPT+'\n</body>\n</html>\n', h)
+              h2,n=re.subn(r'</body>\s*</html>', SCRIPT+'\n</body>\n</html>\n', h)
               assert n==1, ('body/html end not replaced', n)
               idx.write_text(h2,encoding='utf-8')
           print('index dw-v470', 'dw-v470' in idx.read_text(encoding='utf-8'))

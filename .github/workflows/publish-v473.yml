@@ -1,0 +1,42 @@
+name: publish-v473
+on:
+  push:
+    paths: ['.github/workflows/publish-v473.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v473
+        run: |
+          python3 - <<'PY'
+          import io,sys
+          def read(p):
+              with io.open(p,encoding='utf-8') as f: return f.read()
+          def write(p,s):
+              with io.open(p,'w',encoding='utf-8',newline='') as f: f.write(s)
+          h=read('index.html')
+          if 'aXYtUhYvWpg' in h:
+              print('already present'); sys.exit(0)
+          assert 'const DW_APP_VERSION=472;' in h, 'version anchor missing'
+          h=h.replace('const DW_APP_VERSION=472;','const DW_APP_VERSION=473;',1)
+          anchor='{id:"dwProgrammeDec2026Mar2027"'
+          assert anchor in h, 'news anchor missing'
+          item='{id:"dwQimmatSadaraBenGuerdane20261224",html:`<article class="news-card"><img src="https://i.ytimg.com/vi/aXYtUhYvWpg/hqdefault.jpg" alt="قمة الصدارة في بن قردان" loading="lazy"><div class="news-body"><h3>🔴 قمة الصدارة في بن قردان</h3><p>قمة الصدارة في بن قردان، السبت 26 ديسمبر 14:00 اتحاد بن قردان يستقبل الترجي الرياضي التونسي بملعب 7 مارس ببن قردان، في صراع 24 نقطة والبحث عن الصدارة. الترجي يدخل القمة بعد الفوز على الترجي الرياضي الجرجيسي 3-0، ويريد الحفاظ على الصدارة قبل مباراة النادي البنزرتي.</p><p>▶️ <a href="https://youtu.be/aXYtUhYvWpg" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب دم وذهب</a></p><p>الروابط الكل: <a href="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/" target="_blank" rel="noopener">التطبيق</a> · <a href="https://damwadhahab.neocities.org/" target="_blank" rel="noopener">الموقع</a> · <a href="https://www.facebook.com/Dam.Wa.Dhahab/" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.youtube.com/@DamWaDhahab" target="_blank" rel="noopener">يوتيوب</a> · <a href="https://www.instagram.com/damwadhahab/" target="_blank" rel="noopener">إنستغرام</a> · <a href="https://appgallery.huawei.com/app/C120277643" target="_blank" rel="noopener">Huawei</a></p><p>⭐ الطريق إلى النجمة الخامسة.</p></div></article>`},'
+          h=h.replace(anchor,item+anchor,1)
+          assert 'const DW_APP_VERSION=473;' in h and 'aXYtUhYvWpg' in h
+          write('index.html',h)
+          s=read('sw.js')
+          assert 'damwadhahab-v472' in s, 'sw anchor missing'
+          s=s.replace('damwadhahab-v472','damwadhahab-v473')
+          write('sw.js',s)
+          print('v473 applied')
+          PY
+          rm .github/workflows/publish-v473.yml
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          git add index.html sw.js .github/workflows/publish-v473.yml
+          git commit -m 'v473: qimmat sadara Ben Guerdane video news'
+          git push

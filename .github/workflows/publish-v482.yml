@@ -16,10 +16,14 @@ jobs:
           import pathlib, re, requests
           from mutagen.mp3 import MP3
           txt = 'مساء الخير يا مكشّخين، معكم نشرة دم وذهب ليوم الجمعة خمسة وعشرين ديسمبر، ليلة القمة. غدوة السبت ستة وعشرين ديسمبر، على الساعة الثانية بعد الظهر، الترجي في ضيافة اتحاد بن قردان بملعب سبعة مارس، في مباراة متأخرة من الجولة الثانية عشرة، وصراع الصدارة بأربعة وعشرين نقطة. طلب التأجيل إلى الأحد بقى بلا رد رسمي، فالموعد الرسمي يبقى السبت على الساعة الثانية. الحكم باسم بلعيد، ووليد قرفالة اعترض على التعيين وطالب بحكام أجانب للمباريات الكبرى. التكهن مفتوح في دم وذهب ويُغلق عند انطلاق المباراة: سجّل وتكهّن بالنتيجة والهداف، واختار تشكيلة الجمهور، وقولنا وين الفرجة: في الستاد، في القهوة، في الدار، في الخدمة. دم وذهب، دائمًا مع الترجي، الطريق إلى النجمة الخامسة.'
-          r = requests.post('https://ttsmp3.com/makemp3_new.php', data={'msg': txt, 'lang': 'Zayd', 'source': 'ttsmp3'}, timeout=90)
+          hd = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 'Referer': 'https://ttsmp3.com/', 'Origin': 'https://ttsmp3.com'}
+          ses = requests.Session(); ses.headers.update(hd)
+          ses.get('https://ttsmp3.com/', timeout=30)
+          r = ses.post('https://ttsmp3.com/makemp3_new.php', data={'msg': txt, 'lang': 'Zayd', 'source': 'ttsmp3'}, timeout=90)
+          print(r.status_code, r.text[:300])
           m = re.search(r'https://ttsmp3.com/created_mp3/[^"\\ ]+\.mp3', r.text)
           assert m, r.text[:500]
-          a = requests.get(m.group(0), timeout=90).content
+          a = ses.get(m.group(0), timeout=90).content
           assert len(a) > 10000, len(a)
           out = pathlib.Path('audio/bulletin-2026-12-25-zayd.mp3')
           out.write_bytes(a)

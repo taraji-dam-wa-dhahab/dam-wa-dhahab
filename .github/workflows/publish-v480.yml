@@ -1,0 +1,46 @@
+name: Publish v480
+on:
+  push:
+    paths: ['.github/workflows/publish-v480.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch app v480
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          if 'dw-v480' not in s:
+              s=s.replace('v479','v480')
+              js=r'''
+          <script id="dw-v480">
+          (function(){if(window.__dw480)return;window.__dw480=1;
+          var T=new Date('2026-12-26T14:00:00+01:00').getTime();
+          function rem(){var d=Math.max(0,T-Date.now());var s=Math.floor(d/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+          function pad(n){return String(n).padStart(2,'0');}
+          function inBG(e){var a=e;while(a&&a!==document.body){var t=(a.getAttribute&&a.getAttribute('aria-label'))||'';if(t.indexOf('بن قردان')>-1)return true;a=a.parentElement;}return false;}
+          function clean(){document.querySelectorAll('h2,h3').forEach(function(h){if(!/إحصائيات المباراة|تقييم اللاعبين|تقييم المكش|بطاقة الأرقام|أسئلة المكش/.test(h.textContent))return;var n=h.nextSibling;var start;if(n&&n.nodeType===1&&n.dataset&&(n.dataset.dw477note||n.dataset.dw478note)){start=n.nextSibling;}else{var note=document.createElement('p');note.dataset.dw478note='1';note.textContent='قبل الماتش: اتحاد بن قردان ضد الترجي، السبت 26 ديسمبر 2026 14:00 بملعب 7 مارس، الجولة 12.';h.parentNode.insertBefore(note,h.nextSibling);start=note.nextSibling;}var e=start;while(e){var nx=e.nextSibling;if(e.nodeType===1&&/^H[23]$/.test(e.tagName))break;if(e.nodeType===1)e.style.display='none';else if(e.nodeType===3)e.nodeValue='';e=nx;}});}
+          function fix(){try{document.title='دم وذهب v480';var r=rem();document.querySelectorAll('[disabled]').forEach(function(e){if(inBG(e)){e.removeAttribute('disabled');e.disabled=false;}});document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='00:00:00'&&inBG(e)){e.textContent=pad(r.d*24+r.h)+':'+pad(r.m)+':'+pad(r.s);}});document.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label')||'';if(a.indexOf('الجرجيسي')>-1&&a.indexOf('العدّ')>-1){e.setAttribute('aria-label','العدّ التنازلي لمباراة اتحاد بن قردان ضد الترجي');var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);var ns=[];while(w.nextNode()){if(/^\s*\d+\s*$/.test(w.currentNode.nodeValue))ns.push(w.currentNode);}var vals=[String(r.d),pad(r.h),pad(r.m),pad(r.s)];ns.slice(0,4).forEach(function(x,i){x.nodeValue=vals[i];});}});var w2=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(w2.nextNode())nodes.push(w2.currentNode);nodes.forEach(function(n){if(n.nodeValue&&n.nodeValue.indexOf('v479')>-1)n.nodeValue=n.nodeValue.replace(/v479/g,'v480');});clean();}catch(x){}}
+          fix();setInterval(fix,100);
+          })();
+          </script>
+          '''
+              i=s.rfind('</body>')
+              s=(s[:i]+js+s[i:]) if i>-1 else (s+js)
+              p.write_text(s,encoding='utf-8')
+          q=pathlib.Path('sw.js')
+          if q.exists(): q.write_text(q.read_text(encoding='utf-8').replace('v479','v480'),encoding='utf-8')
+          print('v480 patched')
+          PY
+      - name: Commit v480
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/publish-v480.yml
+          git add index.html sw.js .github/workflows/publish-v480.yml
+          git commit -m 'v480: keep stats hidden, unlock matchday controls, fix internal timers'
+          git push

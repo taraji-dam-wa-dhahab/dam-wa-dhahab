@@ -28,11 +28,13 @@ jobs:
           print('audio', len(a), dur)
           for name in ['index.html', 'site.html']:
               p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
-              s, n1 = re.subn(r'صباح الخير يا مكشّخين، معكم نشرة دم وذهب ليوم السبت.*?الطريق إلى النجمة الخامسة\.', txt, s, flags=re.S)
+              s, n1 = re.subn(r"(NEWS23='|صباح الخير يا مكش.خين، معكم نشرة دم وذهب ليوم الأربعاء).*?الطريق إلى النجمة الخامسة\.", lambda mo: (mo.group(1) if mo.group(1).startswith('NEWS') else '') + txt, s, flags=re.S)
               s = s.replace('bulletin-2026-12-23-zayd.mp3', 'bulletin-2026-12-25-zayd.mp3')
               s = s.replace('نشرة الأربعاء 23 ديسمبر 2026', 'نشرة الجمعة 25 ديسمبر 2026')
               s = s.replace('dwNashra20261222', 'dwNashra20261225')
               s = s.replace('>23 ديسمبر 2026<', '>25 ديسمبر 2026<')
+              s = s.replace("'23 ديسمبر 2026'", "'25 ديسمبر 2026'")
+              s = s.replace("DUR23='0:45'", "DUR23='" + dur + "'")
               s, n2 = re.subn(r'(نشرة الجمعة 25 ديسمبر 2026.{0,600}?)0:45', r'\g<1>' + dur, s, flags=re.S)
               print(name, 'text', n1, 'dur', n2, 'newmp3', s.count('bulletin-2026-12-25-zayd.mp3'), 'oldmp3', s.count('bulletin-2026-12-23-zayd.mp3'))
               assert n1 >= 1 and 'bulletin-2026-12-25-zayd.mp3' in s and 'نشرة الجمعة 25 ديسمبر 2026' in s

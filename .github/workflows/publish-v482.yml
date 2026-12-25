@@ -11,14 +11,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bulletin vendredi Zayd app et site
         run: |
-          pip install -q mutagen
+          pip install -q mutagen curl_cffi
           python3 - <<'PY'
-          import pathlib, re, requests
+          import pathlib, re
+          from curl_cffi import requests
           from mutagen.mp3 import MP3
           txt = 'مساء الخير يا مكشّخين، معكم نشرة دم وذهب ليوم الجمعة خمسة وعشرين ديسمبر، ليلة القمة. غدوة السبت ستة وعشرين ديسمبر، على الساعة الثانية بعد الظهر، الترجي في ضيافة اتحاد بن قردان بملعب سبعة مارس، في مباراة متأخرة من الجولة الثانية عشرة، وصراع الصدارة بأربعة وعشرين نقطة. طلب التأجيل إلى الأحد بقى بلا رد رسمي، فالموعد الرسمي يبقى السبت على الساعة الثانية. الحكم باسم بلعيد، ووليد قرفالة اعترض على التعيين وطالب بحكام أجانب للمباريات الكبرى. التكهن مفتوح في دم وذهب ويُغلق عند انطلاق المباراة: سجّل وتكهّن بالنتيجة والهداف، واختار تشكيلة الجمهور، وقولنا وين الفرجة: في الستاد، في القهوة، في الدار، في الخدمة. دم وذهب، دائمًا مع الترجي، الطريق إلى النجمة الخامسة.'
-          hd = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'}
+          ses = requests.Session(impersonate='chrome131')
           page = 'https://www.101soundboards.com/sounds/80455120-msaaa-alkhyr-ya-mkshwkhyn-maakm-nshr-at-dm-othhb-lyom-algmaa-at-khms-at-oaashryn-dysmbr-lyl-at-alkm-at'
-          r = requests.get(page, headers=hd, timeout=60)
+          r = ses.get(page, timeout=60)
           print(r.status_code, len(r.text))
           urls = [u.strip(chr(34)+chr(39)) for u in re.findall(r'https?://\S+?\.mp3', r.text)]
           urls += ['https://www.101soundboards.com' + u.strip(chr(34)+chr(39)) for u in re.findall(r'/\S+?\.mp3', r.text)]
@@ -26,7 +27,7 @@ jobs:
           a = b''
           for u in dict.fromkeys(urls):
               try:
-                  c = requests.get(u, headers={**hd, 'Referer': page}, timeout=60).content
+                  c = ses.get(u, headers={'Referer': page}, timeout=60).content
                   print(u, len(c))
                   if len(c) > len(a): a = c
               except Exception as e: print(e)

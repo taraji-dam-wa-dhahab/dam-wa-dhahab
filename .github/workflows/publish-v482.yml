@@ -20,8 +20,8 @@ jobs:
           page = 'https://www.101soundboards.com/sounds/80455120-msaaa-alkhyr-ya-mkshwkhyn-maakm-nshr-at-dm-othhb-lyom-algmaa-at-khms-at-oaashryn-dysmbr-lyl-at-alkm-at'
           r = requests.get(page, headers=hd, timeout=60)
           print(r.status_code, len(r.text))
-          urls = re.findall(r'https?://[^"\\' ]+\.mp3', r.text)
-          urls += ['https://www.101soundboards.com' + u for u in re.findall(r'["\\'](/[^"\\' ]+\.mp3)', r.text)]
+          urls = [u.strip(chr(34)+chr(39)) for u in re.findall(r'https?://\S+?\.mp3', r.text)]
+          urls += ['https://www.101soundboards.com' + u.strip(chr(34)+chr(39)) for u in re.findall(r'/\S+?\.mp3', r.text)]
           print(urls[:10])
           a = b''
           for u in dict.fromkeys(urls):

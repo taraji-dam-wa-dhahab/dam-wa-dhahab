@@ -1,0 +1,55 @@
+name: Publish v482 bulletin vendredi
+on:
+  push:
+    paths: ['.github/workflows/publish-v482.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bulletin vendredi Zayd app et site
+        run: |
+          pip install -q mutagen
+          python3 - <<'PY'
+          import pathlib, re, requests
+          from mutagen.mp3 import MP3
+          txt = 'مساء الخير يا مكشّخين، معكم نشرة دم وذهب ليوم الجمعة خمسة وعشرين ديسمبر، ليلة القمة. غدوة السبت ستة وعشرين ديسمبر، على الساعة الثانية بعد الظهر، الترجي في ضيافة اتحاد بن قردان بملعب سبعة مارس، في مباراة متأخرة من الجولة الثانية عشرة، وصراع الصدارة بأربعة وعشرين نقطة. طلب التأجيل إلى الأحد بقى بلا رد رسمي، فالموعد الرسمي يبقى السبت على الساعة الثانية. الحكم باسم بلعيد، ووليد قرفالة اعترض على التعيين وطالب بحكام أجانب للمباريات الكبرى. التكهن مفتوح في دم وذهب ويُغلق عند انطلاق المباراة: سجّل وتكهّن بالنتيجة والهداف، واختار تشكيلة الجمهور، وقولنا وين الفرجة: في الستاد، في القهوة، في الدار، في الخدمة. دم وذهب، دائمًا مع الترجي، الطريق إلى النجمة الخامسة.'
+          r = requests.post('https://ttsmp3.com/makemp3_new.php', data={'msg': txt, 'lang': 'Zayd', 'source': 'ttsmp3'}, timeout=90)
+          m = re.search(r'https://ttsmp3.com/created_mp3/[^"\\ ]+\.mp3', r.text)
+          assert m, r.text[:500]
+          a = requests.get(m.group(0), timeout=90).content
+          assert len(a) > 10000, len(a)
+          out = pathlib.Path('audio/bulletin-2026-12-25-zayd.mp3')
+          out.write_bytes(a)
+          sec = round(MP3(str(out)).info.length)
+          dur = '%d:%02d' % (sec // 60, sec % 60)
+          print('audio', len(a), dur)
+          for name in ['index.html', 'site.html']:
+              p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
+              s, n1 = re.subn(r'صباح الخير يا مكشّخين، معكم نشرة دم وذهب ليوم السبت.*?الطريق إلى النجمة الخامسة\.', txt, s, flags=re.S)
+              s = s.replace('bulletin-2026-12-23-zayd.mp3', 'bulletin-2026-12-25-zayd.mp3')
+              s = s.replace('نشرة الأربعاء 23 ديسمبر 2026', 'نشرة الجمعة 25 ديسمبر 2026')
+              s = s.replace('dwNashra20261222', 'dwNashra20261225')
+              s = s.replace('>23 ديسمبر 2026<', '>25 ديسمبر 2026<')
+              s, n2 = re.subn(r'(نشرة الجمعة 25 ديسمبر 2026.{0,600}?)0:45', r'\g<1>' + dur, s, flags=re.S)
+              print(name, 'text', n1, 'dur', n2, 'newmp3', s.count('bulletin-2026-12-25-zayd.mp3'), 'oldmp3', s.count('bulletin-2026-12-23-zayd.mp3'))
+              assert n1 >= 1 and 'bulletin-2026-12-25-zayd.mp3' in s and 'نشرة الجمعة 25 ديسمبر 2026' in s
+              assert 'bulletin-2026-12-23-zayd.mp3' not in s
+              if name == 'index.html':
+                  s = s.replace('v481', 'v482')
+              p.write_text(s, encoding='utf-8')
+          q = pathlib.Path('sw.js')
+          if q.exists():
+              q.write_text(q.read_text(encoding='utf-8').replace('v481', 'v482'), encoding='utf-8')
+          pathlib.Path('bulletin-dur.txt').write_text(dur, encoding='utf-8')
+          PY
+      - name: Commit v482
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/publish-v482.yml
+          git add index.html site.html sw.js audio/bulletin-2026-12-25-zayd.mp3 bulletin-dur.txt .github/workflows/publish-v482.yml
+          git commit -m 'v482: نشرة الجمعة 25 ديسمبر 2026 — bulletin audio Zayd, app + site, قمة بن قردان السبت 14:00'
+          git push

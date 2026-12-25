@@ -1,0 +1,47 @@
+name: Publish v478
+on:
+  push:
+    paths: ['.github/workflows/publish-v478.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch app v478
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          if 'dw-v478' not in s:
+              s=s.replace('v477','v478')
+              js=r'''
+          <script id="dw-v478">
+          (function(){if(window.__dw478)return;window.__dw478=1;
+          var T=new Date('2026-12-26T14:00:00+01:00').getTime();
+          function rem(){var d=Math.max(0,T-Date.now());var s=Math.floor(d/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+          var REF='<p>خبر مؤكد - الخميس 24 ديسمبر 2026 • كرة القدم</p><h3>⚖️ تعيينات حكام مباراة اتحاد بن قردان ضد الترجي الرياضي التونسي</h3><p>تم تعيين طاقم تحكيم المباراة المقررة يوم السبت 26 ديسمبر 2026 على الساعة 14:00 بملعب 7 مارس ببن قردان، في الجولة 12.</p><p>الحكم: باسم بلعيد</p><p>مساعد 1: خليل الحساني</p><p>مساعد 2: مروان سعد</p><p>الحكم الرابع: عبد السلام ماني</p><p>حكم الفار: أسامة بن إسحاق</p><p>مساعد الفار: غسان مطاوع</p>';
+          var OBJ='<p>خبر مؤكد - الخميس 24 ديسمبر 2026 • كرة القدم • آخر تحديث 16:05 بتوقيت تونس</p><h3>⚖️ وليد قرفالة يعترض على تعيين باسم بلعيد لقمة بن قردان ويطالب بحكام أجانب للمباريات الكبرى</h3><p>اعترض الناطق الرسمي للترجي الرياضي التونسي وليد قرفالة على تعيين الحكم باسم بلعيد لقيادة قمة اتحاد بن قردان ضد الترجي، وطالب بحكام أجانب للمباريات الكبرى.</p><p>وقال قرفالة إن الترجي لن يسكت بعد اليوم على ما يحدث في التحكيم، وإن النادي جدّد مراسلة إدارة التحكيم مطالبًا بحكام أجانب لإدارة المباريات الكبرى.</p>';
+          function news(){var arts=Array.prototype.slice.call(document.querySelectorAll('article'));var hasRef=arts.some(function(a){return a.textContent.indexOf('باسم بلعيد')>-1;});var hasObj=arts.some(function(a){return a.textContent.indexOf('يعترض على تعيين')>-1;});if(hasRef&&hasObj)return;var empty=arts.filter(function(a){return !a.textContent.trim();});var need=[];if(!hasObj)need.push(OBJ);if(!hasRef)need.push(REF);need.forEach(function(c,i){if(empty[i])empty[i].innerHTML=c;});if(empty.length<need.length){var hs=document.querySelectorAll('h2,h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.indexOf('أخبار الترجي')>-1){var d=document.createElement('div');d.innerHTML=need.slice(empty.length).map(function(c){return '<article>'+c+'</article>';}).join('');hs[i].parentNode.insertBefore(d,hs[i].nextSibling);break;}}}}
+          function clean(){document.querySelectorAll('h2,h3').forEach(function(h){if(!/بطاقة الأرقام|أسئلة المكش/.test(h.textContent))return;var n=h.nextSibling;if(n&&n.nodeType===1&&n.dataset&&n.dataset.dw478note)return;var note=document.createElement('p');note.dataset.dw478note='1';note.textContent='قبل الماتش: اتحاد بن قردان ضد الترجي، السبت 26 ديسمبر 2026 14:00 بملعب 7 مارس، الجولة 12 — الترجي 24 نقطة وبن قردان 24 نقطة.';h.parentNode.insertBefore(note,h.nextSibling);var e=note.nextSibling;while(e){var nx=e.nextSibling;if(e.nodeType===1&&/^H[23]$/.test(e.tagName))break;if(e.nodeType===1)e.style.display='none';else if(e.nodeType===3)e.nodeValue='';e=nx;}});}
+          function fix(){try{document.title='دم وذهب v478';var r=rem();var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){var v=n.nodeValue;if(!v)return;var o=v;v=v.replace(/v477/g,'v478');v=v.replace(/باقي \d+ نهار و\d+ ساعة و\d+ دقيقة لنهار بن قردان/g,'باقي '+r.d+' نهار و'+r.h+' ساعة و'+r.m+' دقيقة لنهار بن قردان');v=v.replace('المباراة لم تنطلق بعد وقُفل التكهن','انطلقت المباراة وقُفل التكهن');if(v!==o)n.nodeValue=v;});clean();news();}catch(x){}}
+          fix();setInterval(fix,150);
+          })();
+          </script>
+          '''
+              i=s.rfind('</body>')
+              s=(s[:i]+js+s[i:]) if i>-1 else (s+js)
+              p.write_text(s,encoding='utf-8')
+          q=pathlib.Path('sw.js')
+          if q.exists(): q.write_text(q.read_text(encoding='utf-8').replace('v477','v478'),encoding='utf-8')
+          print('v478 patched')
+          PY
+      - name: Commit v478
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/publish-v478.yml
+          git add index.html sw.js .github/workflows/publish-v478.yml
+          git commit -m 'v478: referees and Guerfala articles, internal countdown, clean numbers and quiz'
+          git push

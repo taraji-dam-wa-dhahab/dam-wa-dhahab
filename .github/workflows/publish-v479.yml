@@ -1,0 +1,44 @@
+name: Publish v479
+on:
+  push:
+    paths: ['.github/workflows/publish-v479.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch app v479
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          if 'dw-v479' not in s:
+              s=s.replace('v478','v479')
+              js=r'''
+          <script id="dw-v479">
+          (function(){if(window.__dw479)return;window.__dw479=1;
+          var T=new Date('2026-12-26T14:00:00+01:00').getTime();
+          function rem(){var d=Math.max(0,T-Date.now());var s=Math.floor(d/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+          function pad(n){return String(n).padStart(2,'0');}
+          function fix(){try{document.title='دم وذهب v479';var r=rem();var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){var v=n.nodeValue;if(!v)return;var o=v;v=v.replace(/v478/g,'v479');v=v.replace(/الترجي الرياضي بن قردان/g,'اتحاد بن قردان');if(/بن قردان|26 ديسمبر|البطولة/.test(v)){v=v.replace(/الجولة 11/g,'الجولة 12');}if(/26 ديسمبر/.test(v)){v=v.replace(/رادس/g,'ملعب 7 مارس');}v=v.replace('الحضور: 29 ألفًا · مؤكد','الحضور: حسب تذاكر ملعب 7 مارس');v=v.replace('تكهن كرة القدم مفتوح 🔒','تكهن كرة القدم مفتوح 🎯');var art=n.parentElement&&n.parentElement.closest('article');if(art&&/كرة القدم: تكهّن/.test(art.textContent)){v=v.replace('انطلقت المباراة وقُفل التكهن','المباراة لم تنطلق بعد والتكهن مفتوح');}v=v.replace(/🔒 قُفل توقّع دقيقة أول هدف عند الانطلاق/g,'🎯 توقّع دقيقة أول هدف مفتوح قبل الانطلاق');v=v.replace(/🏁 أُغلق صوت المدرجات في 23:00 — هذا هو مجموع تشجيع المكشّخين نهار بن قردان ★/g,'صوت المدرجات مفتوح قبل المباراة نهار بن قردان ★');v=v.replace(/🏁 انتهى تيفو نهار بن قردان — 0 مكشّخ رفعوا هواتفهم دم وذهب ★/g,'تيفو نهار بن قردان يفتح قبل الانطلاق ★');v=v.replace(/🏁 انتهى نهار بن قردان — 0 فلاش ذهبي ولّع هواتف المكشّخين، والتجربة باقية للذكرى ★/g,'فلاش نهار بن قردان يفتح عند أهداف الترجي ★');if(v.trim()==='3 : 0')v=v.replace('3 : 0','0 : 0');if(v!==o)n.nodeValue=v;});document.querySelectorAll('[disabled]').forEach(function(e){var sec=e.closest('section,article');if(sec&&/بن قردان/.test(sec.getAttribute('aria-label')||'')){e.removeAttribute('disabled');e.disabled=false;}});document.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label')||'';if(a.indexOf('الجرجيسي')>-1&&a.indexOf('العدّ')>-1){e.setAttribute('aria-label','العدّ التنازلي لمباراة اتحاد بن قردان ضد الترجي');var leaves=Array.prototype.slice.call(e.querySelectorAll('*')).filter(function(x){return x.children.length===0&&/^\d+$/.test(x.textContent.trim());});var vals=[String(r.d),pad(r.h),pad(r.m),pad(r.s)];leaves.slice(0,4).forEach(function(x,i){x.textContent=vals[i];});}});}catch(x){}}
+          fix();setInterval(fix,100);
+          })();
+          </script>
+          '''
+              i=s.rfind('</body>')
+              s=(s[:i]+js+s[i:]) if i>-1 else (s+js)
+              p.write_text(s,encoding='utf-8')
+          q=pathlib.Path('sw.js')
+          if q.exists(): q.write_text(q.read_text(encoding='utf-8').replace('v478','v479'),encoding='utf-8')
+          print('v479 patched')
+          PY
+      - name: Commit v479
+        run: |
+          git config user.name 'dam-wa-dhahab'
+          git config user.email 'actions@github.com'
+          rm .github/workflows/publish-v479.yml
+          git add index.html sw.js .github/workflows/publish-v479.yml
+          git commit -m 'v479: round 12, 7 Mars stadium, unlock matchday, clean Zarzis countdown'
+          git push

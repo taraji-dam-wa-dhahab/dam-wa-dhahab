@@ -587,3 +587,21 @@ function addLive(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLive);else addLive();
 setInterval(addLive,700);
 })();
+
+
+/* نتيجة أكابر الطائرة المؤكدة من T Live: الترجي 3 - 0 اتحاد قرطاج أشواط. */
+(function(){
+'use strict';
+function add(){
+ if(!document.body)return;
+ var p=document.getElementById('dw-volley-men');
+ if(!p){
+  p=document.createElement('section');p.id='dw-volley-men';p.setAttribute('aria-label','نتيجة كرة الطائرة أكابر');
+  p.style.cssText='direction:rtl;width:calc(100% - 16px);max-width:980px;margin:8px auto;box-sizing:border-box;background:linear-gradient(160deg,#1a0505,#2b0a0a 55%,#171106);border:2px solid #ffd75e;border-radius:18px;padding:18px 14px;color:#fff7e0;text-align:center;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)';
+  p.innerHTML='<div style="font-size:1.15em;font-weight:900;color:#ffd75e">🏐 كرة الطائرة أكابر • انتهت المباراة</div><div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px"><span style="font-size:1.6em;font-weight:900">الترجي</span><span dir="ltr" style="font-size:3em;line-height:1;font-weight:900;background:#c8102e;border:2px solid #ffd75e;border-radius:14px;padding:8px 20px">3 - 0</span><span style="font-size:1.6em;font-weight:900">اتحاد قرطاج</span></div><div style="margin-top:10px;font-size:1.1em;font-weight:800">أشواط: <span dir="ltr">25-16 • 25-20 • 25-11</span></div><div style="margin-top:6px;opacity:.9">السبت 26 ديسمبر 2026 • قصر الرياضة بالمنزه</div>';
+ }
+ if(document.body.firstChild!==p)document.body.insertBefore(p,document.body.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+setInterval(add,500);
+})();

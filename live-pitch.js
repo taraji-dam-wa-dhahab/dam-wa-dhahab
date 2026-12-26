@@ -433,8 +433,8 @@ var API='https://webws.365scores.com/web/games/?appTypeId=5&langId=1&timezoneNam
 function panel(){
  var main=document.querySelector('main');if(!main)return null;
  var p=document.getElementById('dw-live-now');
- if(!p){p=document.createElement('section');p.id='dw-live-now';p.dir='rtl';p.setAttribute('aria-label','النتيجة الحية');
- p.style.cssText='width:calc(100% - 16px);max-width:980px;box-sizing:border-box;margin:8px auto 14px;padding:18px 14px;border:2px solid #f5c542;border-radius:16px;background:linear-gradient(160deg,#1a0505,#3a070d 60%,#171106);color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+ if(!p){p=document.createElement('div');p.id='dw-live-now';p.setAttribute('role','region');p.dir='rtl';p.setAttribute('aria-label','النتيجة الحية');
+ p.style.cssText='display:block!important;position:relative;z-index:2147483000;width:calc(100% - 16px);max-width:980px;box-sizing:border-box;margin:8px auto 14px;padding:18px 14px;border:2px solid #f5c542;border-radius:16px;background:linear-gradient(160deg,#1a0505,#3a070d 60%,#171106);color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)';
  p.innerHTML='<div style="color:#ffd94d;font-weight:900;font-size:1.05em">🔴 مباشر · الرابطة المحترفة الأولى · الجولة 12</div>'
  +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">'
  +'<div style="flex:1;font-weight:900;font-size:clamp(1.15em,4.5vw,1.7em)">الترجي الرياضي <span id="dwln-est" style="display:inline-block;min-width:1.2em;padding:2px 10px;border-radius:10px;background:#c8102e;color:#fff;font-size:1.35em">–</span></div>'

@@ -464,7 +464,7 @@ function fix(){
  document.querySelectorAll('#dw459 > div:first-child').forEach(function(e){e.textContent='★★★★★ دم وذهب ★★★★★';});
  document.querySelectorAll('body *').forEach(function(e){
   var t=(e.textContent||'').trim();
-  if(e.children.length<3&&t.length<90&&(/باقي 0 يوم و0 ساعة/.test(t)||(/زائر/.test(t)&&/(على الموقع|زوار|زائر)/.test(t)))&&!/dw-live-now/.test(e.id||''))e.style.display='none';
+  if(e.children.length<3&&t.length<90&&(/باقي 0 يوم و0 ساعة/.test(t)||(/زوار|زائر/.test(t)))&&!/dw-live-now/.test(e.id||''))e.style.display='none';
  });
  document.querySelectorAll('button,option,label,li').forEach(function(e){
   if((e.textContent||'').indexOf('البلايلي')<0)return;
@@ -478,10 +478,10 @@ function fix(){
  document.querySelectorAll('section,form,div').forEach(function(box){
   var t=box.textContent||'';
   if(t.length<2500&&/تكهن/.test(t)&&box.querySelector('select,input')){
-   box.querySelectorAll('select,input,button').forEach(function(e){e.disabled=true;});
+   box.querySelectorAll('select').forEach(function(e){e.disabled=true;});
   }
  });
 }
-function closePred(){document.querySelectorAll('select,input').forEach(function(e){var n=e;for(var i=0;i<7&&n;i++){if(/تكهن|توقّعك|هداف الترجي/.test(n.textContent||'')){e.disabled=true;break;}n=n.parentElement;}});document.querySelectorAll('button').forEach(function(b){if(/إنقاص أهداف|زيادة أهداف/.test(b.getAttribute('aria-label')||''))b.disabled=true;});document.querySelectorAll('body *').forEach(function(e){if(e.children.length===0){var t=e.textContent||'';if(/تكهن كرة القدم مفتوح/.test(t))e.textContent='🔒 تكهن كرة القدم تسكّر — الماتش بدا';else if(/المباراة لم تنطلق بعد والتكهن مفتوح/.test(t))e.textContent='المباراة بدات والتكهن تسكّر. النقاط تتحسب بعد النتيجة الرسمية.';else if(/صوتك محفوظ على هاتفك: يوسف البلايلي/.test(t))e.textContent='البلايلي خارج القائمة — التصويت على الهدف الجاي: بن قردان أو لا هدف.';}});} function start(){fix();closePred();load();setInterval(function(){fix();closePred();},1000);setInterval(load,30000);}
+function closePred(){document.querySelectorAll('select,input:not([type=search])').forEach(function(e){var n=e;for(var i=0;i<7&&n;i++){if(/تكهن|توقّعك|هداف الترجي/.test(n.textContent||'')){e.disabled=true;break;}n=n.parentElement;}});document.querySelectorAll('button').forEach(function(b){if(/إنقاص أهداف|زيادة أهداف/.test(b.getAttribute('aria-label')||''))b.disabled=true;});document.querySelectorAll('body *').forEach(function(e){if(e.children.length===0){var t=e.textContent||'';if(/تكهن كرة القدم مفتوح/.test(t))e.textContent='🔒 تكهن كرة القدم تسكّر — الماتش بدا';else if(/المباراة لم تنطلق بعد والتكهن مفتوح/.test(t))e.textContent='المباراة بدات والتكهن تسكّر. النقاط تتحسب بعد النتيجة الرسمية.';else if(/صوتك محفوظ على هاتفك: يوسف البلايلي/.test(t))e.textContent='البلايلي خارج القائمة — التصويت على الهدف الجاي: بن قردان أو لا هدف.';}});} function start(){fix();closePred();load();setInterval(function(){fix();closePred();},1000);setInterval(load,30000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

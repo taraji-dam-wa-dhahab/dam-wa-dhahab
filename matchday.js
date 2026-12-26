@@ -33,7 +33,7 @@ function cleanup(){
     if(/(الجرجيسي|جمال|بومهل|حمام الأغزاز)/.test(t)&&/(18|19|22|23)\s*ديسمبر|العدّاد|العد التنازلي|قبل المباراة/.test(t))el.style.display='none';
   });
   var summit=document.getElementById('dw-v470-summit');
-  if(summit&&!anyLive&&/(القمة بدات|26 ديسمبر 2026)/.test(summit.textContent||''))summit.style.display='none';
+  if(summit&&!anyLive&&/(القمة بدات|26 ديسمبر 2026)/.test(summit.textContent||''))summit.style.display='none';   if(!anyLive){var cand=[];document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('القمة بدات')>=0&&t.indexOf('26 ديسمبر 2026')>=0&&t.length<2500&&!el.querySelector('video'))cand.push(el);});cand.sort(function(a,b){return a.textContent.length-b.textContent.length;});if(cand[0])cand[0].style.display='none';}   document.querySelectorAll('[class*="live" i],[id*="live" i]').forEach(function(el){var t=el.textContent||'';if(t.indexOf('قبل انطلاق')>=0&&t.indexOf('قليبية')>=0){el.querySelectorAll('*').forEach(function(c){if(!c.children.length){c.textContent=c.textContent.replace('قبل انطلاق المباراة','منتهية: قليبية 1-3 الترجي').replace('--:--:--','1-3');}});}});
   document.querySelectorAll('section.live').forEach(function(el){
     var t=el.textContent||'';
     if(/(بجمال|بيترو)/.test(t)&&/18 ديسمبر 2026/.test(t))el.style.display='none';

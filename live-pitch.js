@@ -320,7 +320,7 @@ ready(function(){
 if(document.getElementById('dw459'))return;
 var main=document.querySelector('main');if(!main)return;
 var st=document.createElement('style');
-st.textContent='#dw459{width:100%;box-sizing:border-box;margin:0 0 14px;padding:16px;border:2px solid #f5c542;border-radius:18px;background:linear-gradient(160deg,#5c0008,#a80012 55%,#2a0003);color:#fff7e0;font-family:inherit;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}#dw459 h2{margin:4px 0;color:#ffd94d}#dw459 h3{margin:16px 0 8px;color:#ffd94d}#dw459 .dw-sub{opacity:.95}#dw459 .dw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:10px}#dw459 .dw-num{background:rgba(0,0,0,.35);border:1px solid #f5c542;border-radius:12px;padding:10px 4px}#dw459 .dw-num b{display:block;font-size:1.45em;color:#ffd94d}#dw459 .dw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}#dw459 button,#dw459 a.dw-btn{background:#7a000d;color:#fff7e0;border:1.5px solid #f5c542;border-radius:999px;padding:9px 14px;font-size:1em;cursor:pointer;text-decoration:none}#dw459 button.dw-on{background:#f5c542;color:#5c0008;font-weight:bold}#dw459 .dw-msg{min-height:1.4em;margin-top:8px;color:#ffe9a8}#dw459 .dw-count{font-size:1.25em;color:#ffd94d;font-weight:bold;margin-top:8px}';
+st.textContent='#dw459{width:calc(100% - 16px);max-width:980px;box-sizing:border-box;margin:8px auto 14px;padding:16px;border:2px solid #f5c542;border-radius:18px;background:linear-gradient(160deg,#5c0008,#a80012 55%,#2a0003);color:#fff7e0;font-family:inherit;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}#dw459 h2{margin:4px 0;color:#ffd94d}#dw459 h3{margin:16px 0 8px;color:#ffd94d}#dw459 .dw-sub{opacity:.95}#dw459 .dw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:10px}#dw459 .dw-num{background:rgba(0,0,0,.35);border:1px solid #f5c542;border-radius:12px;padding:10px 4px}#dw459 .dw-num b{display:block;font-size:1.45em;color:#ffd94d}#dw459 .dw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}#dw459 button,#dw459 a.dw-btn{background:#7a000d;color:#fff7e0;border:1.5px solid #f5c542;border-radius:999px;padding:9px 14px;font-size:1em;cursor:pointer;text-decoration:none}#dw459 button.dw-on{background:#f5c542;color:#5c0008;font-weight:bold}#dw459 .dw-msg{min-height:1.4em;margin-top:8px;color:#ffe9a8}#dw459 .dw-count{font-size:1.25em;color:#ffd94d;font-weight:bold;margin-top:8px}';
 document.head.appendChild(st);
 var sec=document.createElement('section');sec.id='dw459';sec.setAttribute('aria-label','صفحة ماتش بن قردان');
 sec.innerHTML='<div>★★★★★ دم وذهب v459 ★★★★★</div>'
@@ -434,14 +434,14 @@ function panel(){
  var main=document.querySelector('main');if(!main)return null;
  var p=document.getElementById('dw-live-now');
  if(!p){p=document.createElement('section');p.id='dw-live-now';p.dir='rtl';p.setAttribute('aria-label','النتيجة الحية');
- p.style.cssText='width:100%;box-sizing:border-box;margin:0 0 14px;padding:18px 14px;border:2px solid #f5c542;border-radius:16px;background:linear-gradient(160deg,#1a0505,#3a070d 60%,#171106);color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+ p.style.cssText='width:calc(100% - 16px);max-width:980px;box-sizing:border-box;margin:8px auto 14px;padding:18px 14px;border:2px solid #f5c542;border-radius:16px;background:linear-gradient(160deg,#1a0505,#3a070d 60%,#171106);color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)';
  p.innerHTML='<div style="color:#ffd94d;font-weight:900;font-size:1.05em">🔴 مباشر · الرابطة المحترفة الأولى · الجولة 12</div>'
  +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">'
  +'<div style="flex:1;font-weight:900;font-size:clamp(1.15em,4.5vw,1.7em)">الترجي الرياضي <span id="dwln-est" style="display:inline-block;min-width:1.2em;padding:2px 10px;border-radius:10px;background:#c8102e;color:#fff;font-size:1.35em">–</span></div>'
  +'<div style="flex:0 0 auto;min-width:104px"><div id="dwln-min" style="color:#ffd94d;font-weight:900;font-size:clamp(1.3em,5vw,2em)">…</div><div id="dwln-half" style="font-weight:800">جارٍ جلب النتيجة الحية</div></div>'
  +'<div style="flex:1;font-weight:900;font-size:clamp(1.15em,4.5vw,1.7em)">اتحاد بن قردان <span id="dwln-bg" style="display:inline-block;min-width:1.2em;padding:2px 10px;border-radius:10px;background:#123a6d;color:#fff;font-size:1.35em">–</span></div></div>'
  +'<div id="dwln-src" style="margin-top:10px;opacity:.92;font-size:.92em">المصدر الحي: <a target="_blank" rel="noopener" style="color:#ffd94d;font-weight:800" href="https://www.365scores.com/football/match/us-ben-guerdane-vs-esperance-tunis-2-100-4656-4750-26-12-2026">365Scores</a> · يتحدّث كل 30 ثانية</div>';}
- if(main.firstChild!==p)main.insertBefore(p,main.firstChild);
+ if(document.body.firstChild!==p)document.body.insertBefore(p,document.body.firstChild);
  return p;
 }
 function halfText(s){s=String(s||'');if(/1st/i.test(s))return 'الشوط الأول';if(/2nd/i.test(s))return 'الشوط الثاني';if(/half time/i.test(s))return 'بين الشوطين';if(/ended|finished|full/i.test(s))return 'نهاية المباراة';if(/not started/i.test(s))return 'قبل انطلاق المباراة';return s||'مباشر';}
@@ -464,7 +464,7 @@ function fix(){
  document.querySelectorAll('#dw459 > div:first-child').forEach(function(e){e.textContent='★★★★★ دم وذهب ★★★★★';});
  document.querySelectorAll('body *').forEach(function(e){
   var t=(e.textContent||'').trim();
-  if(e.children.length<3&&t.length<90&&/زائر/.test(t)&&/(على الموقع|زوار|زائر)/.test(t)&&!/dw-live-now/.test(e.id||''))e.style.display='none';
+  if(e.children.length<3&&t.length<90&&(/باقي 0 يوم و0 ساعة/.test(t)||/زائر/.test(t))&&/(على الموقع|زوار|زائر)/.test(t)&&!/dw-live-now/.test(e.id||''))e.style.display='none';
  });
  document.querySelectorAll('button,option,label,li').forEach(function(e){
   if((e.textContent||'').indexOf('البلايلي')<0)return;
@@ -473,7 +473,7 @@ function fix(){
  });
  document.querySelectorAll('button').forEach(function(b){
   var t=(b.textContent||'').trim();
-  if(/سجل تكهنك|سجّل تكهنك|تكهنك/.test(t)){b.textContent='🔒 التكهنات تسكّرت — الماتش بدا';b.disabled=true;b.style.cssText+=';background:#8a0f22!important;color:#ffffff!important;opacity:1!important;font-weight:900;border:2px solid #f5c542';}
+  if(/سجل تكهنك|سجّل تكهنك|تكهنك|ثبّت التكهن|ثبت التكهن/.test(t)){b.textContent='🔒 التكهنات تسكّرت — الماتش بدا';b.disabled=true;b.style.cssText+=';background:#8a0f22!important;color:#ffffff!important;opacity:1!important;font-weight:900;border:2px solid #f5c542';}
  });
  document.querySelectorAll('section,form,div').forEach(function(box){
   var t=box.textContent||'';

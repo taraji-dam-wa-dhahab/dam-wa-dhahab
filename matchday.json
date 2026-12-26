@@ -1,0 +1,30 @@
+{
+  "version": 513,
+  "timezone": "Africa/Tunis",
+  "updatedAt": "2026-12-26T23:15:00+01:00",
+  "refreshSeconds": 30,
+  "rules": {
+    "statuses": ["upcoming", "live", "finished"],
+    "liveBadgeOnlyWhen": "status=live, inside kickoff+durationMinutes window, and updatedAt fresher than liveFreshMinutes",
+    "liveFreshMinutes": 15,
+    "countdownOnlyWhen": "kickoff is in the future; a zero or negative countdown is never shown",
+    "singleNextCard": true
+  },
+  "summary30": [
+    "كرة القدم: الترجي 0-0 اتحاد بنقردان — نهاية المباراة.",
+    "كرة الطائرة رجال: الترجي 3-0 سعيدية سيدي بوسعيد — فوز.",
+    "كرة الطائرة سيدات: النادي النسائي بقرطاج 3-1 الترجي — نهاية المباراة.",
+    "غدا الأحد 27 ديسمبر: شبان وكرة يد — المواعيد في بطاقة الموعد القادم.",
+    "الموعد الكبير القادم: السبت 2 جانفي 2027 الترجي × النادي البنزرتي، التوقيت يؤكد رسميا."
+  ],
+  "matches": [
+    {"id":"foot-2026-12-26-ben-guerdane","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى — الجولة 17","home":"الترجي الرياضي","away":"اتحاد بنقردان","kickoff":"2026-12-26T14:00:00+01:00","durationMinutes":130,"status":"finished","score":"0-0","note":"نهاية المباراة"},
+    {"id":"volley-men-2026-12-26","sport":"volleyball-men","label":"كرة الطائرة رجال","competition":"البطولة","home":"الترجي الرياضي","away":"سعيدية سيدي بوسعيد","kickoff":"2026-12-26T15:00:00+01:00","durationMinutes":180,"status":"finished","score":"3-0","note":"فوز الترجي"},
+    {"id":"volley-women-2026-12-26","sport":"volleyball-women","label":"كرة الطائرة سيدات","competition":"البطولة","home":"النادي النسائي بقرطاج","away":"الترجي الرياضي","kickoff":"2026-12-26T17:00:00+01:00","durationMinutes":180,"status":"finished","score":"3-1","note":"نهاية المباراة"},
+    {"id":"youth-2026-12-27","sport":"football-youth","label":"شبان كرة القدم","competition":"بطولة الشبان","home":"الترجي الرياضي","away":"مواعيد الشبان","kickoff":"2026-12-27T09:00:00+01:00","durationMinutes":600,"status":"upcoming","score":null,"note":"الأحد 27 ديسمبر من 09:00"},
+    {"id":"hand-2026-12-27","sport":"handball","label":"كرة اليد","competition":"البطولة","home":"الترجي الرياضي","away":"مواعيد كرة اليد","kickoff":"2026-12-27T12:00:00+01:00","durationMinutes":480,"status":"upcoming","score":null,"note":"الأحد 27 ديسمبر"},
+    {"id":"foot-2027-01-02-bizertin","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى","home":"الترجي الرياضي","away":"النادي البنزرتي","kickoff":null,"date":"2027-01-02","dateLabel":"السبت 2 جانفي 2027","durationMinutes":130,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا","featuredNext":true},
+    {"id":"volley-women-2027-01-03","sport":"volleyball-women","label":"كرة الطائرة سيدات","competition":"البطولة","home":"الترجي الرياضي","away":"المنافس القادم","kickoff":null,"date":"2027-01-03","dateLabel":"الأحد 3 جانفي 2027","durationMinutes":180,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا"},
+    {"id":"volley-men-2027-01-06","sport":"volleyball-men","label":"كرة الطائرة رجال","competition":"البطولة","home":"الترجي الرياضي","away":"المنافس القادم","kickoff":null,"date":"2027-01-06","dateLabel":"الأربعاء 6 جانفي 2027","durationMinutes":180,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا"}
+  ]
+}

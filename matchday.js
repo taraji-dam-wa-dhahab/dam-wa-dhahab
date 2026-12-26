@@ -15,12 +15,12 @@ function derive(m,now,d){
   if(m.status==='upcoming'&&isNaN(start))return'upcoming';
   var fresh=d&&d.updatedAt&&(now-Date.parse(d.updatedAt))<=((d.rules&&d.rules.liveFreshMinutes)||15)*60000;
   if(m.status==='live'&&fresh&&!isNaN(start)&&now>=start&&now<=end)return'live';
-  return'awaiting'; /* in window without a fresh live confirmation: no live badge, no zero countdown */
+  return'awaiting';
 }
 function countdown(m,now){
   if(!m.kickoff)return'';
   var diff=Date.parse(m.kickoff)-now;
-  if(!(diff>0))return''; /* never render 00:00:00 */
+  if(!(diff>0))return'';
   var s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);
   return 'بعد '+(d?d+' يوم و':'')+h+' ساعة و'+mi+' دقيقة';
 }
@@ -28,23 +28,28 @@ function cleanup(){
   if(!data)return;
   var now=Date.now();
   var anyLive=data.matches.some(function(m){return derive(m,now,data)==='live';});
-  /* Stale top cards only (Zarzis/Jammel with old dates): hide, never touch other sections. */
-  document.querySelectorAll('#fridayStrip,#matchDayCard,#tomorrowCard,#heroCountdown,.top-match-countdown').forEach(function(el){
+  document.querySelectorAll('#fridayStrip,#matchDayCard,#tomorrowCard,#heroCountdown,.top-match-countdown,#dwMatchDayZarzis20261221,#dwTuesday355,#dwSatVolley').forEach(function(el){
     var t=el.textContent||'';
-    if(/(الجرجيسي|جمال)/.test(t)&&/(18|22)\s*ديسمبر|العدّاد|العد التنازلي/.test(t))el.style.display='none';
+    if(/(الجرجيسي|جمال|بومهل|حمام الأغزاز)/.test(t)&&/(18|19|22|23)\s*ديسمبر|العدّاد|العد التنازلي|قبل المباراة/.test(t))el.style.display='none';
   });
-  /* Zero countdowns anywhere in countdown widgets. */
+  var summit=document.getElementById('dw-v470-summit');
+  if(summit&&!anyLive&&/(القمة بدات|26 ديسمبر 2026)/.test(summit.textContent||''))summit.style.display='none';
+  document.querySelectorAll('section.live').forEach(function(el){
+    var t=el.textContent||'';
+    if(/(بجمال|بيترو)/.test(t)&&/18 ديسمبر 2026/.test(t))el.style.display='none';
+  });
+  var cd=document.getElementById('countdown');
+  if(cd&&/بيترو/.test(cd.textContent||'')){cd.style.display='none';if(cd.nextElementSibling&&/بيترو|18 ديسمبر/.test(cd.nextElementSibling.textContent||''))cd.nextElementSibling.style.display='none';}
   document.querySelectorAll('[id*="countdown" i],[class*="countdown" i],#heroCountdown,.top-match-countdown').forEach(function(el){
     var digits=(el.textContent||'').replace(/[^0-9]/g,'');
     if(digits&&/^0+$/.test(digits))el.style.display='none';
   });
-  /* Fake live badges: no live match in matchday.json => finished wording, no red dot. */
   if(!anyLive){
     document.querySelectorAll('[class*="live" i],[id*="live" i]').forEach(function(el){
       if(el.closest('#dw-matchday-card')||el.querySelector('video'))return;
       var t=el.textContent||'';
       if(t.indexOf('مباشر')<0)return;
-      if(!/(نهاية|انتهت|قرطاج|بنقردان|سيدي بوسعيد|0-0|3-0|3-1|الشوط)/.test(t))return;
+      if(!/(نهاية|انتهت|قرطاج|قليبية|بنقردان|بن قردان|0-0|3-0|1-3|الشوط)/.test(t))return;
       el.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/🔴\s*/g,'').replace(/مباشر الآن|مباشر/g,'منتهية');});
       el.querySelectorAll('*').forEach(function(c){if(!c.children.length&&/مباشر/.test(c.textContent))c.textContent=c.textContent.replace(/🔴\s*/g,'').replace(/مباشر الآن|مباشر/g,'منتهية');});
     });

@@ -444,7 +444,7 @@ function panel(){
  if(document.body.firstChild!==p)document.body.insertBefore(p,document.body.firstChild);
  return p;
 }
-function halfText(s){s=String(s||'');if(/1st/i.test(s))return 'الشوط الأول';if(/2nd/i.test(s))return 'الشوط الثاني';if(/half time/i.test(s))return 'بين الشوطين';if(/ended|finished|full/i.test(s))return 'نهاية المباراة';if(/not started/i.test(s))return 'قبل انطلاق المباراة';return s||'مباشر';}
+function halfText(s){s=String(s||'');if(/1st/i.test(s))return 'الشوط الأول';if(/2nd/i.test(s))return 'الشوط الثاني';if(/half ?time/i.test(s))return 'بين الشوطين';if(/ended|finished|full/i.test(s))return 'نهاية المباراة';if(/not started/i.test(s))return 'قبل انطلاق المباراة';return s||'مباشر';}
 function load(){
  if(!panel())return;
  fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){

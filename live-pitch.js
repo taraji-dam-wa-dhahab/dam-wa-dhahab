@@ -485,3 +485,82 @@ function fix(){
 function closePred(){document.querySelectorAll('select,input:not([type=search])').forEach(function(e){var n=e;for(var i=0;i<7&&n;i++){if(/تكهن|توقّعك|هداف الترجي/.test(n.textContent||'')){e.disabled=true;break;}n=n.parentElement;}});document.querySelectorAll('button').forEach(function(b){if(/إنقاص أهداف|زيادة أهداف/.test(b.getAttribute('aria-label')||''))b.disabled=true;});document.querySelectorAll('body *').forEach(function(e){if(e.children.length===0){var t=e.textContent||'';if(/تكهن كرة القدم مفتوح/.test(t))e.textContent='🔒 تكهن كرة القدم تسكّر — الماتش بدا';else if(/المباراة لم تنطلق بعد والتكهن مفتوح/.test(t))e.textContent='المباراة بدات والتكهن تسكّر. النقاط تتحسب بعد النتيجة الرسمية.';else if(/صوتك محفوظ على هاتفك: يوسف البلايلي/.test(t))e.textContent='البلايلي خارج القائمة — التصويت على الهدف الجاي: بن قردان أو لا هدف.';}});document.querySelectorAll('body *').forEach(function(e){var t=(e.textContent||'').trim();if(e.children.length<5&&t.length<300&&/00:00:00/.test(t)&&/القادم|العدّ التنازلي/.test(t))e.style.display='none';if(e.children.length===0&&/يوسف البلايلي/.test(t)&&/الهداف المختار|هداف الترجي في توقّعي/.test(t))e.textContent=t.replace('يوسف البلايلي','خارج القائمة');});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nd;while(nd=w.nextNode()){if(nd.nodeValue.indexOf('يوسف البلايلي')>=0&&/هداف/.test(nd.parentElement.textContent||''))nd.nodeValue=nd.nodeValue.replace('يوسف البلايلي','خارج القائمة');}document.querySelectorAll('[role=timer]').forEach(function(e){if(/00:00:00/.test(e.textContent||''))e.style.display='none';});} function start(){fix();closePred();load();setInterval(function(){fix();closePred();},1000);setInterval(load,30000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+
+/* كبريات الكرة الطائرة: الأولمبي القليبي - الترجي، السبت 26 ديسمبر 2026، 18:00، قاعة عيسى بن نصر. نتيجة ووقت فقط. */
+(function(){
+'use strict';
+if(window.__dwVolleyWomen)return;window.__dwVolleyWomen=true;
+var KICK=new Date('2026-12-26T18:00:00+01:00').getTime();
+var API='https://api.sofascore.com/api/v1/team/315511/events/next/0';
+var API_LAST='https://api.sofascore.com/api/v1/team/315511/events/last/0';
+function el(id){return document.getElementById(id);}
+function panel(){
+  if(!document.body)return null;
+  var p=el('dw-volley-women');
+  if(!p){
+    p=document.createElement('section');p.id='dw-volley-women';p.dir='rtl';p.setAttribute('role','region');p.setAttribute('aria-label','نتيجة كبريات الكرة الطائرة');
+    p.style.cssText='display:block!important;position:relative;z-index:2147483001;width:calc(100% - 16px);box-sizing:border-box;margin:8px auto;padding:18px 16px;border:3px solid #ffd94d;border-radius:20px;background:linear-gradient(135deg,#4a0000,#8a0f22 55%,#1c1c1c);color:#fff;text-align:center;font-family:inherit;box-shadow:0 8px 28px rgba(0,0,0,.45)';
+    p.innerHTML='<div style="color:#ffd94d;font-weight:900;font-size:clamp(1.15em,4vw,1.6em)">🏐 كبريات الكرة الطائرة · <span id="dwvw-state">قبل انطلاق المباراة</span></div>'
+    +'<div style="margin-top:6px;font-size:clamp(.95em,3vw,1.1em);opacity:.95">السبت 26 ديسمبر 2026 · 18:00 · قاعة عيسى بن نصر بقليبية</div>'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px">'
+    +'<div style="flex:1;font-weight:900;font-size:clamp(1.25em,5vw,2em);line-height:1.35">الترجي الرياضي <span id="dwvw-est-sets" style="display:inline-block;min-width:1.15em;padding:.05em .18em;border-radius:.35em;background:#ffd94d;color:#4a0000;font-size:1.35em;vertical-align:middle">0</span><div style="font-size:.52em;font-weight:700;opacity:.95">نقاط الشوط الحالي: <span id="dwvw-est-points">0</span></div></div>'
+    +'<div style="flex:0 0 auto;min-width:118px"><div id="dwvw-clock" style="color:#ffd94d;font-weight:900;font-size:clamp(1.05em,4vw,1.55em)">⏱️ --:--:--</div><div style="font-size:.9em;opacity:.92">الأشواط</div></div>'
+    +'<div style="flex:1;font-weight:900;font-size:clamp(1.25em,5vw,2em);line-height:1.35">الأولمبي القليبي <span id="dwvw-cok-sets" style="display:inline-block;min-width:1.15em;padding:.05em .18em;border-radius:.35em;background:#fff;color:#4a0000;font-size:1.35em;vertical-align:middle">0</span><div style="font-size:.52em;font-weight:700;opacity:.95">نقاط الشوط الحالي: <span id="dwvw-cok-points">0</span></div></div>'
+    +'</div>'
+    +'<div id="dwvw-sets" style="margin-top:14px;font-weight:800;font-size:clamp(1em,3.6vw,1.3em)">نتائج الأشواط: الشوط 1: – · الشوط 2: – · الشوط 3: – · الشوط 4: – · الشوط 5: –</div>'
+    +'<div style="margin-top:8px;font-size:.92em;opacity:.9">نتيجة ووقت فقط، بلا بث.</div>';
+  }
+  var football=el('dw-live-now');
+  if(football&&football.parentNode){if(p.nextSibling!==football)football.parentNode.insertBefore(p,football);}
+  else if(document.body.firstChild!==p)document.body.insertBefore(p,document.body.firstChild);
+  return p;
+}
+function pad(n){return (n<10?'0':'')+n;}
+function tick(){
+  if(!panel())return;
+  var clock=el('dwvw-clock'),state=el('dwvw-state');if(!clock||!state)return;
+  if(state.getAttribute('data-live')==='1')return;
+  var diff=KICK-Date.now();
+  if(diff>0){var s=Math.floor(diff/1000);clock.textContent='⏱️ باقي '+pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);state.textContent='قبل انطلاق المباراة';}
+  else{clock.textContent='⏱️ 18:00';state.textContent='انطلاق المباراة على 18:00 — في انتظار تحديث النتيجة';}
+}
+function scoreValue(score,key){var v=score?score[key]:null;return (v===null||v===undefined)?null:v;}
+function applyEvent(ev){
+  if(!ev||!panel())return;
+  var home=ev.homeScore||{},away=ev.awayScore||{};
+  var estSets=scoreValue(away,'current'),cokSets=scoreValue(home,'current');
+  if(estSets!==null)el('dwvw-est-sets').textContent=estSets;
+  if(cokSets!==null)el('dwvw-cok-sets').textContent=cokSets;
+  var parts=[],currentEst=0,currentCok=0;
+  for(var i=1;i<=5;i++){
+    var hp=scoreValue(home,'period'+i),ap=scoreValue(away,'period'+i);
+    if(hp===null&&ap===null){parts.push('الشوط '+i+': –');}
+    else{parts.push('الشوط '+i+': '+(ap===null?0:ap)+'–'+(hp===null?0:hp));currentEst=(ap===null?0:ap);currentCok=(hp===null?0:hp);}
+  }
+  el('dwvw-sets').textContent='نتائج الأشواط: '+parts.join(' · ');
+  el('dwvw-est-points').textContent=currentEst;
+  el('dwvw-cok-points').textContent=currentCok;
+  var type=ev.status&&ev.status.type;
+  var state=el('dwvw-state'),clock=el('dwvw-clock');
+  if(type==='inprogress'){state.setAttribute('data-live','1');state.textContent='مباشر الآن';clock.textContent='🔴 مباشر · 18:00';}
+  else if(type==='finished'){state.setAttribute('data-live','1');state.textContent='انتهت المباراة';clock.textContent='⏱️ انتهت';}
+  else{state.removeAttribute('data-live');tick();}
+}
+function findEvent(events){
+  return (events||[]).filter(function(ev){
+    var names=((ev.homeTeam&&ev.homeTeam.name)||'')+' '+((ev.awayTeam&&ev.awayTeam.name)||'');
+    return /Kelibia/i.test(names)&&/Esperance/i.test(names)&&Math.abs(((ev.startTimestamp||0)*1000)-KICK)<86400000;
+  })[0];
+}
+function load(){
+  if(!panel())return;
+  fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+    var ev=findEvent(d.events);
+    if(ev){applyEvent(ev);return;}
+    return fetch(API_LAST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d2){applyEvent(findEvent(d2.events));});
+  }).catch(function(){tick();});
+}
+function start(){panel();tick();load();setInterval(tick,1000);setInterval(load,30000);setInterval(panel,700);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

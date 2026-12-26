@@ -564,3 +564,26 @@ function load(){
 function start(){panel();tick();load();setInterval(tick,1000);setInterval(load,30000);setInterval(panel,700);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+
+/* البث الحي الرسمي لمباراة كبريات قليبية والترجي، السبت 26 ديسمبر 2026، 18:00. */
+(function(){
+'use strict';
+function addLive(){
+  var p=document.getElementById('dw-volley-women');
+  if(!p||document.getElementById('dwvw-live'))return;
+  var foot=p.lastElementChild;
+  if(foot&&/بلا بث/.test(foot.textContent))foot.textContent='🔴 البث الحي · 18:00';
+  var wrap=document.createElement('div');wrap.id='dwvw-live';
+  wrap.style.cssText='margin-top:14px;position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000';
+  var frame=document.createElement('iframe');
+  frame.src='https://www.youtube.com/embed/q3OOksfSEpM?autoplay=1&mute=0&playsinline=1&rel=0';
+  frame.title='البث الحي · 18:00';
+  frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  frame.setAttribute('allowfullscreen','');
+  frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+  wrap.appendChild(frame);p.appendChild(wrap);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLive);else addLive();
+setInterval(addLive,700);
+})();

@@ -605,3 +605,26 @@ function add(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
 setInterval(add,500);
 })();
+
+/* v501: direct officiel cliquable avec son et score lu sur le direct a 19:08. */
+(function(){
+'use strict';
+function set(id,v){var e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;}
+function fix(){
+var f=document.querySelector('#dwvw-live iframe');
+if(f&&f.getAttribute('data-dw501')!=='1'){
+f.setAttribute('data-dw501','1');
+f.referrerPolicy='strict-origin-when-cross-origin';
+f.title='البث الحي';
+f.src='https://www.youtube.com/embed/q3OOksfSEpM?playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+}
+var st=document.getElementById('dwvw-state');
+if(st){st.setAttribute('data-live','1');if(st.textContent!=='🔴 مباشر الآن')st.textContent='🔴 مباشر الآن';}
+set('dwvw-clock','⏱️ الشوط الأول جارٍ — آخر تحديث 19:08');
+set('dwvw-est-sets','0');set('dwvw-est-points','13');
+set('dwvw-cok-sets','0');set('dwvw-cok-points','16');
+set('dwvw-sets','نتائج الأشواط: الشوط 1: 13–16 · الشوط 2: – · الشوط 3: – · الشوط 4: – · الشوط 5: –');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+setInterval(fix,500);
+})();

@@ -424,3 +424,64 @@ if(host.id==='dw460'&&ref&&ref.nextSibling){host.insertBefore(d,ref.nextSibling.
 setTimeout(add,900);setTimeout(add,2000);
 })();
 /* dw464: evaluation corrigee, texte tahakakna supprime, largeur inchangee. */
+
+/* Direct Ben Guerdane - Esperance, 26/12/2026 : source 365Scores, miroir unique app + site. */
+(function(){
+'use strict';
+if(window.__dwLiveNow)return;window.__dwLiveNow=true;
+var API='https://webws.365scores.com/web/games/?appTypeId=5&langId=1&timezoneName=Africa%2FTunis&startDate=26%2F12%2F2026&endDate=26%2F12%2F2026&sports=1&countries=135';
+function panel(){
+ var main=document.querySelector('main');if(!main)return null;
+ var p=document.getElementById('dw-live-now');
+ if(!p){p=document.createElement('section');p.id='dw-live-now';p.dir='rtl';p.setAttribute('aria-label','النتيجة الحية');
+ p.style.cssText='width:100%;box-sizing:border-box;margin:0 0 14px;padding:18px 14px;border:2px solid #f5c542;border-radius:16px;background:linear-gradient(160deg,#1a0505,#3a070d 60%,#171106);color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+ p.innerHTML='<div style="color:#ffd94d;font-weight:900;font-size:1.05em">🔴 مباشر · الرابطة المحترفة الأولى · الجولة 12</div>'
+ +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">'
+ +'<div style="flex:1;font-weight:900;font-size:clamp(1.15em,4.5vw,1.7em)">الترجي الرياضي <span id="dwln-est" style="display:inline-block;min-width:1.2em;padding:2px 10px;border-radius:10px;background:#c8102e;color:#fff;font-size:1.35em">–</span></div>'
+ +'<div style="flex:0 0 auto;min-width:104px"><div id="dwln-min" style="color:#ffd94d;font-weight:900;font-size:clamp(1.3em,5vw,2em)">…</div><div id="dwln-half" style="font-weight:800">جارٍ جلب النتيجة الحية</div></div>'
+ +'<div style="flex:1;font-weight:900;font-size:clamp(1.15em,4.5vw,1.7em)">اتحاد بن قردان <span id="dwln-bg" style="display:inline-block;min-width:1.2em;padding:2px 10px;border-radius:10px;background:#123a6d;color:#fff;font-size:1.35em">–</span></div></div>'
+ +'<div id="dwln-src" style="margin-top:10px;opacity:.92;font-size:.92em">المصدر الحي: <a target="_blank" rel="noopener" style="color:#ffd94d;font-weight:800" href="https://www.365scores.com/football/match/us-ben-guerdane-vs-esperance-tunis-2-100-4656-4750-26-12-2026">365Scores</a> · يتحدّث كل 30 ثانية</div>';}
+ if(main.firstChild!==p)main.insertBefore(p,main.firstChild);
+ return p;
+}
+function halfText(s){s=String(s||'');if(/1st/i.test(s))return 'الشوط الأول';if(/2nd/i.test(s))return 'الشوط الثاني';if(/half time/i.test(s))return 'بين الشوطين';if(/ended|finished|full/i.test(s))return 'نهاية المباراة';if(/not started/i.test(s))return 'قبل انطلاق المباراة';return s||'مباشر';}
+function load(){
+ if(!panel())return;
+ fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+  var g=(d.games||[]).filter(function(x){return x.id===4800273||(/Ben Guerdane/i.test(x.homeCompetitor&&x.homeCompetitor.name||'')&&/Esperance/i.test(x.awayCompetitor&&x.awayCompetitor.name||''));})[0];
+  if(!g)throw new Error('match introuvable');
+  document.getElementById('dwln-est').textContent=g.awayCompetitor.score;
+  document.getElementById('dwln-bg').textContent=g.homeCompetitor.score;
+  var st=g.statusText||g.shortStatusText||'';
+  document.getElementById('dwln-half').textContent=halfText(st);
+  document.getElementById('dwln-min').textContent=(/ended|finished|full|half time/i.test(st)?'⏱️':'⏱️ '+(g.gameTimeDisplay||g.gameTime||'')+String.fromCharCode(39));
+ }).catch(function(){var h=document.getElementById('dwln-half');if(h&&h.textContent.indexOf('جارٍ')===0)h.textContent='النتيجة الحية غير متاحة مؤقتًا — إعادة المحاولة…';});
+}
+function fix(){
+ panel();
+ if(/v[0-9]{3}/.test(document.title))document.title='دم وذهب';
+ var c=document.getElementById('dw459-count');if(c)c.style.display='none';
+ document.querySelectorAll('#dw459 > div:first-child').forEach(function(e){e.textContent='★★★★★ دم وذهب ★★★★★';});
+ document.querySelectorAll('body *').forEach(function(e){
+  var t=(e.textContent||'').trim();
+  if(e.children.length<3&&t.length<90&&/زائر/.test(t)&&/(على الموقع|زوار|زائر)/.test(t)&&!/dw-live-now/.test(e.id||''))e.style.display='none';
+ });
+ document.querySelectorAll('button,option,label,li').forEach(function(e){
+  if((e.textContent||'').indexOf('البلايلي')<0)return;
+  var box=e.closest('section,form,div');var ctx=box?(box.textContent||''):'';
+  if(/هداف|تصويت الهدف|الهدف الجاي/.test(ctx)&&ctx.indexOf('تقييم اللاعبين')<0)e.remove();
+ });
+ document.querySelectorAll('button').forEach(function(b){
+  var t=(b.textContent||'').trim();
+  if(/سجل تكهنك|سجّل تكهنك|تكهنك/.test(t)){b.textContent='🔒 التكهنات تسكّرت — الماتش بدا';b.disabled=true;b.style.cssText+=';background:#8a0f22!important;color:#ffffff!important;opacity:1!important;font-weight:900;border:2px solid #f5c542';}
+ });
+ document.querySelectorAll('section,form,div').forEach(function(box){
+  var t=box.textContent||'';
+  if(t.length<2500&&/تكهن/.test(t)&&box.querySelector('select,input')){
+   box.querySelectorAll('select,input,button').forEach(function(e){e.disabled=true;});
+  }
+ });
+}
+function start(){fix();load();setInterval(fix,1000);setInterval(load,30000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

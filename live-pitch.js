@@ -628,3 +628,6 @@ set('dwvw-sets','نتائج الأشواط: الشوط 1: 13–16 · الشوط 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 setInterval(fix,500);
 })();
+
+/* v502: score lu sur le direct a 19:33, deuxieme set. */
+(function(){'use strict';function set(id,v){var e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;}function fix(){set('dwvw-clock','⏱️ الشوط الثاني جارٍ — آخر تحديث 19:33');set('dwvw-est-sets','0');set('dwvw-est-points','9');set('dwvw-cok-sets','1');set('dwvw-cok-points','12');set('dwvw-sets','نتائج الأشواط: الشوط 1: لقليبية · الشوط 2: 9–12 · الشوط 3: – · الشوط 4: – · الشوط 5: –');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,250);})();

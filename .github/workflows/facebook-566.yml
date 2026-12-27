@@ -1,0 +1,27 @@
+name: facebook-566
+on:
+  push:
+    paths: ['.github/workflows/facebook-566.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix official Facebook link everywhere
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for name in ['index.html','site.html','neocities-index.html']:
+              p=pathlib.Path(name)
+              if p.exists():
+                  s=p.read_text(encoding='utf-8',errors='ignore')
+                  s=s.replace('facebook.com/ESTunis','facebook.com/EsperanceSportivedeTunis')
+                  p.write_text(s,encoding='utf-8')
+          PY
+          git config user.name 'dam-wa-dhahab-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add index.html site.html neocities-index.html
+          git diff --cached --quiet || git commit -m 'fix official facebook link 566'
+          git push

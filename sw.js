@@ -1,47 +1,7 @@
-const CACHE = 'dam-wa-dhahab-v555-566';
-const CORE = ['./','./index.html','./site.html','./manifest.webmanifest','./dw-clean-542.js','./dw-final-553.js','./dw-club1919.js','./dw-numbers-539.js','./matchday.js','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
-self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await Promise.allSettled(CORE.map((url) => cache.add(url)));
-    await self.skipWaiting();
-  })());
-});
-self.addEventListener('activate', (event) => {
-  // Keep every previous cache: offline copies must survive activation.
-  event.waitUntil(self.clients.claim());
-});
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(event.request);
-      if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
-      }
-      return response;
-    } catch (error) {
-      const cached = await caches.match(event.request, { ignoreSearch: true });
-      if (cached) return cached;
-      if (event.request.mode === 'navigate') {
-        const shell = await caches.match('./index.html', { ignoreSearch: true });
-        if (shell) return shell;
-      }
-      throw error;
-    }
-  })());
-});
-self.addEventListener('push', (event) => {
-  let data = {};
-  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
-  event.waitUntil(self.registration.showNotification(data.title || 'دم وذهب', { body: data.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png', data: { url: data.url || './' } }));
-});
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || './';
-  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
-    for (const client of list) { if ('focus' in client) return client.focus(); }
-    return clients.openWindow(url);
-  }));
-});
+const CACHE='dam-wa-dhahab-v567';
+const CORE=['./?v=567','./index.html?v=567','./site.html?v=567','./manifest.webmanifest','./dw-clean-542.js?v=567','./dw-final-553.js?v=567','./dw-club1919.js?v=567','./dw-numbers-539.js?v=567','./matchday.js?v=567','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
+self.addEventListener('install',(e)=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))));await self.skipWaiting();})());});
+self.addEventListener('activate',(e)=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();const cs=await self.clients.matchAll({type:'window'});cs.forEach(c=>c.postMessage({type:'DW_UPDATE_567'}));})());});
+self.addEventListener('fetch',(e)=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);if(url.origin!==self.location.origin)return;const fresh=/\.(?:html|js|json|webmanifest)$/.test(url.pathname)||e.request.mode==='navigate';e.respondWith((async()=>{try{const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),4500);const r=await fetch(e.request,{cache:fresh?'no-store':'default',signal:ctrl.signal});clearTimeout(t);if(r&&r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return r;}catch(err){const c=await caches.open(CACHE);const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;if(e.request.mode==='navigate'){const shell=await c.match('./index.html?v=567',{ignoreSearch:true});if(shell)return shell;}throw err;}})());});
+self.addEventListener('push',(e)=>{let d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'دم وذهب',{body:d.body||'',icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',data:{url:d.url||'./'}}));});
+self.addEventListener('notificationclick',(e)=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus'in c)return c.focus();}return clients.openWindow(url);}));});

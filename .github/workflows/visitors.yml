@@ -13,17 +13,31 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import json,urllib.request,pathlib
+          import json,urllib.request,pathlib,datetime
           j=json.load(urllib.request.urlopen('https://neocities.org/api/info?sitename=damwadhahab'))
-          i=j.get('info',{})
-          pathlib.Path('visitors.json').write_text(json.dumps({'views':i.get('views',0),'hits':i.get('hits',0)}))
-          p=pathlib.Path('dw-clean-542.js');s=p.read_text(encoding='utf-8')
-          s=s.replace("fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://neocities.org/api/info?sitename=damwadhahab'))","fetch('./visitors.json',{cache:'no-store'})")
-          s=s.replace('var i=j.info||{};d.textContent','var i=j.info||j;d.textContent')
-          p.write_text(s,encoding='utf-8')
+          i=j.get('info',{});views=i.get('views',0);hits=i.get('hits',0)
+          now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
+          today=now.date().isoformat()
+          p=pathlib.Path('visitors.json')
+          old={}
+          try: old=json.loads(p.read_text())
+          except Exception: pass
+          hist=old.get('history',[])
+          if not hist or hist[-1].get('views')!=views:
+              hist.append({'date':today,'views':views,'hits':hits})
+          hist=[h for h in hist if h.get('date','')>=(now.date()-datetime.timedelta(days=60)).isoformat()]
+          def base(days):
+              target=(now.date()-datetime.timedelta(days=days)).isoformat()
+              before=[h for h in hist if h['date']<target] if days==0 else [h for h in hist if h['date']<=target]
+              if before: return before[-1]['views']
+              same=[h for h in hist if h['date']>=target]
+              return same[0]['views'] if same else views
+          out={'views':views,'hits':hits,'today':max(0,views-base(0)),'week':max(0,views-base(7)),'updated':today,'history':hist}
+          p.write_text(json.dumps(out))
+          print(out)
           PY
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add visitors.json dw-clean-542.js
-          git diff --cached --quiet || git commit -m 'update visitor count'
+          git add visitors.json
+          git diff --cached --quiet || git commit -m 'update detailed visitor stats'
           git push

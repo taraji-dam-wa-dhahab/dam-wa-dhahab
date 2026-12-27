@@ -35,3 +35,14 @@ function badge(){if(document.getElementById('dw-v567'))return;var d=document.cre
 if(document.body)badge();else document.addEventListener('DOMContentLoaded',badge);
 if('serviceWorker'in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;reloaded=true;if(!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.type==='DW_UPDATE_567'&&!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});}
 }catch(e){}})();
+
+/* 568: icons always work, instant nav, stable image */
+(function(){try{
+var st=document.createElement('style');st.id='dw-nav-568';st.textContent='html{scroll-behavior:auto!important}body::before,body::after{animation:none!important}img{animation:none!important;transition:none!important}nav button,nav a{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent;cursor:pointer}nav{pointer-events:auto!important;z-index:100000!important}.dw-active-568{outline:3px solid #f5c542!important;background:#3a2a00!important;border-radius:14px!important}';document.head.appendChild(st);
+var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'روزنامة','تكهن وتصويت':'تكهن','الخزينة':'الخزينة','أرقام الترجي':'أرقام الترجي'};
+function find(needle){var els=document.querySelectorAll('h1,h2,h3,h4,section,article');for(var i=0;i<els.length;i++){var t=(els[i].textContent||'');if(t.indexOf(needle)>-1&&t.length<4000)return els[i];}return null;}
+function go(btn){var label=(btn.textContent||'').trim();var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return false;var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++)btns[i].classList.remove('dw-active-568');btn.classList.add('dw-active-568');var needle=MAP[key];if(!needle){window.scrollTo(0,0);return true;}var el=find(needle);if(el){var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y);}return true;}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('nav button,nav a');if(!b)return;if(go(b)){ev.preventDefault();ev.stopPropagation();}},true);
+function arm(){var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++){btns[i].style.pointerEvents='auto';btns[i].style.touchAction='manipulation';var p=btns[i].parentElement;for(var j=0;j<3&&p;j++){p.style.pointerEvents='auto';p=p.parentElement;}}var bd=document.getElementById('dw-v567');if(bd)bd.textContent='نسخة 568 — الأيقونات تخدم';}
+arm();setTimeout(arm,1000);setTimeout(arm,3000);
+}catch(e){}})();

@@ -1,0 +1,115 @@
+name: club1919-555
+on:
+  push:
+    paths: ['.github/workflows/club1919-555.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  club:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write Club 1919 module on existing section
+        run: |
+          cat > dw-club1919.js <<'JS'
+          (function(){
+            if(window.__dwClub1919)return;window.__dwClub1919=1;
+            var SB='https://hrcdbtqjmlvyknqrggyu.supabase.co/rest/v1/votes';
+            var KEY='sb_publishable_Bk9wKj5G3K3P2Kj2y3y3y3y3y3y3y3y3y';
+            function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+            function uid(){var id=ls('dw1919_device');if(!id){id='d-'+Math.random().toString(36).slice(2)+Date.now().toString(36);ls('dw1919_device',id);}return id;}
+            function memberNo(){var n=ls('dw1919_member_no');if(!n){var h=0,s=uid();for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))>>>0;n='DW-1919-'+String(h%900000+100000);ls('dw1919_member_no',n);}return n;}
+            function headers(extra){var h={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};if(extra)for(var k in extra)h[k]=extra[k];return h;}
+            function get(q){return fetch(SB+'?'+q,{headers:headers()}).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});}
+            function post(row){return fetch(SB,{method:'POST',headers:headers({Prefer:'return=minimal'}),body:JSON.stringify(row)}).catch(function(){});}
+            function mount(){
+              if(document.getElementById('dw-club1919'))return true;
+              var host=null;
+              document.querySelectorAll('section,article,div').forEach(function(e){var t=e.textContent||'';if(!host&&/أول 100 مكشخ/.test(t)&&t.length<2500)host=e;});
+              var sec=document.createElement('section');sec.id='dw-club1919';sec.dir='rtl';
+              sec.style.cssText='background:linear-gradient(135deg,#050505,#171106);border:2px solid #d9a521;border-radius:22px;padding:22px;margin:18px auto;max-width:980px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.45)';
+              var no=memberNo(),link=location.origin+location.pathname+'?ref='+encodeURIComponent(no);
+              sec.innerHTML='<h2 style="color:#f5c542;margin:0 0 8px">🏆 نادي 1919 — بطاقة مكشخ</h2>'
+                +'<p style="color:#e8dcc0">رقم العضوية الثابت: <b dir="ltr" style="color:#f5c542">'+no+'</b></p>'
+                +'<p>عدّاد الأعضاء نحو 1919: <b id="dw1919-count">…</b> / 1919</p>'
+                +'<div style="background:#2a2110;border-radius:99px;height:14px;overflow:hidden"><div id="dw1919-bar" style="background:linear-gradient(90deg,#c8102e,#f5c542);height:100%;width:0%"></div></div>'
+                +'<p>الدعوات المؤكدة: <b id="dw1919-invites">…</b> · النقاط: <b id="dw1919-points">…</b> (50 نقطة لكل دعوة مؤكدة)</p>'
+                +'<p id="dw1919-rank">الرتبة: …</p>'
+                +'<button id="dw1919-share" style="background:#d9a521;color:#111;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer">مشاركة دعوتي</button> '
+                +'<button id="dw1919-copy" style="background:#222;color:#f5c542;border:1px solid #d9a521;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer">نسخ رابط الدعوة</button>'
+                +'<p id="dw1919-msg" style="color:#b7f0c2"></p>';
+              if(host&&host.parentNode){host.parentNode.insertBefore(sec,host);host.remove();}
+              else{var main=document.querySelector('main')||document.body;main.appendChild(sec);}
+              function msg(t){var m=document.getElementById('dw1919-msg');if(m)m.textContent=t;}
+              document.getElementById('dw1919-share').onclick=function(){var data={title:'نادي 1919 — دم وذهب',text:'انضم إلى نادي 1919 في تطبيق دم وذهب',url:link};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){msg('تم نسخ رابط الدعوة');});};
+              document.getElementById('dw1919-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){msg('تم نسخ رابط الدعوة: '+link);});};
+              var ref=new URLSearchParams(location.search).get('ref');
+              var jobs=[];
+              if(!ls('dw1919_registered'))jobs.push(post({category:'club1919_member',option:no,voter_id:uid()}).then(function(){ls('dw1919_registered','1');}));
+              if(ref&&ref!==no&&!ls('dw1919_invited_by'))jobs.push(post({category:'club1919_invite',option:ref,voter_id:uid()}).then(function(){ls('dw1919_invited_by',ref);}));
+              Promise.all(jobs).then(function(){
+                return Promise.all([
+                  get('select=option,created_at&category=eq.club1919_member&order=created_at.asc&limit=1919'),
+                  get('select=id&category=eq.club1919_invite&option=eq.'+encodeURIComponent(no))
+                ]);
+              }).then(function(res){
+                var members=res[0]||[],invites=(res[1]||[]).length;
+                var seen={},uniq=[];members.forEach(function(m){if(!seen[m.option]){seen[m.option]=1;uniq.push(m.option);}});
+                var count=Math.max(uniq.length,1),rank=uniq.indexOf(no)+1;
+                var c=document.getElementById('dw1919-count');if(c)c.textContent=count;
+                var b=document.getElementById('dw1919-bar');if(b)b.style.width=Math.min(100,count/1919*100)+'%';
+                var iv=document.getElementById('dw1919-invites');if(iv)iv.textContent=invites;
+                var pt=document.getElementById('dw1919-points');if(pt)pt.textContent=invites*50;
+                var rk=document.getElementById('dw1919-rank');if(rk)rk.innerHTML=rank>0?('الرتبة: <b>'+rank+'</b>'+(rank<=100?' · 🏅 من أول 100 مكشخ':'')):'الرتبة: تُحسب بعد التسجيل';
+              });
+              return true;
+            }
+            var tries=0,iv=setInterval(function(){if(mount()||++tries>30)clearInterval(iv);},700);
+            if(document.readyState!=='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
+          })();
+          JS
+          node --check dw-club1919.js
+      - name: Test on live Supabase before publishing
+        run: |
+          python3 - <<'PY'
+          import re,pathlib,urllib.request,json,time
+          html=pathlib.Path('index.html').read_text(encoding='utf-8')
+          url=re.search(r'https://[a-z0-9]+\.supabase\.co',html).group(0)
+          key=re.search(r'sb_publishable_[A-Za-z0-9_-]+',html).group(0)
+          js=pathlib.Path('dw-club1919.js').read_text(encoding='utf-8')
+          js=js.replace('https://hrcdbtqjmlvyknqrggyu.supabase.co',url)
+          js=re.sub(r"var KEY='[^']+'",f"var KEY='{key}'",js)
+          pathlib.Path('dw-club1919.js').write_text(js,encoding='utf-8')
+          h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=minimal'}
+          req=urllib.request.Request(url+'/rest/v1/votes?select=id&limit=1',headers=h)
+          print('GET votes',urllib.request.urlopen(req,timeout=20).status)
+          body=json.dumps({'category':'club1919_test','option':'ci-test','voter_id':'ci-'+str(int(time.time()))}).encode()
+          req=urllib.request.Request(url+'/rest/v1/votes',data=body,headers=h,method='POST')
+          try:
+              print('POST club1919_test',urllib.request.urlopen(req,timeout=20).status)
+          except urllib.error.HTTPError as e:
+              print('POST club1919_test',e.code,e.read().decode()[:300]);raise SystemExit(1 if e.code not in (200,201,204,409) else 0)
+          print('SUPABASE LIVE TEST PASS')
+          PY
+      - name: Install once in app and offline core
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('index.html');s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<script[^>]*dw-club1919\.js[^>]*></script>','',s)
+          s=s.replace('</body>','<script src="dw-club1919.js?v=555"></script></body>',1)
+          p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          if 'dw-club1919.js' not in s:s=s.replace("'./dw-final-553.js'","'./dw-final-553.js','./dw-club1919.js'")
+          s=s.replace('dam-wa-dhahab-v554-offline','dam-wa-dhahab-v555-club1919')
+          p.write_text(s,encoding='utf-8');print('installed once')
+          PY
+          node --check dw-club1919.js && node --check sw.js && node tests/sw-offline.test.js
+      - name: Commit Club 1919
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add dw-club1919.js index.html sw.js
+          git diff --cached --quiet || git commit -m 'club 1919 card counter invites points rank share'
+          git push

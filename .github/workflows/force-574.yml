@@ -1,0 +1,27 @@
+name: force-574
+on:
+  push:
+    paths: ['.github/workflows/force-574.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,pathlib
+          for f in ['index.html','site.html','neocities-index.html','sw.js']:
+              p=pathlib.Path(f)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              s=re.sub(r'\?v=\d+[a-z]?','?v=574',s)
+              s=s.replace('dam-wa-dhahab-v567','dam-wa-dhahab-v574')
+              p.write_text(s,encoding='utf-8')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html site.html neocities-index.html sw.js
+          git diff --cached --quiet || git commit -m 'force update stats visible 574'
+          git push

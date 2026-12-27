@@ -1,0 +1,58 @@
+name: cleanup-547
+on:
+  push:
+    paths: ['.github/workflows/cleanup-547.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q beautifulsoup4
+      - name: Remove ticker remnants and fix phone tifo for Bizertin
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          from bs4 import BeautifulSoup
+          TIFO='السبت 2 جانفي 2027 14:00'
+          for name in ['index.html','site.html','neocities-index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore'); orig=s
+              s=s.replace('ارفع هاتفك قبل الجمعة 20:00','ارفع هاتفك قبل '+TIFO+' في مباراة الترجي × النادي البنزرتي')
+              s=s.replace('ارفع هاتفك قبل الثلاثاء 14:00 ضد المنافس','ارفع هاتفك قبل '+TIFO+' ضد النادي البنزرتي')
+              s=re.sub(r'يفتح تيفو الهاتف [^<]{0,140}?نهاية المباراة\.', 'يفتح تيفو الهاتف السبت 2 جانفي 2027 في 13:00، قبل مباراة الترجي × النادي البنزرتي بساعة، ويبقى مفتوحًا حتى نهاية المباراة.', s)
+              soup=BeautifulSoup(s,'html.parser')
+              for el in soup.find_all(attrs={'class':re.compile(r'ticker',re.I)}): el.decompose()
+              for el in soup.find_all(attrs={'id':re.compile(r'ticker',re.I)}): el.decompose()
+              for el in soup.select('[aria-label="شريط أخبار الترجي"]'): el.decompose()
+              s=str(soup)
+              s=re.sub(r"document\.querySelectorAll\('[^']*(?:ticker|شريط أخبار الترجي)[^']*'\)[^;]*;",'',s)
+              s=re.sub(r'document\.querySelectorAll\("[^"]*(?:ticker|شريط أخبار الترجي)[^"]*"\)[^;]*;','',s)
+              s=re.sub(r"document\.getElementById\('ticker'\)[^;]*;",'',s)
+              for _ in range(6):
+                  s2=re.sub(r'[^\{\}]*ticker[^\{\}]*\{[^\{\}]*\}','',s,flags=re.I)
+                  if s2==s: break
+                  s=s2
+              if s!=orig:
+                  p.write_text(s,encoding='utf-8'); print(name,'changed',len(orig),'->',len(s))
+              print(name,'ticker refs left',s.lower().count('ticker'),'aria left',s.count('شريط أخبار الترجي'),'fri20 left',s.count('الجمعة 20:00'),'tifo ok',s.count('ارفع هاتفك قبل '+TIFO))
+          for name in ['matchday.js']:
+              p=pathlib.Path(name)
+              if p.exists():
+                  s=p.read_text(encoding='utf-8',errors='ignore'); orig=s
+                  s=re.sub(r"var tick=document\.getElementById\('ticker'\);if\(tick\)tick\.textContent='[^']*';",'',s)
+                  if s!=orig: p.write_text(s,encoding='utf-8'); print(name,'ticker statement removed')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "dam-wa-dhahab-cleanup"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "cleanup 547: remove ticker remnants, phone tifo for Bizertin Sat 2 Jan 14:00"
+          git push

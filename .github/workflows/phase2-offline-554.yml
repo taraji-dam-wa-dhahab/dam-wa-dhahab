@@ -1,0 +1,101 @@
+name: phase2-offline-554
+on:
+  push:
+    paths: ['.github/workflows/phase2-offline-554.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write candidate sw.js (not published yet)
+        run: |
+          cat > sw.js <<'JS'
+          const CACHE = 'dam-wa-dhahab-v554-offline';
+          const CORE = ['./','./index.html','./site.html','./manifest.webmanifest','./dw-clean-542.js','./dw-final-553.js','./dw-numbers-539.js','./matchday.js','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
+          self.addEventListener('install', (event) => {
+            event.waitUntil((async () => {
+              const cache = await caches.open(CACHE);
+              await Promise.allSettled(CORE.map((url) => cache.add(url)));
+              await self.skipWaiting();
+            })());
+          });
+          self.addEventListener('activate', (event) => {
+            // Keep every previous cache: offline copies must survive activation.
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith((async () => {
+              try {
+                const response = await fetch(event.request);
+                if (response && response.ok) {
+                  const copy = response.clone();
+                  caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                }
+                return response;
+              } catch (error) {
+                const cached = await caches.match(event.request, { ignoreSearch: true });
+                if (cached) return cached;
+                if (event.request.mode === 'navigate') {
+                  const shell = await caches.match('./index.html', { ignoreSearch: true });
+                  if (shell) return shell;
+                }
+                throw error;
+              }
+            })());
+          });
+          self.addEventListener('push', (event) => {
+            let data = {};
+            try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
+            event.waitUntil(self.registration.showNotification(data.title || 'دم وذهب', { body: data.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png', data: { url: data.url || './' } }));
+          });
+          self.addEventListener('notificationclick', (event) => {
+            event.notification.close();
+            const url = (event.notification.data && event.notification.data.url) || './';
+            event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+              for (const client of list) { if ('focus' in client) return client.focus(); }
+              return clients.openWindow(url);
+            }));
+          });
+          JS
+          node --check sw.js
+      - name: Offline test before publishing candidate
+        run: |
+          mkdir -p tests
+          cat > tests/sw-offline.test.js <<'TEST'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const handlers={};let deleted=[];let online=true;
+          class Cache{constructor(){this.map=new Map();}async add(url){const r=await sandbox.fetch(url);if(!r.ok)throw new Error(url);this.map.set(String(url),r);}async put(req,res){this.map.set(String(req.url||req),res);}async match(req){const k=String(req.url||req);return this.map.get(k)||this.map.get('./index.html')&&k.includes('index.html')?this.map.get('./index.html'):undefined;}}
+          const stores=new Map();stores.set('previous-cache',new Cache());stores.get('previous-cache').map.set('./index.html',{ok:true,body:'previous'});
+          const sandbox={console,URL,Promise,setTimeout};
+          sandbox.self=sandbox;sandbox.location={origin:'https://example.test'};
+          sandbox.addEventListener=(n,f)=>handlers[n]=f;sandbox.skipWaiting=async()=>{};
+          sandbox.clients={claim:async()=>{},matchAll:async()=>[],openWindow:async()=>{}};
+          sandbox.registration={showNotification:async()=>{}};
+          sandbox.caches={open:async(n)=>{if(!stores.has(n))stores.set(n,new Cache());return stores.get(n);},keys:async()=>[...stores.keys()],delete:async(n)=>{deleted.push(n);return stores.delete(n);},match:async(req)=>{for(const c of stores.values()){const r=await c.match(req);if(r)return r;}return undefined;}};
+          sandbox.fetch=async(req)=>{if(!online)throw new Error('offline');const url=String(req.url||req);return {ok:true,url,body:'net:'+url,clone(){return this;}};};
+          vm.createContext(sandbox);vm.runInContext(fs.readFileSync('sw.js','utf8'),sandbox);
+          (async()=>{
+            let p;handlers.install({waitUntil:(x)=>p=x});await p;
+            const core=[...stores.values()].flatMap(c=>[...c.map.keys()]);
+            for(const f of ['./index.html','./manifest.webmanifest','./dw-final-553.js','./matchday.json','./icons/icon-192.png'])assert(core.includes(f),'missing core '+f);
+            handlers.activate({waitUntil:(x)=>p=x});await p;
+            assert.deepStrictEqual(deleted,[],'activate must not delete previous caches');
+            assert(stores.has('previous-cache'),'previous cache kept');
+            online=false;let response;
+            handlers.fetch({request:{method:'GET',url:'https://example.test/index.html',mode:'navigate'},respondWith:(x)=>response=x});
+            const res=await response;assert(res,'offline response');
+            console.log('OFFLINE TEST PASS core=',core.length,'previous kept, offline shell served');
+          })().catch(e=>{console.error(e);process.exit(1);});
+          TEST
+          node tests/sw-offline.test.js
+      - name: Publish tested sw.js only
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add sw.js tests/sw-offline.test.js
+          git diff --cached --quiet || git commit -m 'phase2 offline: precache core, keep previous caches, offline test'
+          git push

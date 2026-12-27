@@ -1,0 +1,42 @@
+name: cleanup-542
+on:
+  push:
+    paths: ['.github/workflows/cleanup-542.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive December remnants app and site
+        run: |
+          curl -fsSL "https://damwadhahab.neocities.org/?v=542" -o neocities/index.html || true
+          python3 - <<'PY'
+          import pathlib, re
+          TAG='<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-clean-542.js?v=542"></script>'
+          for name in ['index.html','site.html','neocities-index.html','neocities/index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              s=re.sub(r'<iframe[^>]+(?:youtube|youtu\.be)[^>]*>.*?</iframe>','<a href="https://www.youtube.com/@DamWaDhahab" target="_blank" rel="noopener">▶️ يوتيوب دم وذهب — رابط رسمي</a>',s,flags=re.S|re.I)
+              s=s.replace('محدّثة في 19 ديسمبر 2026','محدّثة في 27 ديسمبر 2026').replace('محدثة في 19 ديسمبر 2026','محدثة في 27 ديسمبر 2026').replace('أخبار محدثة في 21 ديسمبر','أخبار محدثة في 27 ديسمبر 2026')
+              s=re.sub(r'<script src="[^"]*dw-clean-542\.js[^"]*"></script>','',s)
+              s=s.replace('</body>',TAG+'\n</body>',1) if '</body>' in s else s+TAG
+              p.write_text(s,encoding='utf-8')
+              print(name,len(s),'benzarti',s.count('البنزرتي'),'petro-src',s.count('بيترو'))
+          for name in ['sw.js']:
+              p=pathlib.Path(name)
+              if p.exists():
+                  s=p.read_text(encoding='utf-8',errors='ignore')
+                  s=re.sub(r'v5\d\d','v542',s)
+                  p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "dam-wa-dhahab"
+          git config user.email "actions@github.com"
+          git add index.html site.html neocities-index.html neocities/index.html sw.js dw-clean-542.js
+          git diff --cached --quiet || git commit -m "v542 archive December remnants, Benzarti cards, no broken YouTube embeds"
+          git push

@@ -64,3 +64,10 @@ jobs:
           body: |
             ملف APK لتطبيق «دم وذهب» — حمّله وثبّته على أندرويد.
             قد يطلب الهاتف السماح بالتثبيت من مصادر غير معروفة لأن التطبيق خارج المتجر.
+
+      - name: نشر APK آخر نسخة
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: dam-wa-dhahab.apk
+          name: دم وذهب — آخر نسخة

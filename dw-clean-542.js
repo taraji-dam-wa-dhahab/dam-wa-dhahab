@@ -24,25 +24,12 @@ if(!document.getElementById('dw-text-566')){var st=document.createElement('style
 var links=document.querySelectorAll('a[href*="facebook.com/"]');for(var i=0;i<links.length;i++){var h=links[i].href||'';if(h.indexOf('facebook.com/ESTunis')>-1&&h.indexOf('EsperanceSportivedeTunis')<0){links[i].href='https://www.facebook.com/EsperanceSportivedeTunis';links[i].target='_blank';links[i].rel='noopener';}}
 }catch(e){}}
 fix();setTimeout(fix,1500);setTimeout(fix,3500);
-var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'برنامج مباريات الترجي','أرقام الترجي':'أرقام الترجي المحدّثة','الخزينة':'الطريق إلى النجمة الخامسة','تكهن وتصويت':'كرة القدم أخبار الترجي'};
-function go(label){var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return;var needle=MAP[key];if(!needle){window.scrollTo(0,0);return;}var els=document.querySelectorAll('h2,h3,button');for(var i=0;i<els.length;i++){if((els[i].textContent||'').indexOf(needle)>-1){els[i].scrollIntoView({behavior:'auto',block:'start'});return;}}}
-document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('nav button,nav a');if(!b)return;var label=(b.textContent||'').trim();setTimeout(function(){go(label);},350);setTimeout(function(){go(label);},900);},true);
-})();
-
-/* 567: force update delivery to phone + visible version */
-(function(){try{
-function badge(){if(document.getElementById('dw-v567'))return;var d=document.createElement('div');d.id='dw-v567';d.textContent='نسخة 567 — آخر تحديث';d.style.cssText='position:fixed;top:64px;left:8px;z-index:99999;background:#f5c542;color:#111;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px;pointer-events:none';document.body.appendChild(d);}
-if(document.body)badge();else document.addEventListener('DOMContentLoaded',badge);
-if('serviceWorker'in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;reloaded=true;if(!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.type==='DW_UPDATE_567'&&!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});}
-}catch(e){}})();
-
-/* 568: icons always work, instant nav, stable image */
-(function(){try{
-var st=document.createElement('style');st.id='dw-nav-568';st.textContent='html{scroll-behavior:auto!important}body::before,body::after{animation:none!important}img{animation:none!important;transition:none!important}nav button,nav a{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent;cursor:pointer}nav{pointer-events:auto!important;z-index:100000!important}.dw-active-568{outline:3px solid #f5c542!important;background:#3a2a00!important;border-radius:14px!important}';document.head.appendChild(st);
-var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'روزنامة','تكهن وتصويت':'تكهن','الخزينة':'الخزينة','أرقام الترجي':'أرقام الترجي'};
-function find(needle){var els=document.querySelectorAll('h1,h2,h3,h4,section,article');for(var i=0;i<els.length;i++){var t=(els[i].textContent||'');if(t.indexOf(needle)>-1&&t.length<4000)return els[i];}return null;}
-function go(btn){var label=(btn.textContent||'').trim();var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return false;var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++)btns[i].classList.remove('dw-active-568');btn.classList.add('dw-active-568');var needle=MAP[key];if(!needle){window.scrollTo(0,0);return true;}var el=find(needle);if(el){var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y);}return true;}
+var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'روزنامة','تكهن وتصويت':'تكهن داخل','الخزينة':'الخزينة','أرقام الترجي':'أرقام الترجي المحدّثة'};
+var IDS={'الأخبار':['news'],'المباريات':['matches','live'],'الروزنامة':['calendar','schedule'],'تكهن وتصويت':['dwTuesday355','prediction','predict'],'الخزينة':['treasury'],'أرقام الترجي':['numbers','stats']};
+function find(needle){var els=document.querySelectorAll('h1,h2,h3');for(var i=0;i<els.length;i++){var t=(els[i].textContent||'').trim();if(t.length<120&&t.indexOf(needle)>-1)return els[i];}return null;}
+function show(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.display='';if(n.hidden)n.hidden=false;n=n.parentElement;}}
+function go(btn){var label=(btn.textContent||'').trim();var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return false;var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++)btns[i].classList.remove('dw-active-568');btn.classList.add('dw-active-568');if(!MAP[key]){window.scrollTo(0,0);return true;}var el=null;var ids=IDS[key]||[];for(var j=0;j<ids.length&&!el;j++)el=document.getElementById(ids[j]);if(!el)el=find(MAP[key]);if(el){show(el);var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y);}return true;}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('nav button,nav a');if(!b)return;if(go(b)){ev.preventDefault();ev.stopPropagation();}},true);
-function arm(){var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++){btns[i].style.pointerEvents='auto';btns[i].style.touchAction='manipulation';var p=btns[i].parentElement;for(var j=0;j<3&&p;j++){p.style.pointerEvents='auto';p=p.parentElement;}}var bd=document.getElementById('dw-v567');if(bd)bd.textContent='نسخة 568 — الأيقونات تخدم';}
+function arm(){var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++){btns[i].style.pointerEvents='auto';btns[i].style.touchAction='manipulation';var p=btns[i].parentElement;for(var j=0;j<3&&p;j++){p.style.pointerEvents='auto';p=p.parentElement;}}var bd=document.getElementById('dw-v567');if(bd)bd.textContent='نسخة 569 — الأيقونات تخدم';}
 arm();setTimeout(arm,1000);setTimeout(arm,3000);
 }catch(e){}})();

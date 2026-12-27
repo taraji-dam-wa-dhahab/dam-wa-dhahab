@@ -314,7 +314,7 @@
 (function(){function fix(){document.title='دم وذهب v458';var map={'2 - 0':'3 - 0','2 : 0':'3 : 0','🔴 مباشر لحظة بلحظة — الترجي × الجرجيسي · رادس':'🏁 النتيجة النهائية — الترجي 3-0 الترجي الرياضي الجرجيسي · الترجي 24 نقطة'};var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue.trim();if(map[v])n.nodeValue=n.nodeValue.replace(v,map[v]);}}fix();setInterval(fix,1000);})();
 
 /* dw459: page match Ben Guerdane, chiffres, vote, alerte but, questions, calendrier. Largeur inchangee. */
-(function(){
+(function(){return;
 function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f);}
 ready(function(){
 if(document.getElementById('dw459'))return;

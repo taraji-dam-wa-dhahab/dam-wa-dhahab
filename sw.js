@@ -1,4 +1,4 @@
-const CACHE = 'dam-wa-dhahab-v555-club1919';
+const CACHE = 'dam-wa-dhahab-v555-561';
 const CORE = ['./','./index.html','./site.html','./manifest.webmanifest','./dw-clean-542.js','./dw-final-553.js','./dw-club1919.js','./dw-numbers-539.js','./matchday.js','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

@@ -1,0 +1,34 @@
+name: cleanup-549
+on:
+  push:
+    paths: ['.github/workflows/cleanup-549.yml']
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phone tifo for Bizertin in code
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          reps=[
+           ('جرّب تيفوك توّا، والرفعة الكبيرة نهار الجمعة قبل 20:00 بتوقيت تونس.','جرّب تيفوك توّا، والرفعة الكبيرة نهار السبت 2 جانفي 2027 قبل 14:00 ضد النادي البنزرتي بتوقيت تونس.'),
+           ('📱 تيفو الهاتف نهار المنافس في دم وذهب ★★★★☆ نهار الثلاثاء قبل انطلاق الترجي × الترجي الرياضي المنافس في 14:00 برادس','📱 تيفو الهاتف نهار البنزرتي في دم وذهب ★★★★☆ نهار السبت 2 جانفي 2027 قبل انطلاق الترجي × النادي البنزرتي في 14:00 برادس'),
+          ]
+          for name in ['index.html','site.html','neocities-index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore'); o=s
+              for a,b in reps: s=s.replace(a,b)
+              if s!=o: p.write_text(s,encoding='utf-8')
+              print(name,'changed',s!=o,'tifoSat',s.count('الرفعة الكبيرة نهار السبت 2 جانفي 2027'),'shareSat',s.count('تيفو الهاتف نهار البنزرتي'),'fri20',s.count('نهار الجمعة قبل 20:00'))
+          PY
+      - run: |
+          git config user.name "dam-wa-dhahab-cleanup"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "cleanup 549: phone tifo Bizertin Sat 2 Jan 2027 14:00 in code"
+          git push

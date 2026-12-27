@@ -38,7 +38,7 @@ jobs:
           <p><a href="https://www.youtube.com/@EsperanceSportivedeTunis" target="_blank" rel="noopener" style="color:#ffd700;font-weight:900">قناة الترجي الرسمية على يوتيوب</a> · <a href="#audio" style="color:#ffd700;font-weight:900">صوت المدرجات</a></p>
           <p>روابط رسمية فقط، دون تضمينات مكسورة.</p></section></div>'''
           PRESERVE=['الأساسيات','الخزينة','الذاكرة','صوت المدرجات','نشرة الجمعة']
-          BADID={'dwTopLive','dwHandLiveTop','dwMatchDayHome','dw-scoreboard','dw-live-tv','dwHandBroadcast','dw-v470-summit','dwScore456','dwLive455','dwWomenLiveBox','dw-v534-bizertin','dw-v535-archive','dw-v535-state','dw-v536-bizertin','dw-v522-front','dw324Volley','dwTuesday355','dw-top-lock-537','dw-december-archive','dw-static-bizertin-538'}
+          BADID={'dwTopLive','dwHandLiveTop','dwMatchDayHome','dw-scoreboard','dw-live-tv','dwHandBroadcast','dw-v470-summit','dwScore456','dwLive455','dwWomenLiveBox','dw-v534-bizertin','dw-v535-archive','dw-v535-state','dw-v536-bizertin','dw-v522-front','dw324Volley','dwTuesday355','dw-top-lock-537','dw-static-bizertin-538'}
           BADPRE=('dwMatchDayZarzis','dwPetro','dwJamal','dwHandLive','dwZarzis')
           BADARIA={'نتيجة كبريات الكرة الطائرة','النتيجة الحيّة','مباشر دم وذهب','نتيجة الكرة الطائرة أكابر'}
           OLDHEAD=re.compile(r'(عدّاد|عداد|تكهّن|تكهن|توقّع|توقع).{0,40}(الجرجيسي|بيترو)|(الجرجيسي|بيترو).{0,40}(عدّاد|عداد|تكهّن|تكهن)|(يد جمال|جمال.{0,20}كرة اليد|بن قردان.{0,20}قمة|قمة.{0,20}بن قردان)')
@@ -127,15 +127,15 @@ jobs:
               html=open(path,encoding='utf-8').read()
               open(path,'w',encoding='utf-8').write(clean(html,path,mode))
           req=urllib.request.Request('https://damwadhahab.neocities.org/?dw538=1',headers={'User-Agent':'Mozilla/5.0'})
-          neo=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','replace')
-          open('neocities-index.html','w',encoding='utf-8').write(clean(neo,'neocities','main'))
+          import os;os.makedirs('neocities',exist_ok=True);neo=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','replace')
+          open('neocities/index.html','w',encoding='utf-8').write(clean(neo,'neocities','main'))
           print('DONE')
           PY
       - name: Commit transformed files
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
-          git add index.html site.html neocities-index.html
+          mkdir -p neocities; git add index.html site.html neocities/index.html
           git diff --cached --stat
           git commit -m 'v538 static body cleanup: Bizertin top, old counters removed' || echo 'nothing to commit'
           git push

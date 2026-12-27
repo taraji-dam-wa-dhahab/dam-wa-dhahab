@@ -19,7 +19,7 @@
   },
   "webDir": "www",
   "server": {
-    "url": "https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/",
+    "url": "https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?v=575",
     "cleartext": false
   }
 }

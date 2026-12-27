@@ -55,3 +55,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var BAD2=['بيترو','19 ديسمبر','سباحة الترجي: نتائج اليومين','10 ميداليات في اليوم الرابع','برنامج الترجي اليوم وغدًا'];function t(e){return(e.textContent||'').replace(/\s+/g,' ');}function x(){var d=document.getElementById('dw-archive-dec');if(!d)return;d.removeAttribute('open');document.querySelectorAll('details').forEach(function(o){if(o!==d&&/أرشيف ديسمبر|ديسمبر 2026/.test(t(o).slice(0,120)))o.removeAttribute('open');});document.querySelectorAll('article,section,div.reel,div.card').forEach(function(e){if(d.contains(e))return;var h=e.querySelector('h1,h2,h3,h4');var ht=h?t(h):'';if(/البنزرتي|أرقام الترجي المحدثة|مجمّع فروع|ملخّص قبل الصافرة|مركز البث/.test(ht))return;if(BAD2.some(function(b){return ht.indexOf(b)>-1||(e.tagName==='ARTICLE'&&t(e).slice(0,700).indexOf(b)>-1);}))d.appendChild(e);});document.querySelectorAll('button').forEach(function(e){if(!d.contains(e)&&BAD2.some(function(b){return t(e).indexOf(b)>-1;}))e.remove();});}var n=0;var iv=setInterval(function(){try{x();}catch(e){}if(++n>40)clearInterval(iv);},3000);setTimeout(x,800);})();
 
 (function(){functionx(){vard=document.getElementById('dw-archive-dec');document.querySelectorAll('details').forEach(function(o){var s=o.querySelector('summary');if(o===d||(s&&/ديسمبر|أرشيف/.test(s.textContent)))o.removeAttribute('open');});if(d)document.querySelectorAll('div.reel').forEach(function(e){if(!d.contains(e)&&e.textContent.indexOf('بيترو')>-1)d.appendChild(e);});}x();setInterval(x,600);})();
+
+/* dw-final-550: dark system + final residues, keep basics/Bizertin card/numbers */
+(function(){
+  function dark(){if(document.getElementById('dw-dark-550'))return;var st=document.createElement('style');st.id='dw-dark-550';st.textContent=':root{color-scheme:dark;--dw-bg:#0b1220;--dw-surface:#131c2e;--dw-text:#f3f6fb;--dw-muted:#aeb9cc;--dw-gold:#d9a521;--dw-red:#c8102e}html{background:#0b1220!important}body{background:#0b1220!important;color:#f3f6fb!important}';(document.head||document.documentElement).appendChild(st);}
+  var R=[['matchdays.js','matchday.js'],['البنزرتي أتليتيكو','بيترو أتلتيكو'],['بيترو أتليتيكو','بيترو أتلتيكو'],['أتليتيكو','أتلتيكو'],['الترجي الرياضي المنافس','المنافس'],['الجولة 16','الجولة 13'],['الجولة16','الجولة 13']];
+  function keep(t){return /بطاقة البنزرتي|أرقام الترجي|الأساسيات/.test(t);}
+  function clean(){
+    dark();
+    document.querySelectorAll('script[src*="matchdays.js"]').forEach(function(e){e.remove();});
+    var w=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT);var n;
+    while(n=w.nextNode()){var v=n.nodeValue;R.forEach(function(r){v=v.split(r[0]).join(r[1]);});if(v!==n.nodeValue)n.nodeValue=v;}
+    var els=[].slice.call(document.querySelectorAll('article,section,details,li,div,p,button,a,span'));
+    els.sort(function(a,b){return (a.textContent||'').length-(b.textContent||'').length;});
+    els.forEach(function(e){
+      if(!e.isConnected)return;var t=(e.textContent||'').replace(/\s+/g,' ').trim();
+      var bad=(/صوت المدرجات/.test(t)&&/الجمعة/.test(t)&&/19:00/.test(t))||(/ريل اليوم/.test(t)&&/الجمعة/.test(t));
+      if(bad&&t.length<260&&!keep(t)){e.remove();return;}
+      if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3&&!e.querySelector('img,video,iframe')){e.remove();return;}
+      if(e.hasAttribute&&e.hasAttribute('hidden')&&bad&&!keep(t)){e.remove();}
+    });
+  }
+  var busy=false;function run(){if(busy)return;busy=true;try{clean();}catch(e){}busy=false;}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var i=0;var iv=setInterval(function(){run();if(++i>30)clearInterval(iv);},1000);
+  try{new MutationObserver(function(){setTimeout(run,50);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+})();

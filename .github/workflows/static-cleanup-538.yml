@@ -1,0 +1,141 @@
+name: static-cleanup-538
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/static-cleanup-538.yml']
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transform static HTML bodies
+        run: |
+          pip install -q beautifulsoup4
+          python3 - <<'PY'
+          import re, urllib.request
+          from bs4 import BeautifulSoup
+          FRAG='''<div id="dw-static-bizertin-538" dir="rtl" style="font-family:inherit">
+          <figure style="margin:14px auto;max-width:760px;padding:0 12px"><img src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/images/AE0JRHd2YDI9TfD0WqIqMWx2UaQkmf0KV_S6NNTm7R4YHGLFALizN1ff02Jr0T6DkuxF5m3buW4TK7qFnaLVXHBb3s24dYKFqKdOXsE4hwWjODD1DOhetIVls7twtb-SKM2NGnGABXF5xvYBRLSX6ioiS72mntchANhPestI_s0_2_qv6h.jpg" alt="دم وذهب" style="width:100%;height:auto;display:block;border-radius:18px;border:1px solid rgba(212,175,55,.88)"></figure>
+          <section aria-label="مباراة الترجي والنادي البنزرتي" style="background:linear-gradient(135deg,#7a0010,#2a0006);color:#fff;border:2px solid #d4af37;border-radius:18px;padding:16px;margin:12px;text-align:center">
+          <p style="color:#ffd700;font-weight:900;margin:0">ملف مباراة البنزرتي أولًا</p>
+          <h2 style="margin:6px 0">🔴🟡 الترجي × النادي البنزرتي</h2>
+          <p style="margin:4px 0">الجمعة 2 جانفي 2027 — 14:00 — رادس</p>
+          <p style="margin:4px 0">لا توقّع ما لم يُحسم رسميًا — التوقيت والبثّ يُؤكَّدان من المصدر الرسمي.</p>
+          <p><a href="#prediction" style="color:#ffd700;font-weight:900">🎯 توقّع مباراة البنزرتي</a> · <a href="https://www.youtube.com/@EsperanceSportivedeTunis" target="_blank" rel="noopener" style="color:#ffd700;font-weight:900">📺 مركز البثّ الرسمي</a></p></section>
+          <section id="branches" aria-label="مجمع فروع الترجي" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px">
+          <h2>🏆 مجمّع فروع الترجي</h2>
+          <p>⚽ <b>كرة القدم:</b> الترجي × النادي البنزرتي — الجمعة 2 جانفي 2027، 14:00، رادس.</p>
+          <p>🤾 <b>كرة اليد:</b> العودة إلى المنافسة في فيفري 2027، والتحضير متواصل.</p>
+          <p>🏐 <b>الكرة الطائرة سيدات:</b> الترجي 3-0 أكاديمية الطائرة في آخر نتيجة معلنة.</p>
+          <p>🏐 <b>الكرة الطائرة رجال:</b> النتائج والترتيب يُتابَعان من المصادر الرسمية للجامعة.</p></section>
+          <section aria-label="ملخص قبل الصافرة" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px">
+          <h2>📋 ملخّص قبل الصافرة</h2>
+          <p>الترجي يستقبل النادي البنزرتي في رادس يوم الجمعة 2 جانفي 2027 على الساعة 14:00. التركيز على الانضباط، استغلال الكرات الثابتة، وبداية قوية أمام جماهير الأحمر والأصفر، مع تأكيد التشكيلة والبثّ من المصادر الرسمية قبل المباراة.</p></section>
+          <section aria-label="مركز البث والصوت" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px;text-align:center">
+          <h2>📺🎧 مركز البثّ والصوت</h2>
+          <p><a href="https://www.youtube.com/@EsperanceSportivedeTunis" target="_blank" rel="noopener" style="color:#ffd700;font-weight:900">قناة الترجي الرسمية على يوتيوب</a> · <a href="#audio" style="color:#ffd700;font-weight:900">صوت المدرجات</a></p>
+          <p>روابط رسمية فقط، دون تضمينات مكسورة.</p></section></div>'''
+          PRESERVE=['الأساسيات','الخزينة','الذاكرة','صوت المدرجات','نشرة الجمعة']
+          BADID={'dwTopLive','dwHandLiveTop','dwMatchDayHome','dw-scoreboard','dw-live-tv','dwHandBroadcast','dw-v470-summit','dwScore456','dwLive455','dwWomenLiveBox','dw-v534-bizertin','dw-v535-archive','dw-v535-state','dw-v536-bizertin','dw-v522-front','dw324Volley','dwTuesday355','dw-top-lock-537','dw-december-archive','dw-static-bizertin-538'}
+          BADPRE=('dwMatchDayZarzis','dwPetro','dwJamal','dwHandLive','dwZarzis')
+          BADARIA={'نتيجة كبريات الكرة الطائرة','النتيجة الحيّة','مباشر دم وذهب','نتيجة الكرة الطائرة أكابر'}
+          OLDHEAD=re.compile(r'(عدّاد|عداد|تكهّن|تكهن|توقّع|توقع).{0,40}(الجرجيسي|بيترو)|(الجرجيسي|بيترو).{0,40}(عدّاد|عداد|تكهّن|تكهن)|(يد جمال|جمال.{0,20}كرة اليد|بن قردان.{0,20}قمة|قمة.{0,20}بن قردان)')
+          SCRIPTBAD=['dw-v536','dw-v537','dw-v534','dw-v535','__dwClean2','__dwSat','dw324Volley','DW v325','dwTuesday355','dw-v470-summit','dwWomenLiveBox']
+          SRCBAD=('matchday.js','live-tv.js','dw-women-live.js','live-pitch.js')
+          def clean(html,label,anchor_mode):
+              before={k:(k in html) for k in PRESERVE}
+              soup=BeautifulSoup(html,'html.parser')
+              main=soup.find('main') or soup.body
+              anchor=None
+              if anchor_mode=='anchor':
+                  anchor=soup.select_one('.top-match-countdown,#dwMatchDayHome,#dwTopLive')
+              removed=0
+              for el in list(soup.find_all(True)):
+                  if el.parent is None: continue
+                  eid=el.get('id') or ''
+                  cls=' '.join(el.get('class') or [])
+                  if eid in BADID or eid.startswith(BADPRE) or 'top-match-countdown' in cls or (el.get('aria-label') in BADARIA):
+                      el.decompose(); removed+=1
+              for fr in list(soup.find_all('iframe')):
+                  src=(fr.get('src') or '')
+                  if 'youtube' in src or 'youtu.be' in src:
+                      fr.decompose(); removed+=1
+              for sc in list(soup.find_all('script')):
+                  src=sc.get('src') or ''
+                  if any(src.split('?')[0].endswith(s) for s in SRCBAD) or any(m in sc.get_text() for m in SCRIPTBAD):
+                      sc.decompose(); removed+=1
+              for st in list(soup.find_all('style')):
+                  if (st.get('id') or '')=='dw-top-lock-537' or 'dw-top-lock' in st.get_text():
+                      st.decompose(); removed+=1
+              cands=[]
+              for el in soup.find_all(['section','article','div']):
+                  heads=el.find_all(['h1','h2','h3'],recursive=False) or el.find_all(['h2','h3'],limit=1)
+                  ht=' '.join(h.get_text(' ',strip=True) for h in heads)
+                  txt=el.get_text(' ',strip=True)
+                  if ht and OLDHEAD.search(ht) and len(txt)<5000 and not any(k in ht for k in PRESERVE):
+                      cands.append(el)
+              for el in sorted(cands,key=lambda e:len(e.get_text())):
+                  if el.parent is not None:
+                      el.decompose(); removed+=1
+              frag=BeautifulSoup(FRAG,'html.parser')
+              node=frag.find(id='dw-static-bizertin-538')
+              if anchor is not None and anchor.parent is not None:
+                  anchor.insert_before(node)
+              elif main is not None:
+                  main.insert(0,node)
+              else:
+                  soup.body.insert(0,node)
+              # Isolate December archive: move Dec-dated cards out of the home flow
+              arch=soup.new_tag('details'); arch['id']='dw-december-archive'
+              arch['style']='margin:12px;padding:12px;border:1px solid rgba(212,175,55,.55);border-radius:14px'
+              summ=soup.new_tag('summary'); summ.string='🗄️ أرشيف ديسمبر — معزول عن الرئيسية'; arch.append(summ)
+              moved=0
+              if main is not None:
+                  items=[]
+                  for el in main.find_all(['section','article']):
+                      if el.get('id') in ('dw-static-bizertin-538','branches') or el.find(id='dw-static-bizertin-538'):
+                          continue
+                      heads=el.find_all(['h1','h2','h3'],limit=2)
+                      ht=' '.join(h.get_text(' ',strip=True) for h in heads)
+                      txt=el.get_text(' ',strip=True)
+                      if any(k in ht for k in PRESERVE): continue
+                      if ('ديسمبر' in ht or re.search(r'\b(17|18|19|20|21|22|23) ديسمبر',txt[:400])) and len(txt)<8000:
+                          items.append(el)
+                  for el in sorted(items,key=lambda e:len(e.get_text())):
+                      if el.parent is not None and el is not arch:
+                          arch.append(el.extract()); moved+=1
+                  main.append(arch)
+              tick=soup.find(id='ticker')
+              if tick: tick.string='⚽ القادم: الترجي × النادي البنزرتي — الجمعة 2 جانفي 2027 — 14:00 — رادس'
+              for meta in soup.find_all('meta'):
+                  c=meta.get('content') or ''
+                  if 'الجرجيسي' in c or 'بيترو' in c:
+                      meta['content']='دم وذهب — الترجي × النادي البنزرتي، الجمعة 2 جانفي 2027، رادس'
+              out=str(soup)
+              if not out.lower().startswith('<!doctype'):
+                  out='<!DOCTYPE html>\n'+out
+              top=main.get_text(' ',strip=True)[:2500] if main else out[:2500]
+              print(label,'removed',removed,'archived',moved,'top_has_bizertin','البنزرتي' in top)
+              assert 'البنزرتي' in out and 'dw-static-bizertin-538' in out, label+' bizertin missing'
+              assert 'youtube.com/embed' not in out and 'youtu.be/embed' not in out, label+' youtube iframe remains'
+              for k,v in before.items():
+                  if v: assert k in out, label+' lost preserved '+k
+              return out
+          for path,mode in [('index.html','anchor'),('site.html','main')]:
+              html=open(path,encoding='utf-8').read()
+              open(path,'w',encoding='utf-8').write(clean(html,path,mode))
+          req=urllib.request.Request('https://damwadhahab.neocities.org/?dw538=1',headers={'User-Agent':'Mozilla/5.0'})
+          neo=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','replace')
+          open('neocities-index.html','w',encoding='utf-8').write(clean(neo,'neocities','main'))
+          print('DONE')
+          PY
+      - name: Commit transformed files
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html site.html neocities-index.html
+          git diff --cached --stat
+          git commit -m 'v538 static body cleanup: Bizertin top, old counters removed' || echo 'nothing to commit'
+          git push

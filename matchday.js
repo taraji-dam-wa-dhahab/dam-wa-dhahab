@@ -47,3 +47,6 @@ if(card.innerHTML!==html)card.innerHTML=html;}
 function load(){fetch(base+'matchday.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){d=j;render();}).catch(function(){clean();});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 [500,1500,3000,6000,10000].forEach(function(ms){setTimeout(function(){clean();render();},ms);});setInterval(function(){clean();render();},4000);setInterval(load,30000);})();
+
+/* v518: hide stale top result blocks only; basics, Bizertin card, news and sections untouched. */
+(function(){'use strict';function clean(){if(!document.body)return;document.querySelectorAll('#dw-v470-summit,[aria-label*="نتيجة"]').forEach(function(el){el.style.display='none';});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();[300,1000,3000,6000,10000].forEach(function(ms){setTimeout(clean,ms);});setInterval(clean,4000);})();

@@ -31,3 +31,5 @@ clean();setTimeout(clean,800);setTimeout(clean,2000);setTimeout(clean,4000);
 }catch(e){}})();
 
 (function(){try{function v(){var d=document.getElementById('dw-vis572');if(!d)return;fetch('./visitors.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){var i=j.info||j;d.textContent='👁️ عدد الزوار: '+(i.views||0)+'  •  الزيارات: '+(i.hits||0);}).catch(function(){});}setTimeout(v,1200);setTimeout(v,3500);}catch(e){}})();
+
+(function(){try{function v(){var d=document.getElementById('dw-vis572');if(!d)return;fetch('./visitors.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){d.innerHTML='👁️ إحصائيات الزوار<br>📅 اليوم: '+(j.today||0)+'<br>🗓️ الأسبوع: '+(j.week||0)+'<br>🏆 المجموع: '+(j.views||0)+'<br>🔁 الزيارات: '+(j.hits||0);d.style.lineHeight='1.9';}).catch(function(){});}setTimeout(v,1500);setTimeout(v,4000);}catch(e){}})();

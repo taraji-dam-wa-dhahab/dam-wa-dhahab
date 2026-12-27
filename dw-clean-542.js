@@ -16,3 +16,15 @@ var m=document.querySelector('main')||document.body;if(m)m.insertBefore(s,m.firs
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',once);else once();
 setTimeout(once,1200);
 })();
+
+/* 566: visible text + nav fallback + official Facebook link fix */
+(function(){
+function fix(){try{
+if(!document.getElementById('dw-text-566')){var st=document.createElement('style');st.id='dw-text-566';st.textContent='main,section,article,p,li,td,th,span,div,label,small{color:#f3f6fb}h1,h2,h3,h4{color:#ffd75e}a{color:#ffd75e}button{opacity:1!important;visibility:visible!important;pointer-events:auto!important}';(document.head||document.documentElement).appendChild(st);}
+var links=document.querySelectorAll('a[href*="facebook.com/"]');for(var i=0;i<links.length;i++){var h=links[i].href||'';if(h.indexOf('facebook.com/ESTunis')>-1&&h.indexOf('EsperanceSportivedeTunis')<0){links[i].href='https://www.facebook.com/EsperanceSportivedeTunis';links[i].target='_blank';links[i].rel='noopener';}}
+}catch(e){}}
+fix();setTimeout(fix,1500);setTimeout(fix,3500);
+var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'برنامج مباريات الترجي','أرقام الترجي':'أرقام الترجي المحدّثة','الخزينة':'الطريق إلى النجمة الخامسة','تكهن وتصويت':'كرة القدم أخبار الترجي'};
+function go(label){var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return;var needle=MAP[key];if(!needle){window.scrollTo(0,0);return;}var els=document.querySelectorAll('h2,h3,button');for(var i=0;i<els.length;i++){if((els[i].textContent||'').indexOf(needle)>-1){els[i].scrollIntoView({behavior:'auto',block:'start'});return;}}}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('nav button,nav a');if(!b)return;var label=(b.textContent||'').trim();setTimeout(function(){go(label);},350);setTimeout(function(){go(label);},900);},true);
+})();

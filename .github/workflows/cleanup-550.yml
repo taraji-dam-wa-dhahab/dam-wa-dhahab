@@ -1,0 +1,72 @@
+name: cleanup-550
+on:
+  push:
+    paths: ['.github/workflows/cleanup-550.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply final cleanup and dark system
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          dark = '<style id="dw-dark-550">:root{color-scheme:dark;--dw-bg:#0b1220;--dw-surface:#131c2e;--dw-surface2:#1a2740;--dw-text:#f3f6fb;--dw-muted:#aeb9cc;--dw-gold:#d9a521;--dw-red:#c8102e}html{background:var(--dw-bg)!important}body{background:var(--dw-bg)!important;color:var(--dw-text)!important}</style>'
+          reps=[('matchdays.js','matchday.js'),('البنزرتي أتليتيكو','بيترو أتلتيكو'),('بيترو أتليتيكو','بيترو أتلتيكو'),('أتليتيكو','أتلتيكو'),('الترجي الرياضي المنافس','المنافس'),('الجولة 16','الجولة 13'),('الجولة16','الجولة 13'),('يفتح صوت المدرجات الجمعة 19:00','صوت المدرجات'),('ريل اليوم الجمعة','ريل اليوم')]
+          changed=[]
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or '.git' in p.parts or '.github' in p.parts: continue
+              if p.suffix.lower() not in ('.html','.js','.css','.md','.json'): continue
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              o=s
+              for a,b in reps: s=s.replace(a,b)
+              s=re.sub(r'dw-clean-542\.js\?v=\d+','dw-clean-542.js?v=550',s)
+              if p.suffix.lower()=='.html' and 'dw-dark-550' not in s and '</head>' in s:
+                  s=s.replace('</head>',dark+'</head>',1)
+              if s!=o:
+                  p.write_text(s,encoding='utf-8'); changed.append(str(p))
+          extra = r'''
+          /* dw-final-550: dark system + final residues, keep basics/Bizertin card/numbers */
+          (function(){
+            function dark(){if(document.getElementById('dw-dark-550'))return;var st=document.createElement('style');st.id='dw-dark-550';st.textContent=':root{color-scheme:dark;--dw-bg:#0b1220;--dw-surface:#131c2e;--dw-text:#f3f6fb;--dw-muted:#aeb9cc;--dw-gold:#d9a521;--dw-red:#c8102e}html{background:#0b1220!important}body{background:#0b1220!important;color:#f3f6fb!important}';(document.head||document.documentElement).appendChild(st);}
+            var R=[['matchdays.js','matchday.js'],['البنزرتي أتليتيكو','بيترو أتلتيكو'],['بيترو أتليتيكو','بيترو أتلتيكو'],['أتليتيكو','أتلتيكو'],['الترجي الرياضي المنافس','المنافس'],['الجولة 16','الجولة 13'],['الجولة16','الجولة 13']];
+            function keep(t){return /بطاقة البنزرتي|أرقام الترجي|الأساسيات/.test(t);}
+            function clean(){
+              dark();
+              document.querySelectorAll('script[src*="matchdays.js"]').forEach(function(e){e.remove();});
+              var w=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT);var n;
+              while(n=w.nextNode()){var v=n.nodeValue;R.forEach(function(r){v=v.split(r[0]).join(r[1]);});if(v!==n.nodeValue)n.nodeValue=v;}
+              var els=[].slice.call(document.querySelectorAll('article,section,details,li,div,p,button,a,span'));
+              els.sort(function(a,b){return (a.textContent||'').length-(b.textContent||'').length;});
+              els.forEach(function(e){
+                if(!e.isConnected)return;var t=(e.textContent||'').replace(/\s+/g,' ').trim();
+                var bad=(/صوت المدرجات/.test(t)&&/الجمعة/.test(t)&&/19:00/.test(t))||(/ريل اليوم/.test(t)&&/الجمعة/.test(t));
+                if(bad&&t.length<260&&!keep(t)){e.remove();return;}
+                if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3&&!e.querySelector('img,video,iframe')){e.remove();return;}
+                if(e.hasAttribute&&e.hasAttribute('hidden')&&bad&&!keep(t)){e.remove();}
+              });
+            }
+            var busy=false;function run(){if(busy)return;busy=true;try{clean();}catch(e){}busy=false;}
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+            var i=0;var iv=setInterval(function(){run();if(++i>30)clearInterval(iv);},1000);
+            try{new MutationObserver(function(){setTimeout(run,50);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+          })();
+          '''
+          p=pathlib.Path('dw-clean-542.js')
+          if p.exists():
+              s=p.read_text(encoding='utf-8')
+              if 'dw-final-550' not in s:
+                  p.write_text(s+extra,encoding='utf-8'); changed.append(str(p))
+          print('changed',changed)
+          PY
+      - name: Commit cleanup
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'cleanup 550 dark system final residues'
+          git push

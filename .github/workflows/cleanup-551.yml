@@ -1,0 +1,37 @@
+name: cleanup-551
+on:
+  push:
+    paths: ['.github/workflows/cleanup-551.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refine cleanup 551
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path('dw-clean-542.js'); s=p.read_text(encoding='utf-8'); o=s
+          s=s.replace(",['الجولة 16','الجولة 13'],['الجولة16','الجولة 13']",'')
+          s=s.replace("R.forEach(function(r){v=v.split(r[0]).join(r[1]);});", "R.forEach(function(r){v=v.split(r[0]).join(r[1]);});if(/البنزرتي|2 جانفي/.test(v))v=v.split('الجولة 16').join('الجولة 13');v=v.split('الجولة 13: النجم الساحلي').join('الجولة 16: النجم الساحلي');")
+          s=s.replace("||(/ريل اليوم/.test(t)&&/الجمعة/.test(t))", "||(/ريل اليوم/.test(t)&&/الجمعة/.test(t))||/اليوم الجمعة/.test(t)")
+          s=s.replace("if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3", "if(e.tagName==='ARTICLE'&&!e.querySelector('h1,h2,h3')){e.remove();return;}if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3")
+          s=s.replace("body{background:#0b1220!important;color:#f3f6fb!important}", "body{background:#0b1220!important;background-image:none!important;color:#f3f6fb!important}")
+          if s!=o: p.write_text(s,encoding='utf-8'); print('dw-clean updated')
+          for q in pathlib.Path('.').rglob('*.html'):
+              if '.git' in q.parts: continue
+              t=q.read_text(encoding='utf-8'); u=t
+              u=re.sub(r'dw-clean-542\.js\?v=\d+','dw-clean-542.js?v=551',u)
+              u=u.replace('body{background:var(--dw-bg)!important;color:var(--dw-text)!important}','body{background:var(--dw-bg)!important;background-image:none!important;color:var(--dw-text)!important}')
+              if u!=t: q.write_text(u,encoding='utf-8'); print(q)
+          PY
+      - name: Commit cleanup
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'cleanup 551 refine residues and dark'
+          git push

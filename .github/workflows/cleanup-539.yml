@@ -15,7 +15,7 @@ jobs:
           curl -fsSL "https://damwadhahab.neocities.org/?v=539" -o neocities/index.html || true
           python3 - <<'PY'
           import pathlib, re
-          JS = r'''
+          JS = r'''<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-numbers-539.js?v=540"></script>
           <script id="dw-v539">
           (function(){
           function arch(){var d=document.getElementById('dw-archive-539');if(!d){d=document.createElement('details');d.id='dw-archive-539';d.innerHTML='<summary>🗄️ أرشيف ديسمبر — معزول عن الرئيسية</summary>';document.body.appendChild(d);}return d;}
@@ -41,7 +41,7 @@ jobs:
               s=s.replace('v538','v539').replace('538','539') if name in ('sw.js','apk-version.json') else s.replace('v538','v539')
               if name.endswith('.html'):
                   s=re.sub(r'<script id="dw-v539">.*?</script>','',s,flags=re.S)
-                  s=s.replace('</body>', JS+'\n</body>',1) if '</body>' in s else s+JS
+                  s=s.replace('</body>', JS+'\n</body>',1) if '</body>' in s else s+JS+'<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-numbers-539.js?v=540"></script>'
               p.write_text(s,encoding='utf-8')
           print('v539 injected')
           PY

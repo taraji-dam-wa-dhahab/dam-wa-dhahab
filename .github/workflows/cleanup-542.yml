@@ -15,7 +15,7 @@ jobs:
           curl -fsSL "https://damwadhahab.neocities.org/?v=542" -o neocities/index.html || true
           python3 - <<'PY'
           import pathlib, re
-          TAG='<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-clean-542.js?v=542"></script>'
+          TAG='<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-clean-542.js?54342"></script>'
           for name in ['index.html','site.html','neocities-index.html','neocities/index.html']:
               p=pathlib.Path(name)
               if not p.exists(): continue

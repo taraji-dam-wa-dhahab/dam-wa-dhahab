@@ -21,18 +21,18 @@ jobs:
           <section aria-label="مباراة الترجي والنادي البنزرتي" style="background:linear-gradient(135deg,#7a0010,#2a0006);color:#fff;border:2px solid #d4af37;border-radius:18px;padding:16px;margin:12px;text-align:center">
           <p style="color:#ffd700;font-weight:900;margin:0">ملف مباراة البنزرتي أولًا</p>
           <h2 style="margin:6px 0">🔴🟡 الترجي × النادي البنزرتي</h2>
-          <p style="margin:4px 0">الجمعة 2 جانفي 2027 — 14:00 — رادس</p>
+          <p style="margin:4px 0">السبت 2 جانفي 2027 — 14:00 — رادس</p>
           <p style="margin:4px 0">لا توقّع ما لم يُحسم رسميًا — التوقيت والبثّ يُؤكَّدان من المصدر الرسمي.</p>
           <p><a href="#prediction" style="color:#ffd700;font-weight:900">🎯 توقّع مباراة البنزرتي</a> · <a href="https://www.youtube.com/@EsperanceSportivedeTunis" target="_blank" rel="noopener" style="color:#ffd700;font-weight:900">📺 مركز البثّ الرسمي</a></p></section>
           <section id="branches" aria-label="مجمع فروع الترجي" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px">
           <h2>🏆 مجمّع فروع الترجي</h2>
-          <p>⚽ <b>كرة القدم:</b> الترجي × النادي البنزرتي — الجمعة 2 جانفي 2027، 14:00، رادس.</p>
+          <p>⚽ <b>كرة القدم:</b> الترجي × النادي البنزرتي — السبت 2 جانفي 2027، 14:00، رادس.</p>
           <p>🤾 <b>كرة اليد:</b> العودة إلى المنافسة في فيفري 2027، والتحضير متواصل.</p>
           <p>🏐 <b>الكرة الطائرة سيدات:</b> الترجي 3-0 أكاديمية الطائرة في آخر نتيجة معلنة.</p>
           <p>🏐 <b>الكرة الطائرة رجال:</b> النتائج والترتيب يُتابَعان من المصادر الرسمية للجامعة.</p></section>
           <section aria-label="ملخص قبل الصافرة" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px">
           <h2>📋 ملخّص قبل الصافرة</h2>
-          <p>الترجي يستقبل النادي البنزرتي في رادس يوم الجمعة 2 جانفي 2027 على الساعة 14:00. التركيز على الانضباط، استغلال الكرات الثابتة، وبداية قوية أمام جماهير الأحمر والأصفر، مع تأكيد التشكيلة والبثّ من المصادر الرسمية قبل المباراة.</p></section>
+          <p>الترجي يستقبل النادي البنزرتي في رادس يوم السبت 2 جانفي 2027 على الساعة 14:00. التركيز على الانضباط، استغلال الكرات الثابتة، وبداية قوية أمام جماهير الأحمر والأصفر، مع تأكيد التشكيلة والبثّ من المصادر الرسمية قبل المباراة.</p></section>
           <section aria-label="مركز البث والصوت" style="border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:14px;margin:12px;text-align:center">
           <h2>📺🎧 مركز البثّ والصوت</h2>
           <p><a href="https://www.youtube.com/@EsperanceSportivedeTunis" target="_blank" rel="noopener" style="color:#ffd700;font-weight:900">قناة الترجي الرسمية على يوتيوب</a> · <a href="#audio" style="color:#ffd700;font-weight:900">صوت المدرجات</a></p>
@@ -108,12 +108,12 @@ jobs:
                           arch.append(el.extract()); moved+=1
                   main.append(arch)
               tick=soup.find(id='ticker')
-              if tick: tick.string='⚽ القادم: الترجي × النادي البنزرتي — الجمعة 2 جانفي 2027 — 14:00 — رادس'
+              if tick: tick.string='⚽ القادم: الترجي × النادي البنزرتي — السبت 2 جانفي 2027 — 14:00 — رادس'
               for meta in soup.find_all('meta'):
                   c=meta.get('content') or ''
                   if 'الجرجيسي' in c or 'بيترو' in c:
-                      meta['content']='دم وذهب — الترجي × النادي البنزرتي، الجمعة 2 جانفي 2027، رادس'
-              out=str(soup)
+                      meta['content']='دم وذهب — الترجي × النادي البنزرتي، السبت 2 جانفي 2027، رادس'
+              [el.decompose() for el in sorted([e for e in soup.find_all(['div','p','span','section','article','li']) if e.parent is not None and not e.find('script') and len(e.get_text(' ',strip=True))<600 and any(x in e.get_text(' ',strip=True) for x in ['جارٍ التحديث','جار التحديث','مصدر حالة واحد','matchday.json'])],key=lambda e:len(e.get_text())) if el.parent is not None];out=str(soup).replace('الجمعة 2 جانفي','السبت 2 جانفي').replace('جارٍ التحديث…','').replace('جار التحديث…','').replace('جارٍ التحديث','').replace('جار التحديث','').replace('مصدر حالة واحد: matchday.json','').replace('مصدر حالة واحد','')
               if not out.lower().startswith('<!doctype'):
                   out='<!DOCTYPE html>\n'+out
               top=main.get_text(' ',strip=True)[:2500] if main else out[:2500]

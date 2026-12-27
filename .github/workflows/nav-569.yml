@@ -1,0 +1,31 @@
+name: nav-569
+on:
+  push:
+    paths: ['.github/workflows/nav-569.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,pathlib
+          p=pathlib.Path('dw-clean-542.js');s=p.read_text(encoding='utf-8')
+          new='''var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المباريات':'الترجي × النادي الرياضي البنزرتي','الروزنامة':'روزنامة','تكهن وتصويت':'تكهن داخل','الخزينة':'الخزينة','أرقام الترجي':'أرقام الترجي المحدّثة'};
+          var IDS={'الأخبار':['news'],'المباريات':['matches','live'],'الروزنامة':['calendar','schedule'],'تكهن وتصويت':['dwTuesday355','prediction','predict'],'الخزينة':['treasury'],'أرقام الترجي':['numbers','stats']};
+          function find(needle){var els=document.querySelectorAll('h1,h2,h3');for(var i=0;i<els.length;i++){var t=(els[i].textContent||'').trim();if(t.length<120&&t.indexOf(needle)>-1)return els[i];}return null;}
+          function show(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.display='';if(n.hidden)n.hidden=false;n=n.parentElement;}}
+          function go(btn){var label=(btn.textContent||'').trim();var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return false;var btns=document.querySelectorAll('nav button,nav a');for(var i=0;i<btns.length;i++)btns[i].classList.remove('dw-active-568');btn.classList.add('dw-active-568');if(!MAP[key]){window.scrollTo(0,0);return true;}var el=null;var ids=IDS[key]||[];for(var j=0;j<ids.length&&!el;j++)el=document.getElementById(ids[j]);if(!el)el=find(MAP[key]);if(el){show(el);var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y);}return true;}
+          '''
+          s2=re.sub(r"var MAP=\{'الرئيسية':null,'الأخبار':'خبر اليوم'.*?function go\(btn\)\{.*?return true;\}\n",new,s,flags=re.S)
+          s2=s2.replace('نسخة 568 — الأيقونات تخدم','نسخة 569 — الأيقونات تخدم')
+          p.write_text(s2,encoding='utf-8')
+          print('changed',s2!=s)
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add dw-clean-542.js
+          git diff --cached --quiet || git commit -m 'nav icons target sections 569'
+          git push

@@ -1,0 +1,34 @@
+name: club1919-558
+on:
+  push:
+    paths: ['.github/workflows/club1919-558.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  club:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Club 1919 steps corrected columns and uuid
+        run: |
+          python3 - <<'PY'
+          import pathlib,subprocess,sys,re
+          lines=pathlib.Path('.github/workflows/club1919-555.yml').read_text(encoding='utf-8').splitlines()
+          blocks=[];i=0
+          while i<len(lines):
+              if lines[i].strip()=='run: |':
+                  i+=1;block=[]
+                  while i<len(lines) and (lines[i].startswith('          ') or not lines[i].strip()):
+                      block.append(lines[i][10:] if lines[i].startswith('          ') else '');i+=1
+                  blocks.append(chr(10).join(block))
+              else:i+=1
+          for n,b in enumerate(blocks,1):
+              b=b.replace('option:','choice:').replace('voter_id','user_id').replace('select=option','select=choice').replace('option=eq','choice=eq').replace('.option','.choice').replace("'option':'ci-test'","'choice':'ci-test'")
+              b=b.replace("id='d-'+Math.random().toString(36).slice(2)+Date.now().toString(36)","id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c=='x'?r:(r&3|8);return v.toString(16);}))")
+              b=b.replace("'user_id':'ci-'+str(int(time.time()))","'user_id':str(__import__('uuid').uuid4())")
+              print('=== step',n)
+              r=subprocess.run(['bash','-e','-c',b])
+              if r.returncode:sys.exit(r.returncode)
+          print('CLUB1919 ALL STEPS PASS')
+          PY

@@ -29,3 +29,21 @@ window.DWMatchday={derive:derive,countdown:countdown,reload:load,utm:UTM};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 [1000,3000,8000].forEach(function(ms){setTimeout(cleanup,ms);});setInterval(load,30000);
 })();
+
+/* v515: clean Ben Guerdane remnants at top, live card + pressure bar; card from unified Bizertin data only; side-rail overlap fix. Additive: v339/v411 untouched. */
+(function(){'use strict';var s=document.currentScript;var base=s&&s.src?s.src.replace(/matchday\.js.*$/,''):'';var d=null;
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function css(){if(document.getElementById('dw-v515-css'))return;var st=document.createElement('style');st.id='dw-v515-css';st.textContent='#dw-live-card{position:relative!important;z-index:1!important;clear:both;max-width:min(680px,calc(100vw - 96px));margin:14px auto;box-sizing:border-box}@media(max-width:760px){#dw-live-card{margin-inline-start:80px!important;margin-inline-end:8px!important;width:auto!important;max-width:none}}';document.head.appendChild(st);}
+function clean(){if(!document.body)return;css();
+document.querySelectorAll('#dw-matchday-card li').forEach(function(li){if(li.textContent.indexOf('بن قردان')>=0)li.remove();});
+document.querySelectorAll('section,article,div').forEach(function(el){if(el.id==='dw-live-card'||el.id==='dw-matchday-card'||el.closest('#dw-live-card,#dw-matchday-card'))return;var t=(el.textContent||'').replace(/\s+/g,' ');var lab=el.getAttribute&&el.getAttribute('aria-label')||'';
+if((lab.indexOf('صفحة ماتش بن قردان')>=0)||(t.indexOf('معركة العرش')>=0&&t.indexOf('بن قردان')>=0&&t.length<600)||(t.indexOf('شريط الضغط')>=0&&t.indexOf('بن قردان')>=0&&t.length<900)||(t.indexOf('مباشر دم وذهب')>=0&&t.indexOf('بن قردان')>=0&&t.length<1200)){el.style.display='none';}});
+document.querySelectorAll('img').forEach(function(im){var a=im.alt||'';if(a.indexOf('بن قردان')>=0&&a.indexOf('معركة')>=0){var p=im.closest('section,article,div');if(p)p.style.display='none';}});}
+function render(){if(!d||!document.body)return;clean();var m=(d.matches||[]).filter(function(x){return x.id==='football-bizertin-2027-01-02'||(x.home&&x.away&&(x.home+x.away).indexOf('البنزرتي')>=0);})[0];if(!m)return;
+var card=document.getElementById('dw-live-card');if(!card){card=document.createElement('section');card.id='dw-live-card';var host=document.querySelector('main')||document.body;var sum=document.getElementById('dw-matchday-card');if(sum&&sum.parentNode)sum.parentNode.insertBefore(card,sum.nextSibling);else host.insertBefore(card,host.firstChild);}
+card.setAttribute('aria-label','مباشر دم وذهب');card.style.cssText='background:linear-gradient(135deg,#7a0010,#2a0006);color:#fff;border:2px solid #d4af37;border-radius:18px;padding:16px;font-family:inherit;text-align:center';
+var html='<div style="font-weight:900;color:#ffd700">🔴 مباشر دم وذهب</div><div style="font-size:1.25em;font-weight:900;margin:8px 0">'+esc(m.home)+' × '+esc(m.away)+'</div><div>'+esc(m.competition||'')+'</div><div>'+esc(m.dateLabel||'')+(m.venue?' · '+esc(m.venue):'')+'</div><div style="opacity:.9;margin-top:6px">'+(m.live?'مباشر الآن':'قادم — لا مباشر الآن')+'</div>';
+if(card.innerHTML!==html)card.innerHTML=html;}
+function load(){fetch(base+'matchday.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){d=j;render();}).catch(function(){clean();});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+[500,1500,3000,6000,10000].forEach(function(ms){setTimeout(function(){clean();render();},ms);});setInterval(function(){clean();render();},4000);setInterval(load,30000);})();

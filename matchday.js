@@ -50,3 +50,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* v518: hide stale top result blocks only; basics, Bizertin card, news and sections untouched. */
 (function(){'use strict';function clean(){if(!document.body)return;document.querySelectorAll('#dw-v470-summit,[aria-label*="نتيجة"]').forEach(function(el){el.style.display='none';});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();[300,1000,3000,6000,10000].forEach(function(ms){setTimeout(clean,ms);});setInterval(clean,4000);})();
+
+/* v519: stale Ben Guerdane live block (#dw-live-now) uses display:block!important; hide it with priority. Top only. */
+(function(){'use strict';function clean(){if(!document.body)return;document.querySelectorAll('#dw-live-now,#dw-v470-summit,[aria-label*="نتيجة"]').forEach(function(el){el.style.setProperty('display','none','important');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();[300,1000,3000,6000,10000,20000].forEach(function(ms){setTimeout(clean,ms);});setInterval(clean,3000);})();

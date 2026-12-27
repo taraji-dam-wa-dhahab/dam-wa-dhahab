@@ -28,3 +28,10 @@ var MAP={'الرئيسية':null,'الأخبار':'خبر اليوم','المب�
 function go(label){var key=null;for(var k in MAP){if(label.indexOf(k)>-1){key=k;break;}}if(!key)return;var needle=MAP[key];if(!needle){window.scrollTo(0,0);return;}var els=document.querySelectorAll('h2,h3,button');for(var i=0;i<els.length;i++){if((els[i].textContent||'').indexOf(needle)>-1){els[i].scrollIntoView({behavior:'auto',block:'start'});return;}}}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('nav button,nav a');if(!b)return;var label=(b.textContent||'').trim();setTimeout(function(){go(label);},350);setTimeout(function(){go(label);},900);},true);
 })();
+
+/* 567: force update delivery to phone + visible version */
+(function(){try{
+function badge(){if(document.getElementById('dw-v567'))return;var d=document.createElement('div');d.id='dw-v567';d.textContent='نسخة 567 — آخر تحديث';d.style.cssText='position:fixed;top:64px;left:8px;z-index:99999;background:#f5c542;color:#111;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px;pointer-events:none';document.body.appendChild(d);}
+if(document.body)badge();else document.addEventListener('DOMContentLoaded',badge);
+if('serviceWorker'in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;reloaded=true;if(!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.type==='DW_UPDATE_567'&&!sessionStorage.getItem('dw567')){sessionStorage.setItem('dw567','1');location.reload();}});}
+}catch(e){}})();

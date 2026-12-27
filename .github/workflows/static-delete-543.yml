@@ -10,64 +10,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Second static deletion pass 544
+      - name: Restore updated static blocks 545
         run: |
           python3 -m pip install -q beautifulsoup4
           python3 - <<'PY'
           import re, os
           from bs4 import BeautifulSoup
-          BAD=['بيترو','جمال','الجرجيسي','جرجيس','21 ديسمبر','17 ديسمبر','18 ديسمبر','17-18','Petro','petro']
-          REPL=[('بيترو أتلتيكو','النادي البنزرتي'),('بيترو','البنزرتي'),('نادي جمال','المنافس'),('جمال','المنافس'),('الجرجيسي','البنزرتي'),('جرجيس','البنزرتي'),('21 ديسمبر','27 ديسمبر'),('17 ديسمبر','27 ديسمبر'),('18 ديسمبر','27 ديسمبر'),('17-18','27'),('Petro','CA Bizertin'),('petro','bizertin'),('الأربعاء 30 ديسمبر 2026','السبت 2 جانفي 2027'),('30 ديسمبر 2026','2 جانفي 2027'),('30 ديسمبر','2 جانفي')]
-          def scrub(s):
-              for a,b in REPL: s=s.replace(a,b)
-              s=re.sub(r'https?://(www\.)?youtube(-nocookie)?\.com/embed/[^"\' ]+','https://www.youtube.com/@ESTunisTV',s)
-              return s
-          def process(path):
-              if not os.path.exists(path): print('skip',path); return
+          BLOCK='''<section id="dw-updated-545" dir="rtl" style="background:#111827;color:#fff;border:2px solid #eab308;border-radius:18px;padding:18px;margin:16px auto;max-width:1100px;line-height:1.8">
+          <p style="color:#facc15;font-weight:800">محدثة في 27 ديسمبر 2026</p>
+          <h2>الترجي × النادي الرياضي البنزرتي</h2>
+          <p>السبت 2 جانفي 2027 — 14:00 — ملعب حمادي العقربي برادس — الرابطة المحترفة الأولى</p>
+          <h3>مجمع الفروع</h3>
+          <ul><li><strong>كرة القدم:</strong> صدارة مشتركة بـ25 نقطة من 12 مباراة، والموعد المقبل البنزرتي 2 جانفي 2027.</li><li><strong>كرة اليد:</strong> متابعة النتائج والمواعيد الرسمية للفرع.</li><li><strong>الكرة الطائرة:</strong> فوز 3-0 على اتحاد قرطاج و27 نقطة في الصدارة.</li><li><strong>كرة القدم النسائية:</strong> فوز 3-1.</li><li><strong>الشباب والسباحة:</strong> متابعة الفئات والميداليات من المصادر الرسمية.</li></ul>
+          <h3>الملخص</h3>
+          <p>تعادل الترجي 0-0 مع اتحاد بن قردان يوم 26 ديسمبر 2026 وبقي في صدارة مشتركة بـ25 نقطة، ويستعد للبنزرتي يوم السبت 2 جانفي 2027 على 14:00 برادس.</p>
+          <h3>مركز البث</h3>
+          <p>البث عبر القنوات الرسمية فقط دون تضمين فيديو: <a style="color:#facc15" href="https://www.youtube.com/@ESTunisTV" target="_blank" rel="noopener">يوتيوب الترجي الرسمي</a> · <a style="color:#facc15" href="https://www.facebook.com/ESTunis" target="_blank" rel="noopener">فيسبوك الترجي الرسمي</a></p>
+          <h3>الأرقام المحدثة</h3>
+          <p>كرة القدم: 25 نقطة — صدارة مشتركة · آخر مباراة 0-0 · الكرة الطائرة: 27 نقطة · المباراة المقبلة: 2 جانفي 2027</p>
+          <p><a style="color:#facc15" href="archive.html">الأرشيف المعزول عن الرئيسية</a></p>
+          </section>'''
+          for path in ['index.html','site.html','neocities-index.html']:
+              if not os.path.exists(path): continue
               soup=BeautifulSoup(open(path,encoding='utf-8',errors='ignore').read(),'html.parser')
-              if not soup.body: return
-              print(path,'bad before',sum(soup.body.get_text(' ').count(b) for b in BAD))
-              for el in list(soup.find_all(id='dw-static-543')): el.decompose()
-              for el in list(soup.find_all('details')):
-                  if 'أرشيف' in el.get_text(' '): el.decompose()
-              for el in list(soup.find_all('iframe')):
-                  if 'youtube' in (el.get('src') or ''): el.decompose()
-              for el in list(soup.find_all('script')):
-                  if 'dw-clean' in (el.get('src') or '') or 'dw-numbers' in (el.get('src') or ''): el.decompose()
-              els=soup.body.find_all(['article','section','li','div','a','p','h1','h2','h3','h4','span','button','td','tr','details'])
-              for el in reversed(els):
-                  if el.parent is None: continue
-                  txt=el.get_text(' ',strip=True)
-                  if not any(b in txt for b in BAD): continue
-                  keep=any(k in txt for k in ['مجمع فروع','مجمّع فروع','أرقام الترجي المحدثة','ملخّص قبل الصافرة','مركز البث'])
-                  if el.name in ('article','li','a','p','h1','h2','h3','h4','span','button','td'):
-                      el.decompose()
-                  elif el.name in ('section','div','tr','details') and not keep:
-                      if len(txt)<3500 and not el.find(['header','nav','footer','main']) and (el.get('id') or '') not in ('mainPage','home','app','root','content'):
-                          el.decompose()
+              if not soup.body: continue
+              for el in list(soup.find_all(id='dw-updated-545')): el.decompose()
               for el in list(soup.find_all('article')):
                   if not el.get_text(' ',strip=True): el.decompose()
-              for node in list(soup.find_all(string=True)):
-                  if node.parent and node.parent.name=='style': continue
-                  s=str(node)
-                  if any(b in s for b in BAD) or '30 ديسمبر' in s: node.replace_with(scrub(s))
-              for el in soup.find_all(True):
-                  for k,v in list(el.attrs.items()):
-                      if isinstance(v,str) and (any(b in v for b in BAD) or '30 ديسمبر' in v): el[k]=scrub(v)
-              link=BeautifulSoup('<p id="dw-archive-link-544"><a href="archive.html">🗄️ الأرشيف المعزول عن الرئيسية</a></p>','html.parser')
-              if not soup.find(id='dw-archive-link-544'):
-                  (soup.find('footer') or soup.body).append(link.p)
+              host=soup.find(id='mainPage') or soup.find('main') or soup.body
+              host.insert(0,BeautifulSoup(BLOCK,'html.parser').section)
               out=str(soup)
               if not out.lstrip().lower().startswith('<!doctype'): out='<!DOCTYPE html>\n'+out
-              open(path,'w',encoding='utf-8').write(out)
-              print(path,'bad after',sum(BeautifulSoup(out,'html.parser').body.get_text(' ').count(b) for b in BAD))
-          for p in ['index.html','site.html','neocities-index.html','neocities/index.html']: process(p)
+              open(path,'w',encoding='utf-8').write(out); print(path,'ok')
           if os.path.exists('sw.js'):
-              s=open('sw.js',encoding='utf-8').read(); s=re.sub(r'v5\d\d','v544',s); open('sw.js','w',encoding='utf-8').write(s)
+              s=open('sw.js',encoding='utf-8').read(); s=re.sub(r'v5\d\d','v545',s); open('sw.js','w',encoding='utf-8').write(s)
           PY
           git config user.name 'dam-wa-dhahab-bot'
           git config user.email 'actions@github.com'
-          for f in index.html site.html neocities-index.html neocities/index.html sw.js; do if [ -f "$f" ]; then git add "$f"; fi; done
-          git diff --cached --stat
-          git commit -m '544: delete remaining old static blocks, Benzarti 2 Jan, archive link only' || echo 'nothing to commit'
+          for f in index.html site.html neocities-index.html sw.js; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git commit -m '545: restore Benzarti hub summary broadcast numbers as static HTML' || echo 'nothing'
           git push

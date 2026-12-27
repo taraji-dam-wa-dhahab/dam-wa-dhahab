@@ -101,7 +101,7 @@ jobs:
                       ht=' '.join(h.get_text(' ',strip=True) for h in heads)
                       txt=el.get_text(' ',strip=True)
                       if any(k in ht for k in PRESERVE): continue
-                      if (re.search(r'(17|18|19|20|21|22|23) ديسمبر',ht+' '+txt[:250]) or 'تصويت آخر أخبارنا' in ht) and len(txt)<8000 and not any(k in ' '.join([(a.get('id') or '') for a in el.parents]) for k in ['basic','treasur','memory','audio','friday','vault','heritage','dw-static']):
+                      if (re.search(r'(17|18|19|20|21|22|23) ديسمبر',ht+' '+txt[:250]) or 'تصويت آخر أخبارنا' in ht or ('خبر اليوم' in ht and 'آخر أخبارنا' in txt[:400])) and len(txt)<8000 and not any(k in ' '.join([(a.get('id') or '') for a in el.parents]) for k in ['basic','treasur','memory','audio','friday','vault','heritage','dw-static']):
                           items.append(el)
                   for el in sorted(items,key=lambda e:len(e.get_text())):
                       if el.parent is not None and el is not arch:
@@ -113,7 +113,7 @@ jobs:
                   c=meta.get('content') or ''
                   if 'الجرجيسي' in c or 'بيترو' in c:
                       meta['content']='دم وذهب — الترجي × النادي البنزرتي، السبت 2 جانفي 2027، رادس'
-              [el.decompose() for el in sorted([e for e in soup.find_all(['div','p','span','section','article','li']) if e.parent is not None and not e.find('script') and len(e.get_text(' ',strip=True))<600 and any(x in e.get_text(' ',strip=True) for x in ['جارٍ التحديث','جار التحديث','مصدر حالة واحد','matchday.json'])],key=lambda e:len(e.get_text())) if el.parent is not None];out=str(soup).replace('الجمعة 2 جانفي','السبت 2 جانفي').replace('جارٍ التحديث…','').replace('جار التحديث…','').replace('جارٍ التحديث','').replace('جار التحديث','').replace('مصدر حالة واحد: matchday.json','').replace('مصدر حالة واحد','').replace('آخر أخبارنا بتاريخ 22 ديسمبر 2026','آخر أخبارنا بتاريخ 26 ديسمبر 2026').replace('آخر أخبارنا بتاريخ 24 ديسمبر 2026','آخر أخبارنا بتاريخ 26 ديسمبر 2026')
+              [el.decompose() for el in sorted([e for e in soup.find_all(['div','p','span','section','article','li']) if e.parent is not None and not e.find('script') and len(e.get_text(' ',strip=True))<600 and any(x in e.get_text(' ',strip=True) for x in ['جارٍ التحديث','جار التحديث','مصدر حالة واحد','matchday.json'])],key=lambda e:len(e.get_text())) if el.parent is not None];out=str(soup).replace('الجمعة 2 جانفي','السبت 2 جانفي').replace('جارٍ التحديث…','').replace('جار التحديث…','').replace('جارٍ التحديث','').replace('جار التحديث','').replace('مصدر حالة واحد: matchday.json','').replace('مصدر حالة واحد','').replace('آخر أخبارنا بتاريخ 22 ديسمبر 2026','آخر أخبارنا بتاريخ 26 ديسمبر 2026').replace('آخر أخبارنا بتاريخ 24 ديسمبر 2026','آخر أخبارنا بتاريخ 26 ديسمبر 2026').replace('2026-12-26T14:00','2027-01-02T14:00').replace('السبت 26 ديسمبر 2026 · 14:00 · رادس','السبت 2 جانفي 2027 · 14:00 · رادس').replace('الترجي × اتحاد بن قردان','الترجي × النادي البنزرتي')
               if not out.lower().startswith('<!doctype'):
                   out='<!DOCTYPE html>\n'+out
               top=main.get_text(' ',strip=True)[:2500] if main else out[:2500]

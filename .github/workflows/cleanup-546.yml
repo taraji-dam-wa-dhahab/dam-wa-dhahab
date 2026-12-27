@@ -1,0 +1,64 @@
+name: cleanup-546
+on:
+  push:
+    paths: ['.github/workflows/cleanup-546.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove ticker Friday counter and embedded reels
+        run: |
+          python3 -m pip install -q beautifulsoup4
+          python3 - <<'PY'
+          import re, pathlib
+          from bs4 import BeautifulSoup
+          files=['index.html','site.html','neocities-index.html']
+          for name in files:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              soup=BeautifulSoup(p.read_text(encoding='utf-8',errors='ignore'),'html.parser')
+              removed=0
+              for sel in ['.dw-ticker','.friday-strip','[aria-label="شريط أخبار الترجي"]']:
+                  for el in soup.select(sel):
+                      el.decompose(); removed+=1
+              links=0
+              for video in list(soup.select('#reelsCard video, video.reels-video')):
+                  src_el=video.find('source')
+                  src=(src_el.get('src') if src_el else '') or video.get('src') or ''
+                  card=video.find_parent(['article','section','div'])
+                  heading=card.find(['h3','h4']) if card else None
+                  title=heading.get_text(' ',strip=True) if heading else 'ريلز الترجي'
+                  wrap=video.find_parent(class_='reels-player-wrap')
+                  target=wrap if wrap else video
+                  if src:
+                      new=BeautifulSoup(f'<p class="reel-direct-link"><a href="{src}" target="_blank" rel="noopener">▶ رابط مباشر: {title}</a></p>','html.parser')
+                      target.replace_with(new); links+=1
+                  else:
+                      target.decompose()
+              for el in soup.select('.reel-play-btn, #reelPlayPause'):
+                  el.decompose(); removed+=1
+              bad_css=re.compile(r'[^}]*?(?:dw-ticker|friday-strip|friday-count|friday-label|reels-player-wrap|reels-video|reel-play-btn)[^{]*\{[^{}]*\}')
+              for style in soup.find_all('style'):
+                  if style.string:
+                      style.string.replace_with(bad_css.sub('',str(style.string)))
+              bad_js=('fridayHandballCount','fridayVolleyCount','fridayWomenCount','friday-strip','dw-ticker','reelPlayPause','متصفحك لا يدعم')
+              for script in soup.find_all('script'):
+                  if script.get('src') or not script.string: continue
+                  lines=[ln for ln in str(script.string).splitlines() if not any(b in ln for b in bad_js)]
+                  script.string.replace_with('\n'.join(lines))
+              html=str(soup)
+              html=html.replace('متصفحك لا يدعم تشغيل الفيديو.','')
+              p.write_text(html,encoding='utf-8')
+              print(name,'removed',removed,'direct_links',links,'ticker_left',html.count('dw-ticker'),'friday_left',html.count('friday-strip'),'fallback_left',html.count('متصفحك لا يدعم'))
+          PY
+      - name: Commit cleanup
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html site.html neocities-index.html 2>/dev/null || git add index.html
+          git diff --cached --quiet || git commit -m 'cleanup 546: remove ticker Friday counter, reels as direct links'
+          git push

@@ -1,0 +1,45 @@
+name: club1919-559
+on:
+  push:
+    paths: ['.github/workflows/club1919-559.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  club:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Club 1919 with Supabase auth session
+        run: |
+          python3 - <<'PY'
+          import pathlib,subprocess,sys
+          lines=pathlib.Path('.github/workflows/club1919-555.yml').read_text(encoding='utf-8').splitlines()
+          blocks=[];i=0
+          while i<len(lines):
+              if lines[i].strip()=='run: |':
+                  i+=1;block=[]
+                  while i<len(lines) and (lines[i].startswith('          ') or not lines[i].strip()):
+                      block.append(lines[i][10:] if lines[i].startswith('          ') else '');i+=1
+                  blocks.append(chr(10).join(block))
+              else:i+=1
+          auth_js = """var AUTH=null;function session(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('auth-token')>-1){var v=JSON.parse(localStorage.getItem(k));var s=v.currentSession||v;if(s&&s.access_token&&s.user)return s;}}}catch(e){}return null;}
+          function ensureAuth(){var s=session();if(s){AUTH=s;return Promise.resolve(s);}var saved=null;try{saved=JSON.parse(ls('dw1919_auth')||'null');}catch(e){}if(saved&&saved.access_token&&saved.user){AUTH=saved;return Promise.resolve(saved);}var base=SB.replace('/rest/v1/votes','');return fetch(base+'/auth/v1/signup',{method:'POST',headers:headers(),body:JSON.stringify({})}).then(function(r){return r.json();}).then(function(s){if(s&&s.access_token&&s.user){AUTH=s;ls('dw1919_auth',JSON.stringify(s));}return AUTH;}).catch(function(){return null;});}
+          """
+          for n,b in enumerate(blocks,1):
+              b=b.replace('option:','choice:').replace('voter_id','user_id').replace('select=option','select=choice').replace('option=eq','choice=eq').replace('.option','.choice').replace("'option':'ci-test'","'choice':'ci-test'")
+              b=b.replace("id='d-'+Math.random().toString(36).slice(2)+Date.now().toString(36)","id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c=='x'?r:(r&3|8);return v.toString(16);}))")
+              if n==1:
+                  b=b.replace('function get(q)',auth_js+'function get(q)')
+                  old="function post(row){return fetch(SB,{method:'POST',headers:headers({Prefer:'return=minimal'}),body:JSON.stringify(row)}).catch(function(){});}"
+                  new="function post(row){return ensureAuth().then(function(s){if(!s)return;row.user_id=s.user.id;var h=headers({Prefer:'return=minimal'});h.Authorization='Bearer '+s.access_token;return fetch(SB,{method:'POST',headers:h,body:JSON.stringify(row)});}).catch(function(){});}"
+                  assert old in b, 'post anchor missing'
+                  b=b.replace(old,new)
+              if n==2:
+                  b=b.replace("body=json.dumps({'category':'club1919_test','choice':'ci-test','user_id':'ci-'+str(int(time.time()))}).encode()",
+                    "auth=json.loads(urllib.request.urlopen(urllib.request.Request(url+'/auth/v1/signup',data=b'{}',headers=h,method='POST'),timeout=20).read());print('ANON AUTH',bool(auth.get('access_token')));h['Authorization']='Bearer '+auth['access_token'];body=json.dumps({'category':'club1919_test','choice':'ci-test','user_id':auth['user']['id']}).encode()")
+              print('=== step',n)
+              r=subprocess.run(['bash','-e','-c',b])
+              if r.returncode:sys.exit(r.returncode)
+          print('CLUB1919 ALL STEPS PASS')
+          PY

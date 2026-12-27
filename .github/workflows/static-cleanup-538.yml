@@ -94,7 +94,7 @@ jobs:
               moved=0
               if main is not None:
                   items=[]
-                  for el in main.find_all(['section','article']):
+                  for el in main.find_all(['section','article','div']):
                       if el.get('id') in ('dw-static-bizertin-538','branches') or el.find(id='dw-static-bizertin-538'):
                           continue
                       heads=el.find_all(['h1','h2','h3'],limit=2)
@@ -122,7 +122,7 @@ jobs:
               assert not re.search(r'<iframe[^>]+(youtube|youtu\.be)',out), label+' youtube iframe remains'
               for k,v in before.items():
                   if v: assert k in out, label+' lost preserved '+k
-              return out
+              out=out.replace('2026-12-26T13:00','2027-01-02T13:00');[print('CTX',label,m,repr(out[max(0,out.find(m)-160):out.find(m)+260])) for m in ['المباراة القادمة المهمة','آخر أخبارنا','خبر اليوم'] if m in out];return out
           for path,mode in [('index.html','anchor'),('site.html','main')]:
               html=open(path,encoding='utf-8').read()
               open(path,'w',encoding='utf-8').write(clean(html,path,mode))

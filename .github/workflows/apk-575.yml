@@ -1,0 +1,30 @@
+name: apk-575
+on:
+  push:
+    paths: ['.github/workflows/apk-575.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('index.html');s=p.read_text(encoding='utf-8',errors='ignore')
+          tag='<script src="dw-clean-542.js?v=575"></script><script src="dw-club1919.js?v=575"></script>'
+          if 'dw-clean-542.js?v=575' not in s:
+              s=s.replace('</body>',tag+'</body>') if '</body>' in s else s+tag
+          p.write_text(s,encoding='utf-8')
+          c=json.loads(pathlib.Path('capacitor.config.json').read_text())
+          c.setdefault('server',{})['url']='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?v=575'
+          c['server']['cleartext']=False
+          pathlib.Path('capacitor.config.json').write_text(json.dumps(c,indent=2,ensure_ascii=False))
+          sw=pathlib.Path('sw.js');t=sw.read_text(encoding='utf-8');t=t.replace('dam-wa-dhahab-v574','dam-wa-dhahab-v575').replace('?v=574','?v=575');sw.write_text(t,encoding='utf-8')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html capacitor.config.json sw.js
+          git diff --cached --quiet || git commit -m 'apk loads new version 575'
+          git push

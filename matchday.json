@@ -1,30 +1,32 @@
 {
-  "version": 513,
+  "version": 514,
   "timezone": "Africa/Tunis",
-  "updatedAt": "2026-12-26T23:20:00+01:00",
+  "updatedAt": "2026-12-27T01:05:00+01:00",
   "refreshSeconds": 30,
   "rules": {
     "statuses": ["upcoming", "live", "finished"],
     "liveBadgeOnlyWhen": "status=live, inside kickoff+durationMinutes window, and updatedAt fresher than liveFreshMinutes",
     "liveFreshMinutes": 15,
     "countdownOnlyWhen": "kickoff is in the future; a zero or negative countdown is never shown",
-    "singleNextCard": true
+    "singleNextCard": true,
+    "footballPredictionFirst": true,
+    "tracking": "utm_source=damwadhahab&utm_medium=matchday&utm_campaign=bizertin-2027-01-02"
   },
   "summary30": [
     "كرة القدم: اتحاد بن قردان 0-0 الترجي — نهاية المباراة، الفريقان بـ25 نقطة.",
     "كرة الطائرة أكابر: الترجي 3-0 اتحاد قرطاج (25-16، 25-20، 25-11) — فوز وصدارة بـ27 نقطة.",
     "كرة الطائرة كبريات: أولمبي قليبية 1-3 الترجي — انتصار ثمين خارج القواعد.",
-    "غدا الأحد 27 ديسمبر: ست مباريات لشبان الترجي ضد الأولمبي الباجي ومواعيد شبان كرة اليد.",
-    "الموعد الكبير القادم: السبت 2 جانفي 2027 الترجي × النادي البنزرتي في الدار، التوقيت يؤكد رسميا."
+    "اليوم الأحد 27 ديسمبر: ست مباريات لشبان الترجي ضد الأولمبي الباجي ومواعيد شبان كرة اليد.",
+    "الموعد الكبير القادم: السبت 2 جانفي 2027 الترجي × النادي البنزرتي في الدار، التوقيت يؤكد رسميًا — بلا ساعة مخترعة."
   ],
   "matches": [
-    {"id":"foot-2026-12-26-ben-guerdane","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى — الجولة 12","home":"اتحاد بن قردان","away":"الترجي الرياضي","kickoff":"2026-12-26T14:00:00+01:00","durationMinutes":130,"status":"finished","score":"0-0","note":"نهاية المباراة — الفريقان بـ25 نقطة"},
-    {"id":"volley-men-2026-12-26","sport":"volleyball-men","label":"كرة الطائرة أكابر","competition":"البطولة — قصر الرياضة بالمنزه","home":"الترجي الرياضي","away":"اتحاد قرطاج","kickoff":"2026-12-26T16:00:00+01:00","durationMinutes":180,"status":"finished","score":"3-0","note":"25-16، 25-20، 25-11 — صدارة بـ27 نقطة"},
-    {"id":"volley-women-2026-12-26","sport":"volleyball-women","label":"كرة الطائرة كبريات","competition":"البطولة — قاعة عيسى بن نصر بقليبية","home":"النادي الأولمبي القليبي","away":"الترجي الرياضي","kickoff":"2026-12-26T18:00:00+01:00","durationMinutes":180,"status":"finished","score":"1-3","note":"انتصار الترجي خارج القواعد"},
-    {"id":"youth-2026-12-27","sport":"football-youth","label":"شبان كرة القدم","competition":"ست مباريات ضد الأولمبي الباجي","home":"شبان الترجي الرياضي","away":"الأولمبي الباجي","kickoff":"2026-12-27T09:00:00+01:00","durationMinutes":600,"status":"upcoming","score":null,"note":"الأحد 27 ديسمبر"},
-    {"id":"hand-youth-2026-12-27","sport":"handball","label":"شبان كرة اليد","competition":"مواعيد الأحد","home":"شبان الترجي الرياضي","away":"المنافسون","kickoff":"2026-12-27T12:00:00+01:00","durationMinutes":480,"status":"upcoming","score":null,"note":"الأحد 27 ديسمبر"},
-    {"id":"foot-2027-01-02-bizertin","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى — في الدار","home":"الترجي الرياضي","away":"النادي البنزرتي","kickoff":null,"date":"2027-01-02","dateLabel":"السبت 2 جانفي 2027","durationMinutes":130,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا","featuredNext":true},
-    {"id":"volley-women-2027-01-03","sport":"volleyball-women","label":"كرة الطائرة كبريات","competition":"بلاي أوف مجموعة التتويج","home":"الترجي الرياضي","away":"المنافس القادم","kickoff":null,"date":"2027-01-03","dateLabel":"الأحد 3 جانفي 2027","durationMinutes":180,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا"},
-    {"id":"volley-men-2027-01-06","sport":"volleyball-men","label":"كرة الطائرة أكابر","competition":"بلاي أوف مجموعة التتويج — الجولة الأولى","home":"سعيدية سيدي بوسعيد","away":"الترجي الرياضي","kickoff":null,"date":"2027-01-06","dateLabel":"الأربعاء 6 جانفي 2027","durationMinutes":180,"status":"upcoming","score":null,"note":"التوقيت يؤكد رسميا"}
+    {"id":"foot-2026-12-26-ben-guerdane","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى — الجولة 12","home":"اتحاد بن قردان","away":"الترجي الرياضي","kickoff":"2026-12-26T14:00:00+01:00","durationMinutes":120,"status":"finished","score":"0-0"},
+    {"id":"volley-men-2026-12-26","sport":"volleyball-men","label":"كرة الطائرة أكابر","competition":"البطولة — قصر الرياضة بالمنزه","home":"الترجي الرياضي","away":"اتحاد قرطاج","kickoff":"2026-12-26T17:00:00+01:00","durationMinutes":150,"status":"finished","score":"3-0"},
+    {"id":"volley-women-2026-12-26","sport":"volleyball-women","label":"كرة الطائرة كبريات","competition":"البطولة — قاعة عيسى بن نصر بقليبية","home":"الأولمبي القليبي","away":"الترجي الرياضي","kickoff":"2026-12-26T18:00:00+01:00","durationMinutes":150,"status":"finished","score":"1-3"},
+    {"id":"youth-2026-12-27","sport":"football-youth","label":"شبان كرة القدم","competition":"ست مباريات ضد الأولمبي الباجي","home":"شبان الترجي الرياضي","away":"شبان الأولمبي الباجي","kickoff":"2026-12-27T09:00:00+01:00","durationMinutes":600,"status":"upcoming","dateLabel":"اليوم الأحد 27 ديسمبر 2026"},
+    {"id":"hand-youth-2026-12-27","sport":"handball","label":"شبان كرة اليد","competition":"مواعيد الأحد","home":"شبان الترجي الرياضي","away":"المنافسون","kickoff":"2026-12-27T12:00:00+01:00","durationMinutes":480,"status":"upcoming","dateLabel":"اليوم الأحد 27 ديسمبر 2026"},
+    {"id":"foot-2027-01-02-bizertin","sport":"football","label":"كرة القدم","competition":"الرابطة المحترفة الأولى — في الدار","home":"الترجي الرياضي","away":"النادي البنزرتي","kickoff":null,"date":"2027-01-02","dateLabel":"السبت 2 جانفي 2027 · التوقيت يؤكد رسميًا","note":"بطاقة البنزرتي جاهزة: التاريخ مؤكد في matchday.json والساعة لا تُخترع قبل الإعلان الرسمي.","status":"upcoming","featuredNext":true,"predictionFirst":true},
+    {"id":"volley-women-2027-01-03","sport":"volleyball-women","label":"كرة الطائرة كبريات","competition":"بلاي أوف مجموعة التتويج","home":"الترجي الرياضي","away":"النادي النسائي بقرطاج","kickoff":null,"date":"2027-01-03","dateLabel":"الأحد 3 جانفي 2027 · التوقيت يؤكد رسميًا","status":"upcoming"},
+    {"id":"volley-men-2027-01-06","sport":"volleyball-men","label":"كرة الطائرة أكابر","competition":"بلاي أوف مجموعة التتويج — الجولة الأولى","home":"سعيدية سيدي بوسعيد","away":"الترجي الرياضي","kickoff":null,"date":"2027-01-06","dateLabel":"الأربعاء 6 جانفي 2027 · التوقيت يؤكد رسميًا","status":"upcoming"}
   ]
 }

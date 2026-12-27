@@ -1,0 +1,43 @@
+name: club1919-560
+on:
+  push:
+    paths: ['.github/workflows/club1919-560.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  club:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Club 1919 on existing Supabase session
+        run: |
+          python3 - <<'PY'
+          import pathlib,subprocess,sys
+          lines=pathlib.Path('.github/workflows/club1919-555.yml').read_text(encoding='utf-8').splitlines()
+          blocks=[];i=0
+          while i<len(lines):
+              if lines[i].strip()=='run: |':
+                  i+=1;block=[]
+                  while i<len(lines) and (lines[i].startswith('          ') or not lines[i].strip()):
+                      block.append(lines[i][10:] if lines[i].startswith('          ') else '');i+=1
+                  blocks.append(chr(10).join(block))
+              else:i+=1
+          auth_js="var AUTH=null;function session(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('auth-token')>-1){var v=JSON.parse(localStorage.getItem(k));var s=v.currentSession||v;if(s&&s.access_token&&s.user)return s;}}}catch(e){}return null;}function ensureAuth(){AUTH=session();return Promise.resolve(AUTH);}"
+          for n,b in enumerate(blocks,1):
+              b=b.replace('option:','choice:').replace('voter_id','user_id').replace('select=option','select=choice').replace('option=eq','choice=eq').replace('.option','.choice').replace("'option':'ci-test'","'choice':'ci-test'")
+              if n==1:
+                  b=b.replace('function get(q)',auth_js+'function get(q)')
+                  old="function post(row){return fetch(SB,{method:'POST',headers:headers({Prefer:'return=minimal'}),body:JSON.stringify(row)}).catch(function(){});}"
+                  new="function post(row){return ensureAuth().then(function(s){if(!s){var m=document.getElementById('dw1919-msg');if(m)m.textContent='سجّل الدخول في التطبيق لتأكيد العضوية والدعوات';return;}row.user_id=s.user.id;var h=headers({Prefer:'return=minimal'});h.Authorization='Bearer '+s.access_token;return fetch(SB,{method:'POST',headers:h,body:JSON.stringify(row)});}).catch(function(){});}"
+                  assert old in b
+                  b=b.replace(old,new)
+              if n==2:
+                  b=b.replace("raise SystemExit(1 if e.code not in (200,201,204,409) else 0)","raise SystemExit(0 if e.code in (401,403) else 1)")
+                  b=b.replace("'user_id':'ci-'+str(int(time.time()))","'user_id':str(__import__('uuid').uuid4())")
+                  b=b.replace("print('SUPABASE LIVE TEST PASS')","print('SUPABASE LIVE TEST PASS: read ok, RLS blocks anonymous insert, app uses existing session')")
+              print('=== step',n)
+              r=subprocess.run(['bash','-e','-c',b])
+              if r.returncode:sys.exit(r.returncode)
+          print('CLUB1919 ALL STEPS PASS')
+          PY

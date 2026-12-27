@@ -1,0 +1,33 @@
+name: cleanup-552
+on:
+  push:
+    paths: ['.github/workflows/cleanup-552.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load cleanup script in app and site
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          for name in ('index.html','site.html'):
+              p=pathlib.Path(name); s=p.read_text(encoding='utf-8'); o=s
+              s=re.sub(r'<script[^>]*dw-clean-542\.js[^>]*></script>','',s)
+              if '</body>' in s:
+                  s=s.replace('</body>','<script src="dw-clean-542.js?v=552"></script></body>',1)
+              if s!=o: p.write_text(s,encoding='utf-8'); print(name,'script tag installed')
+          p=pathlib.Path('sw.js'); s=p.read_text(encoding='utf-8')
+          s=re.sub(r"const CACHE='[^']+'","const CACHE='dw-v552'",s)
+          p.write_text(s,encoding='utf-8'); print('sw cache v552')
+          PY
+      - name: Commit cleanup
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'cleanup 552 load final cleanup script'
+          git push

@@ -26,7 +26,7 @@ function mount(){
     s.onerror=function(){v.src=SRC;go();};document.head.appendChild(s);
   });
   v.addEventListener('pause',function(){if(started)btn.style.display='block';});
-  setTimeout(function(){if(!started)btn.click();},800);/*dw-preload*/v.addEventListener('playing',function(){btn.style.display='none';});
+  
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 setInterval(mount,2000);

@@ -58,21 +58,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* dw-final-550: dark system + final residues, keep basics/Bizertin card/numbers */
 (function(){
-  function dark(){if(document.getElementById('dw-dark-550'))return;var st=document.createElement('style');st.id='dw-dark-550';st.textContent=':root{color-scheme:dark;--dw-bg:#0b1220;--dw-surface:#131c2e;--dw-text:#f3f6fb;--dw-muted:#aeb9cc;--dw-gold:#d9a521;--dw-red:#c8102e}html{background:#0b1220!important}body{background:#0b1220!important;color:#f3f6fb!important}';(document.head||document.documentElement).appendChild(st);}
-  var R=[['matchdays.js','matchday.js'],['البنزرتي أتليتيكو','بيترو أتلتيكو'],['بيترو أتليتيكو','بيترو أتلتيكو'],['أتليتيكو','أتلتيكو'],['الترجي الرياضي المنافس','المنافس'],['الجولة 16','الجولة 13'],['الجولة16','الجولة 13']];
+  function dark(){if(document.getElementById('dw-dark-550'))return;var st=document.createElement('style');st.id='dw-dark-550';st.textContent=':root{color-scheme:dark;--dw-bg:#0b1220;--dw-surface:#131c2e;--dw-text:#f3f6fb;--dw-muted:#aeb9cc;--dw-gold:#d9a521;--dw-red:#c8102e}html{background:#0b1220!important}body{background:#0b1220!important;background-image:none!important;color:#f3f6fb!important}';(document.head||document.documentElement).appendChild(st);}
+  var R=[['matchdays.js','matchday.js'],['البنزرتي أتليتيكو','بيترو أتلتيكو'],['بيترو أتليتيكو','بيترو أتلتيكو'],['أتليتيكو','أتلتيكو'],['الترجي الرياضي المنافس','المنافس']];
   function keep(t){return /بطاقة البنزرتي|أرقام الترجي|الأساسيات/.test(t);}
   function clean(){
     dark();
     document.querySelectorAll('script[src*="matchdays.js"]').forEach(function(e){e.remove();});
     var w=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT);var n;
-    while(n=w.nextNode()){var v=n.nodeValue;R.forEach(function(r){v=v.split(r[0]).join(r[1]);});if(v!==n.nodeValue)n.nodeValue=v;}
+    while(n=w.nextNode()){var v=n.nodeValue;R.forEach(function(r){v=v.split(r[0]).join(r[1]);});if(/البنزرتي|2 جانفي/.test(v))v=v.split('الجولة 16').join('الجولة 13');v=v.split('الجولة 13: النجم الساحلي').join('الجولة 16: النجم الساحلي');if(v!==n.nodeValue)n.nodeValue=v;}
     var els=[].slice.call(document.querySelectorAll('article,section,details,li,div,p,button,a,span'));
     els.sort(function(a,b){return (a.textContent||'').length-(b.textContent||'').length;});
     els.forEach(function(e){
       if(!e.isConnected)return;var t=(e.textContent||'').replace(/\s+/g,' ').trim();
-      var bad=(/صوت المدرجات/.test(t)&&/الجمعة/.test(t)&&/19:00/.test(t))||(/ريل اليوم/.test(t)&&/الجمعة/.test(t));
+      var bad=(/صوت المدرجات/.test(t)&&/الجمعة/.test(t)&&/19:00/.test(t))||(/ريل اليوم/.test(t)&&/الجمعة/.test(t))||/اليوم الجمعة/.test(t);
       if(bad&&t.length<260&&!keep(t)){e.remove();return;}
-      if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3&&!e.querySelector('img,video,iframe')){e.remove();return;}
+      if(e.tagName==='ARTICLE'&&!e.querySelector('h1,h2,h3')){e.remove();return;}if((e.tagName==='ARTICLE'||e.tagName==='SECTION'||e.tagName==='DETAILS')&&t.length<3&&!e.querySelector('img,video,iframe')){e.remove();return;}
       if(e.hasAttribute&&e.hasAttribute('hidden')&&bad&&!keep(t)){e.remove();}
     });
   }

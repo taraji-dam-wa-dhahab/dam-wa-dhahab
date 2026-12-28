@@ -1,0 +1,55 @@
+name: improve-629
+on:
+  push:
+    paths: ['.github/workflows/improve-629.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: improve-629
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix 628, wire 628+629 icons refresh account top-news
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('dw-628.js');s=p.read_text(encoding='utf-8')
+          if 'if(routes[label])key=label;' in s:
+              s=s.replace('if(routes[label])key=label;',"Object.keys(routes).forEach(function(k){if(label===k||label.indexOf(k)>-1)key=k;});")
+          s=s.replace("else if(b.getAttribute('href')==='#prediction'","if(!key&&(b.getAttribute('href')==='#prediction'")
+          s=s.replace(">-1)key='تكهن وتصويت';",">-1))key='تكهن وتصويت';")
+          s=s.replace("var label=(b.textContent||'')","var label=((b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||''))")
+          p.write_text(s,encoding='utf-8')
+          for name in ['index.html','site.html','archive.html','neocities-index.html','neocities/index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8')
+              base='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/' if 'neocities' in name else ''
+              for v in ['628','629']:
+                  if 'dw-'+v+'.js' not in s:
+                      tag='<script src="'+base+'dw-'+v+'.js?v='+v+'" defer></script>'
+                      i=s.rfind('</body>')
+                      s=(s[:i]+tag+s[i:]) if i>-1 else s+tag
+              p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          for old in ['dam-wa-dhahab-v627','dam-wa-dhahab-v628']:
+              s=s.replace(old,'dam-wa-dhahab-v629')
+          if 'dw-628.js' not in s:
+              s=s.replace("'./dw-627.js?v=627',","'./dw-627.js?v=627','./dw-628.js?v=628',",1)
+          if 'dw-629.js' not in s:
+              s=s.replace("'./dw-628.js?v=628',","'./dw-628.js?v=628','./dw-629.js?v=629',",1)
+          p.write_text(s,encoding='utf-8')
+          PY
+          node --check dw-628.js
+          node --check dw-629.js
+      - name: Commit 629 wiring
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dw-628.js index.html site.html archive.html neocities-index.html neocities/index.html sw.js
+          if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
+          git commit -m '629 wire icons refresh account top-news, cache v629'
+          git pull --rebase origin main
+          git push

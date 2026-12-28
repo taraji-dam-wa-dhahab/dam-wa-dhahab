@@ -22,7 +22,7 @@ jobs:
             'neocities-index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-626.js?v=626',
             'neocities/index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-626.js?v=626',
           }
-          stale=['محدث في 27 ديسمبر 2026','محدّث في 27 ديسمبر 2026','محدثة في 27 ديسمبر 2026','محدّثة في 27 ديسمبر 2026']
+          stale=['محدث في 27 ديسمبر 2026','محدّث في 27 ديسمبر 2026','محدثة في 27 ديسمبر 2026','محدّثة في 27 ديسمبر 2026','ومحدّثة في 27 ديسمبر 2026','ومحدثة في 27 ديسمبر 2026']
           for name,src in files.items():
               p=pathlib.Path(name)
               if not p.exists():

@@ -1,4 +1,4 @@
-const CACHE='dam-wa-dhahab-v583';
+const CACHE='dam-wa-dhahab-v584';
 const CORE=['./?v=577','./index.html?v=577','./site.html?v=577','./manifest.webmanifest','./dw-clean-542.js?v=577','./dw-final-553.js?v=577','./dw-club1919.js?v=577','./dw-numbers-539.js?v=577','./matchday.js?v=577','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',(e)=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))));await self.skipWaiting();})());});
 self.addEventListener('activate',(e)=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();const cs=await self.clients.matchAll({type:'window'});cs.forEach(c=>c.postMessage({type:'DW_UPDATE_567'}));})());});

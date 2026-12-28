@@ -4,12 +4,12 @@
   },
   "appId": "tn.damwadhahab.app",
   "appName": "دم وذهب",
-  "backgroundColor": "#14090B",
+  "backgroundColor": "#7d0710",
   "plugins": {
     "SplashScreen": {
       "androidScaleType": "CENTER_CROP",
       "androidSplashResourceName": "splash",
-      "backgroundColor": "#14090B",
+      "backgroundColor": "#7d0710",
       "launchAutoHide": true,
       "launchShowDuration": 0,
       "showSpinner": false,
@@ -19,7 +19,7 @@
   },
   "webDir": "www",
   "server": {
-    "url": "https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?v=575",
+    "url": "https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/?dw596=1",
     "cleartext": false
   }
 }

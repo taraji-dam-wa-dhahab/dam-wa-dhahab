@@ -57,10 +57,10 @@ var routes={
 var hashes={'الأخبار':'#news','الروزنامة':'#calendar','تكهن وتصويت':'#prediction'};
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('button,a');if(!b)return;
- var label=(b.textContent||'').replace(/\s+/g,' ').trim();
+ var label=((b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'')).replace(/\s+/g,' ').trim();
  var key=null;
- if(routes[label])key=label;
- else if(b.getAttribute('href')==='#prediction'||label.indexOf('توقّع مباراة البنزرتي')>-1)key='تكهن وتصويت';
+ Object.keys(routes).forEach(function(k){if(label===k||label.indexOf(k)>-1)key=k;});
+ if(!key&&(b.getAttribute('href')==='#prediction'||label.indexOf('توقّع مباراة البنزرتي')>-1))key='تكهن وتصويت';
  if(!key)return;
  ev.preventDefault();ev.stopPropagation();
  try{history.replaceState(null,'',hashes[key]);}catch(e){}

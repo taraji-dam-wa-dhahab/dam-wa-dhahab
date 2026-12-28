@@ -141,3 +141,32 @@ ready(function(){
 
 
 
+
+/* Top buttons: newspaper goes to News, circular arrow refreshes. */
+(function(){
+'use strict';
+function fixTop(){
+ document.querySelectorAll('button').forEach(function(b){
+  var a=b.getAttribute('aria-label')||'';
+  if(a==='تحديث الأخبار'){b.setAttribute('aria-label','الأخبار');b.setAttribute('title','الأخبار');}
+  if(a==='تحديث التطبيق'){b.setAttribute('aria-label','تحديث الصفحة');b.setAttribute('title','تحديث الصفحة');}
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixTop);else fixTop();
+var mo=new MutationObserver(fixTop);mo.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(function(){mo.disconnect();fixTop();},10000);
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+

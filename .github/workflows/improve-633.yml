@@ -1,0 +1,43 @@
+name: improve-633
+on:
+  push:
+    paths: ['.github/workflows/improve-633.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: improve-633
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wire 633 professional site
+        run: |
+          node --check dw-633.js
+          python3 - <<'PY'
+          import pathlib
+          for name in ['site.html','neocities-index.html','neocities/index.html','index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8')
+              if 'dw-633.js' not in s:
+                  base='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/' if 'neocities' in name else ''
+                  tag='<script src="'+base+'dw-633.js?v=633" defer></script>'
+                  i=s.rfind('</body>')
+                  s=(s[:i]+tag+s[i:]) if i>-1 else s+tag
+              p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          s=s.replace('dam-wa-dhahab-v632','dam-wa-dhahab-v633')
+          if 'dw-633.js' not in s:
+              s=s.replace("'./dw-632.js?v=632',","'./dw-632.js?v=632','./dw-633.js?v=633',",1)
+          p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit 633 wiring
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site.html neocities-index.html neocities/index.html index.html sw.js
+          if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
+          git commit -m '633 wire professional site, cache v633'
+          git pull --rebase origin main
+          git push

@@ -1,0 +1,51 @@
+name: improve-628
+on:
+  push:
+    paths: ['.github/workflows/improve-628.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: improve-628
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and wire 628 icon fix
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('dw-628.js');s=p.read_text(encoding='utf-8')
+          s=s.replace("if(routes[label])key=label;","Object.keys(routes).forEach(function(k){if(label===k||label.indexOf(k)>-1)key=k;});")
+          p.write_text(s,encoding='utf-8')
+          files={
+            'index.html':'dw-628.js?v=628',
+            'site.html':'dw-628.js?v=628',
+            'archive.html':'dw-628.js?v=628',
+            'neocities-index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-628.js?v=628',
+            'neocities/index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-628.js?v=628',
+          }
+          for name,src in files.items():
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8')
+              if 'dw-628.js' not in s:
+                  tag='<script src="'+src+'" defer></script>'
+                  i=s.rfind('</body>')
+                  s=(s[:i]+tag+s[i:]) if i>-1 else s+tag
+              p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          s=s.replace('dam-wa-dhahab-v627','dam-wa-dhahab-v628')
+          if 'dw-628.js' not in s:
+              s=s.replace("'./dw-627.js?v=627',","'./dw-627.js?v=627','./dw-628.js?v=628',",1)
+          p.write_text(s,encoding='utf-8')
+          PY
+          node --check dw-628.js
+      - name: Commit 628 wiring
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dw-628.js index.html site.html archive.html neocities-index.html neocities/index.html sw.js
+          if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
+          git commit -m '628 wire icon fix, cache v628'
+          git push

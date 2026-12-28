@@ -1,0 +1,38 @@
+name: improve-639
+on:
+  push:
+    paths: ['.github/workflows/improve-639.yml']
+permissions:
+  contents: write
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply 639
+        run: |
+          node --check dw-639.js
+          python3 - <<'PY'
+          import pathlib
+          tag='<script src="dw-639.js?v=639" defer></script>'
+          for name in ['index.html','site.html','archive.html','neocities-index.html','neocities/index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              if 'dw-639.js' not in s:
+                  s=s.replace('</body>',tag+'\n</body>') if '</body>' in s else s+tag
+                  p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js')
+          if p.exists():
+              s=p.read_text(encoding='utf-8',errors='ignore').replace('v638','v639')
+              if 'dw-639.js' not in s:
+                  s=s.replace("'dw-638.js?v=638'","'dw-638.js?v=638','dw-639.js?v=639'")
+              p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '639 unified content'
+          git push

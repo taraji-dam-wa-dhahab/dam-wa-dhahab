@@ -64,3 +64,80 @@ document.addEventListener('click',function(ev){
  }
 },true);
 })();
+
+/* Archive: fill the black void with cards, hero and search. */
+(function(){
+'use strict';
+if(location.pathname.indexOf('archive')<0)return;
+if(window.__dw629archive)return;window.__dw629archive=1;
+var css=[
+'body{background:radial-gradient(circle at 85% 0,rgba(200,16,46,.45),transparent 34%),radial-gradient(circle at 10% 12%,rgba(255,196,0,.28),transparent 30%),linear-gradient(180deg,#160404,#000 42%,#1d1400)!important;color:#fff8e6!important;margin:0!important;padding:18px 14px 130px!important;font-family:system-ui,Tahoma,Arial,sans-serif!important}',
+'body>*{width:min(1080px,100%)!important;margin-inline:auto!important}',
+'h1{font-size:clamp(34px,8vw,58px)!important;color:#ffd84d!important;text-align:center!important;line-height:1.35!important;margin:22px auto 10px!important}',
+'h2{color:#ffd84d!important;font-size:clamp(23px,5.5vw,34px)!important;line-height:1.5!important}',
+'h3{color:#ffdf7e!important;line-height:1.6!important}',
+'p,li,div{line-height:1.9!important;font-size:clamp(16px,4.3vw,19px)}',
+'section,article{background:linear-gradient(160deg,rgba(200,16,46,.20),rgba(0,0,0,.72) 52%,rgba(255,196,0,.14))!important;border:1.5px solid rgba(255,196,0,.75)!important;border-radius:20px!important;padding:20px 18px!important;margin:16px auto!important;box-shadow:0 12px 30px rgba(0,0,0,.45)!important;overflow-wrap:break-word}',
+'a{color:#ffd84d!important;font-weight:800}',
+'button,select,input{min-height:50px;border-radius:999px;border:2px solid #ffc400;background:#160404;color:#ffd84d;padding:10px 18px;font-weight:900;font-size:17px}',
+'#dw629-archive-hero{text-align:center;padding:28px 18px;border:2px solid #ffc400;border-radius:24px;background:linear-gradient(145deg,rgba(200,16,46,.55),rgba(0,0,0,.8) 55%,rgba(255,196,0,.35));margin:14px auto 20px}',
+'#dw629-archive-hero .stars{font-size:34px;letter-spacing:8px}',
+'#dw629-archive-search{width:min(720px,100%);display:block;margin:16px auto;text-align:center;background:#111;color:#fff}',
+'.dw629-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}',
+'.dw629-chips span{border:1.5px solid #ffc400;border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.65);font-weight:900;color:#ffd84d}'
+].join('\n');
+var st=document.createElement('style');st.id='dw629-archive-style';st.textContent=css;document.head.appendChild(st);
+function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+ready(function(){
+ if(document.getElementById('dw629-archive-hero'))return;
+ var hero=document.createElement('div');hero.id='dw629-archive-hero';
+ hero.innerHTML='<div class="stars">⭐⭐⭐⭐⭐</div><h2>❤️💛 ذاكرة الترجي محفوظة هنا</h2><p>الأرشيف المعزول ما عادش فراغ أسود: أخبار قديمة، مباريات، ألقاب وذكريات المكشّخين في بطاقات واضحة.</p><div class="dw629-chips"><span>🏆 34 بطولة</span><span>⭐ 5 نجوم</span><span>⚽ دم وذهب</span><span>📦 أرشيف محفوظ</span></div><input id="dw629-archive-search" type="search" placeholder="🔎 ابحث في الأرشيف: بيترو، الجرجيسي، ألقاب…" aria-label="ابحث في الأرشيف"><p><a href="./">🏠 عودة إلى الرئيسية</a> · <a href="https://damwadhahab.neocities.org/">🌐 الموقع</a></p>';
+ document.body.insertBefore(hero,document.body.firstChild);
+ var input=hero.querySelector('#dw629-archive-search');
+ input.addEventListener('input',function(){
+  var q=input.value.trim();
+  document.querySelectorAll('section,article').forEach(function(el){
+   if(el.id==='dw629-archive-hero')return;
+   el.style.display=(!q||(el.textContent||'').indexOf(q)>-1)?'':'none';
+  });
+ });
+});
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

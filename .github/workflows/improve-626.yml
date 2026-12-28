@@ -1,0 +1,57 @@
+name: improve-626
+on:
+  push:
+    paths: ['.github/workflows/improve-626.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: improve-626
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and wire 626 into app and site
+        run: |
+          node --check dw-626.js
+          python3 - <<'PY'
+          import pathlib
+          files={
+            'index.html':'dw-626.js?v=626',
+            'site.html':'dw-626.js?v=626',
+            'neocities-index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-626.js?v=626',
+            'neocities/index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-626.js?v=626',
+          }
+          stale=['محدث في 27 ديسمبر 2026','محدّث في 27 ديسمبر 2026','محدثة في 27 ديسمبر 2026','محدّثة في 27 ديسمبر 2026']
+          for name,src in files.items():
+              p=pathlib.Path(name)
+              if not p.exists():
+                  print('skip missing',name); continue
+              s=p.read_text(encoding='utf-8')
+              for old in stale:
+                  s=s.replace(old,old.replace('27','28'))
+              if 'dw-626.js' not in s:
+                  tag='<script src="'+src+'" defer></script>'
+                  if '</body>' in s:
+                      i=s.rfind('</body>')
+                      s=s[:i]+tag+s[i:]
+                  else:
+                      s+=tag
+              p.write_text(s,encoding='utf-8')
+              print('patched',name)
+          p=pathlib.Path('sw.js')
+          s=p.read_text(encoding='utf-8')
+          s=s.replace('dam-wa-dhahab-v625','dam-wa-dhahab-v626')
+          if 'dw-626.js' not in s:
+              s=s.replace("'./dw-final-553.js?v=593',","'./dw-final-553.js?v=593','./dw-626.js?v=626',",1)
+          p.write_text(s,encoding='utf-8')
+          print('patched sw.js')
+          PY
+      - name: Commit 626 wiring
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html site.html neocities-index.html neocities/index.html sw.js
+          if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
+          git commit -m '626 wire comfort module into app and site, cache v626'
+          git push

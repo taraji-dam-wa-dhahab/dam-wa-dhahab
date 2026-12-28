@@ -1,0 +1,41 @@
+name: improve-646
+on:
+  push:
+    paths: ['.github/workflows/improve-646.yml']
+permissions:
+  contents: write
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply small polish all files
+        run: |
+          for f in dw-6*.js; do node --check "$f"; done
+          python3 - <<'PY'
+          import pathlib
+          for name in ['index.html','site.html','archive.html','neocities-index.html','neocities/index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              tags=''
+              for n in range(626,647):
+                  if ('dw-%d.js'%n) not in s:
+                      tags+='<script src="dw-%d.js?v=%d" defer></script>\n'%(n,n)
+              if tags:
+                  s=s.replace('</body>',tags+'</body>') if '</body>' in s else s+tags
+                  p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js')
+          if p.exists():
+              s=p.read_text(encoding='utf-8',errors='ignore').replace('v645','v646')
+              if 'dw-646.js' not in s:
+                  s=s.replace("'dw-645.js?v=645'","'dw-645.js?v=645','dw-646.js?v=646'")
+              p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '646 small polish all files'
+          git push

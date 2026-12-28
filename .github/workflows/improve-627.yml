@@ -1,0 +1,49 @@
+name: improve-627
+on:
+  push:
+    paths: ['.github/workflows/improve-627.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: improve-627
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and wire 627 fix
+        run: |
+          node --check dw-627.js
+          python3 - <<'PY'
+          import pathlib
+          files={
+            'index.html':'dw-627.js?v=627',
+            'site.html':'dw-627.js?v=627',
+            'archive.html':'dw-627.js?v=627',
+            'neocities-index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-627.js?v=627',
+            'neocities/index.html':'https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-627.js?v=627',
+          }
+          for name,src in files.items():
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8')
+              if 'dw-627.js' not in s:
+                  tag='<script src="'+src+'" defer></script>'
+                  i=s.rfind('</body>')
+                  s=(s[:i]+tag+s[i:]) if i>-1 else s+tag
+              p.write_text(s,encoding='utf-8')
+              print('patched',name)
+          p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8')
+          s=s.replace('dam-wa-dhahab-v626','dam-wa-dhahab-v627')
+          if 'dw-627.js' not in s:
+              s=s.replace("'./dw-626.js?v=626',","'./dw-626.js?v=626','./dw-627.js?v=627',",1)
+          p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit 627 wiring
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html site.html archive.html neocities-index.html neocities/index.html sw.js
+          if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
+          git commit -m '627 wire anti-overlap fix, cache v627'
+          git push

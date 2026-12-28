@@ -1,8 +1,8 @@
-/* Dam wa Dhahab 629 — small polish. */
+/* Dam wa Dhahab 629 — small polish, refresh button and account button work. */
 (function(){
 'use strict';
 if(window.__dw629)return;window.__dw629=1;
-var css='h1,h2,h3,section[id],article[id]{scroll-margin-top:96px!important}button{transition:transform .12s ease,filter .12s ease}button:active{transform:scale(.95)!important;filter:brightness(1.15)}nav[aria-label="التنقل الرئيسي"] button[aria-current="page"]{background:linear-gradient(180deg,#c8102e,#7d0a1e)!important;color:#ffd84d!important;border-top:3px solid #ffc400!important}#dw629-count{font-weight:900;color:#ffd84d;font-size:clamp(17px,4.6vw,22px)}';
+var css='h1,h2,h3,section[id],article[id]{scroll-margin-top:96px!important}button{transition:transform .12s ease,filter .12s ease}button:active{transform:scale(.95)!important;filter:brightness(1.15)}nav[aria-label="التنقل الرئيسي"] button[aria-current="page"]{background:linear-gradient(180deg,#c8102e,#7d0a1e)!important;color:#ffd84d!important;border-top:3px solid #ffc400!important}#dw629-count{font-weight:900;color:#ffd84d;font-size:clamp(17px,4.6vw,22px)}#dw629-account{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}#dw629-account[hidden]{display:none!important}.dw629-box{width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#1a0505,#000 60%,#241a00);border:2px solid #ffc400;border-radius:22px;color:#fff;padding:24px 20px;text-align:center}.dw629-box h2{color:#ffd84d;margin:4px 0 10px}.dw629-box label{display:block;text-align:start;font-weight:800;margin:14px 0 6px}.dw629-box input{width:100%;min-height:52px;border-radius:14px;border:2px solid #ffc400;background:#111;color:#fff;padding:10px 14px;font-size:18px}.dw629-box button{min-height:52px;padding:12px 20px;border-radius:999px;border:2px solid #ffc400;background:#c8102e;color:#fff;font-weight:900;font-size:17px;cursor:pointer;margin:8px 4px 0}#dw629-acc-msg{color:#ffd84d;font-weight:900;min-height:30px}';
 var st=document.createElement('style');st.id='dw629-style';st.textContent=css;document.head.appendChild(st);
 function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
 ready(function(){
@@ -19,16 +19,9 @@ countdown();
 var mo=new MutationObserver(countdown);mo.observe(document.body,{childList:true,subtree:true});
 setTimeout(function(){mo.disconnect();},10000);
 });
-})();
-
-/* 629b — refresh button works again: clear caches, update SW, hard reload. */
-(function(){
-'use strict';
-if(window.__dw629refresh)return;window.__dw629refresh=1;
 var busy=false;
 async function hardRefresh(btn){
  if(busy)return;busy=true;
- var old=btn?btn.textContent:'';
  if(btn){btn.disabled=true;btn.textContent='⏳ جاري التحديث…';}
  try{
   if('caches' in window){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}
@@ -39,11 +32,35 @@ async function hardRefresh(btn){
  u.searchParams.set('dw629','1');
  setTimeout(function(){location.replace(u.toString());},250);
 }
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function accountPanel(){
+ var old=document.getElementById('dw629-account');if(old)return old;
+ var saved={};try{saved=JSON.parse(localStorage.getItem('dw629-account')||'{}');}catch(e){}
+ var wrap=document.createElement('div');wrap.id='dw629-account';wrap.hidden=true;wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-label','حساب المشجع');
+ wrap.innerHTML='<div class="dw629-box"><h2>👤 حساب المشجع ❤️💛</h2><p id="dw629-acc-hello">'+(saved.name?'أهلاً '+esc(saved.name)+' ★':'مرحباً بك في دم وذهب ★')+'</p><label>اسمك<input id="dw629-acc-name" autocomplete="name" placeholder="اسم المشجع" value="'+esc(saved.name)+'"></label><label>مدينتك<input id="dw629-acc-city" autocomplete="address-level2" placeholder="تونس" value="'+esc(saved.city)+'"></label><label>لاعبك المفضل<input id="dw629-acc-player" placeholder="لاعب الترجي المفضل" value="'+esc(saved.player)+'"></label><p id="dw629-acc-msg" role="status" aria-live="polite"></p><button type="button" id="dw629-acc-save">احفظ حسابي ★</button><button type="button" id="dw629-acc-close">إغلاق</button><button type="button" id="dw629-acc-clear">حذف الحساب من هذا الجهاز</button><p>معلوماتك تبقى في هذا الجهاز فقط.</p></div>';
+ document.body.appendChild(wrap);
+ wrap.addEventListener('click',function(ev){if(ev.target===wrap)wrap.hidden=true;});
+ wrap.querySelector('#dw629-acc-close').addEventListener('click',function(){wrap.hidden=true;});
+ wrap.querySelector('#dw629-acc-save').addEventListener('click',function(){
+  var data={name:wrap.querySelector('#dw629-acc-name').value.trim(),city:wrap.querySelector('#dw629-acc-city').value.trim(),player:wrap.querySelector('#dw629-acc-player').value.trim()};
+  try{localStorage.setItem('dw629-account',JSON.stringify(data));}catch(e){}
+  wrap.querySelector('#dw629-acc-hello').textContent=data.name?'أهلاً '+data.name+' ★':'مرحباً بك في دم وذهب ★';
+  wrap.querySelector('#dw629-acc-msg').textContent='✅ تم حفظ حسابك يا مكشخ ❤️💛';
+ });
+ wrap.querySelector('#dw629-acc-clear').addEventListener('click',function(){try{localStorage.removeItem('dw629-account');}catch(e){}wrap.querySelectorAll('input').forEach(function(i){i.value='';});wrap.querySelector('#dw629-acc-msg').textContent='تم حذف الحساب من هذا الجهاز.';});
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')wrap.hidden=true;});
+ return wrap;
+}
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('button,a');if(!b)return;
- var label=((b.getAttribute('aria-label')||'')+' '+(b.textContent||'')).replace(/\s+/g,' ').trim();
- if(label.indexOf('تحديث الأخبار')>-1||label.indexOf('تحديث الصفحة')>-1||label==='🔄 تحديث'||label.indexOf('زر التحديث')>-1){
-  ev.preventDefault();ev.stopPropagation();hardRefresh(b);
+ var label=((b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'')).replace(/\s+/g,' ').trim();
+ if(label.indexOf('تحديث الأخبار')>-1||label.indexOf('تحديث الصفحة')>-1||label.indexOf('زر التحديث')>-1||label==='🔄 تحديث'){
+  ev.preventDefault();ev.stopPropagation();hardRefresh(b);return;
+ }
+ if(!b.closest('#dw629-account')&&(label.indexOf('الحساب')>-1||label.indexOf('حسابي')>-1||label==='👤')){
+  ev.preventDefault();ev.stopPropagation();
+  var p=accountPanel();p.hidden=false;
+  var first=p.querySelector('input');if(first)first.focus();
  }
 },true);
 })();

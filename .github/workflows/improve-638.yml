@@ -1,0 +1,38 @@
+name: improve-638
+on:
+  push:
+    paths: ['.github/workflows/improve-638.yml']
+permissions:
+  contents: write
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply 638
+        run: |
+          node --check dw-638.js
+          python3 - <<'PY'
+          import pathlib
+          tag='<script src="dw-638.js?v=638" defer></script>'
+          for name in ['index.html','site.html','neocities-index.html','neocities/index.html']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              if 'dw-638.js' not in s:
+                  s=s.replace('</body>',tag+'\n</body>') if '</body>' in s else s+tag
+                  p.write_text(s,encoding='utf-8')
+          p=pathlib.Path('sw.js')
+          if p.exists():
+              s=p.read_text(encoding='utf-8',errors='ignore').replace('v637','v638')
+              if 'dw-638.js' not in s:
+                  s=s.replace("'dw-637.js?v=637'","'dw-637.js?v=637','dw-638.js?v=638'")
+              p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m '638 fix old labels'
+          git push

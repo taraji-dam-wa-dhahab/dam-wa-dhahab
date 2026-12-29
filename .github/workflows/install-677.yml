@@ -1,0 +1,45 @@
+name: install-677-account-polish
+on:
+  push:
+    paths: ['.github/workflows/install-677.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polish account panel v677
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          s=(root/'dw-account-676.js').read_text(encoding='utf-8')
+          s=s.replace('dw-account-676','dw-account-677').replace('__dwAccount676','__dwAccount677')
+          s=s.replace('margin:10px;padding:14px','margin:48px 10px 10px;padding:14px')
+          s=re.sub(r'function openModal\(\)\{\s*closeModal\(\);', "function openModal(){closeModal();try{document.querySelectorAll('dialog[open]').forEach(function(d){try{d.close()}catch(e){d.removeAttribute('open')}})}catch(e){}", s)
+          s=s.replace("var anchors=all('a,button').filter(function(el){var t=txt(el);", "var anchors=all('a,button').filter(function(el){if(el.closest('.dw-acc676'))return false;var t=txt(el);")
+          s=s.replace("closest('dialog,[role=\"dialog\"],aside,nav')", "closest('dialog,[role=\"dialog\"],aside')")
+          s=s.replace('function insertPanels(){', "function insertPanels(){var isPage=/community\\.html|member\\.html|dw-admin\\.html/.test(location.pathname);if(!isPage){",1)
+          s=s.replace('/* community / member / admin: status at top of main */','} /* community / member / admin: status at top of main */',1)
+          oldnav="all('nav').forEach(function(n){if(n.closest('#dwTopNav')||n.id==='dwTopNav')return;var t=txt(n);if(t.indexOf('بطاقتي')>-1&&(t.indexOf('الموقع')>-1||t.indexOf('مركز المباريات')>-1))n.remove();});"
+          s=s.replace('function removeOldLinks(){','function removeOldLinks(){'+oldnav,1)
+          assert 'dwAccModal676' in s and 'isPage' in s
+          (root/'dw-account-677.js').write_text(s,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','neocities/index.html','sw.js']:
+              p=root/name
+              if not p.exists(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              t2=t.replace('dw-account-676.js?v=676','dw-account-677.js?v=677').replace('dw-v676','dw-v677')
+              t2=re.sub(r'(dw-(?:topnav|community-live|community-extra|652)\.js)\?v=676',r'\1?v=677',t2)
+              if t2!=t: p.write_text(t2,encoding='utf-8'); print('patched',name)
+          print('v677 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v677 account modal above dialogs, no duplicate panel, remove old duplicate nav, cache bump"
+          git push

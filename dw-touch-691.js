@@ -75,3 +75,21 @@
   }
   clean();setInterval(clean,2500);
 })();
+
+/* dw-account-unified-699 */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='button[aria-label="حسابي"],button[aria-label="حسابي"] img,img[class*="avatar"],[class*="avatar"] img{aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important}button[aria-label="حسابي"]{width:44px!important;height:44px!important;min-width:44px!important;overflow:hidden!important}';
+  document.head.appendChild(css);
+  function killLocal(){document.querySelectorAll('dialog').forEach(function(d){if((d.textContent||'').indexOf('حساب المشجع')>-1&&(d.textContent||'').indexOf('اللاعب المفضل')>-1){try{d.close();}catch(_){}d.removeAttribute('open');d.style.display='none';}});}
+  setInterval(killLocal,800);
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('button,a');if(!el)return;
+    var t=(el.textContent||'').trim();
+    var go=null;
+    if(t.indexOf('لوحة المكش')===0)go='profile.html?v=699';
+    else if(t.indexOf('بطاقتي')===0)go='member.html?v=699';
+    else if(t.indexOf('تسجيل')===0||t.indexOf('دخول بحسابي')>-1||t.indexOf('عندي حساب')===0||t.indexOf('إنشاء حساب')===0||t.indexOf('حساب المشجع')===0)go='member.html?v=699';
+    if(go&&location.pathname.indexOf(go.split('?')[0])===-1){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href=go;}
+  },true);
+})();

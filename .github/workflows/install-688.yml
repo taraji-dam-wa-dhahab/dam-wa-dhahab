@@ -1,0 +1,52 @@
+name: install-688-real-points
+on:
+  push:
+    paths: ['.github/workflows/install-688.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Real points zero explicit card fit v688
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          # safe migration for future application: ranking with user_id
+          mig=root/'supabase/migrations/202612290004_dw_weekly_ranking_user_id.sql'
+          mig.parent.mkdir(parents=True,exist_ok=True)
+          mig.write_text('''-- dw_weekly_ranking with user_id (safe replace; same points 10/5/2/3)\ndrop function if exists public.dw_weekly_ranking();\ncreate function public.dw_weekly_ranking() returns table(user_id uuid,display_name text,points bigint,posts bigint,comments bigint,reactions bigint,predictions bigint) language sql stable security definer set search_path=public as $$ select pr.user_id,coalesce(pr.display_name,'مكشّخ'),(select count(*) from dw_posts p where p.user_id=pr.user_id and p.status='published' and p.created_at>=now()-interval '7 days')*10+(select count(*) from dw_comments c where c.user_id=pr.user_id and c.status='published' and c.created_at>=now()-interval '7 days')*5+(select count(*) from dw_post_reactions r join dw_posts p on p.id=r.post_id where p.user_id=pr.user_id and r.created_at>=now()-interval '7 days')*2+(select count(*) from dw_predictions prd where prd.user_id=pr.user_id and prd.created_at>=now()-interval '7 days')*3,(select count(*) from dw_posts p where p.user_id=pr.user_id and p.status='published' and p.created_at>=now()-interval '7 days'),(select count(*) from dw_comments c where c.user_id=pr.user_id and c.status='published' and c.created_at>=now()-interval '7 days'),(select count(*) from dw_post_reactions r join dw_posts p on p.id=r.post_id where p.user_id=pr.user_id and r.created_at>=now()-interval '7 days'),(select count(*) from dw_predictions prd where prd.user_id=pr.user_id and prd.created_at>=now()-interval '7 days') from dw_community_profiles pr order by 3 desc limit 50 $$;\ngrant execute on function public.dw_weekly_ranking() to anon,authenticated;\n''',encoding='utf-8')
+          css=(root/'dw-member-card.css').read_text(encoding='utf-8')
+          css+='''.dw-member-card{box-sizing:border-box;max-width:100%;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}.dw-member-card *{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;word-break:break-word}.dw-member-card h2{font-size:clamp(19px,6vw,28px);line-height:1.35;white-space:normal}.dw-member-stat b{font-size:clamp(16px,5vw,22px);white-space:normal}@media(max-width:640px){.dw-member-card{margin:8px;padding:16px}.dw-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main h1,main h2,main h3{overflow-wrap:anywhere;word-break:break-word;max-width:100%}}\n'''
+          (root/'dw-member-card.css').write_text(css,encoding='utf-8')
+          js=(root/'dw-member-card.js').read_text(encoding='utf-8')
+          # count by fetching rows (Range/count-exact returned blank on zero rows)
+          js=re.sub(r"function count\(table,extra\)\{.*?\.catch\(function\(\)\{return null\}\)\}", "function count(table,extra){return fetch(SB+'/rest/v1/'+table+'?select='+(table==='dw_post_reactions'?'post_id':'id')+'&user_id=eq.'+s.user.id+(extra||'')+'&limit=1000',{headers:H}).then(function(r){if(!r.ok)return null;return r.json()}).then(function(rows){return Array.isArray(rows)?rows.length:null}).catch(function(){return null})}", js, flags=re.S)
+          # points/rank: match user_id when present, else display_name; zero activity = 0 explicit
+          js=js.replace("ranking.forEach(function(x,i){if(x.user_id===s.user.id){mine=x;rank=i+1}});", "var myName=(v[6]&&v[6][0]&&v[6][0].display_name)||name;ranking.forEach(function(x,i){if(x.user_id===s.user.id||(!x.user_id&&x.display_name===myName)){mine=x;rank=i+1}});")
+          js=js.replace("html+=stat('نقاط آخر 7 أيام',mine?mine.points:'غير متاح');", "var pts=mine?Number(mine.points):((v[1]===null||v[2]===null)?null:0);html+=stat('نقاط آخر 7 أيام',pts===null?'غير متاح':pts);")
+          js=js.replace("html+=stat('ترتيبي هذا الأسبوع',rank?rank:'غير متاح');", "html+=stat('ترتيبي هذا الأسبوع',rank?rank:(pts===0?'لا ترتيب بعد':'خارج أول 20'));")
+          js=js.replace("?v=686","?v=688")
+          (root/'dw-member-card.js').write_text(js,encoding='utf-8')
+          prof=(root/'dw-profile-679.js').read_text(encoding='utf-8')
+          prof=prof.replace("?v=679","?v=688")
+          prof=prof.replace("if(n>0)html+=","html+=")
+          (root/'dw-profile-679.js').write_text(prof,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              p=root/name
+              if not p.exists(): continue
+              x=p.read_text(encoding='utf-8',errors='ignore')
+              y=x.replace('dw-v687','dw-v688');y=re.sub(r'\?v=687','?v=688',y)
+              if y!=x: p.write_text(y,encoding='utf-8');print('patched',name)
+          print('v688 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v688 real points, explicit zero, card fit, ranking user_id migration"
+          git push

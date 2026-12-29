@@ -1,0 +1,14 @@
+/* DAM WA DHAHAB shared content bridge v1
+   Reads the same public JSON on the website and app. Editorial publishing remains a reviewed file deployment. */
+(function(){
+"use strict";
+var base=(document.currentScript&&document.currentScript.src)?new URL(".",document.currentScript.src):new URL("./",location.href);
+function el(tag,attrs,txt){var n=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k])});if(txt)n.textContent=txt;return n;}
+function addStyle(){if(document.getElementById("dw-shared-style"))return;var s=el("style",{id:"dw-shared-style"});s.textContent="#dw-shared-hub{direction:rtl;max-width:1080px;margin:14px auto;padding:16px;border:1px solid #b88d32;border-radius:16px;background:linear-gradient(135deg,#171214,#0c0b0c);color:#fff;font-family:Tahoma,Arial,sans-serif;box-shadow:0 10px 28px #0004}#dw-shared-hub h2{color:#f2cf70;margin:0 0 10px;font-size:20px}#dw-shared-hub .dw-row{display:flex;gap:10px;flex-wrap:wrap}#dw-shared-hub .dw-item{flex:1 1 220px;padding:12px;border:1px solid #493719;border-radius:12px;background:#100e0f}#dw-shared-hub b{color:#ffe08a}#dw-shared-hub small{color:#c5bdb7;display:block;margin-top:6px}#dw-shared-hub a{color:#ffe08a}";document.head.appendChild(s);}
+function safeDate(m){if(m.dateLabel)return m.dateLabel;if(m.kickoff){var d=new Date(m.kickoff);if(!isNaN(d))return new Intl.DateTimeFormat("ar-TN",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Tunis"}).format(d);}return m.date||"الموعد يعلن لاحقًا";}
+function render(data){if(document.getElementById("dw-shared-hub"))return;addStyle();var box=el("section",{id:"dw-shared-hub","aria-label":"آخر تحديثات دم وذهب"});var title=el("h2",{}, "مركز دم وذهب | تحديثات موحّدة");box.appendChild(title);var row=el("div",{class:"dw-row"});var matches=(data.matches||[]).filter(function(m){return m.featuredNext||m.status==="live"||m.status==="finished"}).slice(0,4);
+matches.forEach(function(m){var state=m.status==="live"?"مباشرة":m.status==="finished"?"انتهت":"قادمة";var item=el("article",{class:"dw-item"});item.appendChild(el("b",{},(m.home||"الترجي")+"  "+(m.score||"VS")+"  "+(m.away||"")));item.appendChild(el("small",{},(m.label||"مباراة")+" • "+state+" • "+safeDate(m)));row.appendChild(item);});
+(data.news||[]).slice(0,3).forEach(function(n){var item=el("article",{class:"dw-item"});item.appendChild(el("b",{},n.title||"خبر دم وذهب"));item.appendChild(el("small",{},[n.category,n.date].filter(Boolean).join(" • ")));if(n.url){var a=el("a",{href:n.url}, "اقرأ الخبر");item.appendChild(a);}row.appendChild(item);});
+box.appendChild(row);var target=document.querySelector("main")||document.body;target.insertBefore(box,target.firstChild);}
+fetch(new URL("matchday.json",base),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("matchday unavailable");return r.json()}).then(render).catch(function(){/* fail quietly: original pages remain usable */});
+})();

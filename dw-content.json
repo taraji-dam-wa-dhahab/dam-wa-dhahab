@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28T19:00:00+01:00",
+  "timezone": "Africa/Tunis",
+  "site": {
+    "brand": "دم وذهب",
+    "tagline": "البيت الرقمي لجماهير الترجي الرياضي التونسي"
+  },
+  "news": [],
+  "matchesSource": "matchday.json",
+  "alerts": []
+}

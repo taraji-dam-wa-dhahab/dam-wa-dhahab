@@ -1,0 +1,37 @@
+name: add-universe
+on:
+  push:
+    paths:
+      - '.github/workflows/add-universe.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,json
+          link='<a style="color:#fff;font-weight:700" href="universe.html">🌌 عالم دم وذهب</a>'
+          for p in ['index.html','site.html','neocities/index.html','neocities-index.html']:
+              f=pathlib.Path(p)
+              if not f.exists(): continue
+              t=f.read_text(encoding='utf-8')
+              if 'universe.html' not in t and 'dwPlatformLinks' in t:
+                  t=t.replace('</nav>',link+'</nav>',1); f.write_text(t,encoding='utf-8'); print('link',p)
+          f=pathlib.Path('dw-admin.html'); t=f.read_text(encoding='utf-8')
+          t=t.replace('dw-live-cms.js"','dw-live-cms.js?v=20261229b"').replace("dw-live-cms.js'","dw-live-cms.js?v=20261229b'")
+          f.write_text(t,encoding='utf-8'); print('admin cache bust')
+          f=pathlib.Path('matchday.json'); d=json.loads(f.read_text(encoding='utf-8'))
+          for m in d.get('matches',[]):
+              if m.get('id')=='foot-2027-01-02-bizertin':
+                  m['kickoff']='2027-01-02T14:00:00+01:00'; m['date']='2027-01-02'; m['dateLabel']='السبت 2 جانفي 2027 · 14:00 · ملعب حمادي العقربي برادس'; m['venue']='ملعب حمادي العقربي برادس'; m['away']='النادي الرياضي البنزرتي'; m['note']='السبت 2 جانفي 2027 على 14:00 في ملعب حمادي العقربي برادس.'; m['status']='upcoming'; m['featuredNext']=True
+          d['updatedAt']='2026-12-29T09:15:00+01:00'
+          f.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8'); print('matchday fixed')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'ربط عالم دم وذهب وتصحيح موعد البنزرتي في matchday'; git push; fi

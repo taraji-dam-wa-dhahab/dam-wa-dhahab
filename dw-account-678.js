@@ -120,7 +120,7 @@ function removeOldLinks(){all('nav').forEach(function(n){if(n.closest('#dwTopNav
   /* any remaining tofu nav/footer */
   all('nav,footer').forEach(function(n){if(!n.closest('#dwTopNav')&&txt(n).indexOf('\uFFFD')>-1&&/مجتمع|المباراة|بطاقة/.test(txt(n)))n.remove();});
 }
-function insertPanels(){var isPage=/community\.html|member\.html|dw-admin\.html|hub\.html/.test(location.pathname);if(!isPage){
+function insertPanels(){var isPage=/community\.html|member\.html|dw-admin\.html|hub\.html|profile\.html/.test(location.pathname);if(!isPage){
   /* menu drawer: anchor on the guest login button or حسابي والتطبيق */
   var anchors=all('a,button').filter(function(el){if(el.closest('.dw-acc676'))return false;var t=txt(el);return t.indexOf('تسجيل / دخول')>-1||t.indexOf('حسابي والتطبيق')>-1||t.indexOf('سجل حسابك')>-1});
   var menuBox=null;
@@ -148,7 +148,7 @@ function insertPanels(){var isPage=/community\.html|member\.html|dw-admin\.html|
     }
   }
   } /* community / member / admin: status at top of main */
-  if(/community\.html|member\.html|dw-admin\.html|hub\.html/.test(location.pathname)){
+  if(/community\.html|member\.html|dw-admin\.html|hub\.html|profile\.html/.test(location.pathname)){
     var main=document.querySelector('main')||document.body;
     var ex=document.getElementById('dwAccPage676');
     var t3=document.createElement('div');t3.innerHTML=panelHTML('dwAccPage676');

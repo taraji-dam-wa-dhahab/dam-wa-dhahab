@@ -37,7 +37,7 @@ function shortenHome(){
 function highlightNav(){
   all('#dwTopNav a,#dwTopNav button').forEach(function(e){var t=txt(e)+' '+(e.getAttribute('aria-label')||'');
     if(/1919|المجتمع|مركز المكش/.test(t)){e.style.outline='2px solid #f5c518';e.style.outlineOffset='-2px';e.style.borderRadius='12px';}});
-  all('.dw-acc676').forEach(function(p){if(!p.querySelector('a[href="hub.html"]')){var a=document.createElement('a');a.href='hub.html';a.textContent='مركز المكشّخ';a.style.cssText='display:block;text-align:center;margin-top:8px;color:#111;background:#f5c518;text-decoration:none;font-weight:900;padding:11px;border-radius:12px';p.appendChild(a);}});}
+  all('.dw-acc676').forEach(function(p){if(!p.querySelector('a[href="profile.html"]')){var a=document.createElement('a');a.href='profile.html';a.textContent='لوحة المكشّخ';p.appendChild(a);var a2=document.createElement('a');a2.href='hub.html';a.textContent='مركز المكشّخ';a.style.cssText='display:block;text-align:center;margin-top:8px;color:#111;background:#f5c518;text-decoration:none;font-weight:900;padding:11px;border-radius:12px';p.appendChild(a);}});}
 function dashboard(){
   if(!/member\.html|hub\.html/.test(location.pathname))return;
   var s=session();var host=document.getElementById('hubAccount')||document.querySelector('main')||document.body;

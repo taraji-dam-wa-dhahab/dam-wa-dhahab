@@ -1,0 +1,40 @@
+name: install-698
+on:
+  push:
+    paths: ['.github/workflows/install-698.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Persistent debug signing and versionCode
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('.github/workflows/build-apk.yml')
+          s=p.read_text(encoding='utf-8')
+          if 'dam-debug-keystore-v1' not in s:
+            step='''      - name: استرجاع مفتاح التوقيع الثابت
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: dam-debug-keystore-v1
+      - name: رفع رقم نسخة APK
+        run: |
+          sed -i -E 's/versionCode [0-9]+/versionCode 697/' android/app/build.gradle
+          sed -i -E 's/versionName "[^"]*"/versionName "697"/' android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
+'''
+            s2=re.sub(r'(?m)^(\s*- name: بناء APK.*)$',step+r'\1',s,count=1)
+            if s2==s: s2=s.replace('assembleDebug','assembleDebug',1)
+            p.write_text(s2,encoding='utf-8')
+            print('patched',s2!=s)
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Persistent APK signing cache, versionCode 697' || echo 'nothing'
+          git push

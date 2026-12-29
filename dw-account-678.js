@@ -103,7 +103,7 @@ function hideGuest(){
 function removeOldLinks(){all('nav').forEach(function(n){if(n.closest('#dwTopNav')||n.id==='dwTopNav')return;var t=txt(n);if(t.indexOf('بطاقتي')>-1&&(t.indexOf('الموقع')>-1||t.indexOf('مركز المباريات')>-1))n.remove();});
   var names=['مجتمع المكشخين','مجتمع المكشّخين','المباراة المباشرة','بطاقة العضو','بطاقتي'];
   all('a,button').forEach(function(el){
-    if(el.closest('#dwTopNav')||el.closest('.dw-acc676')||el.classList.contains('card')||el.closest('#dwAccModal676'))return;
+    if(el.closest('#dwTopNav')||el.closest('.dw-acc676')||el.classList.contains('card')||el.classList.contains('royal-card')||el.closest('#royalHome683')||el.closest('#dwQuick678')||el.closest('#dwAccModal676'))return;
     var t=txt(el); if(!names.some(function(n){return t.indexOf(n)>-1}))return;
     var href=el.getAttribute&&el.getAttribute('href')||'';
     var anc=el,old=false;

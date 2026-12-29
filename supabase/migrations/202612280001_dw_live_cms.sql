@@ -63,3 +63,9 @@ drop policy if exists "admins manage matchday" on public.dw_matchday;
 create policy "admins manage matchday" on public.dw_matchday for all to authenticated using(public.dw_is_admin()) with check(public.dw_is_admin());
 insert into public.dw_club_settings(id) values('main') on conflict(id) do nothing;
 insert into public.dw_matchday(id) values('main') on conflict(id) do nothing;
+-- Permission fixes applied before execution: public read through RLS, no public write.
+grant execute on function public.dw_is_admin() to anon,authenticated;
+grant execute on function public.dw_is_owner() to anon,authenticated;
+grant select on public.dw_content_items,public.dw_media_assets,public.dw_club_settings,public.dw_matchday to anon,authenticated;
+grant insert,update,delete on public.dw_content_items,public.dw_media_assets,public.dw_club_settings,public.dw_matchday to authenticated;
+grant select,insert,update,delete on public.dw_admins to authenticated;

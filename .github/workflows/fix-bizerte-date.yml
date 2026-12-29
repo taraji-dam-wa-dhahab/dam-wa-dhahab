@@ -1,0 +1,68 @@
+name: fix-bizerte-date
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-bizerte-date.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fix-bizerte-date
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix Bizerte match date everywhere
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          reps=[
+           ('الثلاثاء 29 ديسمبر 2026 · 14:00 · ملعب حمادي العقربي برادس','السبت 2 جانفي 2027 · 14:00 · ملعب حمادي العقربي برادس'),
+           ('الثلاثاء 29 ديسمبر 2026 — 14:00','السبت 2 جانفي 2027 — 14:00'),
+           ('الثلاثاء 29 ديسمبر 2026، 14:00','السبت 2 جانفي 2027، 14:00'),
+           ('الثلاثاء 29 ديسمبر 2026 - 14:00','السبت 2 جانفي 2027 - 14:00'),
+           ('29 ديسمبر 2026 · 14:00','2 جانفي 2027 · 14:00'),
+           ('2026-12-29T14:00','2027-01-02T14:00'),
+           ('2026-12-29 14:00','2027-01-02 14:00'),
+           ('السبت 2 جانفي — البطولة، الجولة 13: الترجي ضد النادي البنزرتي (في الدار)','السبت 2 جانفي 2027 — 14:00 — ملعب حمادي العقربي برادس — البطولة، الجولة 13: الترجي ضد النادي الرياضي البنزرتي (في الدار)'),
+          ]
+          tag_rel='<script src="dw-fix-bizerte.js" defer></script>'
+          tag_abs='<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-fix-bizerte.js" defer></script>'
+          inject={'index.html':tag_rel,'site.html':tag_rel,'archive.html':tag_rel,'neocities-index.html':tag_abs,'neocities/index.html':tag_abs}
+          changed=[]
+          for p in sorted(pathlib.Path('.').rglob('*')):
+              if not p.is_file() or p.suffix not in ('.html','.js','.json'): continue
+              s=str(p)
+              if s.startswith('.github/') or s=='dw-fix-bizerte.js': continue
+              try: t=p.read_text(encoding='utf-8')
+              except Exception: continue
+              orig=t; counts=[]
+              for a,b in reps:
+                  c=t.count(a)
+                  if c: counts.append((a,c)); t=t.replace(a,b)
+              if s in inject and 'dw-fix-bizerte.js' not in t:
+                  t=t.replace('</body>',inject[s]+'</body>',1) if '</body>' in t else t+inject[s]
+                  counts.append(('inject-script',1))
+              if t!=orig:
+                  p.write_text(t,encoding='utf-8'); changed.append(s); print('CHANGED',s,counts)
+          print('changed files:',changed)
+          print('--- remaining 29 ديسمبر 2026 contexts (excluding fix script/workflow) ---')
+          for p in sorted(pathlib.Path('.').rglob('*')):
+              if not p.is_file() or p.suffix not in ('.html','.js','.json'): continue
+              s=str(p)
+              if s.startswith('.github/') or s=='dw-fix-bizerte.js': continue
+              try: t=p.read_text(encoding='utf-8')
+              except Exception: continue
+              i=0
+              while True:
+                  i=t.find('29 ديسمبر 2026',i)
+                  if i<0: break
+                  print(s,'...',t[max(0,i-90):i+90].replace('\n',' '),'...')
+                  i+=1
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'إصلاح موعد مباراة البنزرتي في القائمة والروزنامة إلى 2 جانفي 2027'; git push; fi

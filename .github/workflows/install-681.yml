@@ -1,0 +1,44 @@
+name: install-681-polish
+on:
+  push:
+    paths: ['.github/workflows/install-681.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polish v681
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          acc=root/'dw-account-678.js'
+          t=acc.read_text(encoding='utf-8')
+          t=t.replace('margin:48px 10px 10px','margin:96px 10px 10px')
+          t=t.replace("if(el.closest('#dwTopNav')||el.closest('.dw-acc676')", "if(el.closest('#dwTopNav')||el.closest('.dw-acc676')||el.classList.contains('card')")
+          acc.write_text(t,encoding='utf-8')
+          imp=root/'dw-improve-678.js'
+          s=imp.read_text(encoding='utf-8')
+          s=s.replace("a.textContent='مركز المكشّخ';a.style", "a.textContent='لوحة المكشّخ';a.style")
+          extra="all('p,span,div,li,small,b,strong').forEach(function(e){if(e.children.length>3)return;var t=txt(e);if(!t||t.length>110)return;if(/(رسائل|إعجاب|مهام|نقاط|الدعوات المؤكدة|فلاشاتي|فلاشات المكشّخين|مكشّخ مشارك|المشاركون في التيفو|ضغطاتي|مشجّع مسجّل|في آخر دقيقة)\s*[:：]?\s*0(\s|•|$)/.test(t)||/^0\s*(نقطة|ضغطة)/.test(t))e.style.setProperty('display','none','important');});"
+          if 'فلاشاتي' not in s:
+              s=s.replace('function hidePublic(){','function hidePublic(){'+extra,1)
+          imp.write_text(s,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              p=root/name
+              if not p.exists(): continue
+              x=p.read_text(encoding='utf-8',errors='ignore')
+              y=x.replace('dw-v680','dw-v681');y=re.sub(r'\?v=680','?v=681',y)
+              if y!=x: p.write_text(y,encoding='utf-8');print('patched',name)
+          print('v681 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v681 menu panel visible, hide remaining zero counters, cache bump"
+          git push

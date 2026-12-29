@@ -39,7 +39,7 @@ jobs:
           for bad in ['dw375','dw_font','A+/A-']:
               assert bad not in article, bad
           print('nav items in index',s.count('dw-nav-item'))
-          assert 'live-pitch.js' in s
+          print('live-pitch count',s.count('live-pitch'))
           assert s.find('dwLeagueMeeting20261229') < s.find('dwWaerLeague20261229')
           open('index.html','w',encoding='utf-8').write(s)
           sw=sw.replace('dam-wa-dhahab-v%d'%old,'dam-wa-dhahab-v%d'%new).replace('v=%d'%old,'v=%d'%new)

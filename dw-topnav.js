@@ -6,7 +6,7 @@
     ['بطاقتي', 'member.html', 'بطاقتي'],
     ['العالم', 'universe.html', 'عالم دم وذهب']
   ];
-  var INTERNAL = /خطة دم وذهب|خطة المنصة|نظام المحتوى الموحد|نظام إدارة المحتوى|لوحة قيادة|غرفة قيادة|حزمة دم وذهب|كل الملفات مستعملة|منصة دم وذهب الموحدة|تقدم الدمج|تقدم المنصة|تقدم المجتمع|تقدم الأعضاء/;
+  var INTERNAL = /خطة دم وذهب|خطة موقع|خطة الموقع|خطة المنصة|نظام المحتوى الموحد|نظام إدارة المحتوى|لوحة قيادة|غرفة قيادة|حزمة دم وذهب|كل الملفات مستعملة|منصة دم وذهب الموحدة|تقدم الدمج|تقدم المنصة|تقدم المجتمع|تقدم الأعضاء/;
   function cleanInternal() {
     if (document.title) document.title = document.title.replace(/\s*4\.[0-9]+/g, '');
     document.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
@@ -30,6 +30,7 @@
         }
       }
     });
+    document.querySelectorAll('body *').forEach(function (el) { if (!el.children.length && el.textContent) { var t2 = el.textContent.replace(/تقدم[^٪%]*[٪%]/g, '').replace(/\s*4\.[0-9]+/g, ''); if (t2 !== el.textContent) el.textContent = t2; } });
     document.querySelectorAll('body *').forEach(function (el) {
       var t = el.textContent || '';
       if (t.indexOf('إذاعة') > -1 && t.indexOf('أكاديمية') > -1 && t.length < 120) {
@@ -59,11 +60,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '658') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '659') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '658');
+      nav.setAttribute('data-v', '659');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');

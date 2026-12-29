@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v656 compact topnav delivery
+      - name: v657 short labels topnav delivery
         run: |
           python3 - <<'PY'
           import glob
@@ -20,12 +20,12 @@ jobs:
                   s = open(f, encoding='utf-8').read()
               except FileNotFoundError:
                   continue
-              n = s.replace('dw-topnav.js?v=655', 'dw-topnav.js?v=656')
-              n = n.replace('dam-wa-dhahab-v655', 'dam-wa-dhahab-v656')
-              n = n.replace("?v=655'", "?v=656'")
-              n = n.replace('dw655', 'dw656')
-              n = n.replace('655 topnav loader', '656 topnav loader')
-              n = n.replace('sw.js?v=655', 'sw.js?v=656')
+              n = s.replace('dw-topnav.js?v=656', 'dw-topnav.js?v=657')
+              n = n.replace('dam-wa-dhahab-v656', 'dam-wa-dhahab-v657')
+              n = n.replace("?v=656'", "?v=657'")
+              n = n.replace('dw656', 'dw657')
+              n = n.replace('656 topnav loader', '657 topnav loader')
+              n = n.replace('sw.js?v=656', 'sw.js?v=657')
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
@@ -34,5 +34,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '656 compact topnav: cache v656, script refs v656'
+          git diff --cached --quiet || git commit -m '657 short-label topnav: cache v657, script refs v657'
           git push

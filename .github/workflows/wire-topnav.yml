@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: publish league meeting article v675 retry
+      - name: publish league meeting article v675 retry2
         run: |
           python3 - <<'PY'
           import re
@@ -28,11 +28,12 @@ jobs:
           pos=s.find('dwWaerLeague20261229')
           assert pos>0, pos
           start=s.rfind('<article',0,pos)
-          assert start!=-1 and pos-start<400, (start,pos,s[max(0,pos-200):pos+50])
+          assert start!=-1 and pos-start<400, (start,pos)
           s=s[:start]+article+s[start:]
-          # remove old mover that would put Waer article back on top
-          s=re.sub(r'<script>[^<]*dwWaerTop20261229[^<]*</script>','',s)
-          assert 'dwWaerTop20261229' not in s
+          while 'dwWaerTop20261229' in s:
+              p=s.find('dwWaerTop20261229'); a=s.rfind('<script',0,p); b=s.find('</script>',p)
+              assert a!=-1 and b!=-1 and b-a<3000, (a,p,b)
+              s=s[:a]+s[b+9:]
           s=re.sub(r'(DW_APP_VERSION\s*=\s*)%d'%old,r'\g<1>%d'%new,s)
           s=s.replace('v=%d'%old,'v=%d'%new)
           for bad in ['dw375','dw_font','A+/A-']:

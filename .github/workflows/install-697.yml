@@ -1,0 +1,49 @@
+name: install-697
+on:
+  push:
+    paths: ['.github/workflows/install-697.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stable v697 and APK versionCode
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'}:
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v696','v697').replace('dw696','dw697')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          # stable SW: no client navigation, no reload loop
+          p=root/'sw.js';s=p.read_text(encoding='utf-8')
+          s=re.sub(r"const cs=await self\.clients\.matchAll.*?\}\}\)\(\);",' })();',s,flags=re.S)
+          p.write_text(s,encoding='utf-8')
+          p=root/'dw-touch-691.js';s=p.read_text(encoding='utf-8')
+          s=s.replace('location.reload()','void 0')
+          p.write_text(s,encoding='utf-8')
+          # apk version metadata
+          p=root/'apk-version.json'
+          try:
+            d=json.loads(p.read_text(encoding='utf-8'));d['versionCode']=697;d['versionName']='697'
+            p.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
+          except Exception as e: print(e)
+          # build-apk: set versionCode/versionName after cap add, same package/signing
+          p=root/'.github/workflows/build-apk.yml';s=p.read_text(encoding='utf-8')
+          if 'versionCode 697' not in s:
+            step="      - name: رفع رقم نسخة APK\n        run: |\n          sed -i -E 's/versionCode [0-9]+/versionCode 697/' android/app/build.gradle\n          sed -i -E 's/versionName \"[^"]*\"/versionName \"697\"/' android/app/build.gradle\n          grep -E 'versionCode|versionName|applicationId' android/app/build.gradle\n"
+            s=s.replace('      - name: بناء APK',step+'      - name: بناء APK',1)
+            p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Stable v697, APK versionCode 697' || echo 'nothing'
+          git push

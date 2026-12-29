@@ -1,0 +1,30 @@
+name: fix-admin-defaults
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-admin-defaults.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re
+          pub=pathlib.Path('dw-public-live.js').read_text(encoding='utf-8')
+          key=re.search(r'sb_publishable_[A-Za-z0-9_-]+',pub).group(0)
+          f=pathlib.Path('dw-live-cms.js'); t=f.read_text(encoding='utf-8')
+          if 'DW_ADMIN_PREFILL' not in t:
+              t+=f"\n/* DW_ADMIN_PREFILL */(function(){{function p(){{var u=document.getElementById('dwSbUrl'),k=document.getElementById('dwSbKey');if(u&&!u.value)u.value='https://taoxmkpdijsscbzyzgtw.supabase.co';if(k&&!k.value)k.value='{key}'}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',p);else p();setTimeout(p,500);}})();\n"
+              f.write_text(t,encoding='utf-8'); print('prefill added')
+          m=pathlib.Path('supabase/migrations/202612280002_dw_community_live_premium.sql'); s=m.read_text(encoding='utf-8')
+          if 'dw_post_reactions_post_user_uidx' not in s:
+              m.write_text(s.rstrip()+"\ncreate unique index if not exists dw_post_reactions_post_user_uidx on public.dw_post_reactions(post_id,user_id);\n",encoding='utf-8'); print('index added')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'تهيئة رابط ومفتاح لوحة الإدارة وإصلاح تفاعل المجتمع'; git push; fi

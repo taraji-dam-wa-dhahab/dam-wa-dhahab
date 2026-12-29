@@ -10,16 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v669 gap observer for late empty cards
+      - name: v670 collapse by visible text innerText
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'668'", "'669'")
-          old = "[400,1200,3000,6000,12000,20000].forEach(function(ms){setTimeout(collapse,ms);});"
-          new = "[400,1200,3000,6000,12000,20000,30000,45000].forEach(function(ms){setTimeout(collapse,ms);});if(window.MutationObserver&&document.body&&!window.__dwGapObs){window.__dwGapObs=1;var gt=null;var go=new MutationObserver(function(){clearTimeout(gt);gt=setTimeout(function(){go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});go.observe(document.body,{childList:true,subtree:true});}"
-          if '__dwGapObs' not in s:
-              s = s.replace(old, new)
+          s = s.replace("'669'", "'670'")
+          s = s.replace("var txt=(el.textContent||'')", "var txt=(el.innerText||'')")
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -28,7 +25,7 @@ jobs:
               except FileNotFoundError:
                   continue
               n = s
-              for a, b in [('dw-topnav.js?v=668','dw-topnav.js?v=669'),('dam-wa-dhahab-v668','dam-wa-dhahab-v669'),('?v=668','?v=669'),('dw668','dw669'),('sw.js?v=668','sw.js?v=669')]:
+              for a, b in [('dw-topnav.js?v=669','dw-topnav.js?v=670'),('dam-wa-dhahab-v669','dam-wa-dhahab-v670'),('?v=669','?v=670'),('dw669','dw670'),('sw.js?v=669','sw.js?v=670')]:
                   n = n.replace(a, b)
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
@@ -38,5 +35,5 @@ jobs:
           git config user.name "damwadhahab"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "v669 gap observer late empty cards"
+          git diff --cached --quiet || git commit -m "v670 collapse by visible text"
           git push

@@ -10,15 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v660 text-node version cleanup delivery
+      - name: v661 faster internal cleanup delivery
         run: |
           python3 - <<'PY'
-          import glob, re
+          import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'659'", "'660'")
-          walker = "var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var tn;while(tn=tw.nextNode()){var tv=tn.textContent.replace(/تقدم[^٪%]*[٪%]/g,'').replace(/\\s*4\\.[0-9]+/g,'');if(tv!==tn.textContent)tn.textContent=tv;}"
-          if 'createTreeWalker' not in s:
-              s = s.replace("var main = document.querySelector('main');", walker + "\n    var main = document.querySelector('main');")
+          s = s.replace("'660'", "'661'").replace('setInterval(cleanInternal, 5000)', 'setInterval(cleanInternal, 1000)')
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -26,12 +23,12 @@ jobs:
                   s = open(f, encoding='utf-8').read()
               except FileNotFoundError:
                   continue
-              n = s.replace('dw-topnav.js?v=659', 'dw-topnav.js?v=660')
-              n = n.replace('dam-wa-dhahab-v659', 'dam-wa-dhahab-v660')
-              n = n.replace("?v=659'", "?v=660'")
-              n = n.replace('dw659', 'dw660')
-              n = n.replace('659 topnav loader', '660 topnav loader')
-              n = n.replace('sw.js?v=659', 'sw.js?v=660')
+              n = s.replace('dw-topnav.js?v=660', 'dw-topnav.js?v=661')
+              n = n.replace('dam-wa-dhahab-v660', 'dam-wa-dhahab-v661')
+              n = n.replace("?v=660'", "?v=661'")
+              n = n.replace('dw660', 'dw661')
+              n = n.replace('660 topnav loader', '661 topnav loader')
+              n = n.replace('sw.js?v=660', 'sw.js?v=661')
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
@@ -40,5 +37,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '660 text-node version cleanup: cache v660'
+          git diff --cached --quiet || git commit -m '661 faster internal cleanup: cache v661'
           git push

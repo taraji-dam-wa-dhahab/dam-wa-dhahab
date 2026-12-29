@@ -1,0 +1,8 @@
+.royal-home{margin:10px;padding:18px;border:2px solid #f5c518;border-radius:22px;background:radial-gradient(circle at 85% 0,rgba(245,197,24,.28),transparent 45%),linear-gradient(145deg,#330000,#120d05 60%,#1d1d1d);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.royal-head{display:flex;align-items:center;gap:14px}.royal-head img{width:64px;height:64px;flex:0 0 auto}
+.royal-title{font-size:26px;font-weight:900;line-height:1.25}.royal-sub{color:#f5c518;font-weight:900;margin-top:4px}
+.royal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:760px){.royal-grid{grid-template-columns:repeat(4,1fr)}}
+.royal-card{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(245,197,24,.65);border-radius:16px;padding:16px;font-weight:900;font-size:18px;min-height:64px}
+.royal-card small{display:block;color:#ddd;font-weight:400;font-size:13px;margin-top:6px;line-height:1.6}
+.royal-card:active{transform:scale(.98)}

@@ -62,6 +62,6 @@ function fillStats(s){
       h+=stat('النقاط',p.points||p.score||p.xp);h+=stat('المستوى',p.level);h+=stat('الترتيب',p.rank||p.ranking);
       var badges=p.badges||p.badge;if(Array.isArray(badges)&&badges.length)h+=stat('الشارات',badges.join('، '));else if(badges)h+=stat('الشارات',badges);
       if(p.city)h+=stat('المدينة',p.city);box.innerHTML=h;});}).catch(function(){});}
-function run(){try{hideZeros();hidePublic();verified();shortenHome();highlightNav();}catch(e){}}
+function run(){try{all('h1,h2,h3').forEach(function(h){var t=txt(h);if(/الأرشيف|ارشيف/.test(t)&&!h.dataset.dwSplit){h.dataset.dwSplit='1';var n=document.createElement('div');n.textContent='هذا قسم الأرشيف القديم — آخر الأخبار الموثّقة في الأعلى';n.style.cssText='color:#f5c518;font-size:13px;font-weight:800;margin:4px 0';h.parentNode.insertBefore(n,h.nextSibling);}});hideZeros();hidePublic();verified();shortenHome();highlightNav();}catch(e){}}
 run();dashboard();setInterval(run,2000);
 })();

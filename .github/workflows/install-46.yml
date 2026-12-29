@@ -1,0 +1,59 @@
+name: install-46
+on:
+  push:
+    paths:
+      - '.github/workflows/install-46.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: install-46
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install unified source and community phase
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          def rw(p,fn):
+              f=pathlib.Path(p)
+              if not f.exists(): print('missing',p); return
+              t=f.read_text(encoding='utf-8'); n=fn(t)
+              if n!=t: f.write_text(n,encoding='utf-8'); print('changed',p)
+          grants="""\n-- Permission fixes applied before execution: public read through RLS, no public write.\ngrant execute on function public.dw_is_admin() to anon,authenticated;\ngrant execute on function public.dw_is_owner() to anon,authenticated;\ngrant select on public.dw_content_items,public.dw_media_assets,public.dw_club_settings,public.dw_matchday to anon,authenticated;\ngrant insert,update,delete on public.dw_content_items,public.dw_media_assets,public.dw_club_settings,public.dw_matchday to authenticated;\ngrant select,insert,update,delete on public.dw_admins to authenticated;\n"""
+          rw('supabase/migrations/202612280001_dw_live_cms.sql',lambda t:t if 'grant execute on function public.dw_is_admin() to anon' in t else t.rstrip()+grants)
+          pub=pathlib.Path('dw-public-live.js').read_text(encoding='utf-8')
+          m=re.search(r'sb_publishable_[A-Za-z0-9_-]+',pub); key=m.group(0) if m else ''
+          extra=r'''
+          /* DW_ADMIN_EXTRA moderation and live match management */
+          (function(){'use strict';var sb=null,matchId='taraji-bizerte-2027-01-02';function el(id){return document.getElementById(id)}function msg(t){var n=el('dwModMsg');if(n)n.textContent=t}
+          function sdk(){return new Promise(function(ok,no){if(window.supabase&&window.supabase.createClient)return ok();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+          async function connect(){try{await sdk();var u=el('dwSbUrl').value.trim(),k=el('dwSbKey').value.trim(),e=el('dwSbEmail').value.trim(),p=el('dwSbPassword').value;sb=window.supabase.createClient(u,k);var r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)throw r.error;var a=await sb.from('dw_admins').select('role,active').eq('user_id',r.data.user.id).maybeSingle();if(a.error)throw a.error;if(!a.data||!a.data.active){msg('هذا الحساب ليس مشرفًا نشطًا.');return}msg('مرحبًا، دورك: '+a.data.role);await loadPending();await loadLive();}catch(e){msg('خطأ: '+e.message)}}
+          function row(table,item,label){var d=document.createElement('div');d.style.cssText='border:1px solid #444;border-radius:10px;padding:10px;margin:8px 0';var p=document.createElement('p');p.textContent=label+': '+item.body;d.appendChild(p);['published','hidden'].forEach(function(st){var b=document.createElement('button');b.textContent=st==='published'?'نشر':'إخفاء';b.onclick=async function(){var r=await sb.from(table).update({status:st}).eq('id',item.id);msg(r.error?r.error.message:'تم: '+st);loadPending()};d.appendChild(b)});return d}
+          async function loadPending(){if(!sb)return;var box=el('dwPendingList');box.textContent='جارٍ التحميل…';var a=await sb.from('dw_posts').select('*').eq('status','pending').order('created_at',{ascending:true});var b=await sb.from('dw_comments').select('*').eq('status','pending').order('created_at',{ascending:true});box.textContent='';if(a.error||b.error){msg((a.error||b.error).message);return}if(!a.data.length&&!b.data.length)box.textContent='لا عناصر pending.';a.data.forEach(function(x){box.appendChild(row('dw_posts',x,'منشور'))});b.data.forEach(function(x){box.appendChild(row('dw_comments',x,'تعليق'))})}
+          async function loadLive(){if(!sb)return;var r=await sb.from('dw_live_matches').select('*').eq('is_featured',true).order('kickoff_at',{ascending:true}).limit(1);if(r.error||!r.data.length){msg(r.error?r.error.message:'لا مباراة مميزة');return}var m=r.data[0];matchId=m.id;el('dwLiveTitle').textContent=m.home_name+' × '+m.away_name+' — '+(m.venue||'');el('dwLiveStatus').value=m.status;el('dwHomeScore').value=m.home_score;el('dwAwayScore').value=m.away_score}
+          async function saveLive(){if(!sb)return;var r=await sb.from('dw_live_matches').update({status:el('dwLiveStatus').value,home_score:+el('dwHomeScore').value,away_score:+el('dwAwayScore').value,updated_at:new Date().toISOString()}).eq('id',matchId);msg(r.error?r.error.message:'تم حفظ المباراة الحية.')}
+          async function addEvent(){if(!sb)return;var r=await sb.from('dw_live_events').insert({match_id:matchId,minute:el('dwEventMinute').value?+el('dwEventMinute').value:null,event_type:el('dwEventType').value||'note',description:el('dwEventDesc').value});msg(r.error?r.error.message:'تمت إضافة الحدث.');if(!r.error)el('dwEventDesc').value=''}
+          function mount(){if(el('dwModPanel'))return;var s=document.createElement('section');s.id='dwModPanel';s.dir='rtl';s.style.cssText='max-width:900px;margin:18px auto;padding:16px;border:2px solid #c9a227;border-radius:16px;background:#151515;color:#fff;font-family:system-ui';s.innerHTML='<h2>مراجعة المجتمع والمباراة الحية</h2><p>استعمل نفس البريد وكلمة السر في لوحة السحابة أعلاه، ثم اتصل هنا. لا يظهر pending للزوار قبل النشر.</p><button id="dwModConnect">اتصال ومراجعة</button> <button id="dwModRefresh">تحديث pending</button><p id="dwModMsg"></p><div id="dwPendingList"></div><h3 id="dwLiveTitle">المباراة الحية</h3><label>الحالة <select id="dwLiveStatus"><option value="scheduled">مجدولة</option><option value="live">مباشرة</option><option value="finished">منتهية</option></select></label> <label>الترجي <input id="dwHomeScore" type="number" min="0" value="0" style="width:70px"></label> <label>المنافس <input id="dwAwayScore" type="number" min="0" value="0" style="width:70px"></label> <button id="dwLiveSave">حفظ المباراة</button><h4>حدث جديد</h4><input id="dwEventMinute" type="number" placeholder="الدقيقة" style="width:90px"> <input id="dwEventType" placeholder="النوع: goal/card/note"> <input id="dwEventDesc" placeholder="وصف الحدث" style="min-width:220px"> <button id="dwEventAdd">إضافة حدث</button>';document.body.appendChild(s);el('dwModConnect').onclick=connect;el('dwModRefresh').onclick=loadPending;el('dwLiveSave').onclick=saveLive;el('dwEventAdd').onclick=addEvent}
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();
+          '''
+          def patch_cms(t):
+              t=t.replace("localStorage.getItem('dw_live_endpoint')||''","localStorage.getItem('dw_live_endpoint')||'https://taoxmkpdijsscbzyzgtw.supabase.co'")
+              if key: t=t.replace("localStorage.getItem('dw_live_public_key')||''","localStorage.getItem('dw_live_public_key')||'"+key+"'")
+              if 'DW_ADMIN_EXTRA' not in t: t=t.rstrip()+extra
+              return t
+          rw('dw-live-cms.js',patch_cms)
+          bar='<nav id="dwPlatformLinks" dir="rtl" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px;background:#111;border-top:2px solid #c9a227"><a style="color:#fff;font-weight:700" href="community.html">👥 مجتمع المكشخين</a><a style="color:#fff;font-weight:700" href="live.html">🔴 المباراة المباشرة</a><a style="color:#fff;font-weight:700" href="member.html">🪪 بطاقة العضو</a></nav><script src="dw-public-live.js" defer></script>'
+          def inject(t):
+              if 'dwPlatformLinks' in t: return t
+              return t.replace('</body>',bar+'</body>',1) if '</body>' in t else t+bar
+          for p in ['index.html','site.html','neocities/index.html','neocities-index.html']: rw(p,inject)
+          rw('dw-admin.html',lambda t:t if 'dw-live-cms.js' in t else (t.replace('</body>','<script src="dw-live-cms.js" defer></script></body>',1) if '</body>' in t else t+'<script src="dw-live-cms.js" defer></script>'))
+          PY
+      - name: Commit install
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'تفعيل المصدر الموحد والمجتمع والمراجعة والمباشر'; git push; fi

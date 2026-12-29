@@ -1,0 +1,71 @@
+name: install-680-fan-rank
+on:
+  push:
+    paths: ['.github/workflows/install-680.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fan ranking v680 merge
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          html=r'''
+          <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ترتيب المكشّخين | دم وذهب</title><meta name="theme-color" content="#c8102e"><link rel="stylesheet" href="dw-fan-rank.css?v=680"></head><body><main><div style="color:#f5c518;font-weight:900">دم وذهب</div><h1>ترتيب المكشّخين هذا الأسبوع</h1><p class="muted">النقاط من نشاطك الحقيقي في المجتمع: منشور منشور 10 نقاط، تعليق منشور 5، تفاعل يصلك 2، تكهن 3.</p><div id="rankBox"><p class="muted">جارٍ تحميل الترتيب…</p></div><p><a class="btn" href="community.html">المجتمع</a><a class="btn gold" href="profile.html">لوحة المكشّخ</a><a class="btn" href="hub.html">مركز المكشّخ</a></p></main><script src="dw-topnav.js?v=680" defer></script><script src="dw-account-678.js?v=680" defer></script><script src="dw-improve-678.js?v=680" defer></script><script src="dw-fan-rank.js?v=680" defer></script></body></html>
+          '''
+          (root/'fan-rank.html').write_text(html.strip()+'\n',encoding='utf-8')
+          css="body{margin:0;background:#0d0d0d;color:#fff;font-family:system-ui,Tahoma,Arial,sans-serif}main{max-width:900px;margin:auto;padding:76px 16px 40px}h1{font-size:32px}.muted{color:#ccc;line-height:1.8}.row{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#2a0000,#161616);border:1px solid #555;border-radius:16px;padding:14px;margin:10px 0}.row.top{border-color:#f5c518}.pos{font-size:24px;font-weight:900;color:#f5c518;min-width:44px;text-align:center}.name{font-weight:900;font-size:18px}.pts{margin-inline-start:auto;font-weight:900;color:#f5c518;font-size:20px}.small{color:#bbb;font-size:13px}a.btn{display:inline-block;margin:6px;padding:11px 18px;border-radius:12px;background:#c8102e;color:#fff;text-decoration:none;font-weight:900}a.gold{background:#f5c518;color:#111}\n"
+          (root/'dw-fan-rank.css').write_text(css,encoding='utf-8')
+          js=r'''
+          /* dw-fan-rank: live RPC dw_weekly_ranking (posts10 comments5 reactions2 predictions3) */
+          (function(){var SB='https://taoxmkpdijsscbzyzgtw.supabase.co';var box=document.getElementById('rankBox');
+          function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+          fetch('dw-community-live.js?v=680').then(function(r){return r.text()}).then(function(t){
+            var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!m)throw new Error('key');
+            var headers={'apikey':m[0],'Content-Type':'application/json'};
+            try{var ks=['dw_account_session_v676'];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ks.push(k)}for(var j=0;j<ks.length;j++){var o=JSON.parse(localStorage.getItem(ks[j])||'null');var s=o&&(o.session||o);if(s&&s.access_token){headers.Authorization='Bearer '+s.access_token;break}}}catch(e){}
+            return fetch(SB+'/rest/v1/rpc/dw_weekly_ranking',{method:'POST',headers:headers,body:'{}'});
+          }).then(function(r){if(!r.ok)throw new Error('rpc '+r.status);return r.json()}).then(function(rows){
+            rows=(rows||[]).filter(function(x){return Number(x.points)>0});
+            if(!rows.length){box.innerHTML='<p class="muted">لا نشاط محسوب هذا الأسبوع بعد. شارك في المجتمع لتظهر في الترتيب.</p>';return;}
+            box.innerHTML=rows.map(function(x,i){
+              var details=[];if(Number(x.posts)>0)details.push(x.posts+' منشور');if(Number(x.comments)>0)details.push(x.comments+' تعليق');
+              if(Number(x.reactions)>0)details.push(x.reactions+' تفاعل');if(Number(x.predictions)>0)details.push(x.predictions+' تكهن');
+              return '<div class="row'+(i<3?' top':'')+'"><div class="pos">'+(i+1)+'</div><div><div class="name">'+esc(x.display_name||'مكشّخ')+'</div><div class="small">'+esc(details.join(' · '))+'</div></div><div class="pts">'+Number(x.points)+' نقطة</div></div>';}).join('');
+          }).catch(function(){box.innerHTML='<p class="muted">تعذّر تحميل الترتيب الآن. حاول مرة أخرى بعد قليل.</p>';});
+          })();
+          '''
+          (root/'dw-fan-rank.js').write_text(js.strip()+'\n',encoding='utf-8')
+          pages=['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html']
+          for name in pages:
+              p=root/name
+              if not p.exists(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore');orig=t
+              t=re.sub(r'\?v=679','?v=680',t)
+              if name=='hub.html' and 'fan-rank.html' not in t:
+                  t=t.replace('</nav>','<a class="card" href="fan-rank.html">ترتيب المكشّخين<small>نقاط نشاطك هذا الأسبوع</small></a></nav>',1)
+              if name=='community.html' and 'fan-rank.html' not in t:
+                  link='<p style="text-align:center"><a href="fan-rank.html" style="display:inline-block;background:#f5c518;color:#111;font-weight:900;text-decoration:none;padding:11px 20px;border-radius:12px">ترتيب المكشّخين هذا الأسبوع</a></p>'
+                  t=t.replace('</main>',link+'</main>',1) if '</main>' in t else t+link
+              if t!=orig: p.write_text(t,encoding='utf-8');print('patched',name)
+          sw=root/'sw.js'
+          if sw.exists():
+              t=sw.read_text(encoding='utf-8',errors='ignore')
+              t=t.replace('dw-v679','dw-v680');t=re.sub(r'\?v=679','?v=680',t)
+              if 'fan-rank.html' not in t: t=t.replace("'profile.html'","'profile.html','fan-rank.html'")
+              if 'dw-fan-rank.js' not in t: t=t.replace("'dw-profile-679.js?v=680'","'dw-profile-679.js?v=680','dw-fan-rank.js?v=680','dw-fan-rank.css?v=680'")
+              sw.write_text(t,encoding='utf-8');print('patched sw.js')
+          print('v680 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v680 fan ranking merged into hub/community/cache"
+          git push

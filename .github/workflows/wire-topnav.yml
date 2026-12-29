@@ -10,25 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v666 gallery marking and lightbox
+      - name: v667 collapse black gaps and hide archive link
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'664'", "'666'").replace("'665'", "'666'")
-          mark = r"""window.__dwGallery=1;function dwMarkGallery(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(!/معرض/.test(h.textContent||''))return;var n=h.nextElementSibling;var hops=0;while(n&&hops<40&&!/^H[12]$/.test(n.tagName)){if(n.querySelectorAll)n.querySelectorAll('img').forEach(function(i){i.setAttribute('data-dw-gallery','1');});if(n.tagName==='IMG')n.setAttribute('data-dw-gallery','1');n=n.nextElementSibling;hops++;}});}[300,1000,2500,5000,9000,15000].forEach(function(ms){setTimeout(dwMarkGallery,ms);});"""
-          if 'dwMarkGallery' not in s:
-              s = s.replace('window.__dwGallery=1;', mark, 1)
-          s = s.replace("holder.closest('#gallery", "holder.closest('[data-dw-gallery],#gallery")
-          lb = r'''
-          ;(function(){if(window.__dwGallery)return;window.__dwGallery=1;function dwMarkGallery(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(!/معرض/.test(h.textContent||''))return;var n=h.nextElementSibling;var hops=0;while(n&&hops<40&&!/^H[12]$/.test(n.tagName)){if(n.querySelectorAll)n.querySelectorAll('img').forEach(function(i){i.setAttribute('data-dw-gallery','1');});if(n.tagName==='IMG')n.setAttribute('data-dw-gallery','1');n=n.nextElementSibling;hops++;}});}[300,1000,2500,5000,9000,15000].forEach(function(ms){setTimeout(dwMarkGallery,ms);});
-          function closeLb(f){var o=document.getElementById('dwLightbox');if(o)o.remove();document.documentElement.style.overflow='';if(!f&&history.state&&history.state.dwLb)history.back();}
-          window.addEventListener('popstate',function(){closeLb(true);});
-          document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb(false);});
-          document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest||t.closest('#dwLightbox'))return;var img=t.closest('img');var src=img?(img.currentSrc||img.src):'';var holder=img||t;var gal=holder.closest('[data-dw-gallery],#gallery,[id*="gallery" i],[class*="gallery" i]');if(!gal||!src)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeLb(true);var o=document.createElement('div');o.id='dwLightbox';o.dir='rtl';o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box';var btn=document.createElement('button');btn.type='button';btn.textContent='✕ إغلاق';btn.setAttribute('aria-label','إغلاق الصورة');btn.style.cssText='position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:#c40000;color:#ffe27a;border:2px solid #f5c400;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:800;cursor:pointer;touch-action:manipulation';btn.addEventListener('click',function(ev){ev.stopPropagation();closeLb(false);});var msg=document.createElement('div');msg.textContent='جاري تحميل الصورة…';msg.style.cssText='color:#ffe27a;font-size:17px;font-weight:700;text-align:center';var big=document.createElement('img');big.alt=(img&&img.alt)||'صورة من معرض دم وذهب';big.style.cssText='max-width:100%;max-height:82vh;object-fit:contain;border:2px solid #f5c400;border-radius:12px;background:#111';big.onload=function(){msg.remove();};big.onerror=function(){big.remove();msg.textContent='تعذّر تحميل الصورة. اضغط إغلاق للرجوع إلى المعرض.';};big.src=src;o.appendChild(btn);o.appendChild(msg);o.appendChild(big);o.addEventListener('click',function(ev){if(ev.target===o)closeLb(false);});document.body.appendChild(o);document.documentElement.style.overflow='hidden';try{history.pushState({dwLb:1},'');}catch(_){}},true);})();
+          s = s.replace("'666'", "'667'")
+          gap = r'''
+          ;(function(){if(window.__dwGapFix)return;window.__dwGapFix=1;
+          var st=document.createElement('style');st.id='dwGapFix';st.textContent='main section,main article{min-height:0!important}main section:empty,main article:empty{display:none!important}';(document.head||document.documentElement).appendChild(st);
+          function collapse(){
+          document.querySelectorAll('a').forEach(function(a){if(/الأرشيف المعزول/.test(a.textContent||'')){a.style.display='none';var p=a.parentElement;if(p&&((p.textContent||'').replace(/الأرشيف المعزول عن الرئيسية|الأرشيف المعزول|🗄️|\s/g,'').length<3))p.style.display='none';}});
+          document.querySelectorAll('main section,main article,main>div').forEach(function(el){
+          if(el.closest('#dwTopNav,#dwLightbox'))return;
+          var txt=(el.textContent||'').replace(/\s+/g,'').replace(/[★☆•·-]/g,'');
+          var media=el.querySelector('img,video,canvas,iframe,input,textarea,select,button');
+          var h=el.getBoundingClientRect?el.getBoundingClientRect().height:0;
+          if(txt.length<3&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
+          if(h>500&&txt.length<40&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
+          if(el.getAttribute('data-dw-gap')&&txt.length>=3){el.removeAttribute('data-dw-gap');el.style.display='';}
+          });
+          }
+          [400,1200,3000,6000,12000,20000].forEach(function(ms){setTimeout(collapse,ms);});
+          })();
           '''
-          if '__dwGallery' not in s:
-              s = s.rstrip() + lb
+          if '__dwGapFix' not in s:
+              s = s.rstrip() + gap
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -37,7 +44,7 @@ jobs:
               except FileNotFoundError:
                   continue
               n = s
-              for a, b in [('dw-topnav.js?v=664','dw-topnav.js?v=666'),('dw-topnav.js?v=665','dw-topnav.js?v=666'),('dam-wa-dhahab-v664','dam-wa-dhahab-v666'),('dam-wa-dhahab-v665','dam-wa-dhahab-v666'),('?v=664','?v=666'),('?v=665','?v=666'),('dw664','dw666'),('dw665','dw666'),('sw.js?v=664','sw.js?v=666'),('sw.js?v=665','sw.js?v=666')]:
+              for a, b in [('dw-topnav.js?v=666','dw-topnav.js?v=667'),('dam-wa-dhahab-v666','dam-wa-dhahab-v667'),('?v=666','?v=667'),('dw666','dw667'),('sw.js?v=666','sw.js?v=667')]:
                   n = n.replace(a, b)
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
@@ -47,5 +54,5 @@ jobs:
           git config user.name "damwadhahab"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "v666 gallery marking lightbox close back"
+          git diff --cached --quiet || git commit -m "v667 collapse black gaps hide archive link"
           git push

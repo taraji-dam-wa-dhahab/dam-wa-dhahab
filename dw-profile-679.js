@@ -2,7 +2,7 @@
 (function(){var SB='https://taoxmkpdijsscbzyzgtw.supabase.co';
 function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 function session(){try{var ks=['dw_account_session_v676'];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ks.push(k)}for(var j=0;j<ks.length;j++){var o=JSON.parse(localStorage.getItem(ks[j])||'null');var s=o&&(o.session||o);if(s&&s.access_token&&s.user)return s}}catch(e){}return null}
-function key(){return fetch('dw-community-live.js?v=688').then(function(r){return r.text()}).then(function(t){var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);return m?m[0]:''})}
+function key(){return fetch('dw-community-live.js?v=690').then(function(r){return r.text()}).then(function(t){var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);return m?m[0]:''})}
 function count(k,s,table,extra){return fetch(SB+'/rest/v1/'+table+'?select='+(table==='dw_post_reactions'?'post_id':'id')+'&user_id=eq.'+s.user.id+(extra||''),{headers:{'apikey':k,'Authorization':'Bearer '+s.access_token,'Prefer':'count=exact','Range':'0-0'}}).then(function(r){var cr=r.headers.get('content-range')||'';var n=parseInt(cr.split('/')[1],10);return isNaN(n)?0:n}).catch(function(){return 0})}
 function rows(k,s,path){return fetch(SB+'/rest/v1/'+path,{headers:{'apikey':k,'Authorization':'Bearer '+s.access_token}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
 var box=document.getElementById('profileBox');var s=session();
@@ -13,7 +13,7 @@ key().then(function(k){if(!k)return;
   rows(k,s,'dw_community_profiles?select=*&user_id=eq.'+s.user.id).then(function(r){var p=r&&r[0];if(!p)return;var meta=[];
     if(p.display_name&&p.display_name!==name)meta.push('اسم المستخدم: '+p.display_name);
     if(p.city)meta.push('المدينة: '+p.city);if(p.username)meta.push('@'+p.username);if(p.bio)meta.push(p.bio);
-    document.getElementById('profileMeta').textContent=meta.join(' · ');});
+    if(p.display_name){var pn=document.getElementById('dwProfileName690');if(pn)pn.textContent=p.display_name;}document.getElementById('profileMeta').textContent=meta.join(' · ');});
   Promise.all([count(k,s,'dw_posts','&status=eq.published'),count(k,s,'dw_comments','&status=eq.published'),count(k,s,'dw_post_reactions'),rows(k,s,'dw_member_badges?select=badge_name&user_id=eq.'+s.user.id)]).then(function(v){
     var labels=['منشورات منشورة','تعليقات منشورة','تفاعلاتي'];var html='';
     v.slice(0,3).forEach(function(n,i){html+='<div class="stat"><b>'+n+'</b>'+labels[i]+'</div>'});

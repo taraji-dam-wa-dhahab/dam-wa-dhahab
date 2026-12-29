@@ -9,9 +9,26 @@ main.insertBefore(card,main.firstChild);
 var s=session();
 if(!s){card.innerHTML='<div style="color:#f5c518;font-weight:900">بطاقة المكشّخ</div><h2>بطاقتي</h2><p class="dw-member-muted">أنت تتصفح كزائر. ادخل بحسابك القديم بنفس البريد وكلمة السر لتظهر بطاقتك الحقيقية — لا تنشئ حسابًا آخر.</p><button data-dw-login="1" style="background:#c8102e;color:#fff;border:0;font-weight:900;padding:12px 20px;border-radius:12px;cursor:pointer">تسجيل / دخول بحسابي القديم</button>';return;}
 var m=s.user.user_metadata||{};var name=m.display_name||m.full_name||m.name||(s.user.email||'').split('@')[0];
-card.innerHTML='<div style="color:#7CFC9A;font-weight:800;font-size:13px">● مسجل الدخول</div><div style="color:#f5c518;font-weight:900">بطاقة المكشّخ</div><h2>'+esc(name)+'</h2><div dir="ltr" style="text-align:right;color:#ddd">'+esc(s.user.email||'')+'</div><div class="dw-member-grid" id="dwMemberStats686"><div class="dw-member-stat"><b>…</b>جارٍ التحميل</div></div><p class="dw-member-muted" id="dwMemberNote686">رقم العضوية: غير مسند بعد · ختم الحضور: غير متاح بعد</p>';
+card.innerHTML='<div style="color:#7CFC9A;font-weight:800;font-size:13px">● مسجل الدخول</div><div style="color:#f5c518;font-weight:900">بطاقة المكشّخ</div><h2 id="dwMemberName690">'+esc(name)+'</h2><div dir="ltr" style="text-align:right;color:#ddd">'+esc(s.user.email||'')+'</div><div class="dw-member-grid" id="dwMemberStats686"><div class="dw-member-stat"><b>…</b>جارٍ التحميل</div></div><p class="dw-member-muted" id="dwMemberNote686">رقم العضوية: غير مسند بعد · ختم الحضور: غير متاح بعد</p>';
 function stat(label,val){return '<div class="dw-member-stat"><b>'+esc(val)+'</b>'+label+'</div>'}
-fetch('dw-community-live.js?v=688').then(function(r){return r.text()}).then(function(t){
+
+var editBox=document.createElement('div');editBox.style.cssText='margin-top:14px;display:flex;gap:8px;flex-wrap:wrap';
+editBox.innerHTML='<input id="dwEditName690" type="text" maxlength="40" placeholder="اسم العرض / اسم المستخدم" style="flex:1;min-width:180px;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid #f5c518;background:#111;color:#fff;font-size:16px"><button id="dwSaveName690" type="button" style="background:#f5c518;color:#111;border:0;font-weight:900;padding:11px 18px;border-radius:12px;cursor:pointer">حفظ الاسم</button><div id="dwEditMsg690" style="width:100%;color:#ddd;font-size:13px">هذا الاسم هو اسم العرض واسم المستخدم للدخول.</div>';
+card.appendChild(editBox);
+document.getElementById('dwSaveName690').onclick=function(){
+  var val=document.getElementById('dwEditName690').value.trim();var msg=document.getElementById('dwEditMsg690');
+  if(val.length<2){msg.textContent='اكتب اسمًا من حرفين على الأقل.';return;}
+  fetch('dw-community-live.js?v=690').then(function(r){return r.text()}).then(function(t){
+    var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'};
+    return fetch(SB+'/rest/v1/dw_community_profiles?select=user_id&user_id=neq.'+s.user.id+'&display_name=ilike.'+encodeURIComponent(val),{headers:H})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+      if(rows&&rows.length){msg.textContent='هذا الاسم مستعمل من حساب آخر. اختر اسمًا آخر.';return null;}
+      return fetch(SB+'/rest/v1/dw_community_profiles?on_conflict=user_id',{method:'POST',headers:Object.assign({'Prefer':'resolution=merge-duplicates,return=representation'},H),body:JSON.stringify({user_id:s.user.id,display_name:val})});
+    });
+  }).then(function(r){if(!r)return;if(r.ok){document.getElementById('dwMemberName690').textContent=val;msg.textContent='تم حفظ الاسم. يمكنك الدخول به كاسم مستخدم.';}else msg.textContent='تعذّر الحفظ الآن. حاول مرة أخرى.';})
+  .catch(function(){msg.textContent='تعذّر الاتصال. حاول مرة أخرى.';});
+};
+fetch('dw-community-live.js?v=690').then(function(r){return r.text()}).then(function(t){
   var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!mm)throw new Error('key');
   var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token};
   function rows(path){return fetch(SB+'/rest/v1/'+path,{headers:H}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
@@ -35,7 +52,7 @@ fetch('dw-community-live.js?v=688').then(function(r){return r.text()}).then(func
   var badges=(v[5]||[]).map(function(b){return b.badge_name}).filter(Boolean);
   html+=stat('شاراتي',badges.length?badges.join('، '):'لا شارات بعد');
   document.getElementById('dwMemberStats686').innerHTML=html;
-  var p=v[6]&&v[6][0];var note=[];
+  var p=v[6]&&v[6][0];if(p&&p.display_name){document.getElementById('dwMemberName690').textContent=p.display_name;var inp=document.getElementById('dwEditName690');if(inp)inp.value=p.display_name;}var note=[];
   note.push('رقم العضوية: '+((p&&(p.member_number||p.membership_number))||'غير مسند بعد'));
   note.push('ختم الحضور: غير متاح بعد');
   if(p&&p.city)note.push('المدينة: '+p.city);

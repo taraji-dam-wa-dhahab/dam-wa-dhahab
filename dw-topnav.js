@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '668') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '669') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '668');
+      nav.setAttribute('data-v', '669');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -147,5 +147,5 @@ if(h>500&&txt.length<40&&!media){el.setAttribute('data-dw-gap','1');el.style.dis
 if(el.getAttribute('data-dw-gap')&&txt.length>=3){el.removeAttribute('data-dw-gap');el.style.display='';}
 });
 }
-[400,1200,3000,6000,12000,20000].forEach(function(ms){setTimeout(collapse,ms);});
+[400,1200,3000,6000,12000,20000,30000,45000].forEach(function(ms){setTimeout(collapse,ms);});if(window.MutationObserver&&document.body&&!window.__dwGapObs){window.__dwGapObs=1;var gt=null;var go=new MutationObserver(function(){clearTimeout(gt);gt=setTimeout(function(){go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});go.observe(document.body,{childList:true,subtree:true});}
 })();

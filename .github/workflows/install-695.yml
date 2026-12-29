@@ -1,0 +1,51 @@
+name: install-695
+on:
+  push:
+    paths: ['.github/workflows/install-695.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Force installed app update v695
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name not in {'dw-touch-691.js','sw.js'}:
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('?v=694','?v=695').replace('dw-v694','dw-v695').replace('sw.js?v=675','sw.js?v=695').replace('dw596=1','dw695=1')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          sw='''/* dw-sw-695 */
+          const CACHE='dam-wa-dhahab-v695';
+          const CORE=['./?v=695','./index.html?v=695','./community.html?v=695','./member.html?v=695','./hub.html?v=695','./profile.html?v=695','./fan-rank.html?v=695','./dw-touch-691.js?v=695','./dw-account-678.js?v=695','./dw-topnav.js?v=695','./royal-identity.css?v=695','./royal-home.js?v=695','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+          self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
+          self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();const cs=await self.clients.matchAll({type:'window'});for(const c of cs){try{const u=new URL(c.url);if(!u.searchParams.has('dw695')){u.searchParams.set('dw695',Date.now());await c.navigate(u.href);}}catch(_){}}})());});
+          self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;if(r.mode==='navigate'){e.respondWith((async()=>{try{const fresh=await Promise.race([fetch(r,{cache:'no-store'}),new Promise((_,rej)=>setTimeout(rej,8000))]);const c=await caches.open(CACHE);c.put('./index.html?v=695',fresh.clone());return fresh;}catch(_){return (await caches.match('./index.html?v=695'))||(await caches.match('./index.html',{ignoreSearch:true}))||Response.error();}})());return;}if(/\\.(?:html|js|css|json|webmanifest)$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));return;}e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;})));});
+          self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){}e.waitUntil(self.registration.showNotification(d.title||'دم وذهب',{body:d.body||'خبر جديد من دم وذهب',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./?v=695'}}));});
+          self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow((e.notification.data&&e.notification.data.url)||'./?v=695'));});
+          '''
+          (root/'sw.js').write_text(sw,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('member.html?v=694','member.html?v=695')
+          if 'dw-webview-695' not in s:
+            s+='''
+          /* dw-webview-695: menu fallback + SW update for installed WebView */
+          (function(){
+            if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=695').then(function(r){r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||sessionStorage.getItem('dw695'))return;reloaded=true;sessionStorage.setItem('dw695','1');location.reload();});}
+            document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="فتح قائمة العناوين"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var ds=document.querySelectorAll('dialog');var d=null;for(var i=0;i<ds.length;i++){if((ds[i].textContent||'').indexOf('حسابي والتطبيق')>-1){d=ds[i];break;}}if(!d)d=ds[0];if(!d)return;if(d.open){try{d.close();}catch(_){d.removeAttribute('open');}}else{try{if(d.showModal)d.showModal();else d.setAttribute('open','');}catch(_){d.setAttribute('open','');}d.style.cssText+=';position:fixed!important;top:72px!important;left:12px!important;right:12px!important;bottom:auto!important;margin:0 auto!important;width:min(560px,calc(100vw - 24px))!important;max-height:calc(100dvh - 96px)!important;overflow:auto!important;transform:none!important;z-index:2147483647!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important';}},true);
+          })();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Force installed app update and menu fallback v695' || echo 'nothing'
+          git push

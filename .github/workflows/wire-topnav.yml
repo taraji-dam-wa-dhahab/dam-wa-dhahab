@@ -10,18 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v663 fix taps remove Aa dedupe gear rail
+      - name: v664 remove progress lines arabic percent
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'661'", "'663'").replace("'662'", "'663'").replace("'58px'", "'74px'")
-          s = s.replace('setInterval(cleanInternal, 1000);', '')
-          s = s.replace('[300, 1000, 2500, 5000, 9000, 15000]', '[300, 1000, 2500, 5000, 9000, 15000, 25000]')
-          snippet = """document.querySelectorAll('button,a').forEach(function(b){var bt=(b.textContent||'').replace(/\\s+/g,'').trim();var bl=(b.getAttribute('aria-label')||'')+(b.title||'');if(bt==='Aa'||bt==='A+'||bt==='A-'||bl.indexOf('حجم الخط')>-1){b.style.setProperty('display','none','important');}if(bt.indexOf('⚙')>-1||bl.indexOf('الإعدادات')>-1){b.style.setProperty('position','fixed','important');b.style.setProperty('top','auto','important');b.style.setProperty('bottom','92px','important');b.style.setProperty('left','8px','important');b.style.setProperty('right','auto','important');b.style.setProperty('width','34px','important');b.style.setProperty('height','34px','important');b.style.setProperty('font-size','16px','important');b.style.setProperty('z-index','9985','important');b.style.setProperty('pointer-events','auto','important');}});var seenInstall=0;document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){var ht=(h.textContent||'');if(ht.indexOf('ثبّت دم وذهب على هاتفك')>-1||ht.indexOf('ثبت دم وذهب على هاتفك')>-1){seenInstall++;if(seenInstall>1){var box=h.closest('section,article')||h.parentElement;if(box&&box!==document.body)box.style.setProperty('display','none','important');}}});if(!document.getElementById('dwTapFix')){var st=document.createElement('style');st.id='dwTapFix';st.textContent='#dwTopNav,#dwTopNav a,nav a,nav button,button,a{pointer-events:auto!important;touch-action:manipulation}';document.head.appendChild(st);}"""
-          if 'seenInstall' not in s:
-              s = s.replace("var main = document.querySelector('main');", snippet + "\n    var main = document.querySelector('main');")
-          s = s.replace("el.style.setProperty('z-index', '9980', 'important');", "el.style.setProperty('z-index', '9980', 'important');el.style.setProperty('pointer-events', 'none', 'important');el.querySelectorAll('a,button').forEach(function(x){x.style.setProperty('pointer-events','auto','important');});")
+          s = s.replace("'663'", "'664'")
+          s = s.replace('[^%]*%', '[^%٪]*[%٪]')
+          obs = """[300, 1000, 2500, 5000, 9000, 15000, 25000].forEach(function (ms) { setTimeout(build, ms); });
+            if (!window.__dwProgressObs && window.MutationObserver && document.body) { window.__dwProgressObs = 1; var dwT = null; var dwObs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; var txt = (m.type === 'characterData' ? m.target.nodeValue : ((m.addedNodes && m.addedNodes[0] && m.addedNodes[0].textContent) || '')) || ''; if (txt.indexOf('تقدم') > -1) { clearTimeout(dwT); dwT = setTimeout(function () { dwObs.disconnect(); cleanInternal(); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }, 250); break; } } }); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }"""
+          if '__dwProgressObs' not in s:
+              s = s.replace('[300, 1000, 2500, 5000, 9000, 15000, 25000].forEach(function (ms) { setTimeout(build, ms); });', obs)
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -30,15 +29,15 @@ jobs:
               except FileNotFoundError:
                   continue
               n = s
-              for a, b in [('dw-topnav.js?v=661','dw-topnav.js?v=663'),('dw-topnav.js?v=662','dw-topnav.js?v=663'),('dam-wa-dhahab-v661','dam-wa-dhahab-v663'),('dam-wa-dhahab-v662','dam-wa-dhahab-v663'),("?v=661'","?v=663'"),("?v=662'","?v=663'"),('dw661','dw663'),('dw662','dw663'),('661 topnav loader','663 topnav loader'),('662 topnav loader','663 topnav loader'),('sw.js?v=661','sw.js?v=663'),('sw.js?v=662','sw.js?v=663')]:
+              for a, b in [('dw-topnav.js?v=663','dw-topnav.js?v=664'),('dam-wa-dhahab-v663','dam-wa-dhahab-v664'),('?v=663','?v=664'),('dw663','dw664'),('sw.js?v=663','sw.js?v=664')]:
                   n = n.replace(a, b)
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
-      - name: Commit
+      - name: commit
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name "damwadhahab"
+          git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m '663 fix taps: light cleanup, remove Aa, dedupe install, gear, rail margin, cache v663'
+          git diff --cached --quiet || git commit -m "v664 remove internal progress lines"
           git push

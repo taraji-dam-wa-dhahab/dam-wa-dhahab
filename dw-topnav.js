@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '665') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '666') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '665');
+      nav.setAttribute('data-v', '666');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -98,7 +98,7 @@
   if (!window.__dwProgressObs && window.MutationObserver && document.body) { window.__dwProgressObs = 1; var dwT = null; var dwObs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; var txt = (m.type === 'characterData' ? m.target.nodeValue : ((m.addedNodes && m.addedNodes[0] && m.addedNodes[0].textContent) || '')) || ''; if (txt.indexOf('تقدم') > -1) { clearTimeout(dwT); dwT = setTimeout(function () { dwObs.disconnect(); cleanInternal(); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }, 250); break; } } }); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }
   
 })();
-;(function(){if(window.__dwGallery)return;window.__dwGallery=1;
+;(function(){if(window.__dwGallery)return;window.__dwGallery=1;function dwMarkGallery(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(!/معرض/.test(h.textContent||''))return;var n=h.nextElementSibling;var hops=0;while(n&&hops<40&&!/^H[12]$/.test(n.tagName)){if(n.querySelectorAll)n.querySelectorAll('img').forEach(function(i){i.setAttribute('data-dw-gallery','1');});if(n.tagName==='IMG')n.setAttribute('data-dw-gallery','1');n=n.nextElementSibling;hops++;}});}[300,1000,2500,5000,9000,15000].forEach(function(ms){setTimeout(dwMarkGallery,ms);});
 function closeLb(fromPop){var o=document.getElementById('dwLightbox');if(o)o.remove();document.documentElement.style.overflow='';if(!fromPop&&history.state&&history.state.dwLb)history.back();}
 window.addEventListener('popstate',function(){closeLb(true);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb(false);});
@@ -108,7 +108,7 @@ if(t.closest('#dwLightbox'))return;
 var img=t.closest('img');var src='';var alt='';
 if(img){src=img.currentSrc||img.src;alt=img.alt||'';}
 var holder=img||t;
-var gal=holder.closest('#gallery,[id*="gallery" i],[class*="gallery" i],[id*="photos" i],[class*="photos" i]');
+var gal=holder.closest('[data-dw-gallery],#gallery,[id*="gallery" i],[class*="gallery" i],[id*="photos" i],[class*="photos" i]');
 if(!gal){var sec=holder.closest('section,article');var h=sec?sec.querySelector('h1,h2,h3'):null;if(h&&/معرض/.test(h.textContent||''))gal=sec;}
 if(!gal)return;
 if(!src){var bgEl=t.closest('[style*="background"]');var m=bgEl?(bgEl.getAttribute('style')||'').match(/url\(['"]?([^'")]+)/):null;if(m)src=m[1];}

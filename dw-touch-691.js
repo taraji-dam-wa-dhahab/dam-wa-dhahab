@@ -57,3 +57,21 @@
     document.getElementById('dw-menu-close').onclick=function(){m.remove();};
   },true);
 })();
+
+/* dw-header-698: horizontal title, no new badge, no install card in app */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='header h1,header h2,header [class*="title"],header [class*="brand"]{white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:normal!important;letter-spacing:0!important}header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important}header button,header a{flex:0 0 auto!important}@media(max-width:760px){header h1,header h2{font-size:clamp(18px,6vw,26px)!important;line-height:1.15!important}header img{max-height:44px!important;width:auto!important}}';
+  document.head.appendChild(css);
+  function clean(){
+    document.querySelectorAll('body *').forEach(function(el){
+      if(el.children.length===0){
+        var t=(el.textContent||'').trim();
+        if(t==='دم وذهب - جديد'||t==='دم وذهب - جديد ★'||t.indexOf('دم وذهب - جديد')===0){var x=el;for(var i=0;i<3&&x.parentElement;i++){if((x.parentElement.textContent||'').trim().length<40)x=x.parentElement;else break;}x.style.display='none';}
+      }
+    });
+    var inApp=!!(window.Capacitor)||/dw69[0-9]=/.test(location.search)||matchMedia('(display-mode: standalone)').matches;
+    if(inApp){document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1){if(t.length<600)el.style.display='none';}});}
+  }
+  clean();setInterval(clean,2500);
+})();

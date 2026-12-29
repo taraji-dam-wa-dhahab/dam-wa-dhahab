@@ -41,6 +41,7 @@
         }
       }
     });
+    var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var tn;while(tn=tw.nextNode()){var tv=tn.textContent.replace(/تقدم[^٪%]*[٪%]/g,'').replace(/\s*4\.[0-9]+/g,'');if(tv!==tn.textContent)tn.textContent=tv;}
     var main = document.querySelector('main');
     if (main && window.innerWidth < 900) {
       main.style.setProperty('padding-left', '58px', 'important');
@@ -60,11 +61,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '659') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '660') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '659');
+      nav.setAttribute('data-v', '660');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');

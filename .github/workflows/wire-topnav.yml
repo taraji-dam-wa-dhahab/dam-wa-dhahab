@@ -10,35 +10,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Append topnav script tag where missing
+      - name: Bump topnav to v654 and wire where missing
         run: |
           python3 - <<'PY'
-          import os
+          import os, glob
+          for f in glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js']:
+              if os.path.exists(f):
+                  s = open(f, encoding='utf-8').read()
+                  n = s.replace('dw-topnav.js?v=653', 'dw-topnav.js?v=654').replace('dam-wa-dhahab-v653', 'dam-wa-dhahab-v654')
+                  if n != s:
+                      open(f, 'w', encoding='utf-8').write(n)
+                      print('bumped', f)
           root_files = ['index.html','site.html','community.html','live.html','member.html','universe.html']
           abs_files = ['neocities-index.html','neocities/index.html','neocities/community.html','neocities/live.html','neocities/member.html','neocities/universe.html']
           for f in root_files:
               if os.path.exists(f):
                   s = open(f, encoding='utf-8').read()
                   if 'dw-topnav.js' not in s:
-                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="dw-topnav.js?v=653"></script>\n')
-                      print('wired', f)
+                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="dw-topnav.js?v=654"></script>\n')
           for f in abs_files:
               if os.path.exists(f):
                   s = open(f, encoding='utf-8').read()
                   if 'dw-topnav.js' not in s:
-                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-topnav.js?v=653"></script>\n')
-                      print('wired', f)
-          if os.path.exists('sw.js'):
-              s = open('sw.js', encoding='utf-8').read()
-              s = s.replace('dam-wa-dhahab-v652','dam-wa-dhahab-v653')
-              if 'dw-topnav.js' not in s:
-                  s = s.replace("'./manifest.webmanifest'", "'./manifest.webmanifest','./dw-topnav.js?v=653','./community.html','./live.html','./member.html','./universe.html'")
-              open('sw.js','w',encoding='utf-8').write(s)
+                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-topnav.js?v=654"></script>\n')
           PY
       - name: Commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '653 topnav: community live card universe buttons at top of app and site'
+          git diff --cached --quiet || git commit -m '654 topnav fixed at top of app and site'
           git push

@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '666') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '667') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '666');
+      nav.setAttribute('data-v', '667');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -132,4 +132,20 @@ document.body.appendChild(o);
 document.documentElement.style.overflow='hidden';
 try{history.pushState({dwLb:1},'');}catch(_){}
 },true);
+})();
+;(function(){if(window.__dwGapFix)return;window.__dwGapFix=1;
+var st=document.createElement('style');st.id='dwGapFix';st.textContent='main section,main article{min-height:0!important}main section:empty,main article:empty{display:none!important}';(document.head||document.documentElement).appendChild(st);
+function collapse(){
+document.querySelectorAll('a').forEach(function(a){if(/الأرشيف المعزول/.test(a.textContent||'')){a.style.display='none';var p=a.parentElement;if(p&&((p.textContent||'').replace(/الأرشيف المعزول عن الرئيسية|الأرشيف المعزول|🗄️|\s/g,'').length<3))p.style.display='none';}});
+document.querySelectorAll('main section,main article,main>div').forEach(function(el){
+if(el.closest('#dwTopNav,#dwLightbox'))return;
+var txt=(el.textContent||'').replace(/\s+/g,'').replace(/[★☆•·-]/g,'');
+var media=el.querySelector('img,video,canvas,iframe,input,textarea,select,button');
+var h=el.getBoundingClientRect?el.getBoundingClientRect().height:0;
+if(txt.length<3&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
+if(h>500&&txt.length<40&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
+if(el.getAttribute('data-dw-gap')&&txt.length>=3){el.removeAttribute('data-dw-gap');el.style.display='';}
+});
+}
+[400,1200,3000,6000,12000,20000].forEach(function(ms){setTimeout(collapse,ms);});
 })();

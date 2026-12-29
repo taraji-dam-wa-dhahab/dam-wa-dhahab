@@ -61,11 +61,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '660') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '661') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '660');
+      nav.setAttribute('data-v', '661');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -94,5 +94,5 @@
   build();
   document.addEventListener('DOMContentLoaded', build);
   [300, 1000, 2500, 5000, 9000, 15000].forEach(function (ms) { setTimeout(build, ms); });
-  setInterval(cleanInternal, 5000);
+  setInterval(cleanInternal, 1000);
 })();

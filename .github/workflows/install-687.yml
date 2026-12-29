@@ -1,0 +1,35 @@
+name: install-687-tile-label
+on:
+  push:
+    paths: ['.github/workflows/install-687.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tile label v687
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          p=root/'royal-home.js';t=p.read_text(encoding='utf-8')
+          t=t.replace('>بطاقتي<small>بطاقة العضو ولوحة المكشّخ</small>','>بطاقة المكشّخ<small>بطاقتي ولوحة المكشّخ</small>')
+          p.write_text(t,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              q=root/name
+              if not q.exists(): continue
+              x=q.read_text(encoding='utf-8',errors='ignore')
+              y=x.replace('dw-v686','dw-v687');y=re.sub(r'\?v=686','?v=687',y)
+              if y!=x: q.write_text(y,encoding='utf-8');print('patched',name)
+          print('v687 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v687 royal member tile visible, cache bump"
+          git push

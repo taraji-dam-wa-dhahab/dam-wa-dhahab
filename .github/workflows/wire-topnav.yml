@@ -10,32 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v667 collapse black gaps and hide archive link
+      - name: v668 collapse empty cards visible media only
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'666'", "'667'")
-          gap = r'''
-          ;(function(){if(window.__dwGapFix)return;window.__dwGapFix=1;
-          var st=document.createElement('style');st.id='dwGapFix';st.textContent='main section,main article{min-height:0!important}main section:empty,main article:empty{display:none!important}';(document.head||document.documentElement).appendChild(st);
-          function collapse(){
-          document.querySelectorAll('a').forEach(function(a){if(/الأرشيف المعزول/.test(a.textContent||'')){a.style.display='none';var p=a.parentElement;if(p&&((p.textContent||'').replace(/الأرشيف المعزول عن الرئيسية|الأرشيف المعزول|🗄️|\s/g,'').length<3))p.style.display='none';}});
-          document.querySelectorAll('main section,main article,main>div').forEach(function(el){
-          if(el.closest('#dwTopNav,#dwLightbox'))return;
-          var txt=(el.textContent||'').replace(/\s+/g,'').replace(/[★☆•·-]/g,'');
-          var media=el.querySelector('img,video,canvas,iframe,input,textarea,select,button');
-          var h=el.getBoundingClientRect?el.getBoundingClientRect().height:0;
-          if(txt.length<3&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
-          if(h>500&&txt.length<40&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}
-          if(el.getAttribute('data-dw-gap')&&txt.length>=3){el.removeAttribute('data-dw-gap');el.style.display='';}
-          });
-          }
-          [400,1200,3000,6000,12000,20000].forEach(function(ms){setTimeout(collapse,ms);});
-          })();
-          '''
-          if '__dwGapFix' not in s:
-              s = s.rstrip() + gap
+          s = s.replace("'667'", "'668'")
+          old = "var media=el.querySelector('img,video,canvas,iframe,input,textarea,select,button');"
+          new = "var media=null;el.querySelectorAll('img,video,canvas,iframe,input,textarea,select,button').forEach(function(m){var r=m.getBoundingClientRect();var cs=getComputedStyle(m);if(r.height>10&&r.width>10&&cs.display!=='none'&&cs.visibility!=='hidden'&&(m.tagName!=='IMG'||m.naturalWidth>0))media=m;});"
+          s = s.replace(old, new)
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -44,7 +27,7 @@ jobs:
               except FileNotFoundError:
                   continue
               n = s
-              for a, b in [('dw-topnav.js?v=666','dw-topnav.js?v=667'),('dam-wa-dhahab-v666','dam-wa-dhahab-v667'),('?v=666','?v=667'),('dw666','dw667'),('sw.js?v=666','sw.js?v=667')]:
+              for a, b in [('dw-topnav.js?v=667','dw-topnav.js?v=668'),('dam-wa-dhahab-v667','dam-wa-dhahab-v668'),('?v=667','?v=668'),('dw667','dw668'),('sw.js?v=667','sw.js?v=668')]:
                   n = n.replace(a, b)
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
@@ -54,5 +37,5 @@ jobs:
           git config user.name "damwadhahab"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "v667 collapse black gaps hide archive link"
+          git diff --cached --quiet || git commit -m "v668 collapse empty cards visible media only"
           git push

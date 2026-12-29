@@ -10,22 +10,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v658 hide internal sections delivery
+      - name: v659 wider internal cleanup delivery
         run: |
           python3 - <<'PY'
           import glob
+          s = open('dw-topnav.js', encoding='utf-8').read()
+          s = s.replace('خطة دم وذهب|', 'خطة دم وذهب|خطة موقع|خطة الموقع|')
+          s = s.replace("'658'", "'659'")
+          marker = "document.querySelectorAll('body *').forEach(function (el) {\n      var t = el.textContent || '';"
+          walker = "document.querySelectorAll('body *').forEach(function (el) { if (!el.children.length && el.textContent) { var t2 = el.textContent.replace(/تقدم[^٪%]*[٪%]/g, '').replace(/\\s*4\\.[0-9]+/g, ''); if (t2 !== el.textContent) el.textContent = t2; } });\n    " + marker
+          if 't2 = el.textContent' not in s:
+              s = s.replace(marker, walker)
+          open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
               try:
                   s = open(f, encoding='utf-8').read()
               except FileNotFoundError:
                   continue
-              n = s.replace('dw-topnav.js?v=657', 'dw-topnav.js?v=658')
-              n = n.replace('dam-wa-dhahab-v657', 'dam-wa-dhahab-v658')
-              n = n.replace("?v=657'", "?v=658'")
-              n = n.replace('dw657', 'dw658')
-              n = n.replace('657 topnav loader', '658 topnav loader')
-              n = n.replace('sw.js?v=657', 'sw.js?v=658')
+              n = s.replace('dw-topnav.js?v=658', 'dw-topnav.js?v=659')
+              n = n.replace('dam-wa-dhahab-v658', 'dam-wa-dhahab-v659')
+              n = n.replace("?v=658'", "?v=659'")
+              n = n.replace('dw658', 'dw659')
+              n = n.replace('658 topnav loader', '659 topnav loader')
+              n = n.replace('sw.js?v=658', 'sw.js?v=659')
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
@@ -34,5 +42,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '658 hide internal plan/version sections: cache v658'
+          git diff --cached --quiet || git commit -m '659 wider internal cleanup: cache v659'
           git push

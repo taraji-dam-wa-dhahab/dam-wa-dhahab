@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '663') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '664') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '663');
+      nav.setAttribute('data-v', '664');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -95,5 +95,6 @@
   build();
   document.addEventListener('DOMContentLoaded', build);
   [300, 1000, 2500, 5000, 9000, 15000, 25000].forEach(function (ms) { setTimeout(build, ms); });
+  if (!window.__dwProgressObs && window.MutationObserver && document.body) { window.__dwProgressObs = 1; var dwT = null; var dwObs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; var txt = (m.type === 'characterData' ? m.target.nodeValue : ((m.addedNodes && m.addedNodes[0] && m.addedNodes[0].textContent) || '')) || ''; if (txt.indexOf('تقدم') > -1) { clearTimeout(dwT); dwT = setTimeout(function () { dwObs.disconnect(); cleanInternal(); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }, 250); break; } } }); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }
   
 })();

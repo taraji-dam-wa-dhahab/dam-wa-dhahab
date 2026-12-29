@@ -1,0 +1,38 @@
+name: install-693
+on:
+  push:
+    paths: ['.github/workflows/install-693.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Force dialogs on screen and bump cache
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('?v=692','?v=693').replace('dw-v692','dw-v693')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('member.html?v=692','member.html?v=693')
+          if 'dw-dialog-693' not in s:
+            s+='''
+          /* dw-dialog-693 */
+          (function(){var css=document.createElement('style');css.textContent='dialog[open]{position:fixed!important;inset:72px 12px auto 12px!important;transform:none!important;translate:none!important;scale:none!important;animation:none!important;transition:none!important;margin:0 auto!important;width:min(560px,calc(100vw - 24px))!important;max-width:560px!important;max-height:calc(100dvh - 96px)!important;overflow:auto!important;z-index:2147483647!important;pointer-events:auto!important;opacity:1!important;visibility:visible!important}';document.head.appendChild(css);})();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Force dialogs on screen v693' || echo 'nothing'
+          git push

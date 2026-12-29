@@ -1,0 +1,53 @@
+name: install-700
+on:
+  push:
+    paths: ['.github/workflows/install-700.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unified account v699
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v698','v699').replace('dw698','dw699')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('v698','v699').replace('dw698','dw699')
+          if 'dw-account-unified-699' not in s:
+            s+='''
+          /* dw-account-unified-699 */
+          (function(){
+            var css=document.createElement('style');
+            css.textContent='button[aria-label="حسابي"],button[aria-label="حسابي"] img,img[class*="avatar"],[class*="avatar"] img{aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important}button[aria-label="حسابي"]{width:44px!important;height:44px!important;min-width:44px!important;overflow:hidden!important}';
+            document.head.appendChild(css);
+            function killLocal(){document.querySelectorAll('dialog').forEach(function(d){if((d.textContent||'').indexOf('حساب المشجع')>-1&&(d.textContent||'').indexOf('اللاعب المفضل')>-1){try{d.close();}catch(_){}d.removeAttribute('open');d.style.display='none';}});}
+            setInterval(killLocal,800);
+            document.addEventListener('click',function(e){
+              var el=e.target.closest&&e.target.closest('button,a');if(!el)return;
+              var t=(el.textContent||'').trim();
+              var go=null;
+              if(t.indexOf('لوحة المكش')===0)go='profile.html?v=699';
+              else if(t.indexOf('بطاقتي')===0)go='member.html?v=699';
+              else if(t.indexOf('تسجيل')===0||t.indexOf('دخول بحسابي')>-1||t.indexOf('عندي حساب')===0||t.indexOf('إنشاء حساب')===0||t.indexOf('حساب المشجع')===0)go='member.html?v=699';
+              if(go&&location.pathname.indexOf(go.split('?')[0])===-1){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href=go;}
+            },true);
+          })();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Unified account, round avatar v699' || echo 'nothing'
+          git push

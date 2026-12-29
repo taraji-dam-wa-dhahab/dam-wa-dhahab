@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '670') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '671') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '670');
+      nav.setAttribute('data-v', '671');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -135,7 +135,7 @@ try{history.pushState({dwLb:1},'');}catch(_){}
 })();
 ;(function(){if(window.__dwGapFix)return;window.__dwGapFix=1;
 var st=document.createElement('style');st.id='dwGapFix';st.textContent='main section,main article{min-height:0!important}main section:empty,main article:empty{display:none!important}';(document.head||document.documentElement).appendChild(st);
-function collapse(){
+function collapse(){document.querySelectorAll('main img').forEach(function(im){if(im.complete&&im.naturalWidth===0){im.setAttribute('data-dw-broken','1');im.style.display='none';}});
 document.querySelectorAll('a').forEach(function(a){if(/الأرشيف المعزول/.test(a.textContent||'')){a.style.display='none';var p=a.parentElement;if(p&&((p.textContent||'').replace(/الأرشيف المعزول عن الرئيسية|الأرشيف المعزول|🗄️|\s/g,'').length<3))p.style.display='none';}});
 document.querySelectorAll('main section,main article,main>div').forEach(function(el){
 if(el.closest('#dwTopNav,#dwLightbox'))return;
@@ -147,5 +147,5 @@ if(h>500&&txt.length<40&&!media){el.setAttribute('data-dw-gap','1');el.style.dis
 if(el.getAttribute('data-dw-gap')&&txt.length>=3){el.removeAttribute('data-dw-gap');el.style.display='';}
 });
 }
-[400,1200,3000,6000,12000,20000,30000,45000].forEach(function(ms){setTimeout(collapse,ms);});if(window.MutationObserver&&document.body&&!window.__dwGapObs){window.__dwGapObs=1;var gt=null;var go=new MutationObserver(function(){clearTimeout(gt);gt=setTimeout(function(){go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});go.observe(document.body,{childList:true,subtree:true});}
+[400,1200,3000,6000,12000,20000,30000,45000].forEach(function(ms){setTimeout(collapse,ms);});if(window.MutationObserver&&document.body&&!window.__dwGapObs){window.__dwGapObs=1;var gt=null;var go=new MutationObserver(function(){if(gt)return;gt=setTimeout(function(){gt=null;go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});go.observe(document.body,{childList:true,subtree:true});}
 })();

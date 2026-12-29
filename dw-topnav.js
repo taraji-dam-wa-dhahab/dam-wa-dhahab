@@ -6,8 +6,49 @@
     ['بطاقتي', 'member.html', 'بطاقتي'],
     ['العالم', 'universe.html', 'عالم دم وذهب']
   ];
+  var INTERNAL = /خطة دم وذهب|خطة المنصة|نظام المحتوى الموحد|نظام إدارة المحتوى|لوحة قيادة|غرفة قيادة|حزمة دم وذهب|كل الملفات مستعملة|منصة دم وذهب الموحدة|تقدم الدمج|تقدم المنصة|تقدم المجتمع|تقدم الأعضاء/;
+  function cleanInternal() {
+    if (document.title) document.title = document.title.replace(/\s*4\.[0-9]+/g, '');
+    document.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
+      var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+      if (INTERNAL.test(t)) {
+        var box = h.closest('section,article') || h.parentElement;
+        if (box && box !== document.body) box.style.setProperty('display', 'none', 'important');
+        return;
+      }
+      if (/4\.[0-9]+/.test(t)) {
+        h.childNodes.forEach(function (n) {
+          if (n.nodeType === 3) n.textContent = n.textContent.replace(/\s*4\.[0-9]+/g, '');
+        });
+      }
+    });
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (!el.children.length) {
+        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (/^(تقدم|تقدم الدمج|تقدم المنصة|تقدم المجتمع|تقدم الأعضاء)[^%]{0,30}%/.test(t) || (t.length <= 40 && t.indexOf('4.2') > -1 && t.indexOf('جديد') > -1)) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+    });
+    document.querySelectorAll('body *').forEach(function (el) {
+      var t = el.textContent || '';
+      if (t.indexOf('إذاعة') > -1 && t.indexOf('أكاديمية') > -1 && t.length < 120) {
+        var p = getComputedStyle(el).position;
+        if (p === 'fixed') {
+          el.style.setProperty('transform', 'translateY(-28px)', 'important');
+          el.style.setProperty('z-index', '9980', 'important');
+        }
+      }
+    });
+    var main = document.querySelector('main');
+    if (main && window.innerWidth < 900) {
+      main.style.setProperty('padding-left', '58px', 'important');
+      main.style.setProperty('box-sizing', 'border-box', 'important');
+    }
+  }
   function build() {
     if (!document.body) return;
+    cleanInternal();
     var old = document.getElementById('dwPlatformLinks');
     if (old) old.remove();
     document.querySelectorAll('a').forEach(function (a) {
@@ -17,20 +58,12 @@
       if (/رجوع|العودة/.test(t) && /(community|live|member|universe)/.test(location.pathname)) a.setAttribute('href', './');
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
-    document.querySelectorAll('body *').forEach(function (el) {
-      if (el.id === 'dwTopNav' || (el.closest && el.closest('#dwTopNav'))) return;
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t.length <= 40 && t.indexOf('4.2') > -1 && t.indexOf('جديد') > -1) {
-        var p = getComputedStyle(el).position;
-        if (p === 'fixed' || p === 'absolute' || p === 'sticky') el.style.setProperty('display', 'none', 'important');
-      }
-    });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '657') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '658') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '657');
+      nav.setAttribute('data-v', '658');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -58,5 +91,6 @@
   }
   build();
   document.addEventListener('DOMContentLoaded', build);
-  [300, 1000, 2500, 5000, 9000].forEach(function (ms) { setTimeout(build, ms); });
+  [300, 1000, 2500, 5000, 9000, 15000].forEach(function (ms) { setTimeout(build, ms); });
+  setInterval(cleanInternal, 5000);
 })();

@@ -8,7 +8,7 @@ function hideZeros(){
     if(e.children.length>3)return;var t=txt(e);if(!t||t.length>60)return;
     if(/^0\s*(منشور|منشورات|تعليق|تعليقات|إعجاب|إعجابات|عضو|أعضاء|مشارك|مشاركة|نقطة|نقاط|دعوة|دعوات|متابع|متابعون)\b/.test(t)||/^(المنشورات|التعليقات|الإعجابات|الأعضاء|المشاركات|النقاط)\s*[:：]?\s*0$/.test(t)){
       var box=e.closest('li')||e;box.style.setProperty('display','none','important');}});}
-function hidePublic(){
+function hidePublic(){all('p,span,div,li,small,b,strong').forEach(function(e){if(e.children.length>3)return;var t=txt(e);if(!t||t.length>110)return;if(/(رسائل|إعجاب|مهام|نقاط|الدعوات المؤكدة|فلاشاتي|فلاشات المكشّخين|مكشّخ مشارك|المشاركون في التيفو|ضغطاتي|مشجّع مسجّل|في آخر دقيقة)\s*[:：]?\s*0(\s|•|$)/.test(t)||/^0\s*(نقطة|ضغطة)/.test(t))e.style.setProperty('display','none','important');});
   if(/dw-admin\.html/.test(location.pathname))return;
   all('a,button,span,div,p,small,li').forEach(function(e){
     if(e.children.length>2)return;var t=txt(e);if(!t||t.length>90)return;
@@ -37,7 +37,7 @@ function shortenHome(){
 function highlightNav(){
   all('#dwTopNav a,#dwTopNav button').forEach(function(e){var t=txt(e)+' '+(e.getAttribute('aria-label')||'');
     if(/1919|المجتمع|مركز المكش/.test(t)){e.style.outline='2px solid #f5c518';e.style.outlineOffset='-2px';e.style.borderRadius='12px';}});
-  all('.dw-acc676').forEach(function(p){if(!p.querySelector('a[href="profile.html"]')){var a=document.createElement('a');a.href='profile.html';a.textContent='لوحة المكشّخ';p.appendChild(a);var a2=document.createElement('a');a2.href='hub.html';a.textContent='مركز المكشّخ';a.style.cssText='display:block;text-align:center;margin-top:8px;color:#111;background:#f5c518;text-decoration:none;font-weight:900;padding:11px;border-radius:12px';p.appendChild(a);}});}
+  all('.dw-acc676').forEach(function(p){if(!p.querySelector('a[href="profile.html"]')){var a=document.createElement('a');a.href='profile.html';a.textContent='لوحة المكشّخ';p.appendChild(a);var a2=document.createElement('a');a2.href='hub.html';a.textContent='لوحة المكشّخ';a.style.cssText='display:block;text-align:center;margin-top:8px;color:#111;background:#f5c518;text-decoration:none;font-weight:900;padding:11px;border-radius:12px';p.appendChild(a);}});}
 function dashboard(){
   if(!/member\.html|hub\.html/.test(location.pathname))return;
   var s=session();var host=document.getElementById('hubAccount')||document.querySelector('main')||document.body;

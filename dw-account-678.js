@@ -71,7 +71,7 @@ function fetchProfile(){
 }
 function panelHTML(id){
   if(user()){
-    return '<div class="dw-acc676" id="'+id+'" dir="rtl" style="margin:48px 10px 10px;padding:14px;border:2px solid #f5c518;border-radius:16px;background:linear-gradient(135deg,#2a0000,#111);color:#fff;font-family:inherit">'
+    return '<div class="dw-acc676" id="'+id+'" dir="rtl" style="margin:96px 10px 10px;padding:14px;border:2px solid #f5c518;border-radius:16px;background:linear-gradient(135deg,#2a0000,#111);color:#fff;font-family:inherit">'
     +'<div style="font-size:13px;color:#7CFC9A;font-weight:800">● مسجل الدخول</div>'
     +'<div style="font-size:20px;font-weight:900;margin:4px 0">'+esc(label())+'</div>'
     +(shortEmail()?'<div dir="ltr" style="text-align:right;font-size:13px;color:#ddd;word-break:break-all">'+esc(shortEmail())+'</div>':'')
@@ -80,7 +80,7 @@ function panelHTML(id){
     +'<a href="community.html" style="flex:1;text-align:center;background:#222;color:#f5c518;text-decoration:none;font-weight:900;padding:11px;border-radius:12px;border:1px solid #f5c518">المجتمع</a>'
     +'<button type="button" data-dw-logout="1" style="flex:1;background:#fff;color:#900;border:0;font-weight:900;padding:11px;border-radius:12px;cursor:pointer">خروج</button></div></div>';
   }
-  return '<div class="dw-acc676" id="'+id+'" dir="rtl" style="margin:48px 10px 10px;padding:14px;border:1px solid #f5c518;border-radius:16px;background:#171717;color:#fff">'
+  return '<div class="dw-acc676" id="'+id+'" dir="rtl" style="margin:96px 10px 10px;padding:14px;border:1px solid #f5c518;border-radius:16px;background:#171717;color:#fff">'
   +'<div style="font-weight:900;font-size:17px">حسابي</div><div style="font-size:13px;color:#ccc;margin:4px 0 10px">أنت تتصفح كزائر. ادخل بحسابك القديم بنفس البريد وكلمة السر — لا تنشئ حسابًا آخر.</div>'
   +'<button type="button" data-dw-login="1" style="width:100%;background:#c8102e;color:#fff;border:0;font-weight:900;padding:12px;border-radius:12px;cursor:pointer">تسجيل / دخول بحسابي القديم</button></div>';
 }
@@ -103,7 +103,7 @@ function hideGuest(){
 function removeOldLinks(){all('nav').forEach(function(n){if(n.closest('#dwTopNav')||n.id==='dwTopNav')return;var t=txt(n);if(t.indexOf('بطاقتي')>-1&&(t.indexOf('الموقع')>-1||t.indexOf('مركز المباريات')>-1))n.remove();});
   var names=['مجتمع المكشخين','مجتمع المكشّخين','المباراة المباشرة','بطاقة العضو','بطاقتي'];
   all('a,button').forEach(function(el){
-    if(el.closest('#dwTopNav')||el.closest('.dw-acc676')||el.closest('#dwAccModal676'))return;
+    if(el.closest('#dwTopNav')||el.closest('.dw-acc676')||el.classList.contains('card')||el.closest('#dwAccModal676'))return;
     var t=txt(el); if(!names.some(function(n){return t.indexOf(n)>-1}))return;
     var href=el.getAttribute&&el.getAttribute('href')||'';
     var anc=el,old=false;

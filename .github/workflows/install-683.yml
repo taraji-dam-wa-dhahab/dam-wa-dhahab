@@ -1,0 +1,62 @@
+name: install-683-pulse
+on:
+  push:
+    paths: ['.github/workflows/install-683.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Real pulse and news archive split v683
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          royal=root/'royal-home.js'
+          s=royal.read_text(encoding='utf-8')
+          s=s.replace('__royalHome682','__royalHome683').replace('royalHome682','royalHome683').replace('?v=682','?v=683')
+          pulse=r'''
+          function pulse(){
+            var sec=document.getElementById('royalHome683');if(!sec||document.getElementById('dwPulse683'))return;
+            var bar=document.createElement('a');bar.id='dwPulse683';bar.href='community.html';bar.dir='rtl';
+            bar.style.cssText='display:block;margin-top:12px;padding:11px 14px;border:1px solid rgba(245,197,24,.6);border-radius:14px;color:#fff;text-decoration:none;background:rgba(0,0,0,.35);font-size:14px;line-height:1.7';
+            bar.textContent='نبض دم وذهب: جارٍ التحقق من آخر نشاط معتمد…';sec.appendChild(bar);
+            fetch('dw-community-live.js?v=683').then(function(r){return r.text()}).then(function(t){
+              var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!m)throw new Error('key');
+              return fetch('https://taoxmkpdijsscbzyzgtw.supabase.co/rest/v1/dw_posts?select=display_name,body,created_at&status=eq.published&order=created_at.desc&limit=1',{headers:{'apikey':m[0]}});
+            }).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+              var p=rows&&rows[0];
+              if(!p){bar.textContent='نبض دم وذهب: كن أول من ينشر اليوم في المجتمع';return;}
+              var when=new Date(p.created_at);var time=isNaN(when)?'':when.toLocaleString('ar-TN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+              bar.textContent='نبض دم وذهب · آخر منشور معتمد: '+(p.display_name||'مكشّخ')+' — '+String(p.body||'').slice(0,90)+(time?' · '+time:'');
+            }).catch(function(){bar.textContent='نبض دم وذهب: ادخل المجتمع وشارك مع المكشّخين';});
+          }
+          '''
+          if 'dwPulse683' not in s:
+              s=s.replace('build();setInterval(build,2000);','build();pulse();setInterval(function(){build();pulse()},3000);')
+              s=s.replace('})();',pulse+'})();',1)
+          royal.write_text(s,encoding='utf-8')
+          imp=root/'dw-improve-678.js'
+          x=imp.read_text(encoding='utf-8')
+          split="all('h1,h2,h3').forEach(function(h){var t=txt(h);if(/الأرشيف|ارشيف/.test(t)&&!h.dataset.dwSplit){h.dataset.dwSplit='1';var n=document.createElement('div');n.textContent='هذا قسم الأرشيف القديم — آخر الأخبار الموثّقة في الأعلى';n.style.cssText='color:#f5c518;font-size:13px;font-weight:800;margin:4px 0';h.parentNode.insertBefore(n,h.nextSibling);}});"
+          if 'dwSplit' not in x:
+              x=x.replace('function run(){try{','function run(){try{'+split,1)
+          imp.write_text(x,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              p=root/name
+              if not p.exists(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              y=t.replace('dw-v682','dw-v683');y=re.sub(r'\?v=682','?v=683',y)
+              if y!=t: p.write_text(y,encoding='utf-8');print('patched',name)
+          print('v683 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v683 real pulse, latest news vs archive split, cache bump"
+          git push

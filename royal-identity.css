@@ -3,6 +3,6 @@
 .royal-title{font-size:26px;font-weight:900;line-height:1.25}.royal-sub{color:#f5c518;font-weight:900;margin-top:4px}
 .royal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 @media(min-width:760px){.royal-grid{grid-template-columns:repeat(4,1fr)}}
-.royal-card{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(245,197,24,.65);border-radius:16px;padding:16px;font-weight:900;font-size:18px;min-height:64px}
-.royal-card small{display:block;color:#ddd;font-weight:400;font-size:13px;margin-top:6px;line-height:1.6}
-.royal-card:active{transform:scale(.98)}
+.royal-tile{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(245,197,24,.65);border-radius:16px;padding:16px;font-weight:900;font-size:18px;min-height:64px}
+.royal-tile small{display:block;color:#ddd;font-weight:400;font-size:13px;margin-top:6px;line-height:1.6}
+.royal-tile:active{transform:scale(.98)}

@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '664') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '665') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '664');
+      nav.setAttribute('data-v', '665');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -97,4 +97,39 @@
   [300, 1000, 2500, 5000, 9000, 15000, 25000].forEach(function (ms) { setTimeout(build, ms); });
   if (!window.__dwProgressObs && window.MutationObserver && document.body) { window.__dwProgressObs = 1; var dwT = null; var dwObs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; var txt = (m.type === 'characterData' ? m.target.nodeValue : ((m.addedNodes && m.addedNodes[0] && m.addedNodes[0].textContent) || '')) || ''; if (txt.indexOf('تقدم') > -1) { clearTimeout(dwT); dwT = setTimeout(function () { dwObs.disconnect(); cleanInternal(); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }, 250); break; } } }); dwObs.observe(document.body, {childList:true, subtree:true, characterData:true}); }
   
+})();
+;(function(){if(window.__dwGallery)return;window.__dwGallery=1;
+function closeLb(fromPop){var o=document.getElementById('dwLightbox');if(o)o.remove();document.documentElement.style.overflow='';if(!fromPop&&history.state&&history.state.dwLb)history.back();}
+window.addEventListener('popstate',function(){closeLb(true);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb(false);});
+document.addEventListener('click',function(e){
+var t=e.target;if(!t||!t.closest)return;
+if(t.closest('#dwLightbox'))return;
+var img=t.closest('img');var src='';var alt='';
+if(img){src=img.currentSrc||img.src;alt=img.alt||'';}
+var holder=img||t;
+var gal=holder.closest('#gallery,[id*="gallery" i],[class*="gallery" i],[id*="photos" i],[class*="photos" i]');
+if(!gal){var sec=holder.closest('section,article');var h=sec?sec.querySelector('h1,h2,h3'):null;if(h&&/معرض/.test(h.textContent||''))gal=sec;}
+if(!gal)return;
+if(!src){var bgEl=t.closest('[style*="background"]');var m=bgEl?(bgEl.getAttribute('style')||'').match(/url\(['"]?([^'")]+)/):null;if(m)src=m[1];}
+if(!src)return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+closeLb(true);
+var o=document.createElement('div');o.id='dwLightbox';o.dir='rtl';
+o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box';
+var btn=document.createElement('button');btn.type='button';btn.textContent='✕ إغلاق';btn.setAttribute('aria-label','إغلاق الصورة');
+btn.style.cssText='position:absolute;top:14px;inset-inline-end:14px;z-index:2;background:#c40000;color:#ffe27a;border:2px solid #f5c400;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:800;cursor:pointer;touch-action:manipulation';
+btn.addEventListener('click',function(ev){ev.stopPropagation();closeLb(false);});
+var msg=document.createElement('div');msg.textContent='جاري تحميل الصورة…';msg.style.cssText='color:#ffe27a;font-size:17px;font-weight:700;text-align:center';
+var big=document.createElement('img');big.alt=alt||'صورة من معرض دم وذهب';
+big.style.cssText='max-width:100%;max-height:82vh;object-fit:contain;border:2px solid #f5c400;border-radius:12px;background:#111';
+big.onload=function(){msg.remove();};
+big.onerror=function(){big.remove();msg.textContent='تعذّر تحميل الصورة. اضغط إغلاق للرجوع إلى المعرض.';};
+big.src=src;
+o.appendChild(btn);o.appendChild(msg);o.appendChild(big);
+o.addEventListener('click',function(ev){if(ev.target===o)closeLb(false);});
+document.body.appendChild(o);
+document.documentElement.style.overflow='hidden';
+try{history.pushState({dwLb:1},'');}catch(_){}
+},true);
 })();

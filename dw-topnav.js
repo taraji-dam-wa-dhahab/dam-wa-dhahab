@@ -42,9 +42,10 @@
       }
     });
     var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var tn;while(tn=tw.nextNode()){var tv=tn.textContent.replace(/تقدم[^٪%]*[٪%]/g,'').replace(/\s*4\.[0-9]+/g,'');if(tv!==tn.textContent)tn.textContent=tv;}
+    document.querySelectorAll('button,a').forEach(function(b){var bt=(b.textContent||'').replace(/\s+/g,'').trim();var bl=(b.getAttribute('aria-label')||'')+(b.title||'');if(bt==='Aa'||bt==='A+'||bt==='A-'||bl.indexOf('حجم الخط')>-1){b.style.setProperty('display','none','important');}if(bt.indexOf('⚙')>-1||bl.indexOf('الإعدادات')>-1){b.style.setProperty('position','fixed','important');b.style.setProperty('top','auto','important');b.style.setProperty('bottom','92px','important');b.style.setProperty('left','8px','important');b.style.setProperty('right','auto','important');b.style.setProperty('width','34px','important');b.style.setProperty('height','34px','important');b.style.setProperty('font-size','16px','important');b.style.setProperty('z-index','9985','important');}});var seenInstall=0;document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){var ht=(h.textContent||'');if(ht.indexOf('ثبّت دم وذهب على هاتفك')>-1||ht.indexOf('ثبت دم وذهب على هاتفك')>-1){seenInstall++;if(seenInstall>1){var box=h.closest('section,article')||h.parentElement;if(box&&box!==document.body)box.style.setProperty('display','none','important');}}});
     var main = document.querySelector('main');
     if (main && window.innerWidth < 900) {
-      main.style.setProperty('padding-left', '58px', 'important');
+      main.style.setProperty('padding-left', '74px', 'important');
       main.style.setProperty('box-sizing', 'border-box', 'important');
     }
   }
@@ -61,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '661') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '662') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '661');
+      nav.setAttribute('data-v', '662');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');

@@ -42,5 +42,5 @@ $('importMatch').onchange=e=>read(e.target.files[0],x=>{if(!Array.isArray(x.matc
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(''+b.dataset.tab).classList.add('active')});
 try{let saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){if(saved.matchday)matchday=saved.matchday;if(saved.content)content=saved.content;$('status').textContent='تم استرجاع آخر مساحة عمل محفوظة محليًا.'} $('clubName').value=content.club1919?.name||'1919 MEMBERS CLUB';$('clubLimit').value=content.club1919?.limit||1919;$('clubMessage').value=content.club1919?.message||''}catch(e){}update();
 })();
-</script><script src="dw-live-cms.js"></script>
+</script><script src="dw-live-cms.js?v=20261229b"></script>
 </body></html>

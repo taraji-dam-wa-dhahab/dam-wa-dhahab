@@ -10,13 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v670 collapse by visible text innerText
+      - name: v671 throttle gap observer broken images innerText
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'669'", "'670'")
+          s = s.replace("'669'", "'671'").replace("'670'", "'671'")
           s = s.replace("var txt=(el.textContent||'')", "var txt=(el.innerText||'')")
+          s = s.replace("var go=new MutationObserver(function(){clearTimeout(gt);gt=setTimeout(function(){go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});", "var go=new MutationObserver(function(){if(gt)return;gt=setTimeout(function(){gt=null;go.disconnect();collapse();go.observe(document.body,{childList:true,subtree:true});},800);});")
+          if 'dwBrokenImg' not in s:
+              s = s.replace("function collapse(){", "function collapse(){document.querySelectorAll('main img').forEach(function(im){if(im.complete&&im.naturalWidth===0){im.setAttribute('data-dw-broken','1');im.style.display='none';}});", 1)
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -25,7 +28,7 @@ jobs:
               except FileNotFoundError:
                   continue
               n = s
-              for a, b in [('dw-topnav.js?v=669','dw-topnav.js?v=670'),('dam-wa-dhahab-v669','dam-wa-dhahab-v670'),('?v=669','?v=670'),('dw669','dw670'),('sw.js?v=669','sw.js?v=670')]:
+              for a, b in [('dw-topnav.js?v=669','dw-topnav.js?v=671'),('dw-topnav.js?v=670','dw-topnav.js?v=671'),('dam-wa-dhahab-v669','dam-wa-dhahab-v671'),('dam-wa-dhahab-v670','dam-wa-dhahab-v671'),('?v=669','?v=671'),('?v=670','?v=671'),('dw669','dw671'),('dw670','dw671'),('sw.js?v=669','sw.js?v=671'),('sw.js?v=670','sw.js?v=671')]:
                   n = n.replace(a, b)
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
@@ -35,5 +38,6 @@ jobs:
           git config user.name "damwadhahab"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "v670 collapse by visible text"
+          git diff --cached --quiet || git commit -m "v671 throttle gap observer broken images"
+          git pull --rebase origin main || true
           git push

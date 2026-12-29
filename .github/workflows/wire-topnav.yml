@@ -10,34 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bump topnav to v654 and wire where missing
+      - name: v655 force topnav delivery to installed app
         run: |
           python3 - <<'PY'
           import os, glob
-          for f in glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js']:
+          for f in glob.glob('*.html') + glob.glob('neocities/*.html'):
+              s = open(f, encoding='utf-8').read()
+              n = s.replace('dw-topnav.js?v=654', 'dw-topnav.js?v=655')
+              if n != s:
+                  open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
+          s = open('sw.js', encoding='utf-8').read()
+          s = s.replace('dam-wa-dhahab-v654', 'dam-wa-dhahab-v655')
+          s = s.replace('dw-topnav.js?v=654', 'dw-topnav.js?v=655')
+          s = s.replace("'./?v=625'", "'./?v=655'").replace("'./index.html?v=625'", "'./index.html?v=655'").replace("'./site.html?v=625'", "'./site.html?v=655'")
+          s = s.replace("caches.match('./index.html?v=625'", "caches.match('./index.html?v=655'")
+          s = s.replace("if(!u.searchParams.has('dw625')){u.searchParams.set('dw625','1');await c.navigate(u.href)}", "u.searchParams.set('dw655',String(Date.now()));await c.navigate(u.href)")
+          s = s.replace('setTimeout(()=>ctrl.abort(),4500)', "setTimeout(()=>ctrl.abort(),e.request.mode==='navigate'?12000:4500)")
+          open('sw.js', 'w', encoding='utf-8').write(s)
+          print('sw dw655 navigate:', 'dw655' in s, '| cache v655:', 'dam-wa-dhahab-v655' in s)
+          loader = "\n/*655 topnav loader for installed app*/(function(){try{if(window.__dw655)return;window.__dw655=1;function load(){if(document.getElementById('dwTopNav')||!document.body)return;var s=document.createElement('script');s.src='dw-topnav.js?v=655&dw655='+Date.now();document.body.appendChild(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();setTimeout(load,2500);setTimeout(load,6000);if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=655',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}}catch(e){}})();\n"
+          for f in ['dw-652.js', 'dw-651.js']:
               if os.path.exists(f):
                   s = open(f, encoding='utf-8').read()
-                  n = s.replace('dw-topnav.js?v=653', 'dw-topnav.js?v=654').replace('dam-wa-dhahab-v653', 'dam-wa-dhahab-v654')
-                  if n != s:
-                      open(f, 'w', encoding='utf-8').write(n)
-                      print('bumped', f)
-          root_files = ['index.html','site.html','community.html','live.html','member.html','universe.html']
-          abs_files = ['neocities-index.html','neocities/index.html','neocities/community.html','neocities/live.html','neocities/member.html','neocities/universe.html']
-          for f in root_files:
-              if os.path.exists(f):
-                  s = open(f, encoding='utf-8').read()
-                  if 'dw-topnav.js' not in s:
-                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="dw-topnav.js?v=654"></script>\n')
-          for f in abs_files:
-              if os.path.exists(f):
-                  s = open(f, encoding='utf-8').read()
-                  if 'dw-topnav.js' not in s:
-                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-topnav.js?v=654"></script>\n')
+                  if 'dw655 topnav loader' not in s:
+                      open(f, 'w', encoding='utf-8').write(s.rstrip() + loader); print('loader appended', f)
           PY
       - name: Commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '654 topnav fixed at top of app and site'
+          git diff --cached --quiet || git commit -m '655 topnav delivery: SW force reload, loader in dw-652/dw-651, cache v655'
           git push

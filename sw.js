@@ -1,4 +1,4 @@
-const CACHE='dam-wa-dhahab-v671';
+const CACHE='dam-wa-dhahab-v672';
 const CORE=['./?v=671','./index.html?v=671','./site.html?v=671','./manifest.webmanifest','./dw-topnav.js?v=671','./community.html','./live.html','./member.html','./universe.html','./dw-clean-542.js?v=625','./dw-final-553.js?v=625','./dw-club1919.js?v=625','./dw-numbers-539.js?v=625','./matchday.js?v=625','./matchday.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',(e)=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))));await self.skipWaiting();})());});
 self.addEventListener('activate',(e)=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();const cs=await self.clients.matchAll({type:'window'});await Promise.all(cs.map(async c=>{try{const u=new URL(c.url);u.searchParams.set('dw671',String(Date.now()));await c.navigate(u.href)}catch(e){}}));})());});

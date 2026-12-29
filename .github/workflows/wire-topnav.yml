@@ -10,17 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v659 wider internal cleanup delivery
+      - name: v660 text-node version cleanup delivery
         run: |
           python3 - <<'PY'
-          import glob
+          import glob, re
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace('خطة دم وذهب|', 'خطة دم وذهب|خطة موقع|خطة الموقع|')
-          s = s.replace("'658'", "'659'")
-          marker = "document.querySelectorAll('body *').forEach(function (el) {\n      var t = el.textContent || '';"
-          walker = "document.querySelectorAll('body *').forEach(function (el) { if (!el.children.length && el.textContent) { var t2 = el.textContent.replace(/تقدم[^٪%]*[٪%]/g, '').replace(/\\s*4\\.[0-9]+/g, ''); if (t2 !== el.textContent) el.textContent = t2; } });\n    " + marker
-          if 't2 = el.textContent' not in s:
-              s = s.replace(marker, walker)
+          s = s.replace("'659'", "'660'")
+          walker = "var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var tn;while(tn=tw.nextNode()){var tv=tn.textContent.replace(/تقدم[^٪%]*[٪%]/g,'').replace(/\\s*4\\.[0-9]+/g,'');if(tv!==tn.textContent)tn.textContent=tv;}"
+          if 'createTreeWalker' not in s:
+              s = s.replace("var main = document.querySelector('main');", walker + "\n    var main = document.querySelector('main');")
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -28,12 +26,12 @@ jobs:
                   s = open(f, encoding='utf-8').read()
               except FileNotFoundError:
                   continue
-              n = s.replace('dw-topnav.js?v=658', 'dw-topnav.js?v=659')
-              n = n.replace('dam-wa-dhahab-v658', 'dam-wa-dhahab-v659')
-              n = n.replace("?v=658'", "?v=659'")
-              n = n.replace('dw658', 'dw659')
-              n = n.replace('658 topnav loader', '659 topnav loader')
-              n = n.replace('sw.js?v=658', 'sw.js?v=659')
+              n = s.replace('dw-topnav.js?v=659', 'dw-topnav.js?v=660')
+              n = n.replace('dam-wa-dhahab-v659', 'dam-wa-dhahab-v660')
+              n = n.replace("?v=659'", "?v=660'")
+              n = n.replace('dw659', 'dw660')
+              n = n.replace('659 topnav loader', '660 topnav loader')
+              n = n.replace('sw.js?v=659', 'sw.js?v=660')
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
@@ -42,5 +40,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '659 wider internal cleanup: cache v659'
+          git diff --cached --quiet || git commit -m '660 text-node version cleanup: cache v660'
           git push

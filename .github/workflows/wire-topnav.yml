@@ -10,12 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: v661 faster internal cleanup delivery
+      - name: v662 remove Aa dedupe install gear rail margin
         run: |
           python3 - <<'PY'
           import glob
           s = open('dw-topnav.js', encoding='utf-8').read()
-          s = s.replace("'660'", "'661'").replace('setInterval(cleanInternal, 5000)', 'setInterval(cleanInternal, 1000)')
+          s = s.replace("'661'", "'662'").replace("'58px'", "'74px'")
+          snippet = """document.querySelectorAll('button,a').forEach(function(b){var bt=(b.textContent||'').replace(/\\s+/g,'').trim();var bl=(b.getAttribute('aria-label')||'')+(b.title||'');if(bt==='Aa'||bt==='A+'||bt==='A-'||bl.indexOf('حجم الخط')>-1){b.style.setProperty('display','none','important');}if(bt.indexOf('⚙')>-1||bl.indexOf('الإعدادات')>-1){b.style.setProperty('position','fixed','important');b.style.setProperty('top','auto','important');b.style.setProperty('bottom','92px','important');b.style.setProperty('left','8px','important');b.style.setProperty('right','auto','important');b.style.setProperty('width','34px','important');b.style.setProperty('height','34px','important');b.style.setProperty('font-size','16px','important');b.style.setProperty('z-index','9985','important');}});var seenInstall=0;document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){var ht=(h.textContent||'');if(ht.indexOf('ثبّت دم وذهب على هاتفك')>-1||ht.indexOf('ثبت دم وذهب على هاتفك')>-1){seenInstall++;if(seenInstall>1){var box=h.closest('section,article')||h.parentElement;if(box&&box!==document.body)box.style.setProperty('display','none','important');}}});"""
+          if 'seenInstall' not in s:
+              s = s.replace("var main = document.querySelector('main');", snippet + "\n    var main = document.querySelector('main');")
           open('dw-topnav.js', 'w', encoding='utf-8').write(s)
           files = glob.glob('*.html') + glob.glob('neocities/*.html') + ['sw.js', 'dw-652.js', 'dw-651.js']
           for f in files:
@@ -23,12 +26,12 @@ jobs:
                   s = open(f, encoding='utf-8').read()
               except FileNotFoundError:
                   continue
-              n = s.replace('dw-topnav.js?v=660', 'dw-topnav.js?v=661')
-              n = n.replace('dam-wa-dhahab-v660', 'dam-wa-dhahab-v661')
-              n = n.replace("?v=660'", "?v=661'")
-              n = n.replace('dw660', 'dw661')
-              n = n.replace('660 topnav loader', '661 topnav loader')
-              n = n.replace('sw.js?v=660', 'sw.js?v=661')
+              n = s.replace('dw-topnav.js?v=661', 'dw-topnav.js?v=662')
+              n = n.replace('dam-wa-dhahab-v661', 'dam-wa-dhahab-v662')
+              n = n.replace("?v=661'", "?v=662'")
+              n = n.replace('dw661', 'dw662')
+              n = n.replace('661 topnav loader', '662 topnav loader')
+              n = n.replace('sw.js?v=661', 'sw.js?v=662')
               if n != s:
                   open(f, 'w', encoding='utf-8').write(n); print('bumped', f)
           PY
@@ -37,5 +40,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m '661 faster internal cleanup: cache v661'
+          git diff --cached --quiet || git commit -m '662 remove Aa, dedupe install, gear and rail margin: cache v662'
           git push

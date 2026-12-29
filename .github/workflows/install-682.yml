@@ -1,0 +1,85 @@
+name: install-682-royal
+on:
+  push:
+    paths: ['.github/workflows/install-682.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Royal identity merge v682
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          css=r'''
+          .royal-home{margin:10px;padding:18px;border:2px solid #f5c518;border-radius:22px;background:radial-gradient(circle at 85% 0,rgba(245,197,24,.28),transparent 45%),linear-gradient(145deg,#330000,#120d05 60%,#1d1d1d);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+          .royal-head{display:flex;align-items:center;gap:14px}.royal-head img{width:64px;height:64px;flex:0 0 auto}
+          .royal-title{font-size:26px;font-weight:900;line-height:1.25}.royal-sub{color:#f5c518;font-weight:900;margin-top:4px}
+          .royal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+          @media(min-width:760px){.royal-grid{grid-template-columns:repeat(4,1fr)}}
+          .royal-card{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(245,197,24,.65);border-radius:16px;padding:16px;font-weight:900;font-size:18px;min-height:64px}
+          .royal-card small{display:block;color:#ddd;font-weight:400;font-size:13px;margin-top:6px;line-height:1.6}
+          .royal-card:active{transform:scale(.98)}
+          '''
+          (root/'royal-identity.css').write_text(css.strip()+'\n',encoding='utf-8')
+          svg=r'''
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="دم وذهب"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#c99300"/></linearGradient></defs><path d="M100 8 L172 34 V96 C172 142 140 172 100 192 C60 172 28 142 28 96 V34 Z" fill="#160404" stroke="url(#g)" stroke-width="7"/><path d="M100 28 L152 47 V94 C152 128 129 151 100 167 C71 151 48 128 48 94 V47 Z" fill="#c8102e"/><path d="M100 52 l10.5 21.3 23.5 3.4 -17 16.6 4 23.4 -21 -11 -21 11 4 -23.4 -17 -16.6 23.5 -3.4 Z" fill="url(#g)" stroke="#fff3c4" stroke-width="2"/><text x="100" y="145" text-anchor="middle" font-family="Tahoma,Arial" font-size="25" font-weight="900" fill="#fff">دم وذهب</text></svg>
+          '''
+          (root/'dam-wa-dhahab-logo.svg').write_text(svg.strip()+'\n',encoding='utf-8')
+          js=r'''
+          /* royal-home: match, latest news, community, my card — above current home, icons untouched */
+          (function(){if(window.__royalHome682)return;window.__royalHome682=true;
+          function isHome(){return /(^\/$|index\.html$)/.test(location.pathname)||location.pathname==='/dam-wa-dhahab/'}
+          function build(){
+            if(!isHome()||document.getElementById('royalHome682'))return;
+            var main=document.querySelector('main')||document.body;
+            var sec=document.createElement('section');sec.id='royalHome682';sec.className='royal-home';sec.dir='rtl';
+            sec.innerHTML='<div class="royal-head"><img src="dam-wa-dhahab-logo.svg?v=682" alt="دم وذهب"><div><div class="royal-title">دم وذهب</div><div class="royal-sub">الطريق إلى النجمة الخامسة ★</div></div></div>'
+            +'<nav class="royal-grid">'
+            +'<a class="royal-card" href="live.html">المباراة القادمة<small>التغطية المباشرة والتكهنات</small></a>'
+            +'<a class="royal-card" href="#royal-news">آخر خبر<small>أحدث أخبار الترجي الموثّقة</small></a>'
+            +'<a class="royal-card" href="community.html">مجتمع المكشّخين<small>شارك وتفاعل واصعد في الترتيب</small></a>'
+            +'<a class="royal-card" href="member.html">بطاقتي<small>بطاقة العضو ولوحة المكشّخ</small></a>'
+            +'</nav>';
+            var quick=document.getElementById('dwQuick678');
+            if(quick&&quick.parentNode)quick.parentNode.insertBefore(sec,quick);else main.insertBefore(sec,main.firstChild);
+            var news=document.querySelector('article');if(news&&!news.id)news.id='royal-news';
+          }
+          build();setInterval(build,2000);
+          })();
+          '''
+          (root/'royal-home.js').write_text(js.strip()+'\n',encoding='utf-8')
+          pages=['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html']
+          for name in pages:
+              p=root/name
+              if not p.exists(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore');orig=t
+              t=t.replace('dw-v681','dw-v682');t=re.sub(r'\?v=681','?v=682',t)
+              if name in ('index.html','neocities/index.html'):
+                  base='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/' if name.startswith('neocities/') else ''
+                  if 'royal-identity.css' not in t:
+                      t=t.replace('</head>','<link rel="stylesheet" href="'+base+'royal-identity.css?v=682"></head>',1)
+                  if 'royal-home.js' not in t:
+                      tag='<script src="'+base+'royal-home.js?v=682" defer></script>'
+                      t=t.replace('</body>',tag+'</body>',1) if '</body>' in t else t+tag
+              if t!=orig: p.write_text(t,encoding='utf-8');print('patched',name)
+          sw=root/'sw.js'
+          if sw.exists():
+              t=sw.read_text(encoding='utf-8',errors='ignore')
+              t=t.replace('dw-v681','dw-v682');t=re.sub(r'\?v=681','?v=682',t)
+              if 'royal-home.js' not in t:
+                  t=t.replace("'dw-fan-rank.css?v=682'","'dw-fan-rank.css?v=682','royal-home.js?v=682','royal-identity.css?v=682','dam-wa-dhahab-logo.svg?v=682'")
+              sw.write_text(t,encoding='utf-8');print('patched sw.js')
+          print('v682 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v682 royal identity merged above current app, cache bump"
+          git push

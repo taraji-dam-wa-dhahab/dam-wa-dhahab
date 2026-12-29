@@ -1,0 +1,44 @@
+name: install-694
+on:
+  push:
+    paths: ['.github/workflows/install-694.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Raise header controls and bump cache
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('?v=693','?v=694').replace('dw-v693','dw-v694')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('member.html?v=693','member.html?v=694')
+          if 'dw-header-694' not in s:
+            s+='''
+          /* dw-header-694: decorative layers were intercepting header taps */
+          (function(){
+            var css=document.createElement('style');
+            css.textContent='header button,header a{position:relative!important;z-index:2147483646!important;pointer-events:auto!important}header button *,header a *{pointer-events:none!important}nav[aria-label="التنقل الرئيسي"],nav[aria-label="أقسام دم وذهب"]{z-index:2147482500!important;pointer-events:auto!important}';
+            document.head.appendChild(css);
+            function raise(){document.querySelectorAll('header button,header a,nav button,nav a').forEach(function(b){var el=b;while(el&&el!==document.body){if(getComputedStyle(el).position!=='static')el.style.zIndex='2147483000';el=el.parentElement;}});}
+            raise();setInterval(raise,2000);
+          })();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Raise header controls v694' || echo 'nothing'
+          git push

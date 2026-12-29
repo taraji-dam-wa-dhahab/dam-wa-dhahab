@@ -1,10 +1,10 @@
 (function () {
   var LINKS = [
-    ['🏠 الرئيسية', './'],
-    ['👥 مجتمع المكشخين', 'community.html'],
-    ['🔴 المباراة المباشرة', 'live.html'],
-    ['🪪 بطاقتي', 'member.html'],
-    ['🌍 عالم دم وذهب', 'universe.html']
+    ['الرئيسية', './'],
+    ['مجتمع المكشخين', 'community.html'],
+    ['المباراة المباشرة', 'live.html'],
+    ['بطاقتي', 'member.html'],
+    ['عالم دم وذهب', 'universe.html']
   ];
   function build() {
     if (!document.body) return;
@@ -17,19 +17,29 @@
       if (/رجوع|العودة/.test(t) && /(community|live|member|universe)/.test(location.pathname)) a.setAttribute('href', './');
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.id === 'dwTopNav' || (el.closest && el.closest('#dwTopNav'))) return;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.length <= 40 && t.indexOf('4.2') > -1 && t.indexOf('جديد') > -1) {
+        var p = getComputedStyle(el).position;
+        if (p === 'fixed' || p === 'absolute' || p === 'sticky') el.style.setProperty('display', 'none', 'important');
+      }
+    });
     var nav = document.getElementById('dwTopNav');
+    if (nav && nav.getAttribute('data-v') !== '656') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
+      nav.setAttribute('data-v', '656');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
-      nav.style.cssText = 'position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:9990!important;display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;box-sizing:border-box;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:10px 10px 10px 58px!important;background:linear-gradient(135deg,#7a0000,#c40000 55%,#7a0000);border-bottom:3px solid #f5c400;font-family:inherit';
+      nav.style.cssText = 'position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:9990!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;justify-content:flex-start;align-items:center;box-sizing:border-box;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:6px 8px 6px 48px!important;background:linear-gradient(135deg,#7a0000,#c40000 55%,#7a0000);border-bottom:2px solid #f5c400;font-family:inherit';
       LINKS.forEach(function (x) {
         var a = document.createElement('a');
         a.href = x[1];
         a.textContent = x[0];
-        a.style.cssText = 'flex:1 1 118px;max-width:260px;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 8px;border:2px solid #f5c400;border-radius:14px;background:#160000;color:#ffe27a!important;font-size:16px;font-weight:800;line-height:1.35;text-decoration:none!important';
+        a.style.cssText = 'flex:0 0 auto!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;text-align:center;white-space:nowrap;min-height:36px!important;height:36px;padding:6px 12px!important;border:1.5px solid #f5c400;border-radius:999px;background:#160000;color:#ffe27a!important;font-size:14px!important;font-weight:800;line-height:1.2;text-decoration:none!important';
         nav.appendChild(a);
       });
     }
@@ -38,7 +48,7 @@
       if (nav.contains(a)) return;
       var t = (a.textContent || '').replace(/\s+/g, ' ').trim();
       var p = a.parentElement;
-      if (/^(👥\s*)?مجتمع المكشخين$/.test(t) || /^(🔴\s*)?المباراة المباشرة$/.test(t) || /بطاقة العضو/.test(t) || (p && p.tagName === 'NAV' && /عالم دم وذهب/.test(t) && p.querySelectorAll('a').length <= 2)) {
+      if (/مجتمع المكشخين$/.test(t) || /المباراة المباشرة$/.test(t) || /بطاقة العضو/.test(t) || (p && p.tagName === 'NAV' && /عالم دم وذهب/.test(t) && p.querySelectorAll('a').length <= 2)) {
         if (p && p !== document.body && p.querySelectorAll('a').length <= 4 && (p.textContent || '').length < 120) p.style.display = 'none';
         else a.style.display = 'none';
       }
@@ -46,5 +56,5 @@
   }
   build();
   document.addEventListener('DOMContentLoaded', build);
-  [300, 1000, 2500, 5000].forEach(function (ms) { setTimeout(build, ms); });
+  [300, 1000, 2500, 5000, 9000].forEach(function (ms) { setTimeout(build, ms); });
 })();

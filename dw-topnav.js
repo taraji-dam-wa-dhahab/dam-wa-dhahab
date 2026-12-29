@@ -62,11 +62,11 @@
       if (location.hostname.indexOf('neocities') > -1 && /site\.html/.test(h)) a.setAttribute('href', './');
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '669') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '670') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '669');
+      nav.setAttribute('data-v', '670');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
@@ -139,7 +139,7 @@ function collapse(){
 document.querySelectorAll('a').forEach(function(a){if(/الأرشيف المعزول/.test(a.textContent||'')){a.style.display='none';var p=a.parentElement;if(p&&((p.textContent||'').replace(/الأرشيف المعزول عن الرئيسية|الأرشيف المعزول|🗄️|\s/g,'').length<3))p.style.display='none';}});
 document.querySelectorAll('main section,main article,main>div').forEach(function(el){
 if(el.closest('#dwTopNav,#dwLightbox'))return;
-var txt=(el.textContent||'').replace(/\s+/g,'').replace(/[★☆•·-]/g,'');
+var txt=(el.innerText||'').replace(/\s+/g,'').replace(/[★☆•·-]/g,'');
 var media=null;el.querySelectorAll('img,video,canvas,iframe,input,textarea,select,button').forEach(function(m){var r=m.getBoundingClientRect();var cs=getComputedStyle(m);if(r.height>10&&r.width>10&&cs.display!=='none'&&cs.visibility!=='hidden'&&(m.tagName!=='IMG'||m.naturalWidth>0))media=m;});
 var h=el.getBoundingClientRect?el.getBoundingClientRect().height:0;
 if(txt.length<3&&!media){el.setAttribute('data-dw-gap','1');el.style.display='none';return;}

@@ -45,7 +45,7 @@
 /* dw-menu-696: guaranteed menu overlay, no native dialog needed */
 (function(){
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('button[aria-label="فتح قائمة العناوين"]');
+    var b=e.target.closest&&e.target.closest('button[aria-label="dw-disabled-menu"]');
     if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     var old=document.getElementById('dw-menu-696');if(old){old.remove();return;}
     var m=document.createElement('div');m.id='dw-menu-696';
@@ -92,4 +92,11 @@
     else if(t.indexOf('تسجيل')===0||t.indexOf('دخول بحسابي')>-1||t.indexOf('عندي حساب')===0||t.indexOf('إنشاء حساب')===0||t.indexOf('حساب المشجع')===0)go='member.html?v=699';
     if(go&&location.pathname.indexOf(go.split('?')[0])===-1){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href=go;}
   },true);
+})();
+
+/* dw-stable-700 */
+(function(){
+  function hideInstall(){document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1){var x=el;while(x.parentElement&&x.parentElement!==document.body&&(x.parentElement.textContent||'').length<1500)x=x.parentElement;x.style.setProperty('display','none','important');}});}
+  hideInstall();setInterval(hideInstall,700);
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="فتح قائمة العناوين"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var old=document.getElementById('dw-menu-stable');if(old){old.remove();return;}var m=document.createElement('div');m.id='dw-menu-stable';m.style.cssText='position:fixed;top:64px;right:12px;left:12px;max-width:460px;margin:0 auto;background:#140505;border:2px solid #f2c94c;border-radius:18px;padding:16px;z-index:2147483647;direction:rtl';var links=[['الرئيسية','./?v=700'],['المجتمع','community.html?v=700'],['بطاقة المكشّخ','member.html?v=700'],['لوحة المكشّخ','profile.html?v=700'],['مركز المكشّخ','hub.html?v=700'],['ترتيب المكشّخين','fan-rank.html?v=700']];var h='<div style="display:flex;justify-content:space-between;color:#f2c94c;font-weight:800;font-size:20px;margin-bottom:10px"><span>قائمة دم وذهب</span><button id="dw-menu-stable-close" style="background:#c8102e;color:#fff;border:0;border-radius:50%;width:38px;height:38px">×</button></div>';links.forEach(function(l){h+='<a href="'+l[1]+'" style="display:block;color:#fff;text-decoration:none;background:#2a0a0a;border:1px solid #7a5a12;border-radius:12px;padding:13px;margin:8px 0;font-weight:700">'+l[0]+'</a>';});m.innerHTML=h;document.body.appendChild(m);document.getElementById('dw-menu-stable-close').onclick=function(){m.remove();};},true);
 })();

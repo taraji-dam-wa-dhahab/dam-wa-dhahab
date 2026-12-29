@@ -1,10 +1,10 @@
 (function () {
   var LINKS = [
-    ['الرئيسية', './'],
-    ['مجتمع المكشخين', 'community.html'],
-    ['المباراة المباشرة', 'live.html'],
-    ['بطاقتي', 'member.html'],
-    ['عالم دم وذهب', 'universe.html']
+    ['الرئيسية', './', 'الرئيسية'],
+    ['المجتمع', 'community.html', 'مجتمع المكشخين'],
+    ['المباشر', 'live.html', 'المباراة المباشرة'],
+    ['بطاقتي', 'member.html', 'بطاقتي'],
+    ['العالم', 'universe.html', 'عالم دم وذهب']
   ];
   function build() {
     if (!document.body) return;
@@ -26,20 +26,22 @@
       }
     });
     var nav = document.getElementById('dwTopNav');
-    if (nav && nav.getAttribute('data-v') !== '656') { nav.remove(); nav = null; }
+    if (nav && nav.getAttribute('data-v') !== '657') { nav.remove(); nav = null; }
     if (!nav) {
       nav = document.createElement('div');
       nav.id = 'dwTopNav';
-      nav.setAttribute('data-v', '656');
+      nav.setAttribute('data-v', '657');
       nav.dir = 'rtl';
       nav.setAttribute('role', 'navigation');
       nav.setAttribute('aria-label', 'أقسام دم وذهب');
-      nav.style.cssText = 'position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:9990!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;justify-content:flex-start;align-items:center;box-sizing:border-box;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:6px 8px 6px 48px!important;background:linear-gradient(135deg,#7a0000,#c40000 55%,#7a0000);border-bottom:2px solid #f5c400;font-family:inherit';
+      nav.style.cssText = 'position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:9990!important;display:flex!important;flex-wrap:nowrap!important;overflow:hidden!important;gap:4px;justify-content:space-between;align-items:center;box-sizing:border-box;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:6px 6px 6px 46px!important;background:linear-gradient(135deg,#7a0000,#c40000 55%,#7a0000);border-bottom:2px solid #f5c400;font-family:inherit';
       LINKS.forEach(function (x) {
         var a = document.createElement('a');
         a.href = x[1];
         a.textContent = x[0];
-        a.style.cssText = 'flex:0 0 auto!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;text-align:center;white-space:nowrap;min-height:36px!important;height:36px;padding:6px 12px!important;border:1.5px solid #f5c400;border-radius:999px;background:#160000;color:#ffe27a!important;font-size:14px!important;font-weight:800;line-height:1.2;text-decoration:none!important';
+        a.setAttribute('aria-label', x[2]);
+        a.title = x[2];
+        a.style.cssText = 'flex:1 1 0!important;min-width:0!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;min-height:36px!important;height:36px;padding:6px 2px!important;border:1.5px solid #f5c400;border-radius:999px;background:#160000;color:#ffe27a!important;font-size:13px!important;font-weight:800;line-height:1.2;text-decoration:none!important';
         nav.appendChild(a);
       });
     }

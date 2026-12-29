@@ -1,0 +1,64 @@
+name: install-690-display-name
+on:
+  push:
+    paths: ['.github/workflows/install-690.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Display name priority and edit v690
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          # member card: profile display_name wins, edit form with uniqueness check
+          p=root/'dw-member-card.js';s=p.read_text(encoding='utf-8')
+          s=s.replace("<h2>'+esc(name)+'</h2>","<h2 id=\"dwMemberName690\">'+esc(name)+'</h2>")
+          edit=r'''
+          var editBox=document.createElement('div');editBox.style.cssText='margin-top:14px;display:flex;gap:8px;flex-wrap:wrap';
+          editBox.innerHTML='<input id="dwEditName690" type="text" maxlength="40" placeholder="اسم العرض / اسم المستخدم" style="flex:1;min-width:180px;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid #f5c518;background:#111;color:#fff;font-size:16px"><button id="dwSaveName690" type="button" style="background:#f5c518;color:#111;border:0;font-weight:900;padding:11px 18px;border-radius:12px;cursor:pointer">حفظ الاسم</button><div id="dwEditMsg690" style="width:100%;color:#ddd;font-size:13px">هذا الاسم هو اسم العرض واسم المستخدم للدخول.</div>';
+          card.appendChild(editBox);
+          document.getElementById('dwSaveName690').onclick=function(){
+            var val=document.getElementById('dwEditName690').value.trim();var msg=document.getElementById('dwEditMsg690');
+            if(val.length<2){msg.textContent='اكتب اسمًا من حرفين على الأقل.';return;}
+            fetch('dw-community-live.js?v=690').then(function(r){return r.text()}).then(function(t){
+              var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'};
+              return fetch(SB+'/rest/v1/dw_community_profiles?select=user_id&user_id=neq.'+s.user.id+'&display_name=ilike.'+encodeURIComponent(val),{headers:H})
+              .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+                if(rows&&rows.length){msg.textContent='هذا الاسم مستعمل من حساب آخر. اختر اسمًا آخر.';return null;}
+                return fetch(SB+'/rest/v1/dw_community_profiles?on_conflict=user_id',{method:'POST',headers:Object.assign({'Prefer':'resolution=merge-duplicates,return=representation'},H),body:JSON.stringify({user_id:s.user.id,display_name:val})});
+              });
+            }).then(function(r){if(!r)return;if(r.ok){document.getElementById('dwMemberName690').textContent=val;msg.textContent='تم حفظ الاسم. يمكنك الدخول به كاسم مستخدم.';}else msg.textContent='تعذّر الحفظ الآن. حاول مرة أخرى.';})
+            .catch(function(){msg.textContent='تعذّر الاتصال. حاول مرة أخرى.';});
+          };
+          '''
+          if 'dwEditName690' not in s:
+              s=s.replace("fetch('dw-community-live.js?v=688')",edit+"fetch('dw-community-live.js?v=690')",1)
+          s=s.replace("var p=v[6]&&v[6][0];var note=[];","var p=v[6]&&v[6][0];if(p&&p.display_name){document.getElementById('dwMemberName690').textContent=p.display_name;var inp=document.getElementById('dwEditName690');if(inp)inp.value=p.display_name;}var note=[];")
+          p.write_text(s,encoding='utf-8')
+          # profile page name priority
+          q=root/'dw-profile-679.js';x=q.read_text(encoding='utf-8')
+          x=x.replace("box.innerHTML='<div style=\"color:#7CFC9A","box.innerHTML='<div style=\"color:#7CFC9A")
+          x=re.sub(r"(<div style=\\\"font-size:26px;font-weight:900\\\">)",r"<div id=\"dwProfileName690\" style=\"font-size:26px;font-weight:900;overflow-wrap:anywhere\">",x)
+          x=x.replace("document.getElementById('profileMeta').textContent=meta.join(' · ');","if(p.display_name){var pn=document.getElementById('dwProfileName690');if(pn)pn.textContent=p.display_name;}document.getElementById('profileMeta').textContent=meta.join(' · ');")
+          x=x.replace('?v=688','?v=690')
+          q.write_text(x,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              f=root/name
+              if not f.exists(): continue
+              t=f.read_text(encoding='utf-8',errors='ignore')
+              y=t.replace('dw-v689','dw-v690');y=re.sub(r'\?v=689','?v=690',y)
+              if y!=t: f.write_text(y,encoding='utf-8');print('patched',name)
+          print('v690 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v690 display name priority and edit, cache bump"
+          git push

@@ -168,34 +168,67 @@ function markTopAccount(){
     }});
 }
 function render(){try{removeOldLinks();insertPanels();hideGuest();markTopAccount();}catch(e){}}
+
+function resolveEmail(identifier){
+  identifier=String(identifier||'').trim();
+  if(identifier.indexOf('@')>-1)return Promise.resolve(identifier);
+  return fetch(SB+'/rest/v1/rpc/dw_email_for_username',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_username:identifier})})
+  .then(function(r){return r.ok?r.json():null}).then(function(v){return typeof v==='string'?v:null}).catch(function(){return null});
+}
+function forgotPassword(identifier,msg){
+  resolveEmail(identifier).then(function(email){
+    var done=function(){msg.style.color='#7CFC9A';msg.textContent='إذا كان الحساب موجودًا، سيصلك رابط استرجاع إلى بريدك المسجل. تحقق من البريد والرسائل غير المرغوبة.';};
+    if(!email){done();return;}
+    fetch(SB+'/auth/v1/recover',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,redirect_to:location.origin+location.pathname})}).then(done).catch(done);
+  });
+}
+function recoveryCheck(){
+  var h=location.hash||'';if(h.indexOf('type=recovery')<0||h.indexOf('access_token=')<0)return;
+  var q=new URLSearchParams(h.slice(1));var token=q.get('access_token');var refresh=q.get('refresh_token')||'';
+  closeModal();
+  var w=document.createElement('div');w.id='dwAccModal676';w.dir='rtl';
+  w.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+  w.innerHTML='<form id="dwRecForm689" style="background:#151515;color:#fff;border:2px solid #f5c518;border-radius:20px;padding:22px;width:min(420px,100%)"><div style="font-size:22px;font-weight:900">تعيين كلمة سر جديدة</div><label style="display:block;font-weight:800;margin:14px 0 6px">كلمة السر الجديدة</label><input id="dwRecPass1" type="password" autocomplete="new-password" required minlength="6" dir="ltr" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #555;background:#fff;color:#111;font-size:16px"><label style="display:block;font-weight:800;margin:12px 0 6px">تأكيد كلمة السر</label><input id="dwRecPass2" type="password" autocomplete="new-password" required minlength="6" dir="ltr" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #555;background:#fff;color:#111;font-size:16px"><div id="dwRecMsg" style="min-height:22px;color:#ffb3b3;margin:10px 0"></div><button type="submit" style="width:100%;background:#c8102e;color:#fff;border:0;font-weight:900;font-size:17px;padding:14px;border-radius:12px;cursor:pointer">حفظ والدخول</button></form>';
+  document.body.appendChild(w);
+  document.getElementById('dwRecForm689').addEventListener('submit',function(e){e.preventDefault();
+    var p1=document.getElementById('dwRecPass1').value;var p2=document.getElementById('dwRecPass2').value;var msg=document.getElementById('dwRecMsg');
+    if(p1!==p2){msg.textContent='كلمتا السر غير متطابقتين.';return;}
+    fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:p1})})
+    .then(function(r){return r.json().then(function(u){return{ok:r.ok,u:u}})})
+    .then(function(x){if(x.ok){save({access_token:token,refresh_token:refresh,token_type:'bearer',user:x.u});history.replaceState(null,'',location.pathname+location.search);closeModal();render();fetchProfile();}
+      else msg.textContent='تعذّر تعيين كلمة السر. اطلب رابط استرجاع جديدًا.';})
+    .catch(function(){msg.textContent='تعذّر الاتصال. حاول مرة أخرى.';});
+  });
+}
 function openModal(){closeModal();try{document.querySelectorAll('dialog[open]').forEach(function(d){try{d.close()}catch(e){d.removeAttribute('open')}})}catch(e){}
   var w=document.createElement('div');w.id='dwAccModal676';w.dir='rtl';
   w.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px';
   w.innerHTML='<form id="dwAccForm676" style="background:#151515;color:#fff;border:2px solid #f5c518;border-radius:20px;padding:22px;width:min(420px,100%);font-family:inherit">'
   +'<div style="font-size:22px;font-weight:900">الدخول بحسابك القديم</div>'
-  +'<p style="color:#ddd;font-size:14px;line-height:1.7">استعمل نفس البريد وكلمة السر. حسابك وصلاحياتك يبقيان كما هما — لا تنشئ حسابًا جديدًا.</p>'
-  +'<label style="display:block;font-weight:800;margin:12px 0 6px">البريد الإلكتروني</label>'
-  +'<input id="dwAccEmail676" type="email" autocomplete="username" required dir="ltr" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #555;background:#fff;color:#111;font-size:16px">'
+  +'<p style="color:#ddd;font-size:14px;line-height:1.7">استعمل اسم المستخدم أو نفس البريد، مع كلمة السر. حسابك وصلاحياتك يبقيان كما هما — لا تنشئ حسابًا جديدًا.</p>'
+  +'<label style="display:block;font-weight:800;margin:12px 0 6px">اسم المستخدم أو البريد</label>'
+  +'<input id="dwAccEmail676" type="text" autocomplete="username" required dir="ltr" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #555;background:#fff;color:#111;font-size:16px">'
   +'<label style="display:block;font-weight:800;margin:12px 0 6px">كلمة السر</label>'
   +'<input id="dwAccPass676" type="password" autocomplete="current-password" required dir="ltr" style="width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #555;background:#fff;color:#111;font-size:16px">'
   +'<div id="dwAccMsg676" style="min-height:22px;color:#ffb3b3;font-size:14px;margin:10px 0"></div>'
   +'<button id="dwAccGo676" type="submit" style="width:100%;background:#c8102e;color:#fff;border:0;font-weight:900;font-size:17px;padding:14px;border-radius:12px;cursor:pointer">دخول</button>'
-  +'<button type="button" id="dwAccClose676" style="width:100%;margin-top:9px;background:transparent;color:#fff;border:1px solid #666;font-weight:800;padding:11px;border-radius:12px;cursor:pointer">إغلاق</button></form>';
+  +'<button type="button" id="dwAccForgot689" style="width:100%;margin-top:9px;background:transparent;color:#f5c518;border:0;font-weight:900;padding:8px;cursor:pointer">نسيت كلمة السر؟</button>'
+            +'<button type="button" id="dwAccClose676" style="width:100%;margin-top:9px;background:transparent;color:#fff;border:1px solid #666;font-weight:800;padding:11px;border-radius:12px;cursor:pointer">إغلاق</button></form>';
   document.body.appendChild(w);
-  document.getElementById('dwAccClose676').onclick=closeModal;
+  document.getElementById('dwAccClose676').onclick=closeModal;var fg=document.getElementById('dwAccForgot689');if(fg)fg.onclick=function(){var id=document.getElementById('dwAccEmail676').value.trim();var msg=document.getElementById('dwAccMsg676');if(!id){msg.textContent='اكتب اسم المستخدم أو البريد أولًا، ثم اضغط نسيت كلمة السر.';return;}forgotPassword(id,msg);};
   w.addEventListener('click',function(e){if(e.target===w)closeModal()});
   document.getElementById('dwAccForm676').addEventListener('submit',function(e){
     e.preventDefault();if(busy)return;busy=true;
     var msg=document.getElementById('dwAccMsg676');msg.textContent='جارٍ الدخول…';
-    var email=document.getElementById('dwAccEmail676').value.trim();
+    var identifier=document.getElementById('dwAccEmail676').value.trim();
     var pass=document.getElementById('dwAccPass676').value;
-    fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})})
+    resolveEmail(identifier).then(function(email){if(!email)throw new Error('generic');return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})})})
     .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
     .then(function(x){
       busy=false;
       if(x.ok&&x.d.access_token){save(x.d);profileName='';closeModal();render();fetchProfile();
         setTimeout(render,300);setTimeout(render,1200);}
-      else{msg.textContent='تعذّر الدخول: تأكد من البريد وكلمة السر لحسابك القديم، ثم حاول مرة أخرى.';}
+      else{msg.textContent='تعذّر الدخول: تأكد من اسم المستخدم أو البريد وكلمة السر، ثم حاول مرة أخرى.';}
     }).catch(function(){busy=false;msg.textContent='تعذّر الاتصال. تحقق من الإنترنت ثم حاول مرة أخرى.';});
   });
   setTimeout(function(){var e=document.getElementById('dwAccEmail676');if(e)e.focus()},50);
@@ -221,7 +254,7 @@ document.addEventListener('click',function(e){
 },true);
 window.addEventListener('storage',function(){var s=readStored();if(s)session=s;render();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){var s=readStored();if(s)session=s;render();}});
-session=readStored();
+session=readStored();recoveryCheck();
 if(session)save(session);
 render();
 validate().then(render);

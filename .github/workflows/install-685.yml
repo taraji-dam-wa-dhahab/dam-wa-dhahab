@@ -1,0 +1,36 @@
+name: install-685-royal-tile
+on:
+  push:
+    paths: ['.github/workflows/install-685.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Royal tile v685
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path('.')
+          for name in ['royal-home.js','royal-identity.css']:
+              p=root/name;t=p.read_text(encoding='utf-8')
+              t=t.replace('royal-card','royal-tile').replace('?v=683','?v=685')
+              p.write_text(t,encoding='utf-8')
+          for name in ['index.html','community.html','member.html','dw-admin.html','live.html','archive.html','site.html','universe.html','hub.html','profile.html','fan-rank.html','neocities/index.html','sw.js']:
+              p=root/name
+              if not p.exists(): continue
+              x=p.read_text(encoding='utf-8',errors='ignore')
+              y=x.replace('dw-v684','dw-v685');y=re.sub(r'\?v=684','?v=685',y)
+              if y!=x: p.write_text(y,encoding='utf-8');print('patched',name)
+          print('v685 done')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "v685 royal tiles all visible, cache bump"
+          git push

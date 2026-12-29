@@ -10,40 +10,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: publish Waer league summons news and bump cache above current
+      - name: move Waer article to top of news and bump cache
         run: |
           python3 - <<'PY'
           import re
           sw = open('sw.js', encoding='utf-8').read()
-          m = re.search(r'dam-wa-dhahab-v(\d+)', sw)
-          old = int(m.group(1)); new = old + 1
+          old = int(re.search(r'dam-wa-dhahab-v(\d+)', sw).group(1)); new = old + 1
           print('cache', old, '->', new)
           s = open('index.html', encoding='utf-8').read()
-          if 'dwWaerLeague20261229' not in s:
-              article = '''<article id="dwWaerLeague20261229" class="news-item" data-cat="football"><span class="news-badge">خبر مؤكد</span><h3>مكتب الرابطة يستدعي شكري الواعر للمثول اليوم على خلفية تصريحاته حول التحكيم</h3><img src="est-fans.jpg" alt="جمهور الترجي الرياضي التونسي" loading="lazy"><p class="news-meta">الثلاثاء 29 ديسمبر 2026 • آخر تحديث 14:15 بتوقيت تونس • كرة القدم</p><p>استدعى مكتب الرابطة الوطنية لكرة القدم المحترفة شكري الواعر، نائب رئيس الترجي الرياضي التونسي والمشرف على فرع كرة القدم، للمثول اليوم الثلاثاء 29 ديسمبر 2026 أمام أنظار الرابطة.</p><p>ويأتي هذا الاستدعاء على خلفية التصريحات التي أدلى بها شكري الواعر مؤخرًا، وتضمنت انتقادات واتهامات تتعلق بالأداء التحكيمي، وذلك بعد مباراة اتحاد بن قردان والترجي التي انتهت بالتعادل 0-0 يوم السبت 26 ديسمبر 2026، وشهدت إلغاء هدف لوكاس ريبيرو بعد الرجوع إلى تقنية الفار، إضافة إلى تصريحاته ضد المشرف على قطاع التحكيم.</p><p>وكان الترجي قد أعلن التقدم بشكاية والمطالبة بتسجيلات ومحادثات غرفة الفار الخاصة بتلك المباراة، في ملف ما يزال يتصدر اهتمام المكشخين.</p><p>ويبقى الترجي في صدارة مشتركة برصيد 25 نقطة من 12 مباراة، على أن تكون مباراته المقبلة أمام النادي الرياضي البنزرتي يوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس. الطريق إلى النجمة الخامسة ❤️💛</p></article>'''
-              call = "add(`" + article + "`);\n"
+          m = re.search(r"add\(`(<article id=\"dwWaerLeague20261229\".*?</article>)`\);", s, re.S)
+          if m:
+              article = m.group(1)
+              s = s[:m.start()] + s[m.end():]
+              anchor = s.find('id="newsList"')
+              assert anchor > 0
+              gt = s.find('>', anchor)
+              s = s[:gt+1] + article + s[gt+1:]
+              print('article moved to static newsList top')
+          if 'dwWaerTop20261229' not in s:
               start = s.find('id="dw501-news"')
-              assert start > 0, 'dw501 anchor missing'
-              end = s.find('</script>', start)
-              close = s.rfind('})();', start, end)
-              assert close > start, 'dw501 close missing'
-              s = s[:close] + call + s[close:]
+              end = s.find('</script>', start) + len('</script>')
+              move = '<script id="dwWaerTop20261229">(function(){var a=document.getElementById("dwWaerLeague20261229");var l=document.getElementById("newsList");if(a&&l&&l.firstChild!==a){l.insertBefore(a,l.firstChild);}})();</script>'
+              s = s[:end] + move + s[end:]
           s = s.replace('v=%d' % old, 'v=%d' % new)
           open('index.html', 'w', encoding='utf-8').write(s)
-          sw = sw.replace('dam-wa-dhahab-v%d' % old, 'dam-wa-dhahab-v%d' % new)
+          sw = sw.replace('dam-wa-dhahab-v%d' % old, 'dam-wa-dhahab-v%d' % new).replace('v=%d' % old, 'v=%d' % new).replace('?v=%d' % (old-1), '?v=%d' % new)
           open('sw.js', 'w', encoding='utf-8').write(sw)
           try:
-              t = open('dw-topnav.js', encoding='utf-8').read()
-              t = t.replace("'%d'" % old, "'%d'" % new)
+              t = open('dw-topnav.js', encoding='utf-8').read().replace("'%d'" % old, "'%d'" % new)
               open('dw-topnav.js', 'w', encoding='utf-8').write(t)
           except FileNotFoundError:
               pass
-          print('published dwWaerLeague20261229 cache v%d' % new)
+          print('done v%d' % new)
           PY
       - name: commit
         run: |
           git config user.name "dam-wa-dhahab"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "news: Waer summoned by league 2026-12-29, bump cache"
+          git diff --cached --quiet || git commit -m "news: Waer article to top of news, bump cache"
           git push

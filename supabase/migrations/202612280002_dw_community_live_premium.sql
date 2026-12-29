@@ -125,3 +125,4 @@ grant insert on public.dw_comments to authenticated;
 grant insert,delete on public.dw_post_reactions to authenticated;
 grant select,insert,update on public.dw_predictions to authenticated;
 grant all on public.dw_live_matches,public.dw_live_events,public.dw_member_badges to authenticated;
+create unique index if not exists dw_post_reactions_post_user_uidx on public.dw_post_reactions(post_id,user_id);

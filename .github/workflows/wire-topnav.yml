@@ -10,35 +10,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fix Waer article image and top position, bump cache
+      - name: publish league meeting article v675
         run: |
           python3 - <<'PY'
           import re
-          sw = open('sw.js', encoding='utf-8').read()
-          old = int(re.search(r'dam-wa-dhahab-v(\d+)', sw).group(1)); new = old + 1
-          print('cache', old, '->', new)
-          s = open('index.html', encoding='utf-8').read()
-          s = s.replace('<article id="dwWaerLeague20261229" class="news-item" data-cat="football">', '<article id="dwWaerLeague20261229" class="news-item" data-cat="football" data-date="2026-12-29">')
-          i = s.find('dwWaerLeague20261229')
-          j = s.find('est-fans.jpg', i)
-          if 0 < j - i < 2000:
-              s = s[:j] + 'images/news-referee-benguerdane.jpg' + s[j+len('est-fans.jpg'):]
-          s = re.sub(r'<script id="dwWaerTop20261229">.*?</script>', '<script id="dwWaerTop20261229">(function(){function top(){var a=document.getElementById("dwWaerLeague20261229");var l=document.getElementById("newsList");if(a&&l&&l.firstChild!==a){l.insertBefore(a,l.firstChild);}}top();document.addEventListener("DOMContentLoaded",top);setTimeout(top,800);setTimeout(top,2000);setTimeout(top,4000);})();</script>', s, count=1, flags=re.S)
-          s = s.replace('v=%d' % old, 'v=%d' % new)
-          open('index.html', 'w', encoding='utf-8').write(s)
-          sw = sw.replace('dam-wa-dhahab-v%d' % old, 'dam-wa-dhahab-v%d' % new).replace('v=%d' % old, 'v=%d' % new)
-          open('sw.js', 'w', encoding='utf-8').write(sw)
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          sw=open('sw.js',encoding='utf-8').read()
+          old=int(re.search(r'dam-wa-dhahab-v(\d+)',sw).group(1)); new=old+1
+          assert old>=674, old
+          s=open('index.html',encoding='utf-8').read()
+          title='بعد اجتماع مكتب الرابطة: الأندية تطالب بلقاء عاجل مع إدارة التحكيم والواعر يؤكد مطلب العدالة'
+          if 'dwLeagueMeeting20261229' in s or title in s:
+              print('article already present, no change'); raise SystemExit(0)
+          now=datetime.now(ZoneInfo('Africa/Tunis')).strftime('%d/%m/%Y — %H:%M')
+          article='''<article id="dwLeagueMeeting20261229" class="news-item" data-cat="football"><div class="news-img"><img src="images/news-referee-benguerdane.jpg" alt="شكري الواعر والتحكيم" loading="lazy"></div><div class="news-body"><div class="news-meta"><span class="news-cat">خبر مؤكد</span><span class="news-date">__TIME__</span></div><h3>بعد اجتماع مكتب الرابطة: الأندية تطالب بلقاء عاجل مع إدارة التحكيم والواعر يؤكد مطلب العدالة</h3><h4 style="color:#b91c1c;margin:14px 0 8px">مطالبة باجتماع عاجل مع إدارة التحكيم</h4><p style="margin-bottom:16px">أسفر اجتماع ممثلي أندية الرابطة المحترفة الأولى بمكتب الرابطة الوطنية لكرة القدم المحترفة، اليوم الثلاثاء 29 ديسمبر 2026، عن مطالبة الأندية رسميًا بعقد اجتماع عاجل مع الإدارة الوطنية للتحكيم، في مسعى لتهدئة الأجواء وضمان حسن سير بقية الموسم الرياضي.</p><h4 style="color:#b91c1c;margin:14px 0 8px">الاستماع إلى شكري الواعر</h4><p style="margin-bottom:16px">وخلال الاجتماع تم الاستماع إلى شكري الواعر، نائب رئيس الترجي الرياضي التونسي والمشرف على فرع كرة القدم، على خلفية تصريحاته حول التحكيم بعد مباراة اتحاد بن قردان التي انتهت بالتعادل 0-0 وأُلغي فيها هدف لوكاس ريبيرو إثر العودة إلى تقنية الفيديو.</p><h4 style="color:#b91c1c;margin:14px 0 8px">مطلب العدالة وتكافؤ الفرص</h4><p style="margin-bottom:16px">وأكد الواعر أن مطلب الترجي هو العدالة وتكافؤ الفرص بين جميع الأندية مهما كان حجمها أو مكانتها، وأن الشكاوى من الأخطاء التحكيمية وسوء التسيير أصبحت محل إجماع بين عدد من الأندية التي طالبت بتحسين أداء المنظومة التحكيمية وتطوير طرق تسييرها.</p><h4 style="color:#b91c1c;margin:14px 0 8px">لا قرار معلن إلى حد الآن</h4><p style="margin-bottom:16px">ولم يُعلن إلى حد الآن عن أي قرار أو عقوبة في ملف تصريحات الواعر. ويواصل الترجي تحضيراته لمواجهة النادي البنزرتي يوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس، وهو في صدارة مشتركة برصيد 25 نقطة من 12 مباراة.</p><div class="news-actions"><a href="#" class="dw-share-btn" onclick="if(navigator.share){navigator.share({title:'بعد اجتماع مكتب الرابطة: الأندية تطالب بلقاء عاجل مع إدارة التحكيم والواعر يؤكد مطلب العدالة',text:'بعد اجتماع مكتب الرابطة: الأندية تطالب بلقاء عاجل مع إدارة التحكيم والواعر يؤكد مطلب العدالة',url:location.href});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}return false;">↗ برتاج</a></div></div></article>\n'''.replace('__TIME__',now)
+          anchor='<article id="dwWaerLeague20261229"'
+          assert s.count(anchor)==1, s.count(anchor)
+          s=s.replace(anchor,article+anchor,1)
+          # bump version references consistently (DW_APP_VERSION, topnav version, cache-busters)
+          s=re.sub(r'(DW_APP_VERSION\s*=\s*)%d'%old,r'\g<1>%d'%new,s)
+          s=s.replace('v=%d'%old,'v=%d'%new)
+          for bad in ['dw375','dw_font','A+/A-']:
+              assert bad not in article, bad
+          assert s.count('dw-nav-item')==5, s.count('dw-nav-item')
+          assert 'live-pitch.js' in s
+          assert s.find('dwLeagueMeeting20261229') < s.find('dwWaerLeague20261229')
+          open('index.html','w',encoding='utf-8').write(s)
+          sw=sw.replace('dam-wa-dhahab-v%d'%old,'dam-wa-dhahab-v%d'%new).replace('v=%d'%old,'v=%d'%new)
+          open('sw.js','w',encoding='utf-8').write(sw)
           try:
-              t = open('dw-topnav.js', encoding='utf-8').read().replace("'%d'" % old, "'%d'" % new)
-              open('dw-topnav.js', 'w', encoding='utf-8').write(t)
+              t=open('dw-topnav.js',encoding='utf-8').read().replace("'%d'"%old,"'%d'"%new)
+              open('dw-topnav.js','w',encoding='utf-8').write(t)
           except FileNotFoundError:
               pass
-          print('done v%d' % new)
+          print('published',now,'v',old,'->',new)
           PY
       - name: commit
         run: |
-          git config user.name "dam-wa-dhahab"
-          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "news: Waer article image and top position, bump cache"
+          git diff --cached --quiet || git commit -m "news: league meeting article, bump to next version"
           git push

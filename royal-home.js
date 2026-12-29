@@ -10,7 +10,7 @@ function build(){
   +'<a class="royal-tile" href="live.html">المباراة القادمة<small>التغطية المباشرة والتكهنات</small></a>'
   +'<a class="royal-tile" href="#royal-news">آخر خبر<small>أحدث أخبار الترجي الموثّقة</small></a>'
   +'<a class="royal-tile" href="community.html">مجتمع المكشّخين<small>شارك وتفاعل واصعد في الترتيب</small></a>'
-  +'<a class="royal-tile" href="member.html">بطاقتي<small>بطاقة العضو ولوحة المكشّخ</small></a>'
+  +'<a class="royal-tile" href="member.html">بطاقة المكشّخ<small>بطاقتي ولوحة المكشّخ</small></a>'
   +'</nav>';
   var quick=document.getElementById('dwQuick678');
   if(quick&&quick.parentNode)quick.parentNode.insertBefore(sec,quick);else main.insertBefore(sec,main.firstChild);

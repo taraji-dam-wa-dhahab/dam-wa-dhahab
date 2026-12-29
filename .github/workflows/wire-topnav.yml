@@ -1,0 +1,44 @@
+name: wire-topnav
+on:
+  push:
+    paths: ['.github/workflows/wire-topnav.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  wire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append topnav script tag where missing
+        run: |
+          python3 - <<'PY'
+          import os
+          root_files = ['index.html','site.html','community.html','live.html','member.html','universe.html']
+          abs_files = ['neocities-index.html','neocities/index.html','neocities/community.html','neocities/live.html','neocities/member.html','neocities/universe.html']
+          for f in root_files:
+              if os.path.exists(f):
+                  s = open(f, encoding='utf-8').read()
+                  if 'dw-topnav.js' not in s:
+                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="dw-topnav.js?v=653"></script>\n')
+                      print('wired', f)
+          for f in abs_files:
+              if os.path.exists(f):
+                  s = open(f, encoding='utf-8').read()
+                  if 'dw-topnav.js' not in s:
+                      open(f,'w',encoding='utf-8').write(s.rstrip() + '\n<script src="https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/dw-topnav.js?v=653"></script>\n')
+                      print('wired', f)
+          if os.path.exists('sw.js'):
+              s = open('sw.js', encoding='utf-8').read()
+              s = s.replace('dam-wa-dhahab-v652','dam-wa-dhahab-v653')
+              if 'dw-topnav.js' not in s:
+                  s = s.replace("'./manifest.webmanifest'", "'./manifest.webmanifest','./dw-topnav.js?v=653','./community.html','./live.html','./member.html','./universe.html'")
+              open('sw.js','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m '653 topnav: community live card universe buttons at top of app and site'
+          git push

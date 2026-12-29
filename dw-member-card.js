@@ -11,11 +11,11 @@ if(!s){card.innerHTML='<div style="color:#f5c518;font-weight:900">بطاقة ا�
 var m=s.user.user_metadata||{};var name=m.display_name||m.full_name||m.name||(s.user.email||'').split('@')[0];
 card.innerHTML='<div style="color:#7CFC9A;font-weight:800;font-size:13px">● مسجل الدخول</div><div style="color:#f5c518;font-weight:900">بطاقة المكشّخ</div><h2>'+esc(name)+'</h2><div dir="ltr" style="text-align:right;color:#ddd">'+esc(s.user.email||'')+'</div><div class="dw-member-grid" id="dwMemberStats686"><div class="dw-member-stat"><b>…</b>جارٍ التحميل</div></div><p class="dw-member-muted" id="dwMemberNote686">رقم العضوية: غير مسند بعد · ختم الحضور: غير متاح بعد</p>';
 function stat(label,val){return '<div class="dw-member-stat"><b>'+esc(val)+'</b>'+label+'</div>'}
-fetch('dw-community-live.js?v=686').then(function(r){return r.text()}).then(function(t){
+fetch('dw-community-live.js?v=688').then(function(r){return r.text()}).then(function(t){
   var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!mm)throw new Error('key');
   var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token};
   function rows(path){return fetch(SB+'/rest/v1/'+path,{headers:H}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
-  function count(table,extra){return fetch(SB+'/rest/v1/'+table+'?select='+(table==='dw_post_reactions'?'post_id':'id')+'&user_id=eq.'+s.user.id+(extra||''),{headers:Object.assign({'Prefer':'count=exact','Range':'0-0'},H)}).then(function(r){var n=parseInt((r.headers.get('content-range')||'').split('/')[1],10);return isNaN(n)?null:n}).catch(function(){return null})}
+  function count(table,extra){return fetch(SB+'/rest/v1/'+table+'?select='+(table==='dw_post_reactions'?'post_id':'id')+'&user_id=eq.'+s.user.id+(extra||'')+'&limit=1000',{headers:H}).then(function(r){if(!r.ok)return null;return r.json()}).then(function(rows){return Array.isArray(rows)?rows.length:null}).catch(function(){return null})}
   return Promise.all([
     fetch(SB+'/rest/v1/rpc/dw_weekly_ranking',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:'{}'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}),
     count('dw_posts','&status=eq.published'),count('dw_comments','&status=eq.published'),count('dw_post_reactions'),count('dw_predictions'),
@@ -24,10 +24,10 @@ fetch('dw-community-live.js?v=686').then(function(r){return r.text()}).then(func
   ]);
 }).then(function(v){
   var ranking=v[0]||[];var mine=null,rank=null;
-  ranking.forEach(function(x,i){if(x.user_id===s.user.id){mine=x;rank=i+1}});
+  var myName=(v[6]&&v[6][0]&&v[6][0].display_name)||name;ranking.forEach(function(x,i){if(x.user_id===s.user.id||(!x.user_id&&x.display_name===myName)){mine=x;rank=i+1}});
   var html='';
-  html+=stat('نقاط آخر 7 أيام',mine?mine.points:'غير متاح');
-  html+=stat('ترتيبي هذا الأسبوع',rank?rank:'غير متاح');
+  var pts=mine?Number(mine.points):((v[1]===null||v[2]===null)?null:0);html+=stat('نقاط آخر 7 أيام',pts===null?'غير متاح':pts);
+  html+=stat('ترتيبي هذا الأسبوع',rank?rank:(pts===0?'لا ترتيب بعد':'خارج أول 20'));
   html+=stat('منشورات منشورة',v[1]===null?'غير متاح':v[1]);
   html+=stat('تعليقات منشورة',v[2]===null?'غير متاح':v[2]);
   html+=stat('تفاعلاتي',v[3]===null?'غير متاح':v[3]);

@@ -116,7 +116,7 @@ jobs:
                   s=''.join(p for p in parts if not (p.startswith('/* dw-706') or p.startswith('/* dw-710')))
                   s=re.sub(r'try\{new MutationObserver\([^}]*\}catch\(e\)\{\}','',s)
                   s=re.sub(r'try\{var mo=new MutationObserver.*?\}catch\(e\)\{\}','',s,flags=re.S)
-                  s=s.replace('location.reload();','')
+                  s=s.replace('location.reload();','').replace('MutationObserver','dwNoObserver')
               if f=='dw-topnav.js':
                   s=s.replace('window.MutationObserver','null')
                   s=s.replace('document.body.appendChild(bottom)','void bottom')

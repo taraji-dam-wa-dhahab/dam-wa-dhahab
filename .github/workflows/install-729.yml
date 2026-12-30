@@ -1,0 +1,31 @@
+name: install-729
+on:
+  push:
+    paths: ['.github/workflows/install-729.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v726 guest removal labels archive community
+        run: |
+          python3 - <<'PY'
+          import os
+          for f in ['index.html','archive.html','member.html','site.html','community.html','dw-touch-691.js','dw-topnav.js','dw-account-678.js','sw.js','royal-home.js']:
+            if os.path.exists(f):
+              t=open(f,encoding='utf-8').read(); t2=t.replace('v725','v726').replace('dw725','dw726')
+              if t2!=t: open(f,'w',encoding='utf-8').write(t2); print('bumped',f)
+          s=open('index.html',encoding='utf-8').read()
+          css='''<style id="dw-v726-fix">a[href*="archive.html"]{display:none!important}body nav[aria-label="التنقل الرئيسي"]{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;width:100%!important;max-width:100vw!important;left:0!important;right:0!important;box-sizing:border-box!important;overflow:visible!important}body nav[aria-label="التنقل الرئيسي"]>button,body nav[aria-label="التنقل الرئيسي"]>a{min-width:0!important;overflow:visible!important;padding:3px 0!important;font-size:clamp(7px,2.15vw,11px)!important;letter-spacing:-.3px!important;line-height:1.15!important;white-space:normal!important;word-break:break-word!important;text-overflow:clip!important}body nav[aria-label="التنقل الرئيسي"] span{white-space:normal!important;word-break:break-word!important;overflow:visible!important}</style>'''
+          if 'dw-v726-fix' not in s: s=s.replace('</head>',css+'</head>',1)
+          js='''<script id="dw-v726-js">(function(){function logged(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),v=localStorage.getItem(k)||'';if(/auth-token|supabase|dw.*user|session/i.test(k)&&/access_token|refresh_token|email/i.test(v))return true}}catch(e){}return /مسجل الدخول|لوحة المكش/.test(document.body?document.body.innerText:'')}function clean(){if(!logged())return;document.querySelectorAll('a,button,div,p,section,li,span').forEach(function(el){var t=(el.innerText||'').replace(/\\s+/g,' ').trim();if(t.length>120)return;if(/تسجيل\\s*\\/\\s*دخول|دخول\\s*\\/\\s*تسجيل|سج.?ل حسابك وكن من المكش|إنشاء حساب/.test(t)&&!/خروج|لوحة/.test(t)){var p=el.closest('li')||el;p.remove()}});document.querySelectorAll('[data-dw-login]').forEach(function(el){el.remove()})}function comm(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(/مجتمع المكش/.test(h.innerText||'')){var sec=h.closest('section,article,div');if(!sec||sec.dataset.dw726)return;sec.dataset.dw726='1';sec.querySelectorAll('p').forEach(function(p){if(/على جهازك/.test(p.innerText))p.innerText='شارك رسالتك مع المكشّخين في المجتمع المشترك.'});sec.querySelectorAll('input,textarea,select,button').forEach(function(el){el.style.display='none'});var a=document.createElement('a');a.href='community.html';a.textContent='ادخل مجتمع المكشّخين';a.style.cssText='display:block;text-align:center;background:#c8102e;color:#fff;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;margin:12px 0';sec.appendChild(a)}})}function run(){clean();comm()}document.addEventListener('DOMContentLoaded',run);setTimeout(run,400);setTimeout(run,1200);setInterval(clean,1500);document.addEventListener('click',function(){setTimeout(clean,50);setTimeout(clean,300)},true)})();</script>'''
+          if 'dw-v726-js' not in s: s=s.replace('</body>',js+'</body>',1)
+          s=s.replace('وانشرها على جهازك وشاركها','وشاركها مع المكشّخين في المجتمع المشترك').replace('انشرها على جهازك','شاركها في المجتمع المشترك')
+          open('index.html','w',encoding='utf-8').write(s)
+          open('version.json','w').write('{"version":"v726","build":726}')
+          assert 'dw-v726-fix' in s and 'dw-v726-js' in s
+          print('v726 ok')
+          PY
+          git config user.name dw-bot; git config user.email dw@local; git add -A; git commit -m 'v726: remove guest block logged-in, full bottom labels, hide archive, shared community' || echo nothing; git push

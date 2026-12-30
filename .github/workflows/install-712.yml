@@ -1,0 +1,38 @@
+name: install-712
+on: {push: {paths: ['.github/workflows/install-712.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v711 unstick card bars
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          s=s.replace("a.textContent.indexOf('مركز المكش')<0","a.textContent.indexOf('مركز المكش')<0&&a.textContent.indexOf('المباراة القادمة')<0&&a.textContent.indexOf('بطاقة المكش')<0")
+          if 'dw-touch-711' not in s:
+           s+=r'''
+          /* dw-touch-711: hero image capped by JS, bottom nav on top */
+          (function(){function fix(){var m=document.querySelector('main');if(m){var im=m.querySelector('img');if(im){im.style.setProperty('max-height','42vh','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('width','100%','important')}}document.querySelectorAll('nav').forEach(function(n){if(n.getAttribute('aria-label')&&n.textContent.indexOf('الأخبار')>=0&&n.textContent.indexOf('الرئيسية')>=0){n.style.setProperty('z-index','9999','important')}})}
+          fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,800);setTimeout(fix,2500)})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v710','v711').replace('dw710','dw711')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v711',t)
+            t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>711',t)
+            if t!=o: f.write_text(t)
+          print('v711 applied')
+          PY
+      - name: Commit v711
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v711: unstick card bars from bottom nav'
+          git push

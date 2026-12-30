@@ -1,0 +1,53 @@
+name: install-702
+on:
+  push:
+    paths: ['.github/workflows/install-702.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Splash auto-hide v701
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v700','v701').replace('dw700','dw701')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('v700','v701').replace('dw700','dw701')
+          if 'dw-splash-701' not in s:
+            s+='''
+          /* dw-splash-701: splash hides itself, never blocks controls */
+          (function(){
+            var done=false;
+            function kill(){
+              document.querySelectorAll('body > div,body > section').forEach(function(el){
+                var st=getComputedStyle(el);var r=el.getBoundingClientRect();
+                var full=r.width>innerWidth*0.92&&r.height>innerHeight*0.8;
+                var fixed=st.position==='fixed'||st.position==='absolute';
+                var noControls=!el.querySelector('button,a,input,select,textarea');
+                if(full&&fixed&&noControls){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');}
+              });
+              document.querySelectorAll('[class*="splash"],[id*="splash"],[class*="intro"],[id*="intro"],[class*="loading"],[id*="loading"]').forEach(function(el){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');});
+            }
+            setTimeout(kill,900);setTimeout(kill,1800);setTimeout(kill,3000);
+            setInterval(kill,1500);
+            ['touchstart','click','pointerdown'].forEach(function(ev){document.addEventListener(ev,function(){kill();},{capture:true,passive:true});});
+          })();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Splash auto-hide v701' || echo 'nothing'
+          git push

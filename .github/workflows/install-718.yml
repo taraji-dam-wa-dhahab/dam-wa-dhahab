@@ -1,0 +1,38 @@
+name: install-718
+on: {push: {paths: ['.github/workflows/install-718.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v717 avatar size caps
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-717' not in s:
+            s+=r'''
+          /* dw-touch-717: cap avatar/close size (min-width rules inflated them) */
+          (function(){function cap(el,px){['width','height','max-width','max-height','min-width','min-height'].forEach(function(k){el.style.setProperty(k,px+'px','important');});el.style.setProperty('flex','0 0 '+px+'px','important');el.style.setProperty('padding','0','important');el.style.setProperty('border-radius','50%','important');el.style.setProperty('aspect-ratio','1/1','important');}
+          function fix(){if(!document.body)return;document.querySelectorAll('dialog,[role="dialog"]').forEach(function(d){d.querySelectorAll('div,span,button,a').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();var r=el.getBoundingClientRect();if(t.length===1&&r.width>90&&r.height>60){cap(el,76);el.style.setProperty('margin','10px auto','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');}if((el.getAttribute('aria-label')||'').indexOf('إغلاق القائمة')>=0)cap(el,46);});});}
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});document.addEventListener('click',function(){setTimeout(fix,80);setTimeout(fix,400);setTimeout(fix,1000);},true);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v716','v717').replace('dw716','dw717')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v717',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>717',t)
+              if t!=o: f.write_text(t)
+          print('v717 applied')
+          PY
+      - name: Commit v717
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v717: cap drawer avatar and close button size'
+          git push

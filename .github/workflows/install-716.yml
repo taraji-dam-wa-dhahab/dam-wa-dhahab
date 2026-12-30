@@ -1,0 +1,50 @@
+name: install-716
+on: {push: {paths: ['.github/workflows/install-716.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v715 logged-in invite avatar drawer
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-715' not in s:
+            s+=r'''
+          /* dw-touch-715: hide guest invite when logged in, round avatar, scrollable drawer */
+          (function(){var busy=false;
+          function logged(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';var v=localStorage.getItem(k)||'';if((/auth|token|session|user|member|supabase/i.test(k))&&v.length>20&&/access_token|refresh_token|@|user/i.test(v))return true;}}catch(e){}
+           var found=false;document.querySelectorAll('button,a').forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();if(t==='خروج'||t.indexOf('تسجيل الخروج')>=0||t.indexOf('لوحة المكش')>=0)found=true;});return found;}
+          function fix(){if(busy||!document.body)return;busy=true;try{
+           document.querySelectorAll('img').forEach(function(im){var alt=im.getAttribute('alt')||'';var sec=im.closest('section,article,div');var st=sec?(sec.textContent||''):'';if(alt.indexOf('حساب')>=0||alt.indexOf('مكش')>=0||st.indexOf('أول 100')>=0){im.style.setProperty('width','min(180px,50vw)','important');im.style.setProperty('height','auto','important');im.style.setProperty('aspect-ratio','1/1','important');im.style.setProperty('border-radius','50%','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('display','block','important');im.style.setProperty('margin','12px auto','important');}});
+           if(logged()){
+            document.querySelectorAll('section,article').forEach(function(el){var t=el.textContent||'';if(t.length<900&&(t.indexOf('أول 100')>=0||t.indexOf('سجّل حسابك')>=0||t.indexOf('سجل حسابك')>=0))el.style.setProperty('display','none','important');});
+            document.querySelectorAll('button,a').forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();if(t.indexOf('سجّل وخذ')>=0||t.indexOf('سجل وخذ')>=0||t==='سجّل توّا'||t.indexOf('عندي حساب')>=0||t.indexOf('تسجيل / دخول بحسابي')>=0)b.style.setProperty('display','none','important');});
+           }
+           document.querySelectorAll('dialog,[role="dialog"]').forEach(function(d){d.style.setProperty('max-height','calc(100dvh - 96px)','important');d.style.setProperty('overflow-y','auto','important');d.style.setProperty('-webkit-overflow-scrolling','touch','important');d.style.setProperty('touch-action','pan-y','important');d.style.setProperty('pointer-events','auto','important');d.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('min-height','48px','important');b.style.setProperty('touch-action','manipulation','important');});});
+           document.querySelectorAll('nav,header').forEach(function(n){n.style.setProperty('pointer-events','auto','important');n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('touch-action','manipulation','important');});});
+          }catch(e){}busy=false;}
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});
+          try{var mo=new MutationObserver(function(){setTimeout(fix,50);});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}catch(e){}
+          })();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v714','v715').replace('dw714','dw715')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v715',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>715',t)
+              if t!=o: f.write_text(t)
+          print('v715 applied')
+          PY
+      - name: Commit v715
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v715: hide guest invite when logged in, round avatar, scrollable drawer'
+          git push

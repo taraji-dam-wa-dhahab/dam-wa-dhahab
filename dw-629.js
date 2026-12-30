@@ -20,7 +20,7 @@ var mo=new MutationObserver(countdown);mo.observe(document.body,{childList:true,
 setTimeout(function(){mo.disconnect();},10000);
 });
 var busy=false;
-var dw708Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw708Trusted=Date.now()},true);document.addEventListener('touchstart',function(e){if(e.isTrusted)dw708Trusted=Date.now()},{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw708Trusted>2000)return;
+var dw709Trusted=0;function dw709tap(e){if(!e.isTrusted)return;var b=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!b)return;var l=(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'');if(l.indexOf('تحديث')>=0&&l.length<80)dw709Trusted=Date.now()}document.addEventListener('pointerdown',dw709tap,true);document.addEventListener('touchstart',dw709tap,{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw709Trusted>2000)return;
  if(busy)return;busy=true;
  if(btn){btn.disabled=true;btn.textContent='⏳ جاري التحديث…';}
  try{

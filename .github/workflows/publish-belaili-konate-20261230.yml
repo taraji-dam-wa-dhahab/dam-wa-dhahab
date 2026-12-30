@@ -29,7 +29,7 @@ jobs:
           start=s.rfind('<article',0,pos)
           assert start!=-1 and pos-start<400, (start,pos)
           s=s[:start]+article+s[start:]
-          s=re.sub(r"(DW_APP_VERSION\\s*=\\s*')%d'%old, r'\g<1>%d'%new, s)
+          s=s.replace("'%d'"%old,"'%d'"%new)
           s=s.replace('v=%d'%old,'v=%d'%new)
           assert s.find(marker) < s.find('dwLeagueMeeting20261229')
           assert 'images/news-belaili.jpg' in s

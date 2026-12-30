@@ -1,0 +1,49 @@
+name: install-713
+on: {push: {paths: ['.github/workflows/install-713.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v712 precise bars no loops
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          i=s.find('/* dw-touch-710 */')
+          if i>=0: s=s[:i]
+          s=s.replace('setInterval(clean,2000)','setTimeout(clean,2000)')
+          s=s.replace('setInterval(raise,2000)','setTimeout(raise,2000)')
+          s=s.replace('setInterval(killLocal,800)','setTimeout(killLocal,800)')
+          s=s.replace('setInterval(clean,2500)','setTimeout(clean,2500)')
+          s=s.replace("try{new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}",'')
+          if 'dw-touch-712' not in s:
+            s+=r'''
+          /* dw-touch-712: only small card bars unstick; bottom nav pinned; no interval/observer */
+          (function(){function fix(){
+           document.querySelectorAll('div,nav,section').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ');if(t.length<300&&t.indexOf('المباراة القادمة')>=0&&t.indexOf('بطاقة المكش')>=0){var cs=getComputedStyle(el);var r=el.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&r.height>0&&r.height<180){el.style.setProperty('position','static','important');el.style.setProperty('margin-bottom','84px','important');}}});
+           document.querySelectorAll('nav').forEach(function(n){var t=n.textContent||'';if((n.getAttribute('aria-label')||'').indexOf('التنقل')>=0||(t.indexOf('الرئيسية')>=0&&t.indexOf('الأخبار')>=0&&t.indexOf('المباريات')>=0)){n.style.setProperty('position','fixed','important');n.style.setProperty('bottom','0','important');n.style.setProperty('left','0','important');n.style.setProperty('right','0','important');n.style.setProperty('top','auto','important');n.style.setProperty('transform','none','important');n.style.setProperty('z-index','10000','important');n.style.setProperty('display','flex','important');n.style.setProperty('visibility','visible','important');n.style.setProperty('opacity','1','important');n.style.setProperty('pointer-events','auto','important');n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('flex','1 1 0','important');});}});
+           var m=document.querySelector('main');if(m){var im=m.querySelector('img');if(im){im.style.setProperty('max-height','42vh','important');im.style.setProperty('width','100%','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('display','block','important');var par=im.parentElement;if(par&&par!==m){par.style.setProperty('max-height','42vh','important');par.style.setProperty('overflow','hidden','important');}}}
+           document.querySelectorAll('[aria-label*="سكة"],[role="group"]').forEach(function(g){if((g.getAttribute('aria-label')||'').indexOf('سكة')>=0){g.style.setProperty('transform','none','important');g.style.setProperty('z-index','9999','important');g.style.setProperty('pointer-events','auto','important');}});
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,300);setTimeout(fix,1200);setTimeout(fix,3000);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v711','v712').replace('dw711','dw712')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v712',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>712',t)
+              if t!=o: f.write_text(t)
+          print('v712 applied')
+          PY
+      - name: Commit v712
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v712: pin bottom nav, unstick only small card bars, stop touch loops'
+          git push

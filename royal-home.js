@@ -23,7 +23,7 @@ function pulse(){
   var bar=document.createElement('a');bar.id='dwPulse683';bar.href='community.html';bar.dir='rtl';
   bar.style.cssText='display:block;margin-top:12px;padding:11px 14px;border:1px solid rgba(245,197,24,.6);border-radius:14px;color:#fff;text-decoration:none;background:rgba(0,0,0,.35);font-size:14px;line-height:1.7';
   bar.textContent='نبض دم وذهب: جارٍ التحقق من آخر نشاط معتمد…';sec.appendChild(bar);
-  fetch('dw-community-live.js?v=712').then(function(r){return r.text()}).then(function(t){
+  fetch('dw-community-live.js?v=713').then(function(r){return r.text()}).then(function(t){
     var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!m)throw new Error('key');
     return fetch('https://taoxmkpdijsscbzyzgtw.supabase.co/rest/v1/dw_posts?select=display_name,body,created_at&status=eq.published&order=created_at.desc&limit=1',{headers:{'apikey':m[0]}});
   }).then(function(r){return r.ok?r.json():[]}).then(function(rows){

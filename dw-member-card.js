@@ -18,7 +18,7 @@ card.appendChild(editBox);
 document.getElementById('dwSaveName690').onclick=function(){
   var val=document.getElementById('dwEditName690').value.trim();var msg=document.getElementById('dwEditMsg690');
   if(val.length<2){msg.textContent='اكتب اسمًا من حرفين على الأقل.';return;}
-  fetch('dw-community-live.js?v=712').then(function(r){return r.text()}).then(function(t){
+  fetch('dw-community-live.js?v=713').then(function(r){return r.text()}).then(function(t){
     var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'};
     return fetch(SB+'/rest/v1/dw_community_profiles?select=user_id&user_id=neq.'+s.user.id+'&display_name=ilike.'+encodeURIComponent(val),{headers:H})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){
@@ -28,7 +28,7 @@ document.getElementById('dwSaveName690').onclick=function(){
   }).then(function(r){if(!r)return;if(r.ok){document.getElementById('dwMemberName690').textContent=val;msg.textContent='تم حفظ الاسم. يمكنك الدخول به كاسم مستخدم.';}else msg.textContent='تعذّر الحفظ الآن. حاول مرة أخرى.';})
   .catch(function(){msg.textContent='تعذّر الاتصال. حاول مرة أخرى.';});
 };
-fetch('dw-community-live.js?v=712').then(function(r){return r.text()}).then(function(t){
+fetch('dw-community-live.js?v=713').then(function(r){return r.text()}).then(function(t){
   var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!mm)throw new Error('key');
   var H={'apikey':mm[0],'Authorization':'Bearer '+s.access_token};
   function rows(path){return fetch(SB+'/rest/v1/'+path,{headers:H}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}

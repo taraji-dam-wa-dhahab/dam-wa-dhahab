@@ -1,0 +1,34 @@
+name: install-725
+on:
+  push:
+    paths: ['.github/workflows/install-725.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v723 remove split first-100 drawer text
+        run: |
+          python3 - <<'PY'
+          import re,glob,os
+          for f in sorted(glob.glob('*.html')+glob.glob('*.js')):
+              if f=='dw-club1919.js': continue
+              s=open(f,encoding='utf-8').read();o=s
+              s=re.sub(r'كن من أول\s*(?:<[^>]+>\s*)*100','كن من المكشّخين',s)
+              s=s.replace('كن من أول','كن من المكشّخين').replace('أول 100','dw-legacy').replace('اول 100','dw-legacy')
+              if s!=o: open(f,'w',encoding='utf-8').write(s);print(f,'cleaned')
+          for f in ['index.html','archive.html','member.html','site.html','community.html','dw-touch-691.js','dw-topnav.js','sw.js']:
+              if not os.path.exists(f): continue
+              s=open(f,encoding='utf-8').read();s2=s.replace('v722','v723').replace('dw722','dw723').replace('?v=722','?v=723')
+              if s2!=s: open(f,'w',encoding='utf-8').write(s2);print(f,'bumped')
+          open('version.json','w',encoding='utf-8').write('{"version":"v723","build":723}')
+          idx=open('index.html',encoding='utf-8').read()
+          assert 'كن من أول' not in idx and 'dw-v722-bottom' in idx
+          print('v723 ok')
+          PY
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git diff --cached --stat
+          git commit -m "v723: remove split first-100 drawer text" || echo "no changes"
+          git push

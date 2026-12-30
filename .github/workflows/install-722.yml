@@ -1,0 +1,53 @@
+name: install-722
+on: {push: {paths: ['.github/workflows/install-722.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v721 single bottom bar, logged invite, dashboard, close inside
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          s=re.sub(r"document\.querySelectorAll\('section,article'\)\.forEach\(function\(el\)\{var t=el\.textContent\|\|'';if\(t\.length<900.*?\}\);",'',s)
+          if 'dw-touch-721' not in s:
+            s+=r'''
+          /* dw-touch-721: one bottom bar, logged invite hidden, dashboard restored, close inside drawer */
+          (function(){function T(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+          function logged(){try{for(var i=0;i<localStorage.length;i++){var v=localStorage.getItem(localStorage.key(i))||'';if(/access_token|refresh_token/.test(v))return true;}}catch(e){}var f=false;document.querySelectorAll('button,a,div,span,li').forEach(function(el){var t=T(el);if(t.length<34&&t.indexOf('خروج')>=0)f=true;});return f;}
+          function fix(){if(!document.body)return;
+           document.querySelectorAll('nav').forEach(function(n){var al=n.getAttribute('aria-label')||'';var t=T(n);
+            if(al.indexOf('التنقل')>=0){n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('white-space','nowrap','important');b.style.setProperty('word-break','keep-all','important');b.style.setProperty('font-size','12px','important');b.style.setProperty('flex','1 1 0','important');b.style.setProperty('min-width','0','important');});}
+            else if(t.indexOf('الرئيسية')>=0&&t.indexOf('الأخبار')>=0&&t.indexOf('المباريات')>=0&&t.length<160){n.style.setProperty('display','none','important');}});
+           document.querySelectorAll('dialog,[role="dialog"]').forEach(function(d){d.style.setProperty('position','fixed','important');d.querySelectorAll('button').forEach(function(b){if((b.getAttribute('aria-label')||'').indexOf('إغلاق القائمة')>=0){b.style.setProperty('position','absolute','important');b.style.setProperty('top','10px','important');b.style.setProperty('right','10px','important');b.style.setProperty('left','auto','important');b.style.setProperty('transform','none','important');b.style.setProperty('margin','0','important');b.style.setProperty('z-index','5','important');}});});
+           if(logged()){
+            var cands=[];document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<700&&t.indexOf('أول 100')>=0&&t.indexOf('خروج')<0&&t.indexOf('لوحة المكش')<0)cands.push(el);});
+            cands.sort(function(a,b){return T(a).length-T(b).length;});cands.slice(0,3).forEach(function(el){el.style.setProperty('display','none','important');});
+            document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t.length<34&&t.indexOf('تسجيل')>=0&&t.indexOf('دخول')>=0)b.style.setProperty('display','none','important');});
+            var dash=null,card=null;document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t.indexOf('لوحة المكش')>=0)dash=b;if(t==='بطاقتي'||t.indexOf('بطاقتي')>=0&&t.length<20)card=b;});
+            if(dash){var n=dash;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.setProperty('display','block','important');n=n.parentElement;}dash.style.setProperty('display','block','important');dash.style.setProperty('visibility','visible','important');dash.style.setProperty('opacity','1','important');dash.style.setProperty('pointer-events','auto','important');}
+            else if(card&&card.parentElement&&!document.getElementById('dw-dash-721')){var a=document.createElement('a');a.id='dw-dash-721';a.href='member.html?v=721';a.textContent='لوحة المكشّخ';a.style.cssText='display:block;margin:8px 0;padding:12px;text-align:center;border-radius:12px;background:#f5c542;color:#160404;font-weight:700;text-decoration:none;pointer-events:auto;';card.parentElement.insertBefore(a,card.nextSibling);}
+           }
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});document.addEventListener('click',function(){setTimeout(fix,150);setTimeout(fix,700);},true);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v720','v721').replace('dw720','dw721')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v721',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>721',t)
+              if t!=o: f.write_text(t)
+          print('v721 applied')
+          PY
+      - name: Commit v721
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v721: single bottom bar, hide invite for logged-in, restore dashboard, close inside drawer'
+          git push

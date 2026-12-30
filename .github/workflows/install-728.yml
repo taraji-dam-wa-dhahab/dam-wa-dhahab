@@ -1,0 +1,29 @@
+name: install-728
+on:
+  push:
+    paths: ['.github/workflows/install-728.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v725 royal cards and bottom bar
+        run: |
+          python3 - <<'PY'
+          import os
+          css='''<style id="dw-v725-layout">#royalHome683,.royal-home{position:static!important;transform:none!important;height:auto!important;overflow:visible!important;margin:12px auto!important;clear:both!important}#royalHome683 .royal-head{position:static!important;transform:none!important;height:auto!important;margin:0 auto 10px!important}#royalHome683 .royal-grid,#dwQuick678{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;position:static!important;transform:none!important;height:auto!important;overflow:visible!important;margin:10px auto!important;clear:both!important}#royalHome683 .royal-tile,#dwQuick678>*{position:static!important;transform:none!important;min-width:0!important;width:auto!important;height:auto!important;margin:0!important}body nav[aria-label="التنقل الرئيسي"]{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important}body nav[aria-label="التنقل الرئيسي"]>button,body nav[aria-label="التنقل الرئيسي"]>a{min-width:0!important;width:auto!important;overflow:hidden!important;padding:4px 1px!important;font-size:clamp(8px,2.6vw,11px)!important;line-height:1.25!important;white-space:normal!important;word-break:break-word!important}body nav[aria-label="التنقل الرئيسي"] span{white-space:normal!important;word-break:break-word!important}@media(min-width:700px){#royalHome683 .royal-grid,#dwQuick678{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style>'''
+          s=open('index.html',encoding='utf-8').read()
+          if 'dw-v725-layout' not in s:
+            s=s.replace('</head>',css+'</head>',1)
+          open('index.html','w',encoding='utf-8').write(s)
+          for f in ['index.html','archive.html','member.html','site.html','community.html','dw-touch-691.js','dw-topnav.js','dw-account-678.js','sw.js','royal-home.js']:
+            if os.path.exists(f):
+              t=open(f,encoding='utf-8').read(); t2=t.replace('v724','v725').replace('dw724','dw725')
+              if t2!=t: open(f,'w',encoding='utf-8').write(t2); print('bumped',f)
+          open('version.json','w').write('{"version":"v725","build":725}')
+          assert 'dw-v725-layout' in open('index.html',encoding='utf-8').read()
+          print('v725 ok')
+          PY
+          git config user.name dw-bot; git config user.email dw@local; git add -A; git commit -m 'v725: royal home cards in flow, single bottom bar labels' || echo nothing; git push

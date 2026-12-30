@@ -96,7 +96,7 @@ jobs:
               # 4) neutralise inline install prompt script so it cannot re-inject / error on missing card
               s=re.sub(r'document\.getElementById\([\'"](?:installBtn|installCard|installSection|first100Card|first100Strip)[\'"]\)','document.createElement("div")',s)
               s=s.replace('beforeinstallprompt','dwNoInstallPrompt').replace('appinstalled','dwNoInstalled')
-              s=neutralise(neutralise(s,'دم وذهب على هاتفك'),'ثبّت التطبيق الآن').replace('first100','dwLegacy')
+              s=neutralise(neutralise(s,'دم وذهب على هاتفك'),'ثبّت التطبيق الآن').replace('first100','dwLegacy').replace('installBtn','dwLegacyBtn')
               # duplicate legacy bottom navs out of source, keep 7-item main nav
               def nav_repl(m):
                   t=norm(re.sub(r'<[^>]+>',' ',m.group(0)))

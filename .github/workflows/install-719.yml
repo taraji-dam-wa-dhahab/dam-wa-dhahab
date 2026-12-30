@@ -1,0 +1,51 @@
+name: install-719
+on: {push: {paths: ['.github/workflows/install-719.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v718 logged invite, dashboard, compact home, undim bars
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-718' not in s:
+            s+=r'''
+          /* dw-touch-718: strict invite hide, restore dashboard, compact logo/today, remove dim veil */
+          (function(){function T(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+          function logged(){try{for(var i=0;i<localStorage.length;i++){var v=localStorage.getItem(localStorage.key(i))||'';if(/access_token|refresh_token/.test(v))return true;}}catch(e){}var f=false;document.querySelectorAll('button,a,div,span').forEach(function(el){var t=T(el);if(t==='خروج'||t==='تسجيل الخروج')f=true;});return f;}
+          function show(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.setProperty('display','block','important');n=n.parentElement;}el.style.setProperty('pointer-events','auto','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');}
+          function fix(){if(!document.body)return;
+           document.querySelectorAll('button,a').forEach(function(b){if(T(b).indexOf('لوحة المكش')>=0)show(b);});
+           if(logged()){
+            document.querySelectorAll('h1,h2,h3,h4,p,div,span').forEach(function(el){var t=T(el);if(t.length<170&&t.indexOf('أول 100')>=0){var n=el;for(var i=0;i<5;i++){var par=n.parentElement;if(!par||par===document.body||par.tagName==='MAIN'||par.tagName==='DIALOG')break;var pt=T(par);if(pt.length>520||pt.indexOf('لوحة المكش')>=0||pt.indexOf('خروج')>=0)break;n=par;}n.style.setProperty('display','none','important');}});
+            document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t==='تسجيل / دخول'||t.indexOf('سجّل توّا')>=0||t.indexOf('عندي حساب')>=0||t.indexOf('سجّل وخذ')>=0)b.style.setProperty('display','none','important');if(t.indexOf('لوحة المكش')>=0)show(b);});
+           }
+           var m=document.querySelector('main');
+           if(m){var im=m.querySelector('img');if(im){im.style.setProperty('max-height','150px','important');im.style.setProperty('width','auto','important');im.style.setProperty('max-width','70%','important');im.style.setProperty('object-fit','contain','important');im.style.setProperty('display','block','important');im.style.setProperty('margin','6px auto','important');var par=im.parentElement;if(par&&par!==m){par.style.setProperty('max-height','190px','important');par.style.setProperty('overflow','hidden','important');par.style.setProperty('padding','8px','important');}}
+            m.querySelectorAll('section,article,div').forEach(function(sec){var t=T(sec);if(t.length<700&&t.indexOf('مركز اليوم')>=0){sec.style.setProperty('padding','10px','important');sec.querySelectorAll('h1,h2,h3').forEach(function(h){h.style.setProperty('font-size','20px','important');h.style.setProperty('margin','4px 0','important');});sec.querySelectorAll('img').forEach(function(i2){i2.style.setProperty('max-height','80px','important');i2.style.setProperty('width','auto','important');});sec.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('min-height','44px','important');b.style.setProperty('padding','6px 10px','important');b.style.setProperty('pointer-events','auto','important');});}});}
+           document.querySelectorAll('body>div,body>section').forEach(function(el){var cs=getComputedStyle(el);var r=el.getBoundingClientRect();if(cs.position==='fixed'&&r.width>=innerWidth*0.9&&r.height>=innerHeight*0.85&&!el.querySelector('button,a,input')){el.style.setProperty('pointer-events','none','important');el.style.setProperty('display','none','important');}});
+           document.querySelectorAll('nav,[role="group"]').forEach(function(n){var al=n.getAttribute('aria-label')||'';if(al.indexOf('التنقل')>=0||al.indexOf('سكة')>=0||al.indexOf('أقسام')>=0){n.style.setProperty('z-index','2147483000','important');n.style.setProperty('opacity','1','important');n.style.setProperty('filter','none','important');n.style.setProperty('pointer-events','auto','important');n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('opacity','1','important');b.style.setProperty('touch-action','manipulation','important');});}});
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});document.addEventListener('click',function(){setTimeout(fix,120);setTimeout(fix,600);},true);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v717','v718').replace('dw717','dw718')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v718',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>718',t)
+              if t!=o: f.write_text(t)
+          print('v718 applied')
+          PY
+      - name: Commit v718
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v718: hide invite for logged-in, restore dashboard, compact home, undim bars'
+          git push

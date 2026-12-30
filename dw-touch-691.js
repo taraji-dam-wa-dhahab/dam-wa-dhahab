@@ -110,9 +110,9 @@
       var full=r.width>innerWidth*0.92&&r.height>innerHeight*0.8;
       var fixed=st.position==='fixed'||st.position==='absolute';
       var noControls=!el.querySelector('button,a,input,select,textarea');
-      if(full&&fixed&&noControls){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');}
+      if(full&&fixed&&noControls&&(el.textContent||'').indexOf('الطريق إلى النجمة الخامسة')>-1){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');}
     });
-    document.querySelectorAll('[class*="splash"],[id*="splash"],[class*="intro"],[id*="intro"],[class*="loading"],[id*="loading"]').forEach(function(el){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');});
+    document.querySelectorAll('[class*="splash"],[id*="splash"],[class*="intro"],[id*="intro"]').forEach(function(el){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');});
   }
   setTimeout(kill,900);setTimeout(kill,1800);setTimeout(kill,3000);
   setInterval(kill,1500);

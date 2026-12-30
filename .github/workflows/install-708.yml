@@ -1,0 +1,39 @@
+name: install-708
+on: {push: {paths: ['.github/workflows/install-708.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v707 guard hardRefresh btn
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-629.js'; s=p.read_text()
+          assert 'async function hardRefresh(btn){' in s, 'signature missing'
+          if 'dw707Trusted' not in s:
+           s=s.replace('async function hardRefresh(btn){',"var dw707Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw707Trusted=Date.now()},true);document.addEventListener('touchstart',function(e){if(e.isTrusted)dw707Trusted=Date.now()},{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw707Trusted>2000)return;",1)
+          s=re.sub(r"if\('caches' in window\)\{var keys=await caches\.keys\(\);await Promise\.all\(keys\.map\(function\(k\)\{return caches\.delete\(k\);\}\)\);\}",'',s)
+          p.write_text(s); print('guard', 'dw707Trusted' in s, 'caches.delete' in s)
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          s=s.replace('ثبت دم وذهب على هاتفك','دم وذهب على هاتفك')
+          p.write_text(s)
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v706','v707').replace('dw706','dw707')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v707',t)
+            t=re.sub(r'(dw-touch-691\.js\?v=)\d+',r'\g<1>707',t)
+            t=re.sub(r'(sw\.js\?v=)\d+',r'\g<1>707',t)
+            if t!=o: f.write_text(t)
+          print('v707 applied')
+          PY
+      - name: Commit v707
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v707: hardRefresh only on real tap, no cache wipe'
+          git push

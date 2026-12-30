@@ -1,0 +1,56 @@
+name: install-706
+on: {push: {paths: ['.github/workflows/install-706.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v705 touch root fix
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          # 1) Remove the conflicting watchdog layers appended in v700-v704 from dw-touch.
+          # They ran setInterval(700/800/1000/1500ms) hiding sections whose text contains
+          # the home hero phrase / install text, plus capture-phase kill() on every tap.
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          s=s.split('/* dw-stable-700 */')[0].rstrip()+'\n'
+          s=s.replace('sw.js?v=695','sw.js?v=705').replace('dw696','dw705')
+          s+=r'''
+          /* dw-touch-705: one layer, no interval, no capture tap handlers */
+          (function(){if(window.__dw705)return;window.__dw705=1;
+          var st=document.createElement('style');st.id='dw-touch-705';
+          st.textContent='html,body,main{background-image:none!important}'+'body::before,body::after{pointer-events:none!important}'+'[class*="splash"],[id*="splash"],[class*="install-card"],[id*="install-card"],[class*="dw-install"],[id*="dw-install"]{display:none!important}'+'main,header,nav{pointer-events:auto!important}'+'button,a,input,select,textarea,[role="button"]{pointer-events:auto!important;touch-action:manipulation}'+'.dw705-decor{pointer-events:none!important}.dw705-decor button,.dw705-decor a,.dw705-decor input,.dw705-decor [role="button"]{pointer-events:auto!important}';
+          (document.head||document.documentElement).appendChild(st);
+          function once(){
+           document.querySelectorAll('main,header,nav').forEach(function(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.removeProperty('display');n=n.parentElement}el.style.pointerEvents='auto'});
+           document.querySelectorAll('body *').forEach(function(el){var c=getComputedStyle(el);if(c.position!=='fixed')return;var r=el.getBoundingClientRect();if(r.width<innerWidth*.9||r.height<innerHeight*.85)return;if(el.querySelector('main,header,nav'))return;el.classList.add('dw705-decor')});
+          }
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',once);else once();
+          setTimeout(once,800);
+          })();
+          '''
+          p.write_text(s)
+          # 2) Refresh handler must only react to a real user tap, never a synthetic/auto click.
+          p=root/'dw-629.js'
+          if p.exists():
+           s=p.read_text(); s=s.replace("document.addEventListener('click',e=>{","document.addEventListener('click',e=>{if(!e.isTrusted)return;",1); p.write_text(s)
+          # 3) Single version/cache bump v704 -> v705 (and stale SW cache v696 -> v705).
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v704','v705').replace('dw704','dw705')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v705',t)
+            t=re.sub(r'(dw-touch-691\.js\?v=)\d+',r'\g<1>705',t)
+            t=re.sub(r'(sw\.js\?v=)\d+',r'\g<1>705',t)
+            if t!=o: f.write_text(t)
+          print('v705 touch fix applied')
+          PY
+      - name: Commit v705
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v705: remove watchdog touch layers, restore main'
+          git push

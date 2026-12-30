@@ -1,0 +1,35 @@
+name: install-703
+on:
+  push:
+    paths: ['.github/workflows/install-703.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Splash targeted v702
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v701','v702').replace('dw701','dw702')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('v701','v702').replace('dw701','dw702')
+          s=s.replace('if(full&&fixed&&noControls)',"if(full&&fixed&&noControls&&(el.textContent||'').indexOf('الطريق إلى النجمة الخامسة')>-1)")
+          s=s.replace(',[class*="loading"],[id*="loading"]','')
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Splash targeted hide v702' || echo 'nothing'
+          git push

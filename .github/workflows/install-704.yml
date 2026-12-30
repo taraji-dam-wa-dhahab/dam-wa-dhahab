@@ -1,0 +1,53 @@
+name: install-704
+on:
+  push:
+    paths: ['.github/workflows/install-704.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No fullscreen hero v703
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v702','v703').replace('dw702','dw703')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('v702','v703').replace('dw702','dw703')
+          if 'dw-nohero-703' not in s:
+            s+='''
+          /* dw-nohero-703: no splash, no fullscreen hero, normal scroll */
+          (function(){
+            var css=document.createElement('style');
+            css.textContent='html,body{overflow-y:auto!important;height:auto!important;max-height:none!important;position:static!important}main{display:block!important;visibility:visible!important;opacity:1!important}[class*="splash"],[id*="splash"],[class*="hero"],[id*="hero"]{display:none!important;pointer-events:none!important}';
+            document.head.appendChild(css);
+            function clean(){
+              document.querySelectorAll('section,article,div').forEach(function(el){
+                var t=el.textContent||'';
+                if((t.indexOf('الطريق إلى النجمة الخامسة')>-1||t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1)&&t.length<2500&&!el.querySelector('nav')){
+                  el.style.setProperty('display','none','important');
+                }
+              });
+              document.documentElement.style.setProperty('overflow-y','auto','important');
+              document.body.style.setProperty('overflow-y','auto','important');
+            }
+            clean();setInterval(clean,800);
+          })();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Remove fullscreen hero and install card v703' || echo 'nothing'
+          git push

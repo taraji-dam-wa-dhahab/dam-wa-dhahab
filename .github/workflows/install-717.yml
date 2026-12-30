@@ -1,0 +1,47 @@
+name: install-717
+on: {push: {paths: ['.github/workflows/install-717.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v716 round avatar block strict logged
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          s=s.replace("||t.indexOf('لوحة المكش')>=0",'')
+          if 'dw-touch-716' not in s:
+            s+=r'''
+          /* dw-touch-716: avatar is a stretched block, make it a circle; close button round */
+          (function(){function fix(){if(!document.body)return;
+           document.querySelectorAll('dialog,[role="dialog"]').forEach(function(d){
+            d.querySelectorAll('div,span,button,a').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();var r=el.getBoundingClientRect();
+             if(t.length===1&&r.width>120&&r.height>30&&r.height<140){el.style.setProperty('width','76px','important');el.style.setProperty('height','76px','important');el.style.setProperty('aspect-ratio','1/1','important');el.style.setProperty('border-radius','50%','important');el.style.setProperty('margin','10px auto','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');el.style.setProperty('flex','0 0 auto','important');}
+             if((el.getAttribute('aria-label')||'').indexOf('إغلاق القائمة')>=0){el.style.setProperty('width','46px','important');el.style.setProperty('height','46px','important');el.style.setProperty('min-width','46px','important');el.style.setProperty('border-radius','50%','important');el.style.setProperty('flex','0 0 auto','important');}});
+            d.style.setProperty('overflow-y','auto','important');d.style.setProperty('touch-action','pan-y','important');});
+           document.querySelectorAll('img').forEach(function(im){var alt=im.getAttribute('alt')||'';if(alt.indexOf('حساب')>=0){im.style.setProperty('width','76px','important');im.style.setProperty('height','76px','important');im.style.setProperty('aspect-ratio','1/1','important');im.style.setProperty('border-radius','50%','important');im.style.setProperty('object-fit','cover','important');}});
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});
+          document.addEventListener('click',function(){setTimeout(fix,80);setTimeout(fix,400);},true);
+          })();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v715','v716').replace('dw715','dw716')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v716',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>716',t)
+              if t!=o: f.write_text(t)
+          print('v716 applied')
+          PY
+      - name: Commit v716
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v716: round avatar block and drawer close, strict logged detection'
+          git push

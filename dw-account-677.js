@@ -88,7 +88,7 @@ function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim()}
 function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel))}
 function hideGuest(){
   if(!user())return;
-  var pats=['تسجيل / دخول','عندي حساب','إنشاء حساب','انشاء حساب','سجل حسابك','dw-legacy-removed','اول 100','كن من أول','تسجيل الدخول','دخول / تسجيل'];
+  var pats=['تسجيل / دخول','عندي حساب','إنشاء حساب','انشاء حساب','سجل حسابك','dw-legacy-removed','dw-legacy','كن من المكشّخين','تسجيل الدخول','دخول / تسجيل'];
   all('a,button').forEach(function(el){
     if(el.closest('.dw-acc676')||el.closest('#dwTopNav')||el.closest('#dwAccModal676'))return;
     var t=txt(el);

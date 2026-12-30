@@ -2,7 +2,7 @@
 (function(){var SB='https://taoxmkpdijsscbzyzgtw.supabase.co';
 function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 function session(){try{var ks=['dw_account_session_v676'];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ks.push(k)}for(var j=0;j<ks.length;j++){var o=JSON.parse(localStorage.getItem(ks[j])||'null');var s=o&&(o.session||o);if(s&&s.access_token&&s.user)return s}}catch(e){}return null}
-function key(){return fetch('dw-community-live.js?v=714').then(function(r){return r.text()}).then(function(t){var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);return m?m[0]:''})}
+function key(){return fetch('dw-community-live.js?v=715').then(function(r){return r.text()}).then(function(t){var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);return m?m[0]:''})}
 function count(k,s,table,extra){return fetch(SB+'/rest/v1/'+table+'?select='+(table==='dw_post_reactions'?'post_id':'id')+'&user_id=eq.'+s.user.id+(extra||''),{headers:{'apikey':k,'Authorization':'Bearer '+s.access_token,'Prefer':'count=exact','Range':'0-0'}}).then(function(r){var cr=r.headers.get('content-range')||'';var n=parseInt(cr.split('/')[1],10);return isNaN(n)?0:n}).catch(function(){return 0})}
 function rows(k,s,path){return fetch(SB+'/rest/v1/'+path,{headers:{'apikey':k,'Authorization':'Bearer '+s.access_token}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
 var box=document.getElementById('profileBox');var s=session();

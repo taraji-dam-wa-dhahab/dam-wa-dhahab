@@ -16,7 +16,7 @@
     });
     document.querySelectorAll('button[aria-label="حسابي"]').forEach(function(b){var el=b;while(el&&el!==document.body){if(getComputedStyle(el).position!=='static')el.style.zIndex='2147483000';el=el.parentElement;}});
   }
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="حسابي"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href='member.html?v=721';},true);
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="حسابي"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href='member.html?v=722';},true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
   setTimeout(clean,2000);
 })();
@@ -38,7 +38,7 @@
 
 /* dw-webview-695: menu fallback + SW update for installed WebView */
 (function(){
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=721').then(function(r){r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||sessionStorage.getItem('dw721'))return;reloaded=true;sessionStorage.setItem('dw721','1');location.reload();});}
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=722').then(function(r){r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||sessionStorage.getItem('dw722'))return;reloaded=true;sessionStorage.setItem('dw722','1');});}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="dw-disabled-menu"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var ds=document.querySelectorAll('dialog');var d=null;for(var i=0;i<ds.length;i++){if((ds[i].textContent||'').indexOf('حسابي والتطبيق')>-1){d=ds[i];break;}}if(!d)d=ds[0];if(!d)return;if(d.open){try{d.close();}catch(_){d.removeAttribute('open');}}else{try{if(d.showModal)d.showModal();else d.setAttribute('open','');}catch(_){d.setAttribute('open','');}d.style.cssText+=';position:fixed!important;top:72px!important;left:12px!important;right:12px!important;bottom:auto!important;margin:0 auto!important;width:min(560px,calc(100vw - 24px))!important;max-height:calc(100dvh - 96px)!important;overflow:auto!important;transform:none!important;z-index:2147483647!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important';}},true);
 })();
 
@@ -50,7 +50,7 @@
     var old=document.getElementById('dw-menu-696');if(old){old.remove();return;}
     var m=document.createElement('div');m.id='dw-menu-696';
     m.style.cssText='position:fixed;top:64px;right:12px;left:12px;max-width:460px;margin:0 auto;background:#140505;border:2px solid #f2c94c;border-radius:18px;padding:16px;z-index:2147483647;box-shadow:0 18px 50px rgba(0,0,0,.7);direction:rtl;font-family:inherit';
-    var links=[['الرئيسية','./?v=696'],['مجتمع المكشّخين','community.html?v=721'],['بطاقتي','member.html?v=721'],['لوحة المكشّخ','profile.html?v=721'],['مركز المكشّخ','hub.html?v=721'],['ترتيب المكشّخين','fan-rank.html?v=721']];
+    var links=[['الرئيسية','./?v=696'],['مجتمع المكشّخين','community.html?v=722'],['بطاقتي','member.html?v=722'],['لوحة المكشّخ','profile.html?v=722'],['مركز المكشّخ','hub.html?v=722'],['ترتيب المكشّخين','fan-rank.html?v=722']];
     var h='<div style="display:flex;justify-content:space-between;align-items:center;color:#f2c94c;font-weight:800;font-size:20px;margin-bottom:10px"><span>قائمة دم وذهب</span><button id="dw-menu-close" style="background:#c8102e;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px">×</button></div>';
     links.forEach(function(l){h+='<a href="'+l[1]+'" style="display:block;color:#fff;text-decoration:none;background:#2a0a0a;border:1px solid #7a5a12;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:17px;font-weight:700">'+l[0]+'</a>';});
     m.innerHTML=h;document.body.appendChild(m);
@@ -71,7 +71,7 @@
       }
     });
     var inApp=!!(window.Capacitor)||/dw69[0-9]=/.test(location.search)||matchMedia('(display-mode: standalone)').matches;
-    if(inApp){document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('دم وذهب على هاتفك')>-1){if(t.length<600)el.style.display='none';}});}
+    if(inApp){document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('dw-legacy-removed')>-1||t.indexOf('دم وذهب على هاتفك')>-1){if(t.length<600)el.style.display='none';}});}
   }
   clean();setTimeout(clean,2500);
 })();
@@ -87,33 +87,33 @@
     var el=e.target.closest&&e.target.closest('button,a');if(!el)return;
     var t=(el.textContent||'').trim();
     var go=null;
-    if(t.indexOf('لوحة المكش')===0)go='profile.html?v=721';
-    else if(t.indexOf('بطاقتي')===0)go='member.html?v=721';
-    else if(t.indexOf('تسجيل')===0||t.indexOf('دخول بحسابي')>-1||t.indexOf('عندي حساب')===0||t.indexOf('إنشاء حساب')===0||t.indexOf('حساب المشجع')===0)go='member.html?v=721';
+    if(t.indexOf('لوحة المكش')===0)go='profile.html?v=722';
+    else if(t.indexOf('بطاقتي')===0)go='member.html?v=722';
+    else if(t.indexOf('تسجيل')===0||t.indexOf('دخول بحسابي')>-1||t.indexOf('عندي حساب')===0||t.indexOf('إنشاء حساب')===0||t.indexOf('حساب المشجع')===0)go='member.html?v=722';
     if(go&&location.pathname.indexOf(go.split('?')[0])===-1){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();location.href=go;}
   },true);
 })();
 
 /* dw-touch-705: one layer, no interval, no capture tap handlers */
-(function(){if(window.__dw721)return;window.__dw721=1;
+(function(){if(window.__dw722)return;window.__dw722=1;
 var st=document.createElement('style');st.id='dw-touch-705';
-st.textContent='html,body,main{background-image:none!important}'+'body::before,body::after{pointer-events:none!important}'+'[class*="splash"],[id*="splash"],[class*="install-card"],[id*="install-card"],[class*="dw-install"],[id*="dw-install"]{display:none!important}'+'main,header,nav{pointer-events:auto!important}'+'button,a,input,select,textarea,[role="button"]{pointer-events:auto!important;touch-action:manipulation}'+'.dw721-decor{pointer-events:none!important}.dw721-decor button,.dw721-decor a,.dw721-decor input,.dw721-decor [role="button"]{pointer-events:auto!important}';
+st.textContent='html,body,main{background-image:none!important}'+'body::before,body::after{pointer-events:none!important}'+'[class*="splash"],[id*="splash"],[class*="install-card"],[id*="install-card"],[class*="dw-install"],[id*="dw-install"]{display:none!important}'+'main,header,nav{pointer-events:auto!important}'+'button,a,input,select,textarea,[role="button"]{pointer-events:auto!important;touch-action:manipulation}'+'.dw722-decor{pointer-events:none!important}.dw722-decor button,.dw722-decor a,.dw722-decor input,.dw722-decor [role="button"]{pointer-events:auto!important}';
 (document.head||document.documentElement).appendChild(st);
 function once(){
  document.querySelectorAll('main,header,nav').forEach(function(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.removeProperty('display');n=n.parentElement}el.style.pointerEvents='auto'});
- document.querySelectorAll('body *').forEach(function(el){var c=getComputedStyle(el);if(c.position!=='fixed')return;var r=el.getBoundingClientRect();if(r.width<innerWidth*.9||r.height<innerHeight*.85)return;if(el.querySelector('main,header,nav'))return;el.classList.add('dw721-decor')});
+ document.querySelectorAll('body *').forEach(function(el){var c=getComputedStyle(el);if(c.position!=='fixed')return;var r=el.getBoundingClientRect();if(r.width<innerWidth*.9||r.height<innerHeight*.85)return;if(el.querySelector('main,header,nav'))return;el.classList.add('dw722-decor')});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',once);else once();
 setTimeout(once,800);
 })();
 
 /* dw-touch-706: install card only */
-(function(){function hide(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(h.textContent.indexOf('دم وذهب على هاتفك')<0)return;var c=h.closest('section,article')||h.parentElement;if(c&&c.tagName!=='MAIN')c.style.display='none'})}hide();document.addEventListener('DOMContentLoaded',hide);setTimeout(hide,800);setTimeout(hide,2500);try{new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+(function(){function hide(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(h.textContent.indexOf('دم وذهب على هاتفك')<0)return;var c=h.closest('section,article')||h.parentElement;if(c&&c.tagName!=='MAIN')c.style.display='none'})}hide();document.addEventListener('DOMContentLoaded',hide);setTimeout(hide,800);setTimeout(hide,2500);try{new dwNoObserver(hide).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 
 /* dw-touch-710: cards bar must not cover bottom nav; hero capped */
 (function(){var st=document.createElement('style');st.textContent='main>img:first-of-type{max-height:42vh;object-fit:cover;width:100%}';document.head.appendChild(st);
 function fix(){document.querySelectorAll('a,button').forEach(function(a){if(a.textContent.indexOf('مركز المكش')<0&&a.textContent.indexOf('المباراة القادمة')<0&&a.textContent.indexOf('بطاقة المكش')<0)return;var n=a;for(var i=0;i<4&&n;i++){var c=getComputedStyle(n);if(c.position==='fixed'){n.style.setProperty('position','static','important');n.style.setProperty('margin-bottom','96px','important');break}n=n.parentElement}})}
-fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,800);setTimeout(fix,2500);try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,800);setTimeout(fix,2500);try{new dwNoObserver(fix).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 
 /* dw-touch-711: hero image capped by JS, bottom nav on top */
 (function(){function fix(){var m=document.querySelector('main');if(m){var im=m.querySelector('img');if(im){im.style.setProperty('max-height','42vh','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('width','100%','important')}}document.querySelectorAll('nav').forEach(function(n){if(n.getAttribute('aria-label')&&n.textContent.indexOf('الأخبار')>=0&&n.textContent.indexOf('الرئيسية')>=0){n.style.setProperty('z-index','9999','important')}})}
@@ -154,7 +154,7 @@ fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,300);setT
 function logged(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';var v=localStorage.getItem(k)||'';if((/auth|token|session|user|member|supabase/i.test(k))&&v.length>20&&/access_token|refresh_token|@|user/i.test(v))return true;}}catch(e){}
  var found=false;document.querySelectorAll('button,a').forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();if(t==='خروج'||t.indexOf('تسجيل الخروج')>=0)found=true;});return found;}
 function fix(){if(busy||!document.body)return;busy=true;try{
- document.querySelectorAll('img').forEach(function(im){var alt=im.getAttribute('alt')||'';var sec=im.closest('section,article,div');var st=sec?(sec.textContent||''):'';if(alt.indexOf('حساب')>=0||alt.indexOf('مكش')>=0||st.indexOf('أول 100')>=0){im.style.setProperty('width','min(180px,50vw)','important');im.style.setProperty('height','auto','important');im.style.setProperty('aspect-ratio','1/1','important');im.style.setProperty('border-radius','50%','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('display','block','important');im.style.setProperty('margin','12px auto','important');}});
+ document.querySelectorAll('img').forEach(function(im){var alt=im.getAttribute('alt')||'';var sec=im.closest('section,article,div');var st=sec?(sec.textContent||''):'';if(alt.indexOf('حساب')>=0||alt.indexOf('مكش')>=0||st.indexOf('dw-legacy-removed')>=0){im.style.setProperty('width','min(180px,50vw)','important');im.style.setProperty('height','auto','important');im.style.setProperty('aspect-ratio','1/1','important');im.style.setProperty('border-radius','50%','important');im.style.setProperty('object-fit','cover','important');im.style.setProperty('display','block','important');im.style.setProperty('margin','12px auto','important');}});
  if(logged()){
   
   document.querySelectorAll('button,a').forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();if(t.indexOf('سجّل وخذ')>=0||t.indexOf('سجل وخذ')>=0||t==='سجّل توّا'||t.indexOf('عندي حساب')>=0||t.indexOf('تسجيل / دخول بحسابي')>=0)b.style.setProperty('display','none','important');});
@@ -163,7 +163,7 @@ function fix(){if(busy||!document.body)return;busy=true;try{
  document.querySelectorAll('nav,header').forEach(function(n){n.style.setProperty('pointer-events','auto','important');n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('touch-action','manipulation','important');});});
 }catch(e){}busy=false;}
 fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});
-try{var mo=new MutationObserver(function(){setTimeout(fix,50);});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}catch(e){}
+
 })();
 
 /* dw-touch-716: avatar is a stretched block, make it a circle; close button round */
@@ -191,7 +191,7 @@ function show(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.displ
 function fix(){if(!document.body)return;
  document.querySelectorAll('button,a').forEach(function(b){if(T(b).indexOf('لوحة المكش')>=0)show(b);});
  if(logged()){
-  document.querySelectorAll('h1,h2,h3,h4,p,div,span').forEach(function(el){var t=T(el);if(t.length<170&&t.indexOf('أول 100')>=0){var n=el;for(var i=0;i<5;i++){var par=n.parentElement;if(!par||par===document.body||par.tagName==='MAIN'||par.tagName==='DIALOG')break;var pt=T(par);if(pt.length>520||pt.indexOf('لوحة المكش')>=0||pt.indexOf('خروج')>=0)break;n=par;}n.style.setProperty('display','none','important');}});
+  document.querySelectorAll('h1,h2,h3,h4,p,div,span').forEach(function(el){var t=T(el);if(t.length<170&&t.indexOf('dw-legacy-removed')>=0){var n=el;for(var i=0;i<5;i++){var par=n.parentElement;if(!par||par===document.body||par.tagName==='MAIN'||par.tagName==='DIALOG')break;var pt=T(par);if(pt.length>520||pt.indexOf('لوحة المكش')>=0||pt.indexOf('خروج')>=0)break;n=par;}n.style.setProperty('display','none','important');}});
   document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t==='تسجيل / دخول'||t.indexOf('سجّل توّا')>=0||t.indexOf('عندي حساب')>=0||t.indexOf('سجّل وخذ')>=0)b.style.setProperty('display','none','important');if(t.indexOf('لوحة المكش')>=0)show(b);});
  }
  var m=document.querySelector('main');
@@ -212,7 +212,7 @@ fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000
 /* dw-touch-720: no install card, no huge lion, slogan horizontal */
 (function(){function T(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
 function fix(){if(!document.body)return;
- document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<420&&(t.indexOf('ثبّت دم وذهب على هاتفك')>=0||t.indexOf('ثبت دم وذهب على هاتفك')>=0||t.indexOf('تثبيت التطبيق على هاتفك')>=0))el.style.setProperty('display','none','important');});
+ document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<420&&(t.indexOf('dw-legacy-removed')>=0||t.indexOf('ثبت دم وذهب على هاتفك')>=0||t.indexOf('تثبيت التطبيق على هاتفك')>=0))el.style.setProperty('display','none','important');});
  var m=document.querySelector('main');if(m){var imgs=m.querySelectorAll('img');imgs.forEach(function(im,i){var alt=im.getAttribute('alt')||'';var r=im.getBoundingClientRect();if(i<2&&(alt.indexOf('أسد')>=0||r.height>320))im.style.setProperty('display','none','important');});}
  document.querySelectorAll('h1,h2,h3,p,div,span').forEach(function(el){var t=T(el);if(t.length<90&&t.indexOf('الطريق إلى النجمة الخامسة')>=0){el.style.setProperty('writing-mode','horizontal-tb','important');el.style.setProperty('white-space','normal','important');el.style.setProperty('word-break','normal','important');el.style.setProperty('overflow-wrap','normal','important');el.style.setProperty('width','auto','important');el.style.setProperty('max-width','92%','important');el.style.setProperty('min-width','220px','important');el.style.setProperty('font-size','16px','important');el.style.setProperty('line-height','1.5','important');el.style.setProperty('text-align','center','important');el.style.setProperty('display','block','important');el.style.setProperty('margin','6px auto','important');}});
 }
@@ -227,12 +227,12 @@ function fix(){if(!document.body)return;
   else if(t.indexOf('الرئيسية')>=0&&t.indexOf('الأخبار')>=0&&t.indexOf('المباريات')>=0&&t.length<160){n.style.setProperty('display','none','important');}});
  document.querySelectorAll('dialog,[role="dialog"]').forEach(function(d){d.style.setProperty('position','fixed','important');d.querySelectorAll('button').forEach(function(b){if((b.getAttribute('aria-label')||'').indexOf('إغلاق القائمة')>=0){b.style.setProperty('position','absolute','important');b.style.setProperty('top','10px','important');b.style.setProperty('right','10px','important');b.style.setProperty('left','auto','important');b.style.setProperty('transform','none','important');b.style.setProperty('margin','0','important');b.style.setProperty('z-index','5','important');}});});
  if(logged()){
-  var cands=[];document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<700&&t.indexOf('أول 100')>=0&&t.indexOf('خروج')<0&&t.indexOf('لوحة المكش')<0)cands.push(el);});
+  var cands=[];document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<700&&t.indexOf('dw-legacy-removed')>=0&&t.indexOf('خروج')<0&&t.indexOf('لوحة المكش')<0)cands.push(el);});
   cands.sort(function(a,b){return T(a).length-T(b).length;});cands.slice(0,3).forEach(function(el){el.style.setProperty('display','none','important');});
   document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t.length<34&&t.indexOf('تسجيل')>=0&&t.indexOf('دخول')>=0)b.style.setProperty('display','none','important');});
   var dash=null,card=null;document.querySelectorAll('button,a').forEach(function(b){var t=T(b);if(t.indexOf('لوحة المكش')>=0)dash=b;if(t==='بطاقتي'||t.indexOf('بطاقتي')>=0&&t.length<20)card=b;});
   if(dash){var n=dash;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.setProperty('display','block','important');n=n.parentElement;}dash.style.setProperty('display','block','important');dash.style.setProperty('visibility','visible','important');dash.style.setProperty('opacity','1','important');dash.style.setProperty('pointer-events','auto','important');}
-  else if(card&&card.parentElement&&!document.getElementById('dw-dash-721')){var a=document.createElement('a');a.id='dw-dash-721';a.href='member.html?v=721';a.textContent='لوحة المكشّخ';a.style.cssText='display:block;margin:8px 0;padding:12px;text-align:center;border-radius:12px;background:#f5c542;color:#160404;font-weight:700;text-decoration:none;pointer-events:auto;';card.parentElement.insertBefore(a,card.nextSibling);}
+  else if(card&&card.parentElement&&!document.getElementById('dw-dash-721')){var a=document.createElement('a');a.id='dw-dash-721';a.href='member.html?v=722';a.textContent='لوحة المكشّخ';a.style.cssText='display:block;margin:8px 0;padding:12px;text-align:center;border-radius:12px;background:#f5c542;color:#160404;font-weight:700;text-decoration:none;pointer-events:auto;';card.parentElement.insertBefore(a,card.nextSibling);}
  }
 }
 fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});document.addEventListener('click',function(){setTimeout(fix,150);setTimeout(fix,700);},true);})();

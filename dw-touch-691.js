@@ -118,3 +118,21 @@
   setInterval(kill,1500);
   ['touchstart','click','pointerdown'].forEach(function(ev){document.addEventListener(ev,function(){kill();},{capture:true,passive:true});});
 })();
+
+/* dw-nohero-703: no splash, no fullscreen hero, normal scroll */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='html,body{overflow-y:auto!important;height:auto!important;max-height:none!important;position:static!important}main{display:block!important;visibility:visible!important;opacity:1!important}[class*="splash"],[id*="splash"],[class*="hero"],[id*="hero"]{display:none!important;pointer-events:none!important}';
+  document.head.appendChild(css);
+  function clean(){
+    document.querySelectorAll('section,article,div').forEach(function(el){
+      var t=el.textContent||'';
+      if((t.indexOf('الطريق إلى النجمة الخامسة')>-1||t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1)&&t.length<2500&&!el.querySelector('nav')){
+        el.style.setProperty('display','none','important');
+      }
+    });
+    document.documentElement.style.setProperty('overflow-y','auto','important');
+    document.body.style.setProperty('overflow-y','auto','important');
+  }
+  clean();setInterval(clean,800);
+})();

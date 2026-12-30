@@ -1,0 +1,25 @@
+name: install-727
+on:
+  push:
+    paths: ['.github/workflows/install-727.yml']
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: find card injectors
+        run: |
+          python3 - <<'PY'
+          import os,re
+          pats=['مركز المكش','نادي 1919','آخر خبر','بطاقة المكش','المباراة القادمة']
+          for root,dirs,files in os.walk('.'):
+            if '.git' in root or '.github' in root: continue
+            for fn in files:
+              if not fn.endswith(('.html','.js','.css')): continue
+              p=os.path.join(root,fn)
+              try: s=open(p,encoding='utf-8',errors='ignore').read()
+              except: continue
+              for pat in pats:
+                for m in re.finditer(re.escape(pat),s):
+                  print('CTX',p,pat,repr(s[max(0,m.start()-220):m.start()+120]))
+          PY

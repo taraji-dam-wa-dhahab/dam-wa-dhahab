@@ -1,7 +1,7 @@
 /* dw-fan-rank: live RPC dw_weekly_ranking (posts10 comments5 reactions2 predictions3) */
 (function(){var SB='https://taoxmkpdijsscbzyzgtw.supabase.co';var box=document.getElementById('rankBox');
 function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
-fetch('dw-community-live.js?v=710').then(function(r){return r.text()}).then(function(t){
+fetch('dw-community-live.js?v=711').then(function(r){return r.text()}).then(function(t){
   var m=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!m)throw new Error('key');
   var headers={'apikey':m[0],'Content-Type':'application/json'};
   try{var ks=['dw_account_session_v676'];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ks.push(k)}for(var j=0;j<ks.length;j++){var o=JSON.parse(localStorage.getItem(ks[j])||'null');var s=o&&(o.session||o);if(s&&s.access_token){headers.Authorization='Bearer '+s.access_token;break}}}catch(e){}

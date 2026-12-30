@@ -20,7 +20,7 @@ var mo=new MutationObserver(countdown);mo.observe(document.body,{childList:true,
 setTimeout(function(){mo.disconnect();},10000);
 });
 var busy=false;
-var dw707Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw707Trusted=Date.now()},true);document.addEventListener('touchstart',function(e){if(e.isTrusted)dw707Trusted=Date.now()},{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw707Trusted>2000)return;
+var dw708Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw708Trusted=Date.now()},true);document.addEventListener('touchstart',function(e){if(e.isTrusted)dw708Trusted=Date.now()},{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw708Trusted>2000)return;
  if(busy)return;busy=true;
  if(btn){btn.disabled=true;btn.textContent='⏳ جاري التحديث…';}
  try{

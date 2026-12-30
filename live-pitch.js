@@ -285,7 +285,7 @@
   else start();
 })();
 
-/*dw-v453*/;(function(){if(document.querySelector('script[src*="live-tv.js"]'))return;var t=document.createElement('script');t.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/live-tv.js?v=453';t.defer=true;document.head.appendChild(t);function f(){try{if(new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Tunis'})!=='2026-12-22')return;}catch(e){}document.querySelectorAll('.dd-score').forEach(function(x){if(x.textContent.indexOf('2')<0)x.textContent='2 : 0';});}setInterval(f,1000);f();})();
+/*dw-v453*/;(function(){if(document.querySelector('script[src*="live-tv.js"]'))return;var t=document.createElement('script');t.src='https://taraji-dam-wa-dhahab.github.io/dam-wa-dhahab/live-tv.js?v=708';t.defer=true;document.head.appendChild(t);function f(){try{if(new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Tunis'})!=='2026-12-22')return;}catch(e){}document.querySelectorAll('.dd-score').forEach(function(x){if(x.textContent.indexOf('2')<0)x.textContent='2 : 0';});}setInterval(f,1000);f();})();
 
 /*dw-v454*/;(function(){function f(){try{if(new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Tunis'})!=='2026-12-22')return;}catch(e){}document.querySelectorAll('.dd-score').forEach(function(x){if(x.textContent.indexOf('2')<0)x.textContent='2 : 0';});}setInterval(f,1000);f();})();
 

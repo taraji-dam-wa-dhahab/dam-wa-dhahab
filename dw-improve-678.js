@@ -55,7 +55,7 @@ function fillStats(s){
   var pts=document.getElementById('dw1919-points');if(pts&&/^\d+$/.test(txt(pts)))html+=stat('نقاط نادي 1919',txt(pts));
   var inv=document.getElementById('dw1919-invites');if(inv&&/^\d+$/.test(txt(inv)))html+=stat('الدعوات المؤكدة',txt(inv));
   box.innerHTML=html;
-  fetch('dw-community-live.js?v=678').then(function(r){return r.text()}).then(function(t){
+  fetch('dw-community-live.js?v=708').then(function(r){return r.text()}).then(function(t){
     var mm=t.match(/sb_publishable_[A-Za-z0-9_\-]+/);if(!mm)return;
     return fetch('https://taoxmkpdijsscbzyzgtw.supabase.co/rest/v1/dw_community_profiles?select=*&user_id=eq.'+encodeURIComponent(s.user.id),{headers:{'apikey':mm[0],'Authorization':'Bearer '+s.access_token}})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){var p=rows&&rows[0];if(!p)return;var h=box.innerHTML;

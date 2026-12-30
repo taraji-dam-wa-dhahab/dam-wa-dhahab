@@ -20,11 +20,11 @@ var mo=new MutationObserver(countdown);mo.observe(document.body,{childList:true,
 setTimeout(function(){mo.disconnect();},10000);
 });
 var busy=false;
-async function hardRefresh(btn){
+var dw707Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw707Trusted=Date.now()},true);document.addEventListener('touchstart',function(e){if(e.isTrusted)dw707Trusted=Date.now()},{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw707Trusted>2000)return;
  if(busy)return;busy=true;
  if(btn){btn.disabled=true;btn.textContent='⏳ جاري التحديث…';}
  try{
-  if('caches' in window){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}
+  
   if('serviceWorker' in navigator){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.update().catch(function(){});}));}
  }catch(e){}
  var u=new URL(location.href);

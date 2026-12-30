@@ -1,0 +1,38 @@
+name: install-705
+on:
+  push:
+    paths: ['.github/workflows/install-705.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore main, no lion background v704
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root=pathlib.Path('.')
+          for p in root.rglob('*'):
+            if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix in {'.html','.js','.css','.json'} and p.name!='dw-touch-691.js':
+              try: s=p.read_text(encoding='utf-8')
+              except Exception: continue
+              n=s.replace('v703','v704').replace('dw703','dw704')
+              if n!=s: p.write_text(n,encoding='utf-8')
+          p=root/'dw-touch-691.js'
+          s=p.read_text(encoding='utf-8').replace('v703','v704').replace('dw703','dw704')
+          if 'dw-restore-704' not in s:
+            s+='''
+          /* dw-restore-704 */
+          (function(){var css=document.createElement('style');css.textContent='body{background:#0d0202!important;background-image:none!important}body::before,body::after{display:none!important;content:none!important}main,header{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}';document.head.appendChild(css);function r(){document.querySelectorAll('main,header').forEach(function(el){el.style.setProperty('display','block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}r();setInterval(r,1000);})();
+          '''
+          p.write_text(s,encoding='utf-8')
+          print('ok')
+          PY
+          git config user.name actions-user
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Restore main, remove lion background v704' || echo 'nothing'
+          git push

@@ -17,7 +17,7 @@ jobs:
               if f=='dw-club1919.js': continue
               s=open(f,encoding='utf-8').read();o=s
               s=re.sub(r'كن من أول\s*(?:<[^>]+>\s*)*100','كن من المكشّخين',s)
-              s=s.replace('كن من أول','كن من المكشّخين').replace('أول 100','dw-legacy').replace('اول 100','dw-legacy')
+              s=re.sub(r'أو[ً-ٟ]*ل\s*(?:<[^>]+>\s*)*100','المكشّخين',s);s=s.replace('كن من أول','كن من المكشّخين').replace('كن من أوّل','كن من المكشّخين').replace('أول 100','dw-legacy').replace('اول 100','dw-legacy')
               if s!=o: open(f,'w',encoding='utf-8').write(s);print(f,'cleaned')
           for f in ['index.html','archive.html','member.html','site.html','community.html','dw-touch-691.js','dw-topnav.js','sw.js']:
               if not os.path.exists(f): continue

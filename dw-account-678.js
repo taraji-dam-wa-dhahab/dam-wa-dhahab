@@ -89,9 +89,9 @@ function all(sel){return Array.prototype.slice.call(document.querySelectorAll(se
 function hideGuest(){
   if(!user())return;
   var pats=['تسجيل / دخول','عندي حساب','إنشاء حساب','انشاء حساب','سجل حسابك','dw-legacy-removed','dw-legacy','كن من المكشّخين','تسجيل الدخول','دخول / تسجيل'];
-  all('a,button').forEach(function(el){
+  all('a,button,div,p,section,aside,li,span').forEach(function(el){
     if(el.closest('.dw-acc676')||el.closest('#dwTopNav')||el.closest('#dwAccModal676'))return;
-    var t=txt(el);
+    var t=txt(el);if(t.length>140||t.indexOf('خروج')>-1||t.indexOf('لوحة')>-1)return;
     if(pats.some(function(p){return t.indexOf(p)>-1})){
       var box=el.closest('li')||el; box.style.setProperty('display','none','important'); el.setAttribute('data-dw-hidden-guest','1');
     }});
@@ -260,4 +260,4 @@ render();
 validate().then(render);
 fetchProfile();
 setInterval(function(){var s=readStored();if(s&&(!session||s.access_token!==session.access_token))session=s;render();},2000);
-})();
+document.addEventListener('click',function(){setTimeout(function(){try{hideGuest()}catch(e){}},30);setTimeout(function(){try{hideGuest()}catch(e){}},150);},true);/*dw724*/})();

@@ -1,0 +1,49 @@
+name: publish-belaili-konate-20261230
+on:
+  push:
+    paths: ['.github/workflows/publish-belaili-konate-20261230.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: publish article and bump cache
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          s=open('index.html',encoding='utf-8').read()
+          marker='dwBelailiKonate20261230'
+          if marker in s:
+              print('already published'); sys.exit(0)
+          sw=open('sw.js',encoding='utf-8').read()
+          m=re.search(r'dam-wa-dhahab-v(\d+)',sw)
+          assert m, 'cache version not found'
+          old=int(m.group(1)); assert old>=711, old
+          new=old+1
+          article='''<article class="news-card" id="dwBelailiKonate20261230"><div class="news-meta"><span class="news-cat">خبر مؤكد - الأربعاء 30 ديسمبر 2026 - كرة القدم</span><span class="news-date">30/12/2026 — 11:01</span></div><h3>البلايلي وكوناتي يعودان إلى التمارين قبل مواجهة النادي البنزرتي</h3><img src="images/news-belaili.jpg" alt="يوسف البلايلي" loading="lazy" style="width:100%;border-radius:12px;margin:10px 0 14px"><div class="news-body"><h4 style="color:#b91c1c;margin:14px 0 8px">عودة إلى التمارين</h4><p style="margin-bottom:16px">عاد الترجي الرياضي التونسي إلى التمارين يوم الثلاثاء 29 ديسمبر 2026 بعد يومي راحة، بمشاركة يوسف البلايلي وعبد الرحمان كوناتي، اللذين غابا عن مواجهة اتحاد بن قردان الأخيرة.</p><h4 style="color:#b91c1c;margin:14px 0 8px">مواجهة النادي البنزرتي</h4><p style="margin-bottom:16px">ويستعد الترجي لاستقبال النادي البنزرتي يوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس، ضمن الجولة الثالثة عشرة من الرابطة المحترفة الأولى، وهو في صدارة مشتركة برصيد 25 نقطة من 12 مباراة.</p><div class="news-actions"><a href="#" class="dw-share-btn" onclick="if(navigator.share){navigator.share({title:'البلايلي وكوناتي يعودان إلى التمارين قبل مواجهة النادي البنزرتي',text:'البلايلي وكوناتي يعودان إلى التمارين قبل مواجهة النادي البنزرتي',url:location.href});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}return false;">↗ شارك الخبر</a></div></div></article>\n'''
+          pos=s.find('dwLeagueMeeting20261229')
+          assert pos>0, 'league meeting article not found'
+          start=s.rfind('<article',0,pos)
+          assert start!=-1 and pos-start<400, (start,pos)
+          s=s[:start]+article+s[start:]
+          s=re.sub(r"(DW_APP_VERSION\\s*=\\s*')%d'%old, r'\g<1>%d'%new, s)
+          s=s.replace('v=%d'%old,'v=%d'%new)
+          assert s.find(marker) < s.find('dwLeagueMeeting20261229')
+          assert 'images/news-belaili.jpg' in s
+          open('index.html','w',encoding='utf-8').write(s)
+          sw=sw.replace('dam-wa-dhahab-v%d'%old,'dam-wa-dhahab-v%d'%new).replace('v=%d'%old,'v=%d'%new)
+          assert 'dam-wa-dhahab-v%d'%new in sw
+          assert 'v=%d'%old not in sw
+          open('sw.js','w',encoding='utf-8').write(sw)
+          print('published v',old,'->',new)
+          PY
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "news: Belaili and Konate return to training, bump cache"
+          git push

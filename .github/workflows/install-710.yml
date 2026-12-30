@@ -1,0 +1,36 @@
+name: install-710
+on: {push: {paths: ['.github/workflows/install-710.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v709 refresh only from refresh button
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-629.js'; s=p.read_text()
+          # Only a trusted tap ON the refresh-labelled button may hard-refresh.
+          s=re.sub(r"document\.addEventListener\('pointerdown',function\(e\)\{if\(e\.isTrusted\)dw708Trusted=Date\.now\(\)\},true\);document\.addEventListener\('touchstart',function\(e\)\{if\(e\.isTrusted\)dw708Trusted=Date\.now\(\)\},\{capture:true,passive:true\}\);",
+                   "function dw709tap(e){if(!e.isTrusted)return;var b=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!b)return;var l=(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'');if(l.indexOf('تحديث')>=0&&l.length<80)dw708Trusted=Date.now()}document.addEventListener('pointerdown',dw709tap,true);document.addEventListener('touchstart',dw709tap,{capture:true,passive:true});",s)
+          p.write_text(s); print('strict', 'dw709tap' in s)
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v708','v709').replace('dw708','dw709')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v709',t)
+            t=re.sub(r'(\.js\?v=)\d+',r'\g<1>709',t)
+            t=re.sub(r'(\.css\?v=)\d+',r'\g<1>709',t)
+            t=re.sub(r'(\.html\?v=)\d+',r'\g<1>709',t)
+            if t!=o: f.write_text(t)
+          print('v709 applied')
+          PY
+      - name: Commit v709
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v709: hard-refresh only from refresh button tap'
+          git push

@@ -136,3 +136,6 @@
   }
   clean();setInterval(clean,800);
 })();
+
+/* dw-restore-704 */
+(function(){var css=document.createElement('style');css.textContent='body{background:#0d0202!important;background-image:none!important}body::before,body::after{display:none!important;content:none!important}main,header{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}';document.head.appendChild(css);function r(){document.querySelectorAll('main,header').forEach(function(el){el.style.setProperty('display','block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}r();setInterval(r,1000);})();

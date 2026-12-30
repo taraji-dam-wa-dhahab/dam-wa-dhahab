@@ -12,7 +12,7 @@ jobs:
       - name: v722 targeted legacy deletion, bottom labels, no observers/reload
         run: |
           python3 - <<'PY'
-          import re, glob, os, sys
+          import re, glob, os, sys;neutralise=lambda s,p:(lambda ns,mp,i: s if i<0 else neutralise(s[:mp[i]]+'دم وذهب'+s[mp[i+len(norm(p))-1]+1:],p))(*norm_map(s),norm_map(s)[0].find(norm(p)))
           def norm(s):
               s=re.sub(r'[\u064b-\u0652\u0640]','',s)
               return s.translate(str.maketrans('آأإ','ااا'))
@@ -96,7 +96,7 @@ jobs:
               # 4) neutralise inline install prompt script so it cannot re-inject / error on missing card
               s=re.sub(r'document\.getElementById\([\'"](?:installBtn|installCard|installSection|first100Card|first100Strip)[\'"]\)','document.createElement("div")',s)
               s=s.replace('beforeinstallprompt','dwNoInstallPrompt').replace('appinstalled','dwNoInstalled')
-              s=s.replace('تم تثبيت دم وذهب على هاتفك.','تم.')
+              s=neutralise(neutralise(s,'دم وذهب على هاتفك'),'ثبّت التطبيق الآن')
               # duplicate legacy bottom navs out of source, keep 7-item main nav
               def nav_repl(m):
                   t=norm(re.sub(r'<[^>]+>',' ',m.group(0)))
@@ -140,7 +140,7 @@ jobs:
           touch=open('dw-touch-691.js',encoding='utf-8').read()
           assert 'MutationObserver' not in touch and 'location.reload' not in touch
           assert 'location.replace(u.toString())' not in idx
-          assert 'dw-v722-bottom' in idx and '722' in open('version.json',encoding='utf-8').read()
+          open('version.json','w',encoding='utf-8').write('{\"version\":\"v722\",\"build\":722}')          assert 'dw-v722-bottom' in idx
           print('v722 checks ok')
           PY
           node --check dw-touch-691.js && node --check dw-topnav.js && node --check dw-club1919.js

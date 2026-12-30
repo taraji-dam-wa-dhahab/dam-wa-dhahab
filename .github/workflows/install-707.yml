@@ -1,0 +1,47 @@
+name: install-707
+on: {push: {paths: ['.github/workflows/install-707.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v706 no auto refresh
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          # dw-629 hardRefresh ran automatically ~5s after cold load (dw_refresh URL),
+          # deleting all caches and swallowing the user's first taps. Require a real tap.
+          p=root/'dw-629.js'; s=p.read_text()
+          if 'dw706Trusted' not in s:
+           s=s.replace('async function hardRefresh(){',"var dw706Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw706Trusted=Date.now()},true);document.addEventListener('click',function(e){if(e.isTrusted)dw706Trusted=Date.now()},true);async function hardRefresh(){if(Date.now()-dw706Trusted>1500)return;",1)
+           s=s.replace('function hardRefresh(){',"var dw706Trusted=0;document.addEventListener('pointerdown',function(e){if(e.isTrusted)dw706Trusted=Date.now()},true);async function hardRefresh(){if(Date.now()-dw706Trusted>1500)return;",1) if 'dw706Trusted' not in s else s
+           s=re.sub(r"caches\.keys\(\)\.then\(function\(keys\)\{[^}]*caches\.delete[^}]*\}\)",'Promise.resolve()',s)
+           p.write_text(s)
+          print('dw629 guard', 'dw706Trusted' in p.read_text())
+          # Hide only the install card itself, never its ancestors/main.
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-706' not in s:
+           s+=r'''
+          /* dw-touch-706: install card only */
+          (function(){function hide(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(h.textContent.indexOf('ثبت دم وذهب على هاتفك')<0)return;var c=h.closest('section,article')||h.parentElement;if(c&&c.tagName!=='MAIN')c.style.display='none'})}hide();document.addEventListener('DOMContentLoaded',hide);setTimeout(hide,800);setTimeout(hide,2500);try{new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+          '''
+           p.write_text(s)
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v705','v706').replace('dw705','dw706').replace('?v=695','?v=706')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v706',t)
+            t=re.sub(r'(dw-touch-691\.js\?v=)\d+',r'\g<1>706',t)
+            t=re.sub(r'(sw\.js\?v=)\d+',r'\g<1>706',t)
+            if t!=o: f.write_text(t)
+          print('v706 applied')
+          PY
+      - name: Commit v706
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v706: stop auto hard-refresh, hide install card only'
+          git push

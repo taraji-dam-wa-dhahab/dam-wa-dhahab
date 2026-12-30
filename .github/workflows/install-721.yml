@@ -1,0 +1,56 @@
+name: install-721
+on: {push: {paths: ['.github/workflows/install-721.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v720 single stable version
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          sw=r'''/* dw-sw-720: one stable version, network-first navigation, no cache race, no client navigate */
+          const CACHE='dam-wa-dhahab-v720';
+          const CORE=['./index.html?v=720','./community.html?v=720','./member.html?v=720','./hub.html?v=720','./profile.html?v=720','./fan-rank.html?v=720','./dw-touch-691.js?v=720','./dw-account-678.js?v=720','./dw-topnav.js?v=720','./royal-identity.css?v=720','./royal-home.js?v=720','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+          self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
+          self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})());});
+          self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+           if(r.mode==='navigate'){e.respondWith((async()=>{try{const fresh=await fetch(r,{cache:'no-store'});const c=await caches.open(CACHE);c.put('./index.html?v=720',fresh.clone());return fresh;}catch(_){return (await caches.match('./index.html?v=720'))||Response.error();}})());return;}
+           if(/\.(?:html|js|css|json|webmanifest)$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));return;}
+           e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;})));});
+          self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{};}catch(_){}e.waitUntil(self.registration.showNotification(d.title||'دم وذهب',{body:d.body||'خبر جديد من دم وذهب',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./'}}));});
+          self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow((e.notification.data&&e.notification.data.url)||'./'));});
+          '''
+          (root/'sw.js').write_text(sw)
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-720' not in s:
+            s+=r'''
+          /* dw-touch-720: no install card, no huge lion, slogan horizontal */
+          (function(){function T(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+          function fix(){if(!document.body)return;
+           document.querySelectorAll('section,article,div').forEach(function(el){var t=T(el);if(t.length<420&&(t.indexOf('ثبّت دم وذهب على هاتفك')>=0||t.indexOf('ثبت دم وذهب على هاتفك')>=0||t.indexOf('تثبيت التطبيق على هاتفك')>=0))el.style.setProperty('display','none','important');});
+           var m=document.querySelector('main');if(m){var imgs=m.querySelectorAll('img');imgs.forEach(function(im,i){var alt=im.getAttribute('alt')||'';var r=im.getBoundingClientRect();if(i<2&&(alt.indexOf('أسد')>=0||r.height>320))im.style.setProperty('display','none','important');});}
+           document.querySelectorAll('h1,h2,h3,p,div,span').forEach(function(el){var t=T(el);if(t.length<90&&t.indexOf('الطريق إلى النجمة الخامسة')>=0){el.style.setProperty('writing-mode','horizontal-tb','important');el.style.setProperty('white-space','normal','important');el.style.setProperty('word-break','normal','important');el.style.setProperty('overflow-wrap','normal','important');el.style.setProperty('width','auto','important');el.style.setProperty('max-width','92%','important');el.style.setProperty('min-width','220px','important');el.style.setProperty('font-size','16px','important');el.style.setProperty('line-height','1.5','important');el.style.setProperty('text-align','center','important');el.style.setProperty('display','block','important');el.style.setProperty('margin','6px auto','important');}});
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000].forEach(function(ms){setTimeout(fix,ms);});})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json') and f.name!='sw.js':
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v719','v720').replace('dw719','dw720')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v720',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>720',t)
+              t=t.replace('./?v=706','./').replace('?v=706','')
+              if t!=o: f.write_text(t)
+          print('v720 applied')
+          PY
+      - name: Commit v720
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v720: single stable version, network-first SW, no install card or huge lion, horizontal slogan'
+          git push

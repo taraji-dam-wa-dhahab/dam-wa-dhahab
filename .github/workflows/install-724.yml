@@ -140,7 +140,7 @@ jobs:
           touch=open('dw-touch-691.js',encoding='utf-8').read()
           assert 'MutationObserver' not in touch and 'location.reload' not in touch
           assert 'location.replace(u.toString())' not in idx
-          open('version.json','w',encoding='utf-8').write('{\"version\":\"v722\",\"build\":722}')          assert 'dw-v722-bottom' in idx
+          open('version.json','w',encoding='utf-8').write('{\"version\":\"v722\",\"build\":722}');assert 'dw-v722-bottom' in idx
           print('v722 checks ok')
           PY
           node --check dw-touch-691.js && node --check dw-topnav.js && node --check dw-club1919.js

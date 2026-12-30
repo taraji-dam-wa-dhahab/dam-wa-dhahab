@@ -1,0 +1,32 @@
+name: install-709
+on: {push: {paths: ['.github/workflows/install-709.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v708 refresh all script urls
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          # SW is cache-first for scripts: dw-629.js?v=629 served the old auto-refresh
+          # forever. Every script/style URL must carry the current version.
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v707','v708').replace('dw707','dw708')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v708',t)
+            t=re.sub(r'(\.js\?v=)\d+',r'\g<1>708',t)
+            t=re.sub(r'(\.css\?v=)\d+',r'\g<1>708',t)
+            if t!=o: f.write_text(t)
+          print('v708 applied')
+          PY
+      - name: Commit v708
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v708: version every script url so touch fix reaches devices'
+          git push

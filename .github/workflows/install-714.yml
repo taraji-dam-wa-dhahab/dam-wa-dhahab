@@ -1,0 +1,44 @@
+name: install-714
+on: {push: {paths: ['.github/workflows/install-714.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v713 move fixed bars to body
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-713' not in s:
+            s+=r'''
+          /* dw-touch-713: fixed bars moved to body so transformed ancestors cannot trap them */
+          (function(){function fix(){if(!document.body)return;
+           document.querySelectorAll('nav').forEach(function(n){var t=n.textContent||'';var al=n.getAttribute('aria-label')||'';
+            if(al.indexOf('التنقل')>=0||(t.indexOf('الرئيسية')>=0&&t.indexOf('الأخبار')>=0&&t.indexOf('المباريات')>=0)){if(n.parentElement!==document.body)document.body.appendChild(n);n.style.setProperty('position','fixed','important');n.style.setProperty('bottom','0','important');n.style.setProperty('left','0','important');n.style.setProperty('right','0','important');n.style.setProperty('top','auto','important');n.style.setProperty('transform','none','important');n.style.setProperty('z-index','10000','important');n.style.setProperty('display','flex','important');n.style.setProperty('background','#160404','important');n.style.setProperty('pointer-events','auto','important');}
+            else if(t.length<220&&t.indexOf('نادي 1919')>=0&&t.indexOf('مركز المكش')>=0){if(n.parentElement!==document.body)document.body.appendChild(n);n.style.setProperty('position','fixed','important');n.style.setProperty('bottom','76px','important');n.style.setProperty('left','50%','important');n.style.setProperty('transform','translateX(-50%)','important');n.style.setProperty('z-index','9998','important');n.style.setProperty('pointer-events','auto','important');}});
+           document.querySelectorAll('[role="group"]').forEach(function(g){if((g.getAttribute('aria-label')||'').indexOf('سكة')>=0){if(g.parentElement!==document.body)document.body.appendChild(g);g.style.setProperty('position','fixed','important');g.style.setProperty('left','0','important');g.style.setProperty('top','38%','important');g.style.setProperty('transform','none','important');g.style.setProperty('z-index','9999','important');g.style.setProperty('pointer-events','auto','important');}});
+           document.querySelectorAll('button').forEach(function(b){if((b.getAttribute('aria-label')||'').indexOf('الإعدادات')>=0){if(b.parentElement!==document.body)document.body.appendChild(b);b.style.setProperty('position','fixed','important');b.style.setProperty('bottom','150px','important');b.style.setProperty('right','10px','important');b.style.setProperty('z-index','10001','important');b.style.setProperty('pointer-events','auto','important');}});
+           var m=document.querySelector('main');if(m){var im=m.querySelector('img');if(im){var par=im.parentElement;var guard=0;while(par&&par!==m&&guard<6){par.style.setProperty('max-height','42vh','important');par.style.setProperty('overflow','hidden','important');par=par.parentElement;guard++;}}}
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,300);setTimeout(fix,1200);setTimeout(fix,3000);setTimeout(fix,6000);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v712','v713').replace('dw712','dw713')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v713',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>713',t)
+              if t!=o: f.write_text(t)
+          print('v713 applied')
+          PY
+      - name: Commit v713
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v713: move bottom nav rail settings to body, cap hero ancestors'
+          git push

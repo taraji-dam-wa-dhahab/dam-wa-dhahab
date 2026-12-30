@@ -1,0 +1,150 @@
+name: install-724
+on:
+  push:
+    paths: ['.github/workflows/install-724.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v722 targeted legacy deletion, bottom labels, no observers/reload
+        run: |
+          python3 - <<'PY'
+          import re, glob, os, sys
+          def norm(s):
+              s=re.sub(r'[\u064b-\u0652\u0640]','',s)
+              return s.translate(str.maketrans('آأإ','ااا'))
+          def norm_map(s):
+              out=[];mp=[]
+              for i,ch in enumerate(s):
+                  if '\u064b'<=ch<='\u0652' or ch=='\u0640': continue
+                  out.append({'آ':'ا','أ':'ا','إ':'ا'}.get(ch,ch));mp.append(i)
+              return ''.join(out),mp
+          def matching_end(s,start,tag):
+              depth=0
+              for m in re.finditer(r'</?'+tag+r'\b[^>]*>',s[start:],re.I):
+                  t=m.group(0)
+                  if t.startswith('</'):
+                      depth-=1
+                      if depth==0: return start+m.end()
+                  elif not t.endswith('/>'): depth+=1
+              return None
+          def remove_tagged(s,pattern,label):
+              n=0
+              while True:
+                  m=re.search(pattern,s,re.I)
+                  if not m: break
+                  end=matching_end(s,m.start(),m.group(1))
+                  if not end: break
+                  print(label,s[m.start():m.start()+140].replace(chr(10),' '))
+                  s=s[:m.start()]+s[end:];n+=1
+              return s,n
+          def remove_enclosing(s,phrase,tags):
+              n=0
+              while True:
+                  ns,mp=norm_map(s);i=ns.find(norm(phrase))
+                  if i<0: break
+                  pos=mp[i];best=None
+                  for tag in tags:
+                      for m in re.finditer(r'<'+tag+r'\b[^>]*>',s[:pos],re.I):
+                          end=matching_end(s,m.start(),tag)
+                          if end and end>pos and end-m.start()<=2500:
+                              if best is None or end-m.start()<best[1]-best[0]: best=(m.start(),end,tag)
+                  if not best: print('no enclosing',phrase,s[max(0,pos-100):pos+100]);break
+                  print('remove enclosing',best[2],s[best[0]:best[0]+140].replace(chr(10),' '))
+                  s=s[:best[0]]+s[best[1]:];n+=1
+              return s,n
+          for f in sorted(glob.glob('*.html')):
+              s=open(f,encoding='utf-8').read();orig=s
+              # 1) whole legacy sections by id/class
+              s,_=remove_tagged(s,r'<(section|article|aside|div)\b[^>]*(?:id|class)="[^"]*(?:first100|install)[^"]*"[^>]*>','remove legacy section')
+              # 2) install card by its heading (small section, not protected ids)
+              while norm('دم وذهب على هاتفك') in norm(s):
+                  ns,mp=norm_map(s);pos=mp[ns.find(norm('دم وذهب على هاتفك'))]
+                  # if inside a script string, stop; handled below
+                  before=s.rfind('<script',0,pos);after=s.rfind('</script>',0,pos)
+                  if before>after: break
+                  cands=[]
+                  for m in re.finditer(r'<(section|article|div)\b[^>]*>',s[:pos],re.I):
+                      if any(x in m.group(0) for x in ['guestRegister','mkcard','dwDrawer','visitorIntro']): continue
+                      end=matching_end(s,m.start(),m.group(1))
+                      if end and end>pos and end-m.start()<=2500: cands.append((end-m.start(),m.start(),end))
+                  if not cands: break
+                  _,a,b=max(cands);print(f,'remove install card',s[a:a+140]);s=s[:a]+s[b:]
+              # 3) only the legacy buttons/links elsewhere (keep account, menu drawer, mkcard)
+              for ph in ['ثبّت التطبيق الآن','إنشاء حساب أول 100','أول 100']:
+                  # only remove if inside button/a/li; loop manually
+                  while True:
+                      ns,mp=norm_map(s);i=ns.find(norm(ph))
+                      if i<0: break
+                      pos=mp[i]
+                      before=s.rfind('<script',0,pos);after=s.rfind('</script>',0,pos)
+                      if before>after: break
+                      best=None
+                      for tag in ['button','a','li']:
+                          for m in re.finditer(r'<'+tag+r'\b[^>]*>',s[:pos],re.I):
+                              end=matching_end(s,m.start(),tag)
+                              if end and end>pos and end-m.start()<=1500:
+                                  if best is None or end-m.start()<best[1]-best[0]: best=(m.start(),end,tag)
+                      if not best:
+                          # plain text mention: neutralise wording, keep surrounding card
+                          s=s[:pos]+'المكشّخين'+s[mp[i+len(norm(ph))-1]+1:];print(f,'neutralise text',ph);continue
+                      print(f,'remove legacy control',best[2],s[best[0]:best[0]+140].replace(chr(10),' '))
+                      s=s[:best[0]]+s[best[1]:]
+              # 4) neutralise inline install prompt script so it cannot re-inject / error on missing card
+              s=re.sub(r'document\.getElementById\([\'"](?:installBtn|installCard|installSection|first100Card|first100Strip)[\'"]\)','document.createElement("div")',s)
+              s=s.replace('beforeinstallprompt','dwNoInstallPrompt').replace('appinstalled','dwNoInstalled')
+              s=s.replace('تم تثبيت دم وذهب على هاتفك.','تم.')
+              # duplicate legacy bottom navs out of source, keep 7-item main nav
+              def nav_repl(m):
+                  t=norm(re.sub(r'<[^>]+>',' ',m.group(0)))
+                  if ('عالم دم وذهب' in t and 'الخزينة' not in t) or ('مركز المكشخ' in t and 'نادي 1919' in t):
+                      print(f,'remove duplicate nav',t[:120]);return ''
+                  return m.group(0)
+              s=re.sub(r'<nav\b[^>]*>.*?</nav>',nav_repl,s,flags=re.S|re.I)
+              s=re.sub(r'location\.replace\(u\.toString\(\)\)','void 0',s)
+              if s!=orig: open(f,'w',encoding='utf-8').write(s);print(f,'html updated')
+          for f in sorted(glob.glob('*.js')):
+              s=open(f,encoding='utf-8').read();orig=s
+              if f in ('dw-topnav.js','dw-touch-691.js') or f.startswith('dw-account'):
+                  for ph in ['ثبّت دم وذهب على هاتفك','ثبّت التطبيق الآن','ثبّت التطبيق','أول 100']:
+                      s=s.replace(ph,'dw-legacy-removed')
+              if f=='dw-touch-691.js':
+                  parts=re.split(r'(?=/\* dw-)',s)
+                  s=''.join(p for p in parts if not (p.startswith('/* dw-706') or p.startswith('/* dw-710')))
+                  s=re.sub(r'try\{new MutationObserver\([^}]*\}catch\(e\)\{\}','',s)
+                  s=re.sub(r'try\{var mo=new MutationObserver.*?\}catch\(e\)\{\}','',s,flags=re.S)
+                  s=s.replace('location.reload();','')
+              if f=='dw-topnav.js':
+                  s=s.replace('window.MutationObserver','null')
+                  s=s.replace('document.body.appendChild(bottom)','void bottom')
+              if s!=orig: open(f,'w',encoding='utf-8').write(s);print(f,'js cleaned')
+          css='''<style id="dw-v722-bottom">nav[aria-label="التنقل الرئيسي"]{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important;width:100%!important;max-width:100vw!important;box-sizing:border-box!important;overflow:hidden!important}nav[aria-label="التنقل الرئيسي"]>button,nav[aria-label="التنقل الرئيسي"]>a{min-width:0!important;max-width:100%!important;width:auto!important;padding:7px 1px!important;margin:0!important;font-size:10.5px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:break-word!important;text-align:center!important;letter-spacing:0!important}.dw-bottom{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}.dw-bottom a{min-width:0!important}.dw-bottom a span{white-space:normal!important;font-size:11px!important;line-height:1.15!important;text-align:center!important}@media(max-width:380px){nav[aria-label="التنقل الرئيسي"]>button,nav[aria-label="التنقل الرئيسي"]>a{font-size:9.5px!important;padding:6px 0!important}}</style>'''
+          s=open('index.html',encoding='utf-8').read()
+          s=re.sub(r'<style id="dw-v722-bottom">.*?</style>','',s,flags=re.S)
+          s=s.replace('</head>',css+'</head>',1);open('index.html','w',encoding='utf-8').write(s)
+          for f in ['index.html','archive.html','member.html','site.html','dw-touch-691.js','dw-topnav.js','dw-account.js','sw.js','version.json']:
+              if not os.path.exists(f): continue
+              s=open(f,encoding='utf-8').read();s2=s.replace('v721','v722').replace('dw721','dw722').replace('?v=721','?v=722')
+              if f=='version.json': s2=re.sub(r'721','722',s2)
+              if s2!=s: open(f,'w',encoding='utf-8').write(s2);print(f,'bumped')
+          idx=open('index.html',encoding='utf-8').read();nidx=norm(idx)
+          for bad in ['دم وذهب على هاتفك','ثبت التطبيق الان','انشاء حساب اول','first100Card','first100Strip','installBtn','beforeinstallprompt']:
+              print('absent?',bad,norm(bad) not in nidx)
+              assert norm(bad) not in nidx,bad
+          for keep in ['dwDrawerWrap','guestRegister','mkcardCard','حسابي','مجتمع','بطاقتي','التنقل الرئيسي','الخزينة','أرقام الترجي','المباراة القادمة']:
+              print('keep',keep,norm(keep) in nidx);assert norm(keep) in nidx,keep
+          print('آخر خبر in source',norm('آخر خبر') in nidx)
+          touch=open('dw-touch-691.js',encoding='utf-8').read()
+          assert 'MutationObserver' not in touch and 'location.reload' not in touch
+          assert 'location.replace(u.toString())' not in idx
+          assert 'dw-v722-bottom' in idx and '722' in open('version.json',encoding='utf-8').read()
+          print('v722 checks ok')
+          PY
+          node --check dw-touch-691.js && node --check dw-topnav.js && node --check dw-club1919.js
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git diff --cached --stat
+          git commit -m "v722: delete legacy install/first-100 sections from source, fix bottom labels, no observer loops or auto-reload" || echo "no changes"
+          git push

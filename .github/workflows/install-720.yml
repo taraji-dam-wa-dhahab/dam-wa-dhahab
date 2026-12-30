@@ -1,0 +1,40 @@
+name: install-720
+on: {push: {paths: ['.github/workflows/install-720.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v719 rail and bottom bar placement
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-719' not in s:
+            s+=r'''
+          /* dw-touch-719: rail fully on-screen, bottom bar full width, both bright and tappable */
+          (function(){function fix(){if(!document.body)return;
+           document.querySelectorAll('[role="group"]').forEach(function(g){if((g.getAttribute('aria-label')||'').indexOf('سكة')>=0){if(g.parentElement!==document.body)document.body.appendChild(g);g.style.setProperty('position','fixed','important');g.style.setProperty('left','6px','important');g.style.setProperty('right','auto','important');g.style.setProperty('top','34%','important');g.style.setProperty('transform','none','important');g.style.setProperty('margin','0','important');g.style.setProperty('width','60px','important');g.style.setProperty('max-width','60px','important');g.style.setProperty('z-index','2147483000','important');g.style.setProperty('opacity','1','important');g.style.setProperty('pointer-events','auto','important');g.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('width','56px','important');b.style.setProperty('max-width','56px','important');b.style.setProperty('min-height','48px','important');b.style.setProperty('pointer-events','auto','important');b.style.setProperty('opacity','1','important');});}});
+           document.querySelectorAll('nav').forEach(function(n){if((n.getAttribute('aria-label')||'').indexOf('التنقل')>=0){if(n.parentElement!==document.body)document.body.appendChild(n);n.style.setProperty('position','fixed','important');n.style.setProperty('left','0','important');n.style.setProperty('right','0','important');n.style.setProperty('bottom','0','important');n.style.setProperty('width','100%','important');n.style.setProperty('transform','none','important');n.style.setProperty('z-index','2147483000','important');n.style.setProperty('opacity','1','important');n.style.setProperty('pointer-events','auto','important');}});
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);[300,1200,3000,6000,9000].forEach(function(ms){setTimeout(fix,ms);});document.addEventListener('click',function(){setTimeout(fix,150);},true);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v718','v719').replace('dw718','dw719')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v719',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>719',t)
+              if t!=o: f.write_text(t)
+          print('v719 applied')
+          PY
+      - name: Commit v719
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v719: rail on-screen, bottom bar full width'
+          git push

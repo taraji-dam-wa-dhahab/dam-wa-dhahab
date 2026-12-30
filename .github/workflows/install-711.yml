@@ -1,0 +1,38 @@
+name: install-711
+on: {push: {paths: ['.github/workflows/install-711.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v710 bottom nav uncovered
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-710' not in s:
+           s+=r'''
+          /* dw-touch-710: cards bar must not cover bottom nav; hero capped */
+          (function(){var st=document.createElement('style');st.textContent='main>img:first-of-type{max-height:42vh;object-fit:cover;width:100%}';document.head.appendChild(st);
+          function fix(){document.querySelectorAll('a,button').forEach(function(a){if(a.textContent.indexOf('مركز المكش')<0)return;var n=a;for(var i=0;i<4&&n;i++){var c=getComputedStyle(n);if(c.position==='fixed'){n.style.setProperty('position','static','important');n.style.setProperty('margin-bottom','96px','important');break}n=n.parentElement}})}
+          fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,800);setTimeout(fix,2500);try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+          '''
+           p.write_text(s)
+          for f in root.iterdir():
+           if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+            t=f.read_text(errors='ignore'); o=t
+            t=t.replace('v709','v710').replace('dw709','dw710')
+            t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v710',t)
+            t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>710',t)
+            if t!=o: f.write_text(t)
+          print('v710 applied')
+          PY
+      - name: Commit v710
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v710: cards bar no longer covers bottom nav'
+          git push

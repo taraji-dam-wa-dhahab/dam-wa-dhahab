@@ -1,0 +1,43 @@
+name: install-715
+on: {push: {paths: ['.github/workflows/install-715.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: v714 untrap fixed bars
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('.')
+          p=root/'dw-touch-691.js'; s=p.read_text()
+          if 'dw-touch-714' not in s:
+            s+=r'''
+          /* dw-touch-714: html/body transform traps fixed bars at document bottom; remove it, dedupe nav, cap hero */
+          (function(){function fix(){if(!document.body)return;
+           [document.documentElement,document.body].forEach(function(el){el.style.setProperty('transform','none','important');el.style.setProperty('filter','none','important');el.style.setProperty('will-change','auto','important');el.style.setProperty('perspective','none','important');});
+           var seen=0;document.querySelectorAll('nav').forEach(function(n){var t=n.textContent||'';var al=n.getAttribute('aria-label')||'';
+            if(al.indexOf('التنقل')>=0){seen++;if(seen>1){n.style.setProperty('display','none','important');return;}if(n.parentElement!==document.body)document.body.appendChild(n);n.style.setProperty('position','fixed','important');n.style.setProperty('bottom','0','important');n.style.setProperty('left','0','important');n.style.setProperty('right','0','important');n.style.setProperty('top','auto','important');n.style.setProperty('transform','none','important');n.style.setProperty('z-index','10000','important');n.style.setProperty('display','flex','important');n.style.setProperty('background','#160404','important');n.style.setProperty('pointer-events','auto','important');n.querySelectorAll('button,a').forEach(function(b){b.style.setProperty('pointer-events','auto','important');b.style.setProperty('flex','1 1 0','important');b.style.setProperty('min-height','56px','important');});}});
+           document.querySelectorAll('[role="group"]').forEach(function(g){if((g.getAttribute('aria-label')||'').indexOf('سكة')>=0){if(g.parentElement!==document.body)document.body.appendChild(g);g.style.setProperty('position','fixed','important');g.style.setProperty('left','6px','important');g.style.setProperty('right','auto','important');g.style.setProperty('top','38%','important');g.style.setProperty('transform','none','important');g.style.setProperty('z-index','9999','important');g.style.setProperty('pointer-events','auto','important');}});
+           var m=document.querySelector('main');if(m&&m.firstElementChild){var h=m.firstElementChild;h.style.setProperty('max-height','42vh','important');h.style.setProperty('overflow','hidden','important');var im=m.querySelector('img');if(im){im.style.setProperty('max-height','42vh','important');im.style.setProperty('height','auto','important');im.style.setProperty('width','100%','important');im.style.setProperty('object-fit','cover','important');}}
+          }
+          fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,300);setTimeout(fix,1200);setTimeout(fix,3000);setTimeout(fix,6000);})();
+          '''
+          p.write_text(s)
+          for f in root.iterdir():
+            if f.is_file() and f.suffix in ('.html','.js','.css','.json'):
+              t=f.read_text(errors='ignore'); o=t
+              t=t.replace('v713','v714').replace('dw713','dw714')
+              t=re.sub(r'dam-wa-dhahab-v\d+','dam-wa-dhahab-v714',t)
+              t=re.sub(r'(\.(?:js|css|html)\?v=)\d+',r'\g<1>714',t)
+              if t!=o: f.write_text(t)
+          print('v714 applied')
+          PY
+      - name: Commit v714
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'v714: untrap fixed bottom nav and rail, cap hero'
+          git push

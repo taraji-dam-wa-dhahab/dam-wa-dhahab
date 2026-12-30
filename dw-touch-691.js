@@ -38,7 +38,7 @@
 
 /* dw-webview-695: menu fallback + SW update for installed WebView */
 (function(){
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=695').then(function(r){r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||sessionStorage.getItem('dw696'))return;reloaded=true;sessionStorage.setItem('dw696','1');location.reload();});}
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=705').then(function(r){r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||sessionStorage.getItem('dw705'))return;reloaded=true;sessionStorage.setItem('dw705','1');location.reload();});}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="dw-disabled-menu"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var ds=document.querySelectorAll('dialog');var d=null;for(var i=0;i<ds.length;i++){if((ds[i].textContent||'').indexOf('حسابي والتطبيق')>-1){d=ds[i];break;}}if(!d)d=ds[0];if(!d)return;if(d.open){try{d.close();}catch(_){d.removeAttribute('open');}}else{try{if(d.showModal)d.showModal();else d.setAttribute('open','');}catch(_){d.setAttribute('open','');}d.style.cssText+=';position:fixed!important;top:72px!important;left:12px!important;right:12px!important;bottom:auto!important;margin:0 auto!important;width:min(560px,calc(100vw - 24px))!important;max-height:calc(100dvh - 96px)!important;overflow:auto!important;transform:none!important;z-index:2147483647!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important';}},true);
 })();
 
@@ -94,48 +94,15 @@
   },true);
 })();
 
-/* dw-stable-700 */
-(function(){
-  function hideInstall(){document.querySelectorAll('section,article,div').forEach(function(el){var t=el.textContent||'';if(t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1){var x=el;while(x.parentElement&&x.parentElement!==document.body&&(x.parentElement.textContent||'').length<1500)x=x.parentElement;x.style.setProperty('display','none','important');}});}
-  hideInstall();setInterval(hideInstall,700);
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[aria-label="فتح قائمة العناوين"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var old=document.getElementById('dw-menu-stable');if(old){old.remove();return;}var m=document.createElement('div');m.id='dw-menu-stable';m.style.cssText='position:fixed;top:64px;right:12px;left:12px;max-width:460px;margin:0 auto;background:#140505;border:2px solid #f2c94c;border-radius:18px;padding:16px;z-index:2147483647;direction:rtl';var links=[['الرئيسية','./?v=700'],['المجتمع','community.html?v=700'],['بطاقة المكشّخ','member.html?v=700'],['لوحة المكشّخ','profile.html?v=700'],['مركز المكشّخ','hub.html?v=700'],['ترتيب المكشّخين','fan-rank.html?v=700']];var h='<div style="display:flex;justify-content:space-between;color:#f2c94c;font-weight:800;font-size:20px;margin-bottom:10px"><span>قائمة دم وذهب</span><button id="dw-menu-stable-close" style="background:#c8102e;color:#fff;border:0;border-radius:50%;width:38px;height:38px">×</button></div>';links.forEach(function(l){h+='<a href="'+l[1]+'" style="display:block;color:#fff;text-decoration:none;background:#2a0a0a;border:1px solid #7a5a12;border-radius:12px;padding:13px;margin:8px 0;font-weight:700">'+l[0]+'</a>';});m.innerHTML=h;document.body.appendChild(m);document.getElementById('dw-menu-stable-close').onclick=function(){m.remove();};},true);
+/* dw-touch-705: one layer, no interval, no capture tap handlers */
+(function(){if(window.__dw705)return;window.__dw705=1;
+var st=document.createElement('style');st.id='dw-touch-705';
+st.textContent='html,body,main{background-image:none!important}'+'body::before,body::after{pointer-events:none!important}'+'[class*="splash"],[id*="splash"],[class*="install-card"],[id*="install-card"],[class*="dw-install"],[id*="dw-install"]{display:none!important}'+'main,header,nav{pointer-events:auto!important}'+'button,a,input,select,textarea,[role="button"]{pointer-events:auto!important;touch-action:manipulation}'+'.dw705-decor{pointer-events:none!important}.dw705-decor button,.dw705-decor a,.dw705-decor input,.dw705-decor [role="button"]{pointer-events:auto!important}';
+(document.head||document.documentElement).appendChild(st);
+function once(){
+ document.querySelectorAll('main,header,nav').forEach(function(el){var n=el;while(n&&n!==document.body){if(n.style&&n.style.display==='none')n.style.removeProperty('display');n=n.parentElement}el.style.pointerEvents='auto'});
+ document.querySelectorAll('body *').forEach(function(el){var c=getComputedStyle(el);if(c.position!=='fixed')return;var r=el.getBoundingClientRect();if(r.width<innerWidth*.9||r.height<innerHeight*.85)return;if(el.querySelector('main,header,nav'))return;el.classList.add('dw705-decor')});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',once);else once();
+setTimeout(once,800);
 })();
-
-/* dw-splash-701: splash hides itself, never blocks controls */
-(function(){
-  var done=false;
-  function kill(){
-    document.querySelectorAll('body > div,body > section').forEach(function(el){
-      var st=getComputedStyle(el);var r=el.getBoundingClientRect();
-      var full=r.width>innerWidth*0.92&&r.height>innerHeight*0.8;
-      var fixed=st.position==='fixed'||st.position==='absolute';
-      var noControls=!el.querySelector('button,a,input,select,textarea');
-      if(full&&fixed&&noControls&&(el.textContent||'').indexOf('الطريق إلى النجمة الخامسة')>-1){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');}
-    });
-    document.querySelectorAll('[class*="splash"],[id*="splash"],[class*="intro"],[id*="intro"]').forEach(function(el){el.style.setProperty('display','none','important');el.style.setProperty('pointer-events','none','important');});
-  }
-  setTimeout(kill,900);setTimeout(kill,1800);setTimeout(kill,3000);
-  setInterval(kill,1500);
-  ['touchstart','click','pointerdown'].forEach(function(ev){document.addEventListener(ev,function(){kill();},{capture:true,passive:true});});
-})();
-
-/* dw-nohero-703: no splash, no fullscreen hero, normal scroll */
-(function(){
-  var css=document.createElement('style');
-  css.textContent='html,body{overflow-y:auto!important;height:auto!important;max-height:none!important;position:static!important}main{display:block!important;visibility:visible!important;opacity:1!important}[class*="splash"],[id*="splash"],[class*="hero"],[id*="hero"]{display:none!important;pointer-events:none!important}';
-  document.head.appendChild(css);
-  function clean(){
-    document.querySelectorAll('section,article,div').forEach(function(el){
-      var t=el.textContent||'';
-      if((t.indexOf('الطريق إلى النجمة الخامسة')>-1||t.indexOf('ثبّت دم وذهب على هاتفك')>-1||t.indexOf('ثبت دم وذهب على هاتفك')>-1)&&t.length<2500&&!el.querySelector('nav')){
-        el.style.setProperty('display','none','important');
-      }
-    });
-    document.documentElement.style.setProperty('overflow-y','auto','important');
-    document.body.style.setProperty('overflow-y','auto','important');
-  }
-  clean();setInterval(clean,800);
-})();
-
-/* dw-restore-704 */
-(function(){var css=document.createElement('style');css.textContent='body{background:#0d0202!important;background-image:none!important}body::before,body::after{display:none!important;content:none!important}main,header{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}';document.head.appendChild(css);function r(){document.querySelectorAll('main,header').forEach(function(el){el.style.setProperty('display','block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}r();setInterval(r,1000);})();

@@ -260,4 +260,4 @@ render();
 validate().then(render);
 fetchProfile();
 setInterval(function(){var s=readStored();if(s&&(!session||s.access_token!==session.access_token))session=s;render();},2000);
-document.addEventListener('click',function(){setTimeout(function(){try{hideGuest()}catch(e){}},30);setTimeout(function(){try{hideGuest()}catch(e){}},150);},true);/*dw725*/})();
+document.addEventListener('click',function(){setTimeout(function(){try{hideGuest()}catch(e){}},30);setTimeout(function(){try{hideGuest()}catch(e){}},150);},true);/*dw726*/})();

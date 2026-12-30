@@ -20,7 +20,7 @@ var mo=new MutationObserver(countdown);mo.observe(document.body,{childList:true,
 setTimeout(function(){mo.disconnect();},10000);
 });
 var busy=false;
-var dw720Trusted=0;function dw720tap(e){if(!e.isTrusted)return;var b=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!b)return;var l=(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'');if(l.indexOf('تحديث')>=0&&l.length<80)dw720Trusted=Date.now()}document.addEventListener('pointerdown',dw720tap,true);document.addEventListener('touchstart',dw720tap,{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw720Trusted>2000)return;
+var dw721Trusted=0;function dw721tap(e){if(!e.isTrusted)return;var b=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!b)return;var l=(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(b.textContent||'');if(l.indexOf('تحديث')>=0&&l.length<80)dw721Trusted=Date.now()}document.addEventListener('pointerdown',dw721tap,true);document.addEventListener('touchstart',dw721tap,{capture:true,passive:true});async function hardRefresh(btn){if(Date.now()-dw721Trusted>2000)return;
  if(busy)return;busy=true;
  if(btn){btn.disabled=true;btn.textContent='⏳ جاري التحديث…';}
  try{

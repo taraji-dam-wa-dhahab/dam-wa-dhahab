@@ -1,0 +1,59 @@
+name: Publish Badis Bizerte news 2026-12-31
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-badis-bizerte-20261231.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert article and bump v727 to v728
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html'); s=p.read_text(encoding='utf-8')
+          swp=Path('sw.js'); sw=swp.read_text(encoding='utf-8')
+          assert 'باديس بن صالح' not in s, 'duplicate article'
+          assert 'dwBadisBizerte20261231' not in s
+          assert 'var DW_APP_VERSION=727;' in s
+          assert 'dw-v727' in sw
+          anchor='<article class="news-card" id="dwJouiniWaer20261231"'
+          assert anchor in s, 'anchor missing'
+          article='''<article class="news-card" id="dwBadisBizerte20261231" data-category="football" data-date="2026-12-31" data-news-item>
+            <img class="news-img" src="images/news-referee-benguerdane.jpg" alt="باديس بن صالح يدير مباراة الترجي والنادي الرياضي البنزرتي وأمين فقير في الفار" loading="lazy">
+            <div class="news-body">
+              <div class="news-meta"><span class="news-cat">كرة القدم</span><span class="news-date">الخميس 31 ديسمبر 2026</span><span class="verified-badge">✓ خبر موثّق</span></div>
+              <h3 class="news-title">باديس بن صالح يدير مباراة الترجي والنادي الرياضي البنزرتي وأمين فقير في الفار</h3>
+              <p class="news-excerpt">عيّنت الإدارة الوطنية للتحكيم الطاقم التحكيمي لمباراة الترجي الرياضي التونسي والنادي الرياضي البنزرتي، المبرمجة ليوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس، لحساب الجولة الثالثة عشرة.</p>
+              <div class="news-full" hidden>
+                <p>عيّنت الإدارة الوطنية للتحكيم الطاقم التحكيمي لمباراة الترجي الرياضي التونسي والنادي الرياضي البنزرتي، المبرمجة ليوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس، لحساب الجولة الثالثة عشرة من البطولة.</p>
+                <h4>الطاقم التحكيمي</h4>
+                <p>يدير المباراة الحكم باديس بن صالح، بمساعدة محمد باكير ورياض بوشلاغم، فيما سيكون أسامة شريط حكمًا رابعًا.</p>
+                <p>وفي غرفة تقنية الفيديو «الفار»، سيتولى أمين فقير المهمة، بمساعدة محمد الطرابلسي.</p>
+                <h4>الترجي يواصل التحضير</h4>
+                <p>ويتقاسم الترجي صدارة الترتيب برصيد 25 نقطة بعد 12 مباراة، ويواصل تحضيراته لهذه المواجهة بعد التعادل السلبي 0-0 أمام اتحاد بن قردان.</p>
+                <p>كل التوفيق لشيخ الأندية التونسية في هذه المواجهة، ومواصلة السير بثبات على الطريق إلى النجمة الخامسة. ❤️💛🖤</p>
+                <p class="news-updated">آخر تحديث: الخميس 31 ديسمبر 2026 — 15:06</p>
+              </div>
+              <button class="news-toggle" type="button">اقرأ المزيد</button>
+            </div>
+          </article>
+          '''
+          s=s.replace(anchor, article+anchor, 1)
+          s=s.replace('var DW_APP_VERSION=727;','var DW_APP_VERSION=728;',1)
+          s=s.replace('>v727<','>v728<',1)
+          sw=sw.replace('dw-v727','dw-v728',1)
+          assert 'dwBadisBizerte20261231' in s and 'var DW_APP_VERSION=728;' in s and 'dw-v728' in sw
+          p.write_text(s,encoding='utf-8'); swp.write_text(sw,encoding='utf-8')
+          print('published v728')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add index.html sw.js
+          git commit -m "Publish Badis Bizerte news 2026-12-31 v728"
+          git push

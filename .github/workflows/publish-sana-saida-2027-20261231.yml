@@ -34,8 +34,8 @@ jobs:
           sw.write_text(t, encoding='utf-8')
           v = pathlib.Path('version.json')
           u = v.read_text(encoding='utf-8')
-          u, n = re.subn(r'"version"\s*:\s*\d+', '"version":729', u, count=1)
-          assert n == 1
+          u, n = re.subn(r'("version"\s*:\s*"?)\d+', r'\g<1>729', u, count=1)
+          assert n == 1, u[:200]
           v.write_text(u, encoding='utf-8')
           print('published dwSanaSaida2027 v729')
           PY

@@ -1,10 +1,10 @@
 /* dw-sw-720: one stable version, network-first navigation, no cache race, no client navigate */
-const CACHE='dam-wa-dhahab-v728';
-const CORE=['./index.html?v=724','./community.html?v=724','./member.html?v=724','./hub.html?v=724','./profile.html?v=724','./fan-rank.html?v=724','./dw-touch-691.js?v=724','./dw-account-678.js?v=724','./dw-topnav.js?v=724','./royal-identity.css?v=724','./royal-home.js?v=724','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='dam-wa-dhahab-v729';
+const CORE=['./index.html?v=729','./community.html?v=729','./member.html?v=729','./hub.html?v=729','./profile.html?v=729','./fan-rank.html?v=729','./dw-touch-691.js?v=729','./dw-account-678.js?v=729','./dw-topnav.js?v=729','./royal-identity.css?v=729','./royal-home.js?v=729','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})());});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
- if(r.mode==='navigate'){e.respondWith((async()=>{try{const fresh=await fetch(r,{cache:'no-store'});const c=await caches.open(CACHE);c.put('./index.html?v=724',fresh.clone());return fresh;}catch(_){return (await caches.match('./index.html?v=724'))||Response.error();}})());return;}
+ if(r.mode==='navigate'){e.respondWith((async()=>{try{const fresh=await fetch(r,{cache:'no-store'});const c=await caches.open(CACHE);c.put('./index.html?v=729',fresh.clone());return fresh;}catch(_){return (await caches.match('./index.html?v=729'))||Response.error();}})());return;}
  if(/\.(?:html|js|css|json|webmanifest)$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));return;}
  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(async res=>{const c=await caches.open(CACHE);c.put(r,res.clone());return res;})));});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{};}catch(_){}e.waitUntil(self.registration.showNotification(d.title||'دم وذهب',{body:d.body||'خبر جديد من دم وذهب',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./'}}));});

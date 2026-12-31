@@ -1,0 +1,43 @@
+name: Publish Jouini Waer 20261231
+on:
+  push:
+    paths: ['.github/workflows/publish-jouini-waer-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish article and bump version
+        run: |
+          python3 <<'PY'
+          import re, pathlib
+          sw_p = pathlib.Path('sw.js'); sw = sw_p.read_text(encoding='utf-8')
+          m = re.search(r'dam-wa-dhahab-v(\d+)', sw); assert m, 'cache not found'
+          old = int(m.group(1)); assert 726 <= old < 800, old
+          new = old + 1
+          p = pathlib.Path('index.html'); s = p.read_text(encoding='utf-8')
+          title = 'ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»'
+          assert title not in s, 'duplicate in app'
+          assert pathlib.Path('images/news-referee-benguerdane.jpg').exists(), 'image missing'
+          article = '''<article class="news-card" id="dwJouiniWaer20261231"><img class="news-img" src="images/news-referee-benguerdane.jpg" alt="ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»" loading="lazy"><div class="news-body"><span class="news-tag">خبر مؤكد</span><span class="news-date">الخميس 31 ديسمبر 2026 — 08:07</span><h3>ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»</h3><p>أعلن المشرف العام على الإدارة الوطنية للتحكيم ناجي الجويني، مساء الأربعاء 30 ديسمبر 2026 خلال اجتماع عن بعد مع ممثلين عن قطاع التحكيم وصحفيين رياضيين، أنه سيرفع قضية ضد شكري الواعر، نائب رئيس الترجي الرياضي التونسي والمشرف على فرع كرة القدم، على خلفية تصريحاته الأخيرة حول التحكيم بعد مباراة اتحاد بن قردان.</p><p style="margin-top:14px">وقال الجويني إنه تقدم بقضايا ضد من تجاوزوا حدودهم في تصريحاتهم، وأبدى استغرابه من عدم معاقبة الرابطة الوطنية لكرة القدم المحترفة أصحاب التصريحات التي وصفها بغير المقبولة، مؤكدًا أن الرابطة مطالبة بتطبيق القانون.</p><p style="margin-top:14px">ورد على وصف الواعر له بالكبير في السن قائلًا: «شكري الواعر قال عليّ كبير... أنا أكبر من عقلية بعض الصغار»، مضيفًا أن القضاء سيكون الفيصل وأنه كوّن فريق دفاع.</p><p style="margin-top:14px">وأكد أن نزاهة الحكام موضوع لا نقاش فيه، وأن بعض الأندية تخفي أخطاءها باتهام الحكام، وأن الفريق الذي يريد تحكيمًا أجنبيًا يتصل بالجامعة التونسية لكرة القدم، نافيًا تدخله في قرارات الحكام الأجانب. كما قال إنه سيعمل على إعادة محمد بن حسانة إلى رئاسة لجنة التعيينات، وسيجتمع قريبًا برؤساء نوادي مختلف الرابطات لوضع النقاط على الحروف.</p><p style="margin-top:14px">يأتي ذلك بعد استدعاء مكتب الرابطة شكري الواعر يوم الثلاثاء 29 ديسمبر 2026 ومطالبة الأندية بلقاء عاجل مع الإدارة الوطنية للتحكيم، ودون إعلان قرار أو عقوبة رسمية حتى الآن. ويستعد الترجي لاستقبال النادي البنزرتي يوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس.</p></div></article>\n'''
+          anchor = s.find('id="dwBelailiKonate20261230"'); assert anchor != -1, 'anchor missing'
+          start = s.rfind('<article', 0, anchor); assert start != -1
+          s = s[:start] + article + s[start:]
+          s, n1 = re.subn(r"(DW_APP_VERSION\s*=\s*['\"]?)%d(['\"]?)" % old, r"\g<1>%d\g<2>" % new, s)
+          print('DW_APP_VERSION replacements', n1); assert n1 >= 1, 'DW_APP_VERSION old value not found'
+          n2 = s.count('v=%d' % old); s = s.replace('v=%d' % old, 'v=%d' % new); print('?v replacements', n2)
+          s = s.replace("'%d'" % old, "'%d'" % new)
+          assert title in s
+          p.write_text(s, encoding='utf-8')
+          sw = sw.replace('dam-wa-dhahab-v%d' % old, 'dam-wa-dhahab-v%d' % new)
+          sw_p.write_text(sw, encoding='utf-8')
+          print('version', old, '->', new)
+          PY
+          git config user.name "dam-wa-dhahab"
+          git config user.email "actions@github.com"
+          git add index.html sw.js
+          git commit -m "Publish Jouini Waer news 2026-12-31"
+          git push

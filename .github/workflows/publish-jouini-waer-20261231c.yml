@@ -1,0 +1,49 @@
+name: Publish Jouini Waer 20261231c
+on:
+  push:
+    paths: ['.github/workflows/publish-jouini-waer-20261231c.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish article and bump v726 to v727
+        run: |
+          python3 <<'PY'
+          import re, pathlib, shutil
+          sw = pathlib.Path('sw.js').read_text(encoding='utf-8')
+          m = re.search(r'dam-wa-dhahab-v(\d+)', sw); assert m
+          old = int(m.group(1)); assert old == 726, old
+          new = 727
+          files = ['index.html','sw.js','live-pitch.js','dw-live-matches.js','dw-match-center.js','dw-results.js','dw-visit.js','dw-stats.js','dw-admin.js','manifest.webmanifest','apk-version.json','archive.html','community.html']
+          title = 'ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»'
+          assert pathlib.Path('images/news-referee-benguerdane.jpg').exists()
+          for name in files:
+              p = pathlib.Path(name)
+              if not p.exists(): continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if name == 'index.html':
+                  assert title not in s, 'duplicate in app'
+              s2 = s.replace('v%d' % old, 'v%d' % new).replace('dw%d' % old, 'dw%d' % new)
+              s2, n = re.subn(r"(DW_APP_VERSION\s*=\s*['\"]?v?)\d+", r"\g<1>%d" % new, s2)
+              if n: print(name, 'DW_APP_VERSION', n)
+              if s2 != s: p.write_text(s2, encoding='utf-8')
+          p = pathlib.Path('index.html'); s = p.read_text(encoding='utf-8')
+          assert 'dam-wa-dhahab-v727' in pathlib.Path('sw.js').read_text(encoding='utf-8')
+          article = '''<article class="news-card" id="dwJouiniWaer20261231"><img class="news-img" src="images/news-referee-benguerdane.jpg" alt="ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»" loading="lazy"><div class="news-body"><span class="news-tag">خبر مؤكد</span><span class="news-date">الخميس 31 ديسمبر 2026 — 08:07</span><h3>ناجي الجويني يعلن رفع قضية ضد شكري الواعر ويرد على تصريحات «الكبير»</h3><p>أعلن المشرف العام على الإدارة الوطنية للتحكيم ناجي الجويني، مساء الأربعاء 30 ديسمبر 2026 خلال اجتماع عن بعد مع ممثلين عن قطاع التحكيم وصحفيين رياضيين، أنه سيرفع قضية ضد شكري الواعر، نائب رئيس الترجي الرياضي التونسي والمشرف على فرع كرة القدم، على خلفية تصريحاته الأخيرة حول التحكيم بعد مباراة اتحاد بن قردان.</p><p style="margin-top:14px">وقال الجويني إنه تقدم بقضايا ضد من تجاوزوا حدودهم في تصريحاتهم، وأبدى استغرابه من عدم معاقبة الرابطة الوطنية لكرة القدم المحترفة أصحاب التصريحات التي وصفها بغير المقبولة، مؤكدًا أن الرابطة مطالبة بتطبيق القانون.</p><p style="margin-top:14px">ورد على وصف الواعر له بالكبير في السن قائلًا: «شكري الواعر قال عليّ كبير... أنا أكبر من عقلية بعض الصغار»، مضيفًا أن القضاء سيكون الفيصل وأنه كوّن فريق دفاع.</p><p style="margin-top:14px">وأكد أن نزاهة الحكام موضوع لا نقاش فيه، وأن بعض الأندية تخفي أخطاءها باتهام الحكام، وأن الفريق الذي يريد تحكيمًا أجنبيًا يتصل بالجامعة التونسية لكرة القدم، نافيًا تدخله في قرارات الحكام الأجانب. كما قال إنه سيعمل على إعادة محمد بن حسانة إلى رئاسة لجنة التعيينات، وسيجتمع قريبًا برؤساء نوادي مختلف الرابطات لوضع النقاط على الحروف.</p><p style="margin-top:14px">يأتي ذلك بعد استدعاء مكتب الرابطة شكري الواعر يوم الثلاثاء 29 ديسمبر 2026 ومطالبة الأندية بلقاء عاجل مع الإدارة الوطنية للتحكيم، ودون إعلان قرار أو عقوبة رسمية حتى الآن. ويستعد الترجي لاستقبال النادي البنزرتي يوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس.</p></div></article>\n'''
+          anchor = s.find('id="dwBelailiKonate20261230"'); assert anchor != -1
+          start = s.rfind('<article', 0, anchor); assert start != -1
+          s = s[:start] + article + s[start:]
+          assert title in s
+          p.write_text(s, encoding='utf-8')
+          shutil.rmtree('.github/workflows/publish-jouini-waer-20261231.yml', ignore_errors=True)
+          print('published v726 -> v727')
+          PY
+          git config user.name "dam-wa-dhahab"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Publish Jouini Waer news 2026-12-31 v727"
+          git push

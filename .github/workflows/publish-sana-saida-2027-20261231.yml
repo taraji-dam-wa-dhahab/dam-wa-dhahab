@@ -1,0 +1,46 @@
+name: publish-sana-saida-2027-20261231
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-sana-saida-2027-20261231.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Sana Saida 2027 v729
+        run: |
+          python3 <<'PY'
+          import pathlib, re
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assert 'dwSanaSaida2027' not in s, 'already published'
+          assert pathlib.Path('images/dam-wa-dhahab-sana-saida-2027.jpg').exists(), 'image missing'
+          assert 'dw-touch-691' in s and 'dw-account-678' in s, 'touch/account guard'
+          marker = '<div class="news-list" id="newsList">'
+          assert marker in s and 'dwBadisBizerte20261231' in s, 'latest post marker missing'
+          article = '''<article class="news-card" id="dwSanaSaida2027"><div class="news-meta">الخميس 31 ديسمبر 2026 • كرة القدم</div><h3>عام جديد، والدم والذهب ما يتبدلوش.</h3><img src="images/dam-wa-dhahab-sana-saida-2027.jpg" alt="سنة سعيدة 2027 — دم وذهب" style="width:100%;border-radius:14px;margin:0 0 14px;display:block"><div class="news-body"><p>في 2026 بدات حكاية دم وذهب، وفي 2027 نكملوها معاكم: أخبار الترجي، المباشر، التكهن وبطاقة المكشخ، الكل في بلاصة وحدة.</p><p>أول موعد في العام الجديد:<br>الترجي الرياضي التونسي ضد النادي الرياضي البنزرتي<br>السبت 2 جانفي 2027 على 14:00<br>ملعب حمادي العقربي برادس</p><p>شنوة توقعك للنتيجة؟ اكتبها في التعليقات، وسجل في التطبيق باش تشارك في التكهن نهار الماتش.</p><p>كل عام وانتوما بخير يا مكشخين.<br>دم وذهب، دائمًا مع الترجي.<br>الطريق إلى النجمة الخامسة.</p></div></article>'''
+          s = s.replace(marker, marker + article, 1)
+          s, n = re.subn(r"DW_APP_VERSION='728'", "DW_APP_VERSION='729'", s)
+          assert n >= 1, 'app version not bumped'
+          p.write_text(s, encoding='utf-8')
+          sw = pathlib.Path('sw.js')
+          t = sw.read_text(encoding='utf-8')
+          assert 'dam-wa-dhahab-v728' in t
+          t = t.replace('dam-wa-dhahab-v728', 'dam-wa-dhahab-v729').replace('?v=724', '?v=729')
+          sw.write_text(t, encoding='utf-8')
+          v = pathlib.Path('version.json')
+          u = v.read_text(encoding='utf-8')
+          u, n = re.subn(r'"version"\s*:\s*\d+', '"version":729', u, count=1)
+          assert n == 1
+          v.write_text(u, encoding='utf-8')
+          print('published dwSanaSaida2027 v729')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js version.json
+          git commit -m 'Publish Sana Saida 2027 2026-12-31 v729'
+          git push

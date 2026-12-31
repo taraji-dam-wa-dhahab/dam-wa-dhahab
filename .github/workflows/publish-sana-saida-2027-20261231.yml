@@ -20,10 +20,10 @@ jobs:
           assert 'dwSanaSaida2027' not in s, 'already published'
           assert pathlib.Path('images/dam-wa-dhahab-sana-saida-2027.jpg').exists(), 'image missing'
           assert 'dw-touch-691' in s and 'dw-account-678' in s, 'touch/account guard'
-          marker = '<article class="news-card" id="dwBadisBizerte20261231">'
-          assert marker in s, 'latest post marker missing'
+          m = re.search(r'<article[^>]*dwBadisBizerte20261231[^>]*>', s)
+          assert m, 'latest post marker missing'
           article = '''<article class="news-card" id="dwSanaSaida2027"><div class="news-meta">الخميس 31 ديسمبر 2026 • كرة القدم</div><h3>عام جديد، والدم والذهب ما يتبدلوش.</h3><img src="images/dam-wa-dhahab-sana-saida-2027.jpg" alt="سنة سعيدة 2027 — دم وذهب" style="width:100%;border-radius:14px;margin:0 0 14px;display:block"><div class="news-body"><p>في 2026 بدات حكاية دم وذهب، وفي 2027 نكملوها معاكم: أخبار الترجي، المباشر، التكهن وبطاقة المكشخ، الكل في بلاصة وحدة.</p><p>أول موعد في العام الجديد:<br>الترجي الرياضي التونسي ضد النادي الرياضي البنزرتي<br>السبت 2 جانفي 2027 على 14:00<br>ملعب حمادي العقربي برادس</p><p>شنوة توقعك للنتيجة؟ اكتبها في التعليقات، وسجل في التطبيق باش تشارك في التكهن نهار الماتش.</p><p>كل عام وانتوما بخير يا مكشخين.<br>دم وذهب، دائمًا مع الترجي.<br>الطريق إلى النجمة الخامسة.</p></div></article>'''
-          s = s.replace(marker, article + marker, 1)
+          s = s[:m.start()] + article + s[m.start():]
           s, n = re.subn(r"DW_APP_VERSION='728'", "DW_APP_VERSION='729'", s)
           assert n >= 1, 'app version not bumped'
           p.write_text(s, encoding='utf-8')

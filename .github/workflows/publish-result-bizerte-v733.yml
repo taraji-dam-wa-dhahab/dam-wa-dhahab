@@ -15,20 +15,21 @@ jobs:
           python3 - <<'PY'
           import json, re
           from pathlib import Path
-          marker = 'result-bizerte-1-0-v733'
+          marker = 'dwResultBizerte20270102'
           index = Path('index.html')
           html = index.read_text(encoding='utf-8')
           if marker in html:
               print('already published')
               raise SystemExit(0)
-          html, n = re.subn(r"(DW_APP_VERSION\s*=\s*['\"])v732(['\"])", r'\g<1>v733\g<2>', html, count=1)
-          assert n == 1, 'DW_APP_VERSION v732 not found'
-          article = """<article class="news-item" data-dw-news="result-bizerte-1-0-v733"><img class="news-thumb" src="images/news-petro-crowd.jpg" alt="جمهور الترجي الرياضي التونسي" loading="lazy"><div class="news-body"><span class="news-cat">كرة القدم</span><h3>الترجي يهزم النادي البنزرتي 1-0 وينفرد مؤقتًا بالصدارة بـ28 نقطة</h3><span class="news-date">السبت 2 جانفي 2027</span><div class="news-text"><p>حقق الترجي الرياضي التونسي فوزًا ثمينًا على النادي الرياضي البنزرتي بنتيجة 1-0، اليوم السبت 2 جانفي 2027 بملعب حمادي العقربي برادس، لحساب الجولة 13 من الرابطة المحترفة الأولى.</p><p>انتهى الشوط الأول بالتعادل 0-0، قبل أن يسجّل محمد بلحاج محمود هدف الفوز في الدقيقة 77، ليمنح الترجي ثلاث نقاط غالية في سباق الصدارة.</p><p>وأكمل النادي البنزرتي المباراة منقوصًا بعد طرد شهاب العبدلي في نهاية الشوط الأول، ثم محمد عزيز قبالية في الدقيقة 85.</p><p>بهذا الفوز رفع الترجي رصيده إلى 28 نقطة من 13 مباراة، وانفرد مؤقتًا بصدارة الترتيب قبل مباراة اتحاد بن قردان غدًا الأحد.</p><p>خطوة جديدة ثابتة لدم وذهب في الطريق إلى النجمة الخامسة.</p></div></div></article>
-          """
-          anchor = '<article class="news-item" data-dw-news="lineup-bizerte-v732">'
-          assert anchor in html, 'lineup v732 anchor not found'
-          assert 'condolences-arthur-sales-v731' in html, 'condolences v731 not found'
-          html = html.replace(anchor, article + anchor, 1)
+          assert 'DW_APP_VERSION=732' in html, 'version mismatch'
+          assert 'dwLineupBizerte20270102' in html, 'lineup v732 missing'
+          assert 'dwArthurSales20270102' in html, 'condolences v731 missing'
+          assert Path('images/news-petro-crowd.jpg').exists(), 'image missing'
+          article = '<article class="news-card" id="dwResultBizerte20270102"><img class="news-img" src="images/news-petro-crowd.jpg?v=733" alt="جمهور الترجي الرياضي التونسي"><div class="news-body"><div class="news-meta"><span class="badge">🔴🟡 كرة القدم</span><time>السبت 2 جانفي 2027</time></div><h3>الترجي يهزم النادي البنزرتي 1-0 وينفرد مؤقتًا بالصدارة بـ28 نقطة</h3><p>حقق الترجي الرياضي التونسي فوزًا ثمينًا على النادي الرياضي البنزرتي بنتيجة 1-0، اليوم السبت 2 جانفي 2027 بملعب حمادي العقربي برادس، لحساب الجولة 13 من الرابطة المحترفة الأولى.</p><p>انتهى الشوط الأول بالتعادل 0-0، قبل أن يسجّل محمد بلحاج محمود هدف الفوز في الدقيقة 77، ليمنح الترجي ثلاث نقاط غالية في سباق الصدارة.</p><p>وأكمل النادي البنزرتي المباراة منقوصًا بعد طرد شهاب العبدلي في نهاية الشوط الأول، ثم محمد عزيز قبالية في الدقيقة 85.</p><p>بهذا الفوز رفع الترجي رصيده إلى 28 نقطة من 13 مباراة، وانفرد مؤقتًا بصدارة الترتيب قبل مباراة اتحاد بن قردان غدًا الأحد.</p><p>خطوة جديدة ثابتة لدم وذهب في الطريق إلى النجمة الخامسة.</p></div></div></article>'
+          m = re.search(r'<div[^>]*id="newsList"[^>]*>', html)
+          assert m, 'newsList anchor missing'
+          html = html[:m.end()] + article + html[m.end():]
+          html = html.replace('DW_APP_VERSION=732', 'DW_APP_VERSION=733', 1)
           index.write_text(html, encoding='utf-8')
           sw = Path('sw.js')
           s = sw.read_text(encoding='utf-8')
@@ -38,15 +39,15 @@ jobs:
           data = json.loads(md_path.read_text(encoding='utf-8'))
           data['version'] = int(data.get('version', 0)) + 1
           data['updatedAt'] = '2027-01-02T16:15:00+01:00'
-          for m in data.get('matches', []):
-              if m.get('id') == 'foot-2027-01-02-bizertin':
-                  m['competition'] = 'الرابطة المحترفة الأولى — الجولة 13'
-                  m['status'] = 'finished'
-                  m['score'] = '1-0'
-                  m['dateLabel'] = 'السبت 2 جانفي 2027 - ملعب حمادي العقربي برادس'
-                  m['note'] = 'انتهت المباراة: الترجي 1-0 النادي البنزرتي — الهدف: محمد بلحاج محمود في الدقيقة 77. الترجي في الصدارة مؤقتًا بـ28 نقطة من 13 مباراة.'
-                  m.pop('featuredNext', None)
-                  m.pop('predictionFirst', None)
+          for mm in data.get('matches', []):
+              if mm.get('id') == 'foot-2027-01-02-bizertin':
+                  mm['competition'] = 'الرابطة المحترفة الأولى — الجولة 13'
+                  mm['status'] = 'finished'
+                  mm['score'] = '1-0'
+                  mm['dateLabel'] = 'السبت 2 جانفي 2027 - ملعب حمادي العقربي برادس'
+                  mm['note'] = 'انتهت المباراة: الترجي 1-0 النادي البنزرتي — الهدف: محمد بلحاج محمود في الدقيقة 77. الترجي في الصدارة مؤقتًا بـ28 نقطة من 13 مباراة.'
+                  mm.pop('featuredNext', None)
+                  mm.pop('predictionFirst', None)
           data['summary30'] = ['كرة القدم: الترجي 1-0 النادي البنزرتي - نهاية المباراة، هدف محمد بلحاج محمود في الدقيقة 77، والترجي ينفرد مؤقتًا بالصدارة بـ28 نقطة.', 'كرة الطائرة أكابر: الترجي 3-0 اتحاد قرطاج (25-16، 25-20، 25-11) - فوز وصدارة بـ27 نقطة.', 'كرة الطائرة كبريات: الأولمبي القليبي 1-3 الترجي - انتصار ثمين خارج القواعد.']
           md_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           print('published v733')

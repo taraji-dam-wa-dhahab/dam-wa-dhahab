@@ -1,0 +1,40 @@
+name: publish-lineup-bizerte-v732
+on:
+  push:
+    paths: ['.github/workflows/publish-lineup-bizerte-v732.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish lineup news v732
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          assert 'DW_APP_VERSION=731' in s, 'version mismatch'
+          assert 'dwLineupBizerte20270102' not in s, 'already published'
+          assert 'dwArthurSales20270102' in s, 'arthur missing'
+          assert pathlib.Path('images/news-belaili.jpg').exists(), 'image missing'
+          art='<article class="news-card" id="dwLineupBizerte20270102"><img class="news-img" src="images/news-belaili.jpg?v=732" alt="يوسف البلايلي"><div class="news-body"><div class="news-meta"><span class="badge">🔴🟡 تشكيلة أساسية</span><time>السبت 2 جانفي 2027 • 14:00</time></div><h3>تشكيلة الترجي الأساسية أمام النادي البنزرتي: البلايلي قائدًا والجبري في الهجوم</h3><p>أعلن الترجي الرياضي التونسي تشكيلته الأساسية لمواجهة النادي الرياضي البنزرتي، اليوم السبت 2 جانفي 2027 على الساعة 14:00 بملعب حمادي العقربي برادس، ضمن الجولة 13 من الرابطة المحترفة الأولى.</p><p><strong>حراسة المرمى:</strong> بشير بن سعيد.</p><p><strong>الدفاع:</strong> إلياس عرعار، آدم عليلات، رائد الشيخاوي، محمد دراغر.</p><p><strong>الوسط:</strong> خيسوس كاستيو، محمد الحاج محمود، حمزة رفيعة.</p><p><strong>الهجوم:</strong> يوسف البلايلي (قائد الفريق)، أشرف الجبري، لوكاس ريبيرو.</p><p><strong>دكة البدلاء:</strong> أمان الله مميش، محمد بن علي، حمزة الجلاصي، فلوريان دانهو، خليل القنيشي، معز حاج علي، عبد الرحمان كوناتي، يوسف بشة، شهاب الجبالي.</p></div></article>'
+          m=re.search(r'<div[^>]*id="newsList"[^>]*>', s)
+          assert m, 'newsList anchor missing'
+          s=s[:m.end()]+art+s[m.end():]
+          s=s.replace('DW_APP_VERSION=731','DW_APP_VERSION=732',1)
+          assert 'dwArthurSales20270102' in s and 'dwLineupBizerte20270102' in s
+          p.write_text(s,encoding='utf-8')
+          q=pathlib.Path('sw.js'); t=q.read_text(encoding='utf-8')
+          assert 'dam-wa-dhahab-v731' in t, 'sw version mismatch'
+          t=t.replace('dam-wa-dhahab-v731','dam-wa-dhahab-v732',1)
+          q.write_text(t,encoding='utf-8')
+          print('published v732')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'dam-wa-dhahab-bot'
+          git config user.email 'bot@dam-wa-dhahab.local'
+          git add index.html sw.js
+          git commit -m 'v732: publish Esperance lineup vs CAB' || echo 'nothing to commit'
+          git push

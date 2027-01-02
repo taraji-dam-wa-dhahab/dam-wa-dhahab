@@ -1,0 +1,28 @@
+name: fix-arthur-classes
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-arthur-classes.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          old='<article class="newsCard" id="dwArthurSales20270102"><img src="images/arthur-sales-2027.jpg?v=731" alt="آرثر ساليس" loading="lazy"><div class="newsBody"><div class="newsMeta">'
+          new='<article class="news-card" id="dwArthurSales20270102"><img class="news-img" src="images/arthur-sales-2027.jpg?v=731" alt="آرثر ساليس" loading="lazy"><div class="news-body"><div class="news-meta">'
+          assert old in s
+          assert 'DW_APP_VERSION=731' in s
+          p.write_text(s.replace(old,new,1),encoding='utf-8')
+          print('classes ok')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html
+          git commit -m 'v731: align Arthur Sales card classes'
+          git push

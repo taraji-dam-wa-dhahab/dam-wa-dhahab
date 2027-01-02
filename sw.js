@@ -1,5 +1,5 @@
 /* dw-sw-720: one stable version, network-first navigation, no cache race, no client navigate */
-const CACHE='dam-wa-dhahab-v730';
+const CACHE='dam-wa-dhahab-v731';
 const CORE=['./index.html?v=730','./community.html?v=730','./member.html?v=730','./hub.html?v=730','./profile.html?v=730','./fan-rank.html?v=730','./dw-touch-691.js?v=730','./dw-account-678.js?v=730','./dw-topnav.js?v=730','./royal-identity.css?v=730','./royal-home.js?v=730','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})());});
